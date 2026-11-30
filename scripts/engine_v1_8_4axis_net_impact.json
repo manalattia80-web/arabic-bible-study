@@ -1,53 +1,53 @@
 {
   "engineVersion": "whole_verse_general_repair_engine_v1.8",
   "baselineDbSha256": "d3584fe697188f665e0750d8d9f133d3c4e27a7533f377be5f9c6718d908d14c",
-  "isolatedDbSha256": "badb538d2a45b2dcb5ce3f9cfe84c7f3af7bd724dc103eba35a4c169e591f84d",
-  "diffLogSha256": "714c346d883fb732fe3f3f1a7799af8650bfedb610e11c55325c261ea7f66831",
-  "modifiedRecords": 2931,
+  "isolatedDbSha256": "f22766bdb8074ab8f5164c1cccde17a70aed03858956f78d2cc7d3e9fe04ac53",
+  "diffLogSha256": "acdd0809b3b6a3f0e3cbd3db8733ba18b57c5173c7e88542c5d29e6bd6d3432c",
+  "modifiedRecords": 1939,
   "totalRecords": 434351,
   "totalVerses": 31102,
   "all4AxesClean": {
     "before": 179674,
     "beforePct": 41.37,
-    "after": 182166,
-    "afterPct": 41.94,
-    "netDelta": 2492
+    "after": 181207,
+    "afterPct": 41.72,
+    "netDelta": 1533
   },
   "fullyCleanVerses": {
     "before": 1942,
-    "after": 1995,
-    "netDelta": 53
+    "after": 1966,
+    "netDelta": 24
   },
   "perRecordTransitionMatrices_All434351": {
     "overall": {
       "pp": 179674,
-      "ap": 2492,
+      "ap": 1533,
       "pa": 0,
-      "aa": 252185
+      "aa": 253144
     },
     "lexical": {
       "pp": 193953,
-      "ap": 2369,
+      "ap": 1469,
       "pa": 0,
-      "aa": 238029
+      "aa": 238929
     },
     "lemmaSurface": {
       "pp": 187286,
-      "ap": 2480,
+      "ap": 1521,
       "pa": 0,
-      "aa": 244585
+      "aa": 245544
     },
     "morphology": {
       "pp": 191708,
-      "ap": 2447,
+      "ap": 1512,
       "pa": 0,
-      "aa": 240196
+      "aa": 241131
     },
     "sourceLocator": {
       "pp": 386371,
-      "ap": 50,
+      "ap": 36,
       "pa": 0,
-      "aa": 47930
+      "aa": 47944
     }
   },
   "regressionsByAxis": {
@@ -76,11 +76,11 @@
     },
     "greek": {
       "cleanBefore": 50925,
-      "cleanAfter": 53417,
-      "netCleanDelta": 2492,
+      "cleanAfter": 52458,
+      "netCleanDelta": 1533,
       "versesBefore": 547,
-      "versesAfter": 600,
-      "netVersesDelta": 53
+      "versesAfter": 571,
+      "netVersesDelta": 24
     }
   }
 }

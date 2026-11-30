@@ -1377,6 +1377,57 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
       }
     }
 
+    // 3b. v1.8.6 Independent contextual anchor witness for RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA:
+    //     When a Greek lemma repeats in the verse, verify against independent non-G2B/non-G4 surviving anchors:
+    //     (a) ZERO cross-anchor inversion toward another occurrence of the same lemma (blocks Acts 12:15 #1 -> w14),
+    //     (b) For separated relocations (|t - ot| > 2 and curPos != targetPos), REQUIRE >= 1 supporting independent
+    //         anchor strictly between t and ot placing arPos on the t side (keeps 1Cor 16:4 #8 -> w10 via #6 -> w9).
+    if (isGreek) {
+      const indAnchors = rawProposals
+        .filter(a =>
+          (a.status === 'ALREADY_CANONICAL' && a.current.origPos) ||
+          (a.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && !a._isG4 && a.ruleId !== 'RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA' && a.targetTokenIndex)
+        )
+        .map(a => ({ arPos: a.arPos, w: a.status === 'ALREADY_CANONICAL' ? a.current.origPos : a.targetTokenIndex }));
+
+      for (const p of rawProposals) {
+        if (p.status !== 'AUTO_PROPOSED_HIGH_CONFIDENCE' || p.ruleId !== 'RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA' || !p.proposed) continue;
+        const wTarget = p.targetTokenIndex;
+        const targetLemCanon = canonGreek(p.proposed.origWord);
+        const otherSameLemma = tokens.filter(ot => ot.lemmaCanon === targetLemCanon && ot.index !== wTarget);
+        let g2bAnchorReject = null;
+        for (const ot of otherSameLemma) {
+          const wLo = Math.min(wTarget, ot.index);
+          const wHi = Math.max(wTarget, ot.index);
+          const between = indAnchors.filter(a => a.arPos !== p.arPos && a.w > wLo && a.w < wHi);
+          const contra = between.find(a =>
+            ot.index < wTarget
+              ? (a.arPos > p.arPos && !(a.arPos === p.arPos + 1 && wTarget - a.w <= 2))
+              : (a.arPos < p.arPos && !(p.arPos === a.arPos + 1 && a.w - wTarget <= 2))
+          );
+          if (contra) {
+            g2bAnchorReject = `REJECT_G2B_CROSS_ANCHOR_LEMMA_INVERSION(w${wTarget},otherW=${ot.index},contraAr=${contra.arPos}:w${contra.w})`;
+            break;
+          }
+          if (p.current.origPos !== wTarget) {
+            const support = between.find(a => (ot.index < wTarget ? a.arPos < p.arPos : a.arPos > p.arPos));
+            if (!support) {
+              g2bAnchorReject = `REJECT_G2B_NO_INDEPENDENT_ANCHOR_WITNESS(w${wTarget},otherW=${ot.index})`;
+              break;
+            }
+          }
+        }
+        if (g2bAnchorReject) {
+          p.status = 'PENDING_REVIEW';
+          p.ruleId = g2bAnchorReject;
+          p.proposed = null;
+          p.targetTokenIndex = null;
+          p.evidence.reason = g2bAnchorReject;
+          changed = true;
+        }
+      }
+    }
+
     // 4. v1.5 G4 Anchor Survival Check: Every adjacent pair must STILL be separated by a surviving non-G4 anchor!
     const survivingAnchors = rawProposals
       .filter(p => !p._isG4 && (p.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' || p.status === 'ALREADY_CANONICAL') && (p.targetTokenIndex || p.current.origPos))

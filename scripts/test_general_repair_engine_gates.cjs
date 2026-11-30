@@ -794,8 +794,10 @@ assert(
   JSON.stringify(r19_9_2 && { status: r19_9_2.status, ruleId: r19_9_2.ruleId })
 );
 
-// 51. Positive Gate (v1.8.5 Legitimate Possessive Preservation): 2Cor 8:12 #17 («لَهُ» -> G2192 ἔχει @ w13) AND dative-of-possession εἰμί (Heb 1:5 #19 «لِيَ» when not preceded by a separate Arabic copula) remain ACCEPTED!
-const c2_8_12_17 = cor2_8_12_res.proposals.find(p => p.arPos === 17);
+// 51. Positive Gate (v1.8.5 Legitimate Possessive Preservation): 3John 1:13 #2 («لِي» -> G2192 εἶχον @ w2) AND dative-of-possession εἰμί (Heb 1:5 #19 «لِيَ» when not preceded by a separate Arabic copula) remain ACCEPTED!
+const john3_1_13_rows = loadVerseRows(prodDb, 64, 1, 13);
+const john3_1_13_res = evaluateVerse({ book: 64, ch: 1, vs: 13, lang: 'greek', name: '3John 1:13' }, john3_1_13_rows, sources, strongsLexicon);
+const j3_1_13_2 = john3_1_13_res.proposals.find(p => p.arPos === 2);
 const heb1_5_poss_rows = loadVerseRows(prodDb, 58, 1, 5).map(r =>
   r.arPos === 18 ? { ...r, arWord: 'وَهُوَ' } : r
 );
@@ -803,11 +805,37 @@ const heb1_5_poss_res = evaluateVerse({ book: 58, ch: 1, vs: 5, lang: 'greek', n
 const h1_5_19_poss = heb1_5_poss_res.proposals.find(p => p.arPos === 19);
 assert(
   Boolean(
-    c2_8_12_17 && c2_8_12_17.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && c2_8_12_17.proposed && c2_8_12_17.proposed.strongsId === 'G2192' &&
+    j3_1_13_2 && j3_1_13_2.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && j3_1_13_2.proposed && j3_1_13_2.proposed.strongsId === 'G2192' &&
     h1_5_19_poss && h1_5_19_poss.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && h1_5_19_poss.proposed && h1_5_19_poss.proposed.strongsId === 'G1510'
   ),
-  'Positive Gate 51 (v1.8.5 Legitimate Possessive): 2Cor 8:12 #17 («لَهُ» -> G2192 ἔχει) and dative-of-possession εἰμί (Heb 1:5 #19 with adjacent μοι) are ACCEPTED',
-  JSON.stringify({ p17: c2_8_12_17 && { status: c2_8_12_17.status, ruleId: c2_8_12_17.ruleId }, h19: h1_5_19_poss && { status: h1_5_19_poss.status, ruleId: h1_5_19_poss.ruleId } })
+  'Positive Gate 51 (v1.8.5 Legitimate Possessive): 3John 1:13 #2 («لِي» -> G2192 εἶχον) and dative-of-possession εἰμί (Heb 1:5 #19 with adjacent μοι) are ACCEPTED',
+  JSON.stringify({ j2: j3_1_13_2 && { status: j3_1_13_2.status, ruleId: j3_1_13_2.ruleId }, h19: h1_5_19_poss && { status: h1_5_19_poss.status, ruleId: h1_5_19_poss.ruleId } })
+);
+
+// 52. Negative Gate (v1.8.6 G2B Cross-Anchor Lemma Inversion Guard): Acts 12:15 #1 («فَقَالُوا» -> ἔλεγον @ w14 crossing canonical anchors #8@w9 and #10@w10 while εἶπαν sits at w5) MUST be REJECTED!
+const acts12_15_rows = loadVerseRows(prodDb, 44, 12, 15);
+const acts12_15_res = evaluateVerse({ book: 44, ch: 12, vs: 15, lang: 'greek', name: 'Acts 12:15' }, acts12_15_rows, sources, strongsLexicon);
+const a12_15_1 = acts12_15_res.proposals.find(p => p.arPos === 1);
+assert(
+  Boolean(a12_15_1 && a12_15_1.status === 'PENDING_REVIEW' && a12_15_1.proposed === null && String(a12_15_1.ruleId).includes('REJECT_G2B_CROSS_ANCHOR_LEMMA_INVERSION')),
+  'Negative Gate 52 (v1.8.6 G2B Anchor Inversion): Acts 12:15 #1 («فَقَالُوا» -> ἔλεγον@w14) is strictly REJECTED by REJECT_G2B_CROSS_ANCHOR_LEMMA_INVERSION',
+  JSON.stringify(a12_15_1 && { status: a12_15_1.status, ruleId: a12_15_1.ruleId })
+);
+
+// 53. Positive+Negative Gate (v1.8.6 G2B Independent Anchor Witness): 1Cor 16:4 #8 («فَسَيَذْهَبُونَ» -> w10) is ACCEPTED with independent anchor #6@w9, and REJECTED by REJECT_G2B_NO_INDEPENDENT_ANCHOR_WITNESS when anchor #6 is removed!
+const cor1_16_4_noAnchorRows = cor1_16_4_rows.map(r =>
+  r.arPos === 6 ? { ...r, origWord: null, origSurface: null, origPos: 6, verifiedLocator: null } : r
+);
+const cor1_16_4_noAnchorRes = evaluateVerse({ book: 46, ch: 16, vs: 4, lang: 'greek', name: '1Cor 16:4 (no anchor)' }, cor1_16_4_noAnchorRows, sources, strongsLexicon);
+const c1_16_4_8_noAnchor = cor1_16_4_noAnchorRes.proposals.find(p => p.arPos === 8);
+assert(
+  Boolean(
+    c1_16_4_8 && c1_16_4_8.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && c1_16_4_8.ruleId === 'RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA' &&
+    c1_16_4_8_noAnchor && c1_16_4_8_noAnchor.status === 'PENDING_REVIEW' && c1_16_4_8_noAnchor.proposed === null &&
+    String(c1_16_4_8_noAnchor.ruleId).includes('REJECT_G2B_NO_INDEPENDENT_ANCHOR_WITNESS')
+  ),
+  'Gate 53 (v1.8.6 G2B Independent Anchor Witness): 1Cor 16:4 #8 ACCEPTED with anchor #6@w9 and strictly REJECTED when anchor #6 is absent',
+  JSON.stringify({ withAnchor: c1_16_4_8 && c1_16_4_8.status, withoutAnchor: c1_16_4_8_noAnchor && { status: c1_16_4_8_noAnchor.status, ruleId: c1_16_4_8_noAnchor.ruleId } })
 );
 
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
