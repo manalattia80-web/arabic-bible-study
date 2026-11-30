@@ -18,20 +18,45 @@ const engineSha = sha256File('scripts/whole_verse_general_repair_engine.cjs');
 const baseDbSha = sha256File('mobile/assets/bible_study.db');
 const isoDbSha = sha256File('scratch/isolated_full_66books_engine_v1_8.db');
 const diffSha = sha256File('scratch/full_66books_engine_v1_8_diff.jsonl');
-const frozenCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const frozenCommit = execFileSync('git', ['log', '-n', '1', '--format=%H', '--', 'scripts/whole_verse_general_repair_engine.cjs'], { encoding: 'utf8' }).trim();
 
 const exclusionProvenance = new Map();
 const sourceCounts = {};
 const addExclusion = (vk, source) => {
   if (!/^\d+:\d+:\d+$/.test(vk)) return false;
+  const [b, c, v] = vk.split(':').map(Number);
+  if (!(b >= 1 && b <= 66 && c >= 1 && v >= 1)) return false;
   if (!exclusionProvenance.has(vk)) exclusionProvenance.set(vk, new Set());
   exclusionProvenance.get(vk).add(source);
   return true;
 };
 
+function extractVerseKeyFromString(str, outSet) {
+  const trimmed = str.trim();
+  if (/^\d+:\d+:\d+$/.test(trimmed)) {
+    const [b, c, v] = trimmed.split(':').map(Number);
+    if (b >= 1 && b <= 66 && c >= 1 && v >= 1) {
+      outSet.add(`${b}:${c}:${v}`);
+      return;
+    }
+  }
+  const m = trimmed.match(/\bB(\d+)\.C(\d+)\.V(\d+)\b/);
+  if (m) {
+    const b = Number(m[1]), c = Number(m[2]), v = Number(m[3]);
+    if (b >= 1 && b <= 66 && c >= 1 && v >= 1) {
+      outSet.add(`${b}:${c}:${v}`);
+    }
+  }
+}
+
 // Recursively extract verse keys (b:c:v) from any historical JSON structure
 function extractVerseKeysFromJson(obj, outSet) {
-  if (!obj || typeof obj !== 'object') return;
+  if (obj === null || obj === undefined) return;
+  if (typeof obj === 'string') {
+    extractVerseKeyFromString(obj, outSet);
+    return;
+  }
+  if (typeof obj !== 'object') return;
   if (Array.isArray(obj)) {
     for (const item of obj) extractVerseKeysFromJson(item, outSet);
     return;
@@ -39,24 +64,30 @@ function extractVerseKeysFromJson(obj, outSet) {
   const b = obj.book ?? obj.book_id ?? obj.bookId;
   const c = obj.ch ?? obj.chapter ?? obj.chapter_num ?? obj.chapterNum;
   const v = obj.vs ?? obj.verse_num ?? obj.verseNum ?? (typeof obj.verse === 'number' ? obj.verse : undefined);
-  if (Number.isInteger(b) && Number.isInteger(c) && Number.isInteger(v) && b >= 1 && b <= 66) {
+  if (Number.isInteger(b) && Number.isInteger(c) && Number.isInteger(v) && b >= 1 && b <= 66 && c >= 1 && v >= 1) {
     outSet.add(`${b}:${c}:${v}`);
   }
-  if (typeof obj.key === 'string' && /^\d+:\d+:\d+$/.test(obj.key)) {
-    outSet.add(obj.key);
-  }
-  if (typeof obj.verseKey === 'string' && /^\d+:\d+:\d+$/.test(obj.verseKey)) {
-    outSet.add(obj.verseKey);
-  }
-  for (const val of Object.values(obj)) {
-    if (typeof val === 'string') {
-      const m = val.match(/\bB(\d+)\.C(\d+)\.V(\d+)\b/);
-      if (m) outSet.add(`${Number(m[1])}:${Number(m[2])}:${Number(m[3])}`);
-    } else if (val && typeof val === 'object') {
-      extractVerseKeysFromJson(val, outSet);
-    }
+  for (const [k, val] of Object.entries(obj)) {
+    if (typeof k === 'string') extractVerseKeyFromString(k, outSet);
+    extractVerseKeysFromJson(val, outSet);
   }
 }
+
+// Self-test extractVerseKeysFromJson on all supported formats (FAIL-FAST)
+(() => {
+  const testOut = new Set();
+  extractVerseKeysFromJson({
+    excluded_verse_keys: ['44:2:4', '40:7:4'],
+    nestedMap: { '45:9:22': { ok: true } },
+    locList: [{ loc: 'OSHB:B7.C3.V2.w3' }],
+    numericItem: { book: 43, ch: 18, vs: 38 }
+  }, testOut);
+  for (const expected of ['44:2:4', '40:7:4', '45:9:22', '7:3:2', '43:18:38']) {
+    if (!testOut.has(expected)) {
+      throw new Error(`FAIL-FAST: extractVerseKeysFromJson self-test failed to extract ${expected}`);
+    }
+  }
+})();
 
 function loadJsonFileStrict(relPath, label) {
   if (!fs.existsSync(relPath)) {
@@ -67,6 +98,26 @@ function loadJsonFileStrict(relPath, label) {
   extractVerseKeysFromJson(parsed, found);
   if (found.size === 0) {
     throw new Error(`FAIL-FAST: Zero verse keys extracted from required exclusion source: ${relPath}`);
+  }
+  // Verify full ingestion of any top-level excluded_verse_keys / excludedVerses arrays
+  if (Array.isArray(parsed.excluded_verse_keys)) {
+    for (const vk of parsed.excluded_verse_keys) {
+      if (typeof vk === 'string' && /^\d+:\d+:\d+$/.test(vk) && !found.has(vk)) {
+        throw new Error(`FAIL-FAST: Missed excluded_verse_keys entry ${vk} in ${relPath}`);
+      }
+    }
+  }
+  for (const vk of found) addExclusion(vk, label);
+  sourceCounts[label] = found.size;
+}
+
+function loadGitRevisionStrict(rev, relPath, label) {
+  const raw = execFileSync('git', ['show', `${rev}:${relPath}`], { encoding: 'utf8' });
+  const parsed = JSON.parse(raw);
+  const found = new Set();
+  extractVerseKeysFromJson(parsed, found);
+  if (found.size === 0) {
+    throw new Error(`FAIL-FAST: Zero verse keys extracted from ${rev}:${relPath}`);
   }
   for (const vk of found) addExclusion(vk, label);
   sourceCounts[label] = found.size;
@@ -79,16 +130,8 @@ function loadAllGitRevisionsStrict(relPath, labelPrefix) {
     throw new Error(`FAIL-FAST: No git revisions found for required historical sample: ${relPath}`);
   }
   for (const rev of revs) {
-    const raw = execFileSync('git', ['show', `${rev}:${relPath}`], { encoding: 'utf8' });
-    const parsed = JSON.parse(raw);
-    const found = new Set();
-    extractVerseKeysFromJson(parsed, found);
-    if (found.size === 0) {
-      throw new Error(`FAIL-FAST: Zero verse keys extracted from ${rev}:${relPath}`);
-    }
     const lbl = `${labelPrefix}@${rev.slice(0, 7)}`;
-    for (const vk of found) addExclusion(vk, lbl);
-    sourceCounts[lbl] = found.size;
+    loadGitRevisionStrict(rev, relPath, lbl);
   }
 }
 
@@ -134,9 +177,14 @@ loadAllGitRevisionsStrict('scripts/engine_v1_6_blind_sample_30.json', 'blind_sam
 loadAllGitRevisionsStrict('scripts/engine_v1_7_blind_sample_30.json', 'blind_sample_v1_7');
 loadAllGitRevisionsStrict('scripts/engine_v1_8_blind_sample_30.json', 'blind_sample_v1_8');
 
-// Sanity assertion: Acts 20:6 (44:20:6, seen in v1.6 & v1.8.5) MUST be excluded!
-if (!exclusionProvenance.has('44:20:6')) {
-  throw new Error('FAIL-FAST: Expected Acts 20:6 (44:20:6) to be in exhaustive exclusion list!');
+// 5. Prior v1.8.6 holdout draw (56f52ba, superseded due to missed string-array exclusion keys)
+loadGitRevisionStrict('56f52ba3dbd2bc47c626b27d72b96c5b4cd552c8', 'scripts/engine_v1_8_6_holdout_15_verses_manifest.json', 'holdout_v1_8_6_prior_56f52ba');
+
+// Sanity assertions: Acts 20:6 (v1.6) AND Acts 2:4 (round3 excluded_verse_keys) MUST be excluded!
+for (const mustExclude of ['44:20:6', '44:2:4']) {
+  if (!exclusionProvenance.has(mustExclude)) {
+    throw new Error(`FAIL-FAST: Expected ${mustExclude} to be in exhaustive exclusion list!`);
+  }
 }
 
 const excludedListSorted = Array.from(exclusionProvenance.entries())
