@@ -1,0 +1,1514 @@
+{
+  "version": "engine_v1.8.7_independent_holdout_15_verses",
+  "seed": "v1.8.7-independent-holdout-15-verses:commit=9764c2a03c48:diff=4e3868368f7c",
+  "frozenFingerprints": {
+    "commit": "9764c2a03c48fabd2bac666248fb98c8e1f4f33d",
+    "engineScriptSha256": "73940a5e31fa88af715d41748666b4e2e4724607b5158eab5496792675a142a3",
+    "baselineV388DbSha256": "d3584fe697188f665e0750d8d9f133d3c4e27a7533f377be5f9c6718d908d14c",
+    "isolatedV187DbSha256": "1756409ceb362601c86b93c86609297b58949642af65153d2aa0899b616a3074",
+    "diffLogSha256": "4e3868368f7cdcae61f709309a1e8511a4b0f93c677002d249289e0d8b7ac4e6"
+  },
+  "exclusionGuarantee": {
+    "exclusionListFile": "scripts/engine_v1_8_7_holdout_exclusion_list.json",
+    "failFastMode": true,
+    "excludedVersesCount": 3135,
+    "eligibleUnseenModifiedVersesPool": 687,
+    "verifiedZeroOverlap": true
+  },
+  "verses": [
+    {
+      "index": 1,
+      "verse": "John 8:27",
+      "book": 43,
+      "ch": 8,
+      "vs": 27,
+      "modifiedCountInV187": 2
+    },
+    {
+      "index": 2,
+      "verse": "Matt 18:8",
+      "book": 40,
+      "ch": 18,
+      "vs": 8,
+      "modifiedCountInV187": 4
+    },
+    {
+      "index": 3,
+      "verse": "Luke 10:24",
+      "book": 42,
+      "ch": 10,
+      "vs": 24,
+      "modifiedCountInV187": 1
+    },
+    {
+      "index": 4,
+      "verse": "Matt 13:5",
+      "book": 40,
+      "ch": 13,
+      "vs": 5,
+      "modifiedCountInV187": 2
+    },
+    {
+      "index": 5,
+      "verse": "Matt 18:18",
+      "book": 40,
+      "ch": 18,
+      "vs": 18,
+      "modifiedCountInV187": 1
+    },
+    {
+      "index": 6,
+      "verse": "Acts 13:17",
+      "book": 44,
+      "ch": 13,
+      "vs": 17,
+      "modifiedCountInV187": 2
+    },
+    {
+      "index": 7,
+      "verse": "Acts 8:33",
+      "book": 44,
+      "ch": 8,
+      "vs": 33,
+      "modifiedCountInV187": 4
+    },
+    {
+      "index": 8,
+      "verse": "Acts 24:19",
+      "book": 44,
+      "ch": 24,
+      "vs": 19,
+      "modifiedCountInV187": 1
+    },
+    {
+      "index": 9,
+      "verse": "Rom 12:4",
+      "book": 45,
+      "ch": 12,
+      "vs": 4,
+      "modifiedCountInV187": 4
+    },
+    {
+      "index": 10,
+      "verse": "2Cor 3:13",
+      "book": 47,
+      "ch": 3,
+      "vs": 13,
+      "modifiedCountInV187": 1
+    },
+    {
+      "index": 11,
+      "verse": "1Cor 9:9",
+      "book": 46,
+      "ch": 9,
+      "vs": 9,
+      "modifiedCountInV187": 1
+    },
+    {
+      "index": 12,
+      "verse": "1Cor 9:12",
+      "book": 46,
+      "ch": 9,
+      "vs": 12,
+      "modifiedCountInV187": 3
+    },
+    {
+      "index": 13,
+      "verse": "Jas 3:7",
+      "book": 59,
+      "ch": 3,
+      "vs": 7,
+      "modifiedCountInV187": 2
+    },
+    {
+      "index": 14,
+      "verse": "1John 5:20",
+      "book": 62,
+      "ch": 5,
+      "vs": 20,
+      "modifiedCountInV187": 2
+    },
+    {
+      "index": 15,
+      "verse": "2Pet 2:1",
+      "book": 61,
+      "ch": 2,
+      "vs": 1,
+      "modifiedCountInV187": 2
+    }
+  ],
+  "summary": {
+    "verseCount": 15,
+    "totalUnits": 268,
+    "totalModifiedUnits": 32,
+    "versesFullyCleanBefore": 0,
+    "versesFullyCleanAfter": 0,
+    "netVersesFullyCleanDelta": 0,
+    "transitionsByAxis": {
+      "overall": {
+        "pp": 103,
+        "ap": 24,
+        "pa": 0,
+        "aa": 141
+      },
+      "lexical": {
+        "pp": 113,
+        "ap": 23,
+        "pa": 0,
+        "aa": 132
+      },
+      "lemmaSurface": {
+        "pp": 108,
+        "ap": 24,
+        "pa": 0,
+        "aa": 136
+      },
+      "morphology": {
+        "pp": 111,
+        "ap": 24,
+        "pa": 0,
+        "aa": 133
+      },
+      "sourceLocator": {
+        "pp": 247,
+        "ap": 1,
+        "pa": 0,
+        "aa": 20
+      }
+    }
+  },
+  "perVerse": [
+    {
+      "index": 1,
+      "verse": "John 8:27",
+      "key": "43:8:27",
+      "totalUnits": 8,
+      "modifiedUnits": 2,
+      "cleanBefore": 5,
+      "cleanAfter": 7,
+      "netCleanDelta": 2,
+      "transitions": {
+        "overall": {
+          "pp": 5,
+          "ap": 2,
+          "pa": 0,
+          "aa": 1
+        },
+        "lexical": {
+          "pp": 5,
+          "ap": 2,
+          "pa": 0,
+          "aa": 1
+        },
+        "lemmaSurface": {
+          "pp": 5,
+          "ap": 2,
+          "pa": 0,
+          "aa": 1
+        },
+        "morphology": {
+          "pp": 5,
+          "ap": 2,
+          "pa": 0,
+          "aa": 1
+        },
+        "sourceLocator": {
+          "pp": 7,
+          "ap": 1,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 5,
+          "arWord": "يَقُولُ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G3004",
+            "origWord": "λέγω",
+            "origSurface": "ἔλεγεν",
+            "origPos": 5,
+            "origMorph": "V- 3IAI-S--",
+            "verifiedLocator": "SBLGNT:B43.C8.V27.w5"
+          },
+          "after": {
+            "strongsId": "G3004",
+            "origWord": "λέγω",
+            "origSurface": "ἔλεγεν",
+            "origPos": 7,
+            "origMorph": "V- 3IAI-S--",
+            "verifiedLocator": "SBLGNT:B43.C8.V27.w7"
+          }
+        },
+        {
+          "arPos": 8,
+          "arWord": "الآبِ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G3962",
+            "origWord": "πατήρ",
+            "origSurface": "πατέρα",
+            "origPos": 8,
+            "origMorph": "N- ----ASM-",
+            "verifiedLocator": "SBLGNT:B43.C8.V27.w8"
+          },
+          "after": {
+            "strongsId": "G3962",
+            "origWord": "πατήρ",
+            "origSurface": "πατέρα",
+            "origPos": 5,
+            "origMorph": "N- ----ASM-",
+            "verifiedLocator": "SBLGNT:B43.C8.V27.w5"
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "verse": "Matt 18:8",
+      "key": "40:18:8",
+      "totalUnits": 26,
+      "modifiedUnits": 4,
+      "cleanBefore": 9,
+      "cleanAfter": 13,
+      "netCleanDelta": 4,
+      "transitions": {
+        "overall": {
+          "pp": 9,
+          "ap": 4,
+          "pa": 0,
+          "aa": 13
+        },
+        "lexical": {
+          "pp": 9,
+          "ap": 4,
+          "pa": 0,
+          "aa": 13
+        },
+        "lemmaSurface": {
+          "pp": 9,
+          "ap": 4,
+          "pa": 0,
+          "aa": 13
+        },
+        "morphology": {
+          "pp": 9,
+          "ap": 4,
+          "pa": 0,
+          "aa": 13
+        },
+        "sourceLocator": {
+          "pp": 24,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 13,
+          "arWord": "الْحَيَاةَ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G2222",
+            "origWord": "ζωή",
+            "origSurface": "ζωὴν",
+            "origPos": 13,
+            "origMorph": "N- ----ASF-",
+            "verifiedLocator": "SBLGNT:B40.C18.V8.w13"
+          },
+          "after": {
+            "strongsId": "G2222",
+            "origWord": "ζωή",
+            "origSurface": "ζωὴν",
+            "origPos": 24,
+            "origMorph": "N- ----ASF-",
+            "verifiedLocator": "SBLGNT:B40.C18.V8.w24"
+          }
+        },
+        {
+          "arPos": 19,
+          "arWord": "تُلْقَى",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G906",
+            "origWord": "βάλλω",
+            "origSurface": "βληθῆναι",
+            "origPos": 18,
+            "origMorph": "V- -APN----",
+            "verifiedLocator": "SBLGNT:B40.C18.V8.w18"
+          },
+          "after": {
+            "strongsId": "G906",
+            "origWord": "βάλλω",
+            "origSurface": "βληθῆναι",
+            "origPos": 35,
+            "origMorph": "V- -APN----",
+            "verifiedLocator": "SBLGNT:B40.C18.V8.w35"
+          }
+        },
+        {
+          "arPos": 24,
+          "arWord": "يَدَانِ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G5495",
+            "origWord": "χείρ",
+            "origSurface": "χεῖρας",
+            "origPos": 23,
+            "origMorph": "N- ----APF-",
+            "verifiedLocator": "SBLGNT:B40.C18.V8.w23"
+          },
+          "after": {
+            "strongsId": "G5495",
+            "origWord": "χείρ",
+            "origSurface": "χεῖρας",
+            "origPos": 30,
+            "origMorph": "N- ----APF-",
+            "verifiedLocator": "SBLGNT:B40.C18.V8.w30"
+          }
+        },
+        {
+          "arPos": 26,
+          "arWord": "رِجْلاَنِ.",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G4228",
+            "origWord": "πούς",
+            "origSurface": "πόδας",
+            "origPos": 24,
+            "origMorph": "N- ----APM-",
+            "verifiedLocator": "SBLGNT:B40.C18.V8.w24"
+          },
+          "after": {
+            "strongsId": "G4228",
+            "origWord": "πούς",
+            "origSurface": "πόδας",
+            "origPos": 33,
+            "origMorph": "N- ----APM-",
+            "verifiedLocator": "SBLGNT:B40.C18.V8.w33"
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "verse": "Luke 10:24",
+      "key": "42:10:24",
+      "totalUnits": 22,
+      "modifiedUnits": 1,
+      "cleanBefore": 5,
+      "cleanAfter": 5,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 5,
+          "ap": 0,
+          "pa": 0,
+          "aa": 17
+        },
+        "lexical": {
+          "pp": 8,
+          "ap": 0,
+          "pa": 0,
+          "aa": 14
+        },
+        "lemmaSurface": {
+          "pp": 5,
+          "ap": 0,
+          "pa": 0,
+          "aa": 17
+        },
+        "morphology": {
+          "pp": 6,
+          "ap": 0,
+          "pa": 0,
+          "aa": 16
+        },
+        "sourceLocator": {
+          "pp": 22,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 20,
+          "arWord": "تَسْمَعُونَ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G191",
+            "origWord": "ἀκούω",
+            "origSurface": "ἀκούετε",
+            "origPos": 20,
+            "origMorph": "V- 2PAI-P--",
+            "verifiedLocator": "SBLGNT:B42.C10.V24.w20"
+          },
+          "after": {
+            "strongsId": "G191",
+            "origWord": "ἀκούω",
+            "origSurface": "ἀκούετε",
+            "origPos": 20,
+            "origMorph": "V- 2PAI-P--",
+            "verifiedLocator": "SBLGNT:B42.C10.V24.w20"
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "verse": "Matt 13:5",
+      "key": "40:13:5",
+      "totalUnits": 19,
+      "modifiedUnits": 2,
+      "cleanBefore": 4,
+      "cleanAfter": 5,
+      "netCleanDelta": 1,
+      "transitions": {
+        "overall": {
+          "pp": 4,
+          "ap": 1,
+          "pa": 0,
+          "aa": 14
+        },
+        "lexical": {
+          "pp": 6,
+          "ap": 1,
+          "pa": 0,
+          "aa": 12
+        },
+        "lemmaSurface": {
+          "pp": 4,
+          "ap": 1,
+          "pa": 0,
+          "aa": 14
+        },
+        "morphology": {
+          "pp": 6,
+          "ap": 1,
+          "pa": 0,
+          "aa": 12
+        },
+        "sourceLocator": {
+          "pp": 16,
+          "ap": 0,
+          "pa": 0,
+          "aa": 3
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 10,
+          "arWord": "تُرْبَةٌ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G1093",
+            "origWord": "γῆ",
+            "origSurface": "γῆν",
+            "origPos": 10,
+            "origMorph": "N- ----ASF-",
+            "verifiedLocator": "SBLGNT:B40.C13.V5.w10"
+          },
+          "after": {
+            "strongsId": "G1093",
+            "origWord": "γῆ",
+            "origSurface": "γῆν",
+            "origPos": 10,
+            "origMorph": "N- ----ASF-",
+            "verifiedLocator": "SBLGNT:B40.C13.V5.w10"
+          }
+        },
+        {
+          "arPos": 19,
+          "arWord": "أَرْضٍ.",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G1093",
+            "origWord": "γῆ",
+            "origSurface": "γῆς",
+            "origPos": 17,
+            "origMorph": "N- ----GSF-",
+            "verifiedLocator": "SBLGNT:B40.C13.V5.w17"
+          },
+          "after": {
+            "strongsId": "G1093",
+            "origWord": "γῆ",
+            "origSurface": "γῆς",
+            "origPos": 20,
+            "origMorph": "N- ----GSF-",
+            "verifiedLocator": "SBLGNT:B40.C13.V5.w20"
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "verse": "Matt 18:18",
+      "key": "40:18:18",
+      "totalUnits": 21,
+      "modifiedUnits": 1,
+      "cleanBefore": 5,
+      "cleanAfter": 5,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 5,
+          "ap": 0,
+          "pa": 0,
+          "aa": 16
+        },
+        "lexical": {
+          "pp": 6,
+          "ap": 0,
+          "pa": 0,
+          "aa": 15
+        },
+        "lemmaSurface": {
+          "pp": 6,
+          "ap": 0,
+          "pa": 0,
+          "aa": 15
+        },
+        "morphology": {
+          "pp": 6,
+          "ap": 0,
+          "pa": 0,
+          "aa": 15
+        },
+        "sourceLocator": {
+          "pp": 15,
+          "ap": 0,
+          "pa": 0,
+          "aa": 6
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 6,
+          "arWord": "تَرْبِطُونَهُ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G1210",
+            "origWord": "δέω",
+            "origSurface": "δήσητε",
+            "origPos": 6,
+            "origMorph": "V- 2AAS-P--",
+            "verifiedLocator": "SBLGNT:B40.C18.V18.w6"
+          },
+          "after": {
+            "strongsId": "G1210",
+            "origWord": "δέω",
+            "origSurface": "δήσητε",
+            "origPos": 6,
+            "origMorph": "V- 2AAS-P--",
+            "verifiedLocator": "SBLGNT:B40.C18.V18.w6"
+          }
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "verse": "Acts 13:17",
+      "key": "44:13:17",
+      "totalUnits": 17,
+      "modifiedUnits": 2,
+      "cleanBefore": 8,
+      "cleanAfter": 10,
+      "netCleanDelta": 2,
+      "transitions": {
+        "overall": {
+          "pp": 8,
+          "ap": 2,
+          "pa": 0,
+          "aa": 7
+        },
+        "lexical": {
+          "pp": 8,
+          "ap": 2,
+          "pa": 0,
+          "aa": 7
+        },
+        "lemmaSurface": {
+          "pp": 8,
+          "ap": 2,
+          "pa": 0,
+          "aa": 7
+        },
+        "morphology": {
+          "pp": 8,
+          "ap": 2,
+          "pa": 0,
+          "aa": 7
+        },
+        "sourceLocator": {
+          "pp": 16,
+          "ap": 0,
+          "pa": 0,
+          "aa": 1
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 1,
+          "arWord": "إِلهُ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G2316",
+            "origWord": "θεός",
+            "origSurface": "θεὸς",
+            "origPos": 1,
+            "origMorph": "N- ----NSM-",
+            "verifiedLocator": "SBLGNT:B44.C13.V17.w1"
+          },
+          "after": {
+            "strongsId": "G2316",
+            "origWord": "θεός",
+            "origSurface": "θεὸς",
+            "origPos": 2,
+            "origMorph": "N- ----NSM-",
+            "verifiedLocator": "SBLGNT:B44.C13.V17.w2"
+          }
+        },
+        {
+          "arPos": 2,
+          "arWord": "شَعْبِ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G2992",
+            "origWord": "λαός",
+            "origSurface": "λαοῦ",
+            "origPos": 2,
+            "origMorph": "N- ----GSM-",
+            "verifiedLocator": "SBLGNT:B44.C13.V17.w2"
+          },
+          "after": {
+            "strongsId": "G2992",
+            "origWord": "λαός",
+            "origSurface": "λαοῦ",
+            "origPos": 4,
+            "origMorph": "N- ----GSM-",
+            "verifiedLocator": "SBLGNT:B44.C13.V17.w4"
+          }
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "verse": "Acts 8:33",
+      "key": "44:8:33",
+      "totalUnits": 13,
+      "modifiedUnits": 4,
+      "cleanBefore": 7,
+      "cleanAfter": 11,
+      "netCleanDelta": 4,
+      "transitions": {
+        "overall": {
+          "pp": 7,
+          "ap": 4,
+          "pa": 0,
+          "aa": 2
+        },
+        "lexical": {
+          "pp": 7,
+          "ap": 4,
+          "pa": 0,
+          "aa": 2
+        },
+        "lemmaSurface": {
+          "pp": 8,
+          "ap": 4,
+          "pa": 0,
+          "aa": 1
+        },
+        "morphology": {
+          "pp": 8,
+          "ap": 4,
+          "pa": 0,
+          "aa": 1
+        },
+        "sourceLocator": {
+          "pp": 13,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 2,
+          "arWord": "تَوَاضُعِهِ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G5014",
+            "origWord": "ταπείνωσις",
+            "origSurface": "ταπεινώσει",
+            "origPos": 2,
+            "origMorph": "N- ----DSF-",
+            "verifiedLocator": "SBLGNT:B44.C8.V33.w2"
+          },
+          "after": {
+            "strongsId": "G5014",
+            "origWord": "ταπείνωσις",
+            "origSurface": "ταπεινώσει",
+            "origPos": 3,
+            "origMorph": "N- ----DSF-",
+            "verifiedLocator": "SBLGNT:B44.C8.V33.w3"
+          }
+        },
+        {
+          "arPos": 3,
+          "arWord": "انْتُزِعَ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G142",
+            "origWord": "αἴρω",
+            "origSurface": "ἤρθη",
+            "origPos": 3,
+            "origMorph": "V- 3API-S--",
+            "verifiedLocator": "SBLGNT:B44.C8.V33.w3"
+          },
+          "after": {
+            "strongsId": "G142",
+            "origWord": "αἴρω",
+            "origSurface": "ἤρθη",
+            "origPos": 7,
+            "origMorph": "V- 3API-S--",
+            "verifiedLocator": "SBLGNT:B44.C8.V33.w7"
+          }
+        },
+        {
+          "arPos": 6,
+          "arWord": "مَنْ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G5101",
+            "origWord": "τίς",
+            "origSurface": "τίς",
+            "origPos": 6,
+            "origMorph": "RI ----NSM-",
+            "verifiedLocator": "SBLGNT:B44.C8.V33.w6"
+          },
+          "after": {
+            "strongsId": "G5101",
+            "origWord": "τίς",
+            "origSurface": "τίς",
+            "origPos": 11,
+            "origMorph": "RI ----NSM-",
+            "verifiedLocator": "SBLGNT:B44.C8.V33.w11"
+          }
+        },
+        {
+          "arPos": 11,
+          "arWord": "تُنْتَزَعُ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G142",
+            "origWord": "αἴρω",
+            "origSurface": "αἴρεται",
+            "origPos": 11,
+            "origMorph": "V- 3PPI-S--",
+            "verifiedLocator": "SBLGNT:B44.C8.V33.w11"
+          },
+          "after": {
+            "strongsId": "G142",
+            "origWord": "αἴρω",
+            "origSurface": "αἴρεται",
+            "origPos": 14,
+            "origMorph": "V- 3PPI-S--",
+            "verifiedLocator": "SBLGNT:B44.C8.V33.w14"
+          }
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "verse": "Acts 24:19",
+      "key": "44:24:19",
+      "totalUnits": 11,
+      "modifiedUnits": 1,
+      "cleanBefore": 3,
+      "cleanAfter": 4,
+      "netCleanDelta": 1,
+      "transitions": {
+        "overall": {
+          "pp": 3,
+          "ap": 1,
+          "pa": 0,
+          "aa": 7
+        },
+        "lexical": {
+          "pp": 4,
+          "ap": 1,
+          "pa": 0,
+          "aa": 6
+        },
+        "lemmaSurface": {
+          "pp": 3,
+          "ap": 1,
+          "pa": 0,
+          "aa": 7
+        },
+        "morphology": {
+          "pp": 3,
+          "ap": 1,
+          "pa": 0,
+          "aa": 7
+        },
+        "sourceLocator": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 9,
+          "arWord": "لَهُمْ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G2192",
+            "origWord": "ἔχω",
+            "origSurface": "ἔχοιεν",
+            "origPos": 9,
+            "origMorph": "V- 3PAO-P--",
+            "verifiedLocator": "SBLGNT:B44.C24.V19.w9"
+          },
+          "after": {
+            "strongsId": "G2192",
+            "origWord": "ἔχω",
+            "origSurface": "ἔχοιεν",
+            "origPos": 16,
+            "origMorph": "V- 3PAO-P--",
+            "verifiedLocator": "SBLGNT:B44.C24.V19.w16"
+          }
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "verse": "Rom 12:4",
+      "key": "45:12:4",
+      "totalUnits": 15,
+      "modifiedUnits": 4,
+      "cleanBefore": 5,
+      "cleanAfter": 9,
+      "netCleanDelta": 4,
+      "transitions": {
+        "overall": {
+          "pp": 5,
+          "ap": 4,
+          "pa": 0,
+          "aa": 6
+        },
+        "lexical": {
+          "pp": 5,
+          "ap": 4,
+          "pa": 0,
+          "aa": 6
+        },
+        "lemmaSurface": {
+          "pp": 5,
+          "ap": 4,
+          "pa": 0,
+          "aa": 6
+        },
+        "morphology": {
+          "pp": 5,
+          "ap": 4,
+          "pa": 0,
+          "aa": 6
+        },
+        "sourceLocator": {
+          "pp": 15,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 6,
+          "arWord": "لَنَا",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G2192",
+            "origWord": "ἔχω",
+            "origSurface": "ἔχομεν",
+            "origPos": 6,
+            "origMorph": "V- 1PAI-P--",
+            "verifiedLocator": "SBLGNT:B45.C12.V4.w6"
+          },
+          "after": {
+            "strongsId": "G2192",
+            "origWord": "ἔχω",
+            "origSurface": "ἔχομεν",
+            "origPos": 8,
+            "origMorph": "V- 1PAI-P--",
+            "verifiedLocator": "SBLGNT:B45.C12.V4.w8"
+          }
+        },
+        {
+          "arPos": 8,
+          "arWord": "كَثِيرَةٌ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G4183",
+            "origWord": "πολύς",
+            "origSurface": "πολλὰ",
+            "origPos": 8,
+            "origMorph": "A- ----APN-",
+            "verifiedLocator": "SBLGNT:B45.C12.V4.w8"
+          },
+          "after": {
+            "strongsId": "G4183",
+            "origWord": "πολύς",
+            "origSurface": "πολλὰ",
+            "origPos": 6,
+            "origMorph": "A- ----APN-",
+            "verifiedLocator": "SBLGNT:B45.C12.V4.w6"
+          }
+        },
+        {
+          "arPos": 10,
+          "arWord": "لَيْسَ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G3756",
+            "origWord": "οὐ",
+            "origSurface": "οὐ",
+            "origPos": 10,
+            "origMorph": "D- --------",
+            "verifiedLocator": "SBLGNT:B45.C12.V4.w10"
+          },
+          "after": {
+            "strongsId": "G3756",
+            "origWord": "οὐ",
+            "origSurface": "οὐ",
+            "origPos": 13,
+            "origMorph": "D- --------",
+            "verifiedLocator": "SBLGNT:B45.C12.V4.w13"
+          }
+        },
+        {
+          "arPos": 13,
+          "arWord": "لَهَا",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G2192",
+            "origWord": "ἔχω",
+            "origSurface": "ἔχει",
+            "origPos": 13,
+            "origMorph": "V- 3PAI-S--",
+            "verifiedLocator": "SBLGNT:B45.C12.V4.w13"
+          },
+          "after": {
+            "strongsId": "G2192",
+            "origWord": "ἔχω",
+            "origSurface": "ἔχει",
+            "origPos": 16,
+            "origMorph": "V- 3PAI-S--",
+            "verifiedLocator": "SBLGNT:B45.C12.V4.w16"
+          }
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "verse": "2Cor 3:13",
+      "key": "47:3:13",
+      "totalUnits": 16,
+      "modifiedUnits": 1,
+      "cleanBefore": 11,
+      "cleanAfter": 11,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 5
+        },
+        "lexical": {
+          "pp": 13,
+          "ap": 0,
+          "pa": 0,
+          "aa": 3
+        },
+        "lemmaSurface": {
+          "pp": 13,
+          "ap": 0,
+          "pa": 0,
+          "aa": 3
+        },
+        "morphology": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 5
+        },
+        "sourceLocator": {
+          "pp": 15,
+          "ap": 0,
+          "pa": 0,
+          "aa": 1
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 5,
+          "arWord": "يَضَعُ",
+          "ruleId": "RULE_G3_UNIQUE_LOCKED_DERIVED_MORPH",
+          "before": {
+            "strongsId": "G5087",
+            "origWord": "τίθημι",
+            "origSurface": "ἐτίθει",
+            "origPos": 5,
+            "origMorph": "V- 3IAI-S--",
+            "verifiedLocator": "SBLGNT:B47.C3.V13.w5"
+          },
+          "after": {
+            "strongsId": "G5087",
+            "origWord": "τίθημι",
+            "origSurface": "ἐτίθει",
+            "origPos": 5,
+            "origMorph": "V- 3IAI-S--",
+            "verifiedLocator": "SBLGNT:B47.C3.V13.w5"
+          }
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "verse": "1Cor 9:9",
+      "key": "46:9:9",
+      "totalUnits": 13,
+      "modifiedUnits": 1,
+      "cleanBefore": 9,
+      "cleanAfter": 9,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 4
+        },
+        "lexical": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 4
+        },
+        "lemmaSurface": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 4
+        },
+        "morphology": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 4
+        },
+        "sourceLocator": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 13,
+          "arWord": "الثِّيرَانُ؟",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G1016",
+            "origWord": "βοῦς",
+            "origSurface": "βοῶν",
+            "origPos": 13,
+            "origMorph": "N- ----GPM-",
+            "verifiedLocator": "SBLGNT:B46.C9.V9.w13"
+          },
+          "after": {
+            "strongsId": "G1016",
+            "origWord": "βοῦς",
+            "origSurface": "βοῶν",
+            "origPos": 13,
+            "origMorph": "N- ----GPM-",
+            "verifiedLocator": "SBLGNT:B46.C9.V9.w13"
+          }
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "verse": "1Cor 9:12",
+      "key": "46:9:12",
+      "totalUnits": 24,
+      "modifiedUnits": 3,
+      "cleanBefore": 11,
+      "cleanAfter": 14,
+      "netCleanDelta": 3,
+      "transitions": {
+        "overall": {
+          "pp": 11,
+          "ap": 3,
+          "pa": 0,
+          "aa": 10
+        },
+        "lexical": {
+          "pp": 11,
+          "ap": 3,
+          "pa": 0,
+          "aa": 10
+        },
+        "lemmaSurface": {
+          "pp": 11,
+          "ap": 3,
+          "pa": 0,
+          "aa": 10
+        },
+        "morphology": {
+          "pp": 11,
+          "ap": 3,
+          "pa": 0,
+          "aa": 10
+        },
+        "sourceLocator": {
+          "pp": 22,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 6,
+          "arWord": "السُّلْطَانِ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G1849",
+            "origWord": "ἐξουσία",
+            "origSurface": "ἐξουσίας",
+            "origPos": 6,
+            "origMorph": "N- ----GSF-",
+            "verifiedLocator": "SBLGNT:B46.C9.V12.w6"
+          },
+          "after": {
+            "strongsId": "G1849",
+            "origWord": "ἐξουσία",
+            "origSurface": "ἐξουσίας",
+            "origPos": 5,
+            "origMorph": "N- ----GSF-",
+            "verifiedLocator": "SBLGNT:B46.C9.V12.w5"
+          }
+        },
+        {
+          "arPos": 14,
+          "arWord": "هذَا",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "G3778",
+            "origWord": "οὗτος",
+            "origSurface": "ταύτῃ",
+            "origPos": 14,
+            "origMorph": "RD ----DSF-",
+            "verifiedLocator": "SBLGNT:B46.C9.V12.w14"
+          },
+          "after": {
+            "strongsId": "G3778",
+            "origWord": "οὗτος",
+            "origSurface": "ταύτῃ",
+            "origPos": 15,
+            "origMorph": "RD ----DSF-",
+            "verifiedLocator": "SBLGNT:B46.C9.V12.w15"
+          }
+        },
+        {
+          "arPos": 15,
+          "arWord": "السُّلْطَانَ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G1849",
+            "origWord": "ἐξουσία",
+            "origSurface": "ἐξουσίᾳ",
+            "origPos": 15,
+            "origMorph": "N- ----DSF-",
+            "verifiedLocator": "SBLGNT:B46.C9.V12.w15"
+          },
+          "after": {
+            "strongsId": "G1849",
+            "origWord": "ἐξουσία",
+            "origSurface": "ἐξουσίᾳ",
+            "origPos": 14,
+            "origMorph": "N- ----DSF-",
+            "verifiedLocator": "SBLGNT:B46.C9.V12.w14"
+          }
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "verse": "Jas 3:7",
+      "key": "59:3:7",
+      "totalUnits": 12,
+      "modifiedUnits": 2,
+      "cleanBefore": 5,
+      "cleanAfter": 6,
+      "netCleanDelta": 1,
+      "transitions": {
+        "overall": {
+          "pp": 5,
+          "ap": 1,
+          "pa": 0,
+          "aa": 6
+        },
+        "lexical": {
+          "pp": 5,
+          "ap": 1,
+          "pa": 0,
+          "aa": 6
+        },
+        "lemmaSurface": {
+          "pp": 5,
+          "ap": 1,
+          "pa": 0,
+          "aa": 6
+        },
+        "morphology": {
+          "pp": 6,
+          "ap": 1,
+          "pa": 0,
+          "aa": 5
+        },
+        "sourceLocator": {
+          "pp": 12,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 3,
+          "arWord": "طَبْعٍ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G5449",
+            "origWord": "φύσις",
+            "origSurface": "φύσις",
+            "origPos": 3,
+            "origMorph": "N- ----NSF-",
+            "verifiedLocator": "SBLGNT:B59.C3.V7.w3"
+          },
+          "after": {
+            "strongsId": "G5449",
+            "origWord": "φύσις",
+            "origSurface": "φύσις",
+            "origPos": 3,
+            "origMorph": "N- ----NSF-",
+            "verifiedLocator": "SBLGNT:B59.C3.V7.w3"
+          }
+        },
+        {
+          "arPos": 11,
+          "arWord": "لِلطَّبْعِ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G5449",
+            "origWord": "φύσις",
+            "origSurface": "φύσει",
+            "origPos": 11,
+            "origMorph": "N- ----DSF-",
+            "verifiedLocator": "SBLGNT:B59.C3.V7.w11"
+          },
+          "after": {
+            "strongsId": "G5449",
+            "origWord": "φύσις",
+            "origSurface": "φύσει",
+            "origPos": 16,
+            "origMorph": "N- ----DSF-",
+            "verifiedLocator": "SBLGNT:B59.C3.V7.w16"
+          }
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "verse": "1John 5:20",
+      "key": "62:5:20",
+      "totalUnits": 23,
+      "modifiedUnits": 2,
+      "cleanBefore": 5,
+      "cleanAfter": 7,
+      "netCleanDelta": 2,
+      "transitions": {
+        "overall": {
+          "pp": 5,
+          "ap": 2,
+          "pa": 0,
+          "aa": 16
+        },
+        "lexical": {
+          "pp": 6,
+          "ap": 1,
+          "pa": 0,
+          "aa": 16
+        },
+        "lemmaSurface": {
+          "pp": 6,
+          "ap": 2,
+          "pa": 0,
+          "aa": 15
+        },
+        "morphology": {
+          "pp": 7,
+          "ap": 2,
+          "pa": 0,
+          "aa": 14
+        },
+        "sourceLocator": {
+          "pp": 23,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 20,
+          "arWord": "الإِلهُ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G2316",
+            "origWord": "θεός",
+            "origSurface": "θεὸς",
+            "origPos": 20,
+            "origMorph": "N- ----NSM-",
+            "verifiedLocator": "SBLGNT:B62.C5.V20.w20"
+          },
+          "after": {
+            "strongsId": "G2316",
+            "origWord": "θεός",
+            "origSurface": "θεὸς",
+            "origPos": 32,
+            "origMorph": "N- ----NSM-",
+            "verifiedLocator": "SBLGNT:B62.C5.V20.w32"
+          }
+        },
+        {
+          "arPos": 21,
+          "arWord": "الْحَقُّ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G228",
+            "origWord": "ἀληθινός",
+            "origSurface": "ἀληθινὸς",
+            "origPos": 21,
+            "origMorph": "A- ----NSM-",
+            "verifiedLocator": "SBLGNT:B62.C5.V20.w21"
+          },
+          "after": {
+            "strongsId": "G228",
+            "origWord": "ἀληθινός",
+            "origSurface": "ἀληθινὸς",
+            "origPos": 31,
+            "origMorph": "A- ----NSM-",
+            "verifiedLocator": "SBLGNT:B62.C5.V20.w31"
+          }
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "verse": "2Pet 2:1",
+      "key": "61:2:1",
+      "totalUnits": 28,
+      "modifiedUnits": 2,
+      "cleanBefore": 11,
+      "cleanAfter": 11,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 17
+        },
+        "lexical": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 17
+        },
+        "lemmaSurface": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 17
+        },
+        "morphology": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 17
+        },
+        "sourceLocator": {
+          "pp": 27,
+          "ap": 0,
+          "pa": 0,
+          "aa": 1
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 17,
+          "arWord": "هَلاَكٍ",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G684",
+            "origWord": "ἀπώλεια",
+            "origSurface": "ἀπωλείας",
+            "origPos": 17,
+            "origMorph": "N- ----GSF-",
+            "verifiedLocator": "SBLGNT:B61.C2.V1.w17"
+          },
+          "after": {
+            "strongsId": "G684",
+            "origWord": "ἀπώλεια",
+            "origSurface": "ἀπωλείας",
+            "origPos": 17,
+            "origMorph": "N- ----GSF-",
+            "verifiedLocator": "SBLGNT:B61.C2.V1.w17"
+          }
+        },
+        {
+          "arPos": 27,
+          "arWord": "هَلاَكًا",
+          "ruleId": "RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "G684",
+            "origWord": "ἀπώλεια",
+            "origSurface": "ἀπώλειαν",
+            "origPos": 27,
+            "origMorph": "N- ----ASF-",
+            "verifiedLocator": "SBLGNT:B61.C2.V1.w27"
+          },
+          "after": {
+            "strongsId": "G684",
+            "origWord": "ἀπώλεια",
+            "origSurface": "ἀπώλειαν",
+            "origPos": 27,
+            "origMorph": "N- ----ASF-",
+            "verifiedLocator": "SBLGNT:B61.C2.V1.w27"
+          }
+        }
+      ]
+    }
+  ]
+}
