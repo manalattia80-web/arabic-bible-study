@@ -466,7 +466,9 @@ assert(
 // 29. Negative Gate (v1.6.2 Edition-Switch Anti-Collision): John 6:42 #9 (TR:w11 -> SBLGNT:w11) MUST NOT collide with pending neighbor #11 at w11!
 // Pin #11 as an unmovable pending neighbor at SBLGNT:w11 so this negative gate remains invariant even as v1.8 resolves other rows in John 6:42.
 const john642Rows = loadVerseRows(prodDb, 43, 6, 42).map(r =>
-  r.arPos === 11 ? { ...r, origWord: null, origSurface: null, origPos: 11, verifiedLocator: 'SBLGNT:B43.C6.V42.w11' } : r
+  r.arPos === 9
+    ? { ...r, origPos: 11, origMorph: null, verifiedLocator: 'TR:B43.C6.V42.w11', verifiedSource: null, morphSource: 'morphgnt_tr', hasCleanPrimaryWms: false }
+    : (r.arPos === 11 ? { ...r, origWord: null, origSurface: null, origPos: 11, verifiedLocator: 'SBLGNT:B43.C6.V42.w11' } : r)
 );
 const john642Res = evaluateVerse({ book: 43, ch: 6, vs: 42, lang: 'greek', name: 'John 6:42' }, john642Rows, sources, strongsLexicon);
 const j642_9 = john642Res.proposals.find(p => p.arPos === 9);
@@ -795,7 +797,9 @@ assert(
 );
 
 // 51. Positive Gate (v1.8.5 Legitimate Possessive Preservation): 3John 1:13 #2 («لِي» -> G2192 εἶχον @ w2) AND dative-of-possession εἰμί (Heb 1:5 #19 «لِيَ» when not preceded by a separate Arabic copula) remain ACCEPTED!
-const john3_1_13_rows = loadVerseRows(prodDb, 64, 1, 13);
+const john3_1_13_rows = loadVerseRows(prodDb, 64, 1, 13).map(r =>
+  r.arPos === 2 ? { ...r, origPos: 1, verifiedLocator: 'SBLGNT:B64.C1.V13.w1', hasCleanPrimaryWms: false } : r
+);
 const john3_1_13_res = evaluateVerse({ book: 64, ch: 1, vs: 13, lang: 'greek', name: '3John 1:13' }, john3_1_13_rows, sources, strongsLexicon);
 const j3_1_13_2 = john3_1_13_res.proposals.find(p => p.arPos === 2);
 const heb1_5_poss_rows = loadVerseRows(prodDb, 58, 1, 5).map(r =>
@@ -858,9 +862,14 @@ assert(
 );
 
 // Gate 55 (v1.8.7 Positive): Acts 27:25 #9 «يَكُونُ» -> ἔσται@w10 (legitimate intra-clause transposition with #10 «هكَذَا»->w9) ACCEPTED
+const acts27_25_rows = loadVerseRows(prodDb, 44, 27, 25).map(r =>
+  r.arPos === 9
+    ? { ...r, origPos: 9, verifiedLocator: 'SBLGNT:B44.C27.V25.w9', hasCleanPrimaryWms: false }
+    : (r.arPos === 10 ? { ...r, origPos: 10, origMorph: null, verifiedLocator: 'TR:B44.C27.V25.w10', hasCleanPrimaryWms: false } : r)
+);
 const acts27_25Res = evaluateVerse(
   { book: 44, ch: 27, vs: 25, lang: 'greek', name: 'Acts 27:25' },
-  loadVerseRows(prodDb, 44, 27, 25),
+  acts27_25_rows,
   sources,
   strongsLexicon
 );
