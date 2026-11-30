@@ -838,6 +838,44 @@ assert(
   JSON.stringify({ withAnchor: c1_16_4_8 && c1_16_4_8.status, withoutAnchor: c1_16_4_8_noAnchor && { status: c1_16_4_8_noAnchor.status, ruleId: c1_16_4_8_noAnchor.ruleId } })
 );
 
+// Gate 54 (v1.8.7 Negative): Acts 17:3 #4 «كَانَ» -> ἐστιν@w16 crosses independent clause anchors -> REJECT_G1_COPULA_CROSS_CLAUSE_ANCHOR
+const acts17_3Res = evaluateVerse(
+  { book: 44, ch: 17, vs: 3, lang: 'greek', name: 'Acts 17:3' },
+  loadVerseRows(prodDb, 44, 17, 3),
+  sources,
+  strongsLexicon
+);
+const a17_3_4 = acts17_3Res.proposals.find(p => p.arPos === 4);
+assert(
+  Boolean(
+    a17_3_4 &&
+    a17_3_4.status === 'PENDING_REVIEW' &&
+    a17_3_4.proposed === null &&
+    String(a17_3_4.ruleId).includes('REJECT_G1_COPULA_CROSS_CLAUSE_ANCHOR')
+  ),
+  'Gate 54 (v1.8.7 Copula Cross-Clause Guard Negative): Acts 17:3 #4 «كَانَ» -> ἐστιν@w16 REJECTED as REJECT_G1_COPULA_CROSS_CLAUSE_ANCHOR',
+  JSON.stringify(a17_3_4 && { status: a17_3_4.status, ruleId: a17_3_4.ruleId, target: a17_3_4.targetTokenIndex })
+);
+
+// Gate 55 (v1.8.7 Positive): Acts 27:25 #9 «يَكُونُ» -> ἔσται@w10 (legitimate intra-clause transposition with #10 «هكَذَا»->w9) ACCEPTED
+const acts27_25Res = evaluateVerse(
+  { book: 44, ch: 27, vs: 25, lang: 'greek', name: 'Acts 27:25' },
+  loadVerseRows(prodDb, 44, 27, 25),
+  sources,
+  strongsLexicon
+);
+const a27_25_9 = acts27_25Res.proposals.find(p => p.arPos === 9);
+assert(
+  Boolean(
+    a27_25_9 &&
+    a27_25_9.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' &&
+    a27_25_9.ruleId === 'RULE_G1_UNIQUE_BIJECTIVE_RELOC' &&
+    a27_25_9.targetTokenIndex === 10
+  ),
+  'Gate 55 (v1.8.7 Copula Cross-Clause Guard Positive): Acts 27:25 #9 «يَكُونُ» -> ἔσται@w10 ACCEPTED (intra-clause transposition preserved)',
+  JSON.stringify(a27_25_9 && { status: a27_25_9.status, ruleId: a27_25_9.ruleId, target: a27_25_9.targetTokenIndex })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];

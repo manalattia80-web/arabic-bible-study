@@ -1428,6 +1428,65 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
       }
     }
 
+    // 3c. v1.8.7 General Greek copula cross-clause anchor boundary guard:
+    //     Rejects relocating a Greek copula (G1510/G1096/G5225/G3918/G4295) across an independent
+    //     clause boundary established by contextual anchors (either crossing an anchored finite verb,
+    //     or crossing an independent anchor with a Greek clause conjunction C- strictly between the
+    //     crossed anchor and wTarget). Blocks Acts 17:3 #4 «كَانَ» -> ἐστιν@w16 while preserving
+    //     legitimate intra-clause transpositions such as Acts 27:25 #9 «يَكُونُ» -> ἔσται@w10.
+    if (isGreek) {
+      const copulaAnchors = rawProposals
+        .filter(a =>
+          (a.status === 'ALREADY_CANONICAL' && a.current.origPos) ||
+          (a.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && !a._isG4 && a.targetTokenIndex)
+        )
+        .map(a => {
+          const w = a.status === 'ALREADY_CANONICAL' ? a.current.origPos : a.targetTokenIndex;
+          const tok = tokens.find(t => t.index === w);
+          const morph = (tok && tok.morph) || (a.proposed && a.proposed.origMorph) || a.current.origMorph || '';
+          const isFiniteVerb = /^V-\s+[123]/.test(morph);
+          return { arPos: a.arPos, w, isFiniteVerb };
+        });
+
+      for (const p of rawProposals) {
+        if (p.status !== 'AUTO_PROPOSED_HIGH_CONFIDENCE' || !p.proposed || !p.targetTokenIndex) continue;
+        if (!GREEK_COPULA_STRONGS.has(p.proposed.strongsId)) continue;
+        if (p.current.origPos === p.targetTokenIndex) continue;
+        const wTarget = p.targetTokenIndex;
+        const crossed = copulaAnchors.filter(a =>
+          a.arPos !== p.arPos && (
+            (a.arPos > p.arPos && a.w < wTarget) ||
+            (a.arPos < p.arPos && a.w > wTarget)
+          )
+        );
+        if (crossed.length === 0) continue;
+
+        let crossClauseReject = null;
+        const crossedFinite = crossed.find(a => a.isFiniteVerb);
+        if (crossedFinite) {
+          crossClauseReject = `REJECT_G1_COPULA_CROSS_CLAUSE_ANCHOR(w${wTarget},crossedFiniteVerbAr=${crossedFinite.arPos}:w${crossedFinite.w})`;
+        } else {
+          for (const a of crossed) {
+            const wLo = Math.min(a.w, wTarget);
+            const wHi = Math.max(a.w, wTarget);
+            const sepConj = tokens.find(t => t.index > wLo && t.index < wHi && t.morph && t.morph.startsWith('C-'));
+            if (sepConj) {
+              crossClauseReject = `REJECT_G1_COPULA_CROSS_CLAUSE_ANCHOR(w${wTarget},crossedAr=${a.arPos}:w${a.w},conj=w${sepConj.index}:${sepConj.lemma})`;
+              break;
+            }
+          }
+        }
+        if (crossClauseReject) {
+          p.status = 'PENDING_REVIEW';
+          p.ruleId = crossClauseReject;
+          p.proposed = null;
+          p.targetTokenIndex = null;
+          p.evidence.reason = crossClauseReject;
+          changed = true;
+        }
+      }
+    }
+
     // 4. v1.5 G4 Anchor Survival Check: Every adjacent pair must STILL be separated by a surviving non-G4 anchor!
     const survivingAnchors = rawProposals
       .filter(p => !p._isG4 && (p.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' || p.status === 'ALREADY_CANONICAL') && (p.targetTokenIndex || p.current.origPos))

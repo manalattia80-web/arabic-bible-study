@@ -1,17 +1,17 @@
 {
   "engineVersion": "whole_verse_general_repair_engine_v1.8",
   "baselineDbSha256": "d3584fe697188f665e0750d8d9f133d3c4e27a7533f377be5f9c6718d908d14c",
-  "isolatedDbSha256": "f22766bdb8074ab8f5164c1cccde17a70aed03858956f78d2cc7d3e9fe04ac53",
-  "diffLogSha256": "acdd0809b3b6a3f0e3cbd3db8733ba18b57c5173c7e88542c5d29e6bd6d3432c",
-  "modifiedRecords": 1939,
+  "isolatedDbSha256": "1756409ceb362601c86b93c86609297b58949642af65153d2aa0899b616a3074",
+  "diffLogSha256": "4e3868368f7cdcae61f709309a1e8511a4b0f93c677002d249289e0d8b7ac4e6",
+  "modifiedRecords": 1926,
   "totalRecords": 434351,
   "totalVerses": 31102,
   "all4AxesClean": {
     "before": 179674,
     "beforePct": 41.37,
-    "after": 181207,
+    "after": 181195,
     "afterPct": 41.72,
-    "netDelta": 1533
+    "netDelta": 1521
   },
   "fullyCleanVerses": {
     "before": 1942,
@@ -21,27 +21,27 @@
   "perRecordTransitionMatrices_All434351": {
     "overall": {
       "pp": 179674,
-      "ap": 1533,
+      "ap": 1521,
       "pa": 0,
-      "aa": 253144
+      "aa": 253156
     },
     "lexical": {
       "pp": 193953,
-      "ap": 1469,
+      "ap": 1457,
       "pa": 0,
-      "aa": 238929
+      "aa": 238941
     },
     "lemmaSurface": {
       "pp": 187286,
-      "ap": 1521,
+      "ap": 1508,
       "pa": 0,
-      "aa": 245544
+      "aa": 245557
     },
     "morphology": {
       "pp": 191708,
-      "ap": 1512,
+      "ap": 1499,
       "pa": 0,
-      "aa": 241131
+      "aa": 241144
     },
     "sourceLocator": {
       "pp": 386371,
@@ -76,8 +76,8 @@
     },
     "greek": {
       "cleanBefore": 50925,
-      "cleanAfter": 52458,
-      "netCleanDelta": 1533,
+      "cleanAfter": 52446,
+      "netCleanDelta": 1521,
       "versesBefore": 547,
       "versesAfter": 571,
       "netVersesDelta": 24
