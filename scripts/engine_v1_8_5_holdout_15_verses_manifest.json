@@ -1,0 +1,139 @@
+{
+  "version": "engine_v1.8.5_independent_holdout_15_verses",
+  "seed": "v1.8.5-independent-holdout-15-verses:commit=5bfa321beb6d:diff=714c346d883f",
+  "frozenFingerprints": {
+    "commit": "5bfa321beb6d2b295e9bc924c34d03ab0f004b30",
+    "engineScriptSha256": "6f1a30369921fde52a2ba2dc97c6feec00a11bf597e8f55003503fc7580c005f",
+    "baselineV388DbSha256": "d3584fe697188f665e0750d8d9f133d3c4e27a7533f377be5f9c6718d908d14c",
+    "isolatedV185DbSha256": "badb538d2a45b2dcb5ce3f9cfe84c7f3af7bd724dc103eba35a4c169e591f84d",
+    "diffLogSha256": "714c346d883fb732fe3f3f1a7799af8650bfedb610e11c55325c261ea7f66831"
+  },
+  "exclusionGuarantee": {
+    "exclusionListFile": "scripts/engine_v1_8_5_holdout_exclusion_list.json",
+    "excludedVersesCount": 318,
+    "eligibleUnseenModifiedVersesPool": 1068,
+    "verifiedZeroOverlap": true
+  },
+  "verses": [
+    {
+      "index": 1,
+      "verse": "Luke 1:27",
+      "book": 42,
+      "ch": 1,
+      "vs": 27,
+      "modifiedCountInV185": 2
+    },
+    {
+      "index": 2,
+      "verse": "Matt 9:2",
+      "book": 40,
+      "ch": 9,
+      "vs": 2,
+      "modifiedCountInV185": 1
+    },
+    {
+      "index": 3,
+      "verse": "John 3:29",
+      "book": 43,
+      "ch": 3,
+      "vs": 29,
+      "modifiedCountInV185": 1
+    },
+    {
+      "index": 4,
+      "verse": "Mark 4:33",
+      "book": 41,
+      "ch": 4,
+      "vs": 33,
+      "modifiedCountInV185": 1
+    },
+    {
+      "index": 5,
+      "verse": "Luke 22:19",
+      "book": 42,
+      "ch": 22,
+      "vs": 19,
+      "modifiedCountInV185": 2
+    },
+    {
+      "index": 6,
+      "verse": "Acts 22:10",
+      "book": 44,
+      "ch": 22,
+      "vs": 10,
+      "modifiedCountInV185": 2
+    },
+    {
+      "index": 7,
+      "verse": "Acts 20:6",
+      "book": 44,
+      "ch": 20,
+      "vs": 6,
+      "modifiedCountInV185": 1
+    },
+    {
+      "index": 8,
+      "verse": "Acts 9:26",
+      "book": 44,
+      "ch": 9,
+      "vs": 26,
+      "modifiedCountInV185": 1
+    },
+    {
+      "index": 9,
+      "verse": "Col 3:24",
+      "book": 51,
+      "ch": 3,
+      "vs": 24,
+      "modifiedCountInV185": 2
+    },
+    {
+      "index": 10,
+      "verse": "1Tim 2:5",
+      "book": 54,
+      "ch": 2,
+      "vs": 5,
+      "modifiedCountInV185": 3
+    },
+    {
+      "index": 11,
+      "verse": "Gal 6:3",
+      "book": 48,
+      "ch": 6,
+      "vs": 3,
+      "modifiedCountInV185": 1
+    },
+    {
+      "index": 12,
+      "verse": "1Cor 11:8",
+      "book": 46,
+      "ch": 11,
+      "vs": 8,
+      "modifiedCountInV185": 1
+    },
+    {
+      "index": 13,
+      "verse": "Rev 13:15",
+      "book": 66,
+      "ch": 13,
+      "vs": 15,
+      "modifiedCountInV185": 1
+    },
+    {
+      "index": 14,
+      "verse": "Jas 4:8",
+      "book": 59,
+      "ch": 4,
+      "vs": 8,
+      "modifiedCountInV185": 1
+    },
+    {
+      "index": 15,
+      "verse": "Jas 2:14",
+      "book": 59,
+      "ch": 2,
+      "vs": 14,
+      "modifiedCountInV185": 3
+    }
+  ]
+}
