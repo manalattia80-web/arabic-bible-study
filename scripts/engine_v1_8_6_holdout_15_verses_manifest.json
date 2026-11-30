@@ -1,0 +1,140 @@
+{
+  "version": "engine_v1.8.6_independent_holdout_15_verses",
+  "seed": "v1.8.6-independent-holdout-15-verses:commit=9556664d30b3:diff=acdd0809b3b6",
+  "frozenFingerprints": {
+    "commit": "9556664d30b333b1b4ccd919bb6657a11fb6b1bf",
+    "engineScriptSha256": "0aa194d0c2278b14d2b7eab72239279f8eceb9043cea8daec9890b0fe90b276c",
+    "baselineV388DbSha256": "d3584fe697188f665e0750d8d9f133d3c4e27a7533f377be5f9c6718d908d14c",
+    "isolatedV186DbSha256": "f22766bdb8074ab8f5164c1cccde17a70aed03858956f78d2cc7d3e9fe04ac53",
+    "diffLogSha256": "acdd0809b3b6a3f0e3cbd3db8733ba18b57c5173c7e88542c5d29e6bd6d3432c"
+  },
+  "exclusionGuarantee": {
+    "exclusionListFile": "scripts/engine_v1_8_6_holdout_exclusion_list.json",
+    "failFastMode": true,
+    "excludedVersesCount": 2615,
+    "eligibleUnseenModifiedVersesPool": 759,
+    "verifiedZeroOverlap": true
+  },
+  "verses": [
+    {
+      "index": 1,
+      "verse": "Matt 7:4",
+      "book": 40,
+      "ch": 7,
+      "vs": 4,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 2,
+      "verse": "Matt 13:44",
+      "book": 40,
+      "ch": 13,
+      "vs": 44,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 3,
+      "verse": "Matt 18:7",
+      "book": 40,
+      "ch": 18,
+      "vs": 7,
+      "modifiedCountInV186": 4
+    },
+    {
+      "index": 4,
+      "verse": "John 18:38",
+      "book": 43,
+      "ch": 18,
+      "vs": 38,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 5,
+      "verse": "Mark 9:26",
+      "book": 41,
+      "ch": 9,
+      "vs": 26,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 6,
+      "verse": "Acts 5:5",
+      "book": 44,
+      "ch": 5,
+      "vs": 5,
+      "modifiedCountInV186": 5
+    },
+    {
+      "index": 7,
+      "verse": "Acts 27:25",
+      "book": 44,
+      "ch": 27,
+      "vs": 25,
+      "modifiedCountInV186": 2
+    },
+    {
+      "index": 8,
+      "verse": "Acts 2:4",
+      "book": 44,
+      "ch": 2,
+      "vs": 4,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 9,
+      "verse": "Rom 9:22",
+      "book": 45,
+      "ch": 9,
+      "vs": 22,
+      "modifiedCountInV186": 3
+    },
+    {
+      "index": 10,
+      "verse": "Gal 5:13",
+      "book": 48,
+      "ch": 5,
+      "vs": 13,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 11,
+      "verse": "Phil 1:1",
+      "book": 50,
+      "ch": 1,
+      "vs": 1,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 12,
+      "verse": "Col 3:17",
+      "book": 51,
+      "ch": 3,
+      "vs": 17,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 13,
+      "verse": "Heb 4:16",
+      "book": 58,
+      "ch": 4,
+      "vs": 16,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 14,
+      "verse": "1John 3:12",
+      "book": 62,
+      "ch": 3,
+      "vs": 12,
+      "modifiedCountInV186": 1
+    },
+    {
+      "index": 15,
+      "verse": "1Pet 4:8",
+      "book": 60,
+      "ch": 4,
+      "vs": 8,
+      "modifiedCountInV186": 1
+    }
+  ]
+}
