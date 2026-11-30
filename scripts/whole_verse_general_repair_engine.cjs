@@ -170,6 +170,40 @@ function checkCompoundConjMissingLexicalHead(arWord, isGreek, targetStrongs, cho
   return `REJECT_GREEK_CONJ_DEFERRED_FOR_CONTEXTUAL_REVIEW(w${chosen.index}:${chosen.lemma})`;
 }
 
+const AR_POSSESSIVE_L_PRONOUNS = new Set([
+  'لي', 'لك', 'له', 'لها', 'لهم', 'لهن', 'لهما', 'لكم', 'لكن', 'لكما', 'لنا',
+  'ولي', 'ولك', 'وله', 'ولها', 'ولهم', 'ولكم', 'ولنا',
+  'فلي', 'فلك', 'فله', 'فلها', 'فلهم', 'فلكم', 'فلنا'
+].map(canonArabicWord));
+
+/**
+ * General Arabic prep+pronoun vs Greek copula (G1510 εἰμί) contextual guard (v1.8.5):
+ * Keeps prep+pronoun -> εἰμί pending when there is no contextual dative-of-possession witness
+ * (lemma uniqueness alone via RULE_G1C is insufficient, e.g. Rev 19:9 #2 «لِيَ» -> εἰσιν@w24),
+ * while preserving legitimate possessive constructions (both G2192 ἔχω and dative-of-possession εἰμί).
+ */
+function checkArabicPrepPronounCopulaContext(arWord, arPos, isGreek, targetStrongs, ruleId, chosen, tokens, dbRows) {
+  if (!isGreek || targetStrongs !== 'G1510' || !chosen) return null;
+  const arClean = canonArabicWord(arWord);
+  if (!arClean || !AR_PREP_WITH_PRONOUN.has(arClean)) return null;
+  if (!AR_POSSESSIVE_L_PRONOUNS.has(arClean) || ruleId === 'RULE_G1C_UNIQUE_GREEK_LEMMA_LOCK') {
+    return `REJECT_ARABIC_PREP_PRONOUN_COPULA_CONTEXT_MISMATCH(ar=${arClean},rule=${ruleId},w${chosen.index}:${chosen.surface})`;
+  }
+  const prevRow = dbRows.find(x => x.arPos === arPos - 1);
+  const nextRow = dbRows.find(x => x.arPos === arPos + 1);
+  if ((prevRow && AR_COPULA_VERBS.has(canonArabicWord(prevRow.arWord))) ||
+      (nextRow && AR_COPULA_VERBS.has(canonArabicWord(nextRow.arWord)))) {
+    return `REJECT_ARABIC_PREP_PRONOUN_COPULA_CONTEXT_MISMATCH(ar=${arClean},adjacentArCopula,w${chosen.index}:${chosen.surface})`;
+  }
+  const hasAdjacentGreekDativePron = tokens.some(
+    ot => ot.index !== chosen.index && Math.abs(ot.index - chosen.index) <= 2 && ot.morph && /^RP\s+----D/.test(ot.morph)
+  );
+  if (!hasAdjacentGreekDativePron) {
+    return `REJECT_ARABIC_PREP_PRONOUN_COPULA_CONTEXT_MISMATCH(ar=${arClean},noDativeWitness,w${chosen.index}:${chosen.surface})`;
+  }
+  return null;
+}
+
 function checkG4PosEligibility(isGreek, chosen, finalMorphPos) {
   if (isGreek && chosen.morph && chosen.morph.startsWith('P-')) {
     return `REJECT_G4_GREEK_PREP_EXCLUDED(w${chosen.index}:${chosen.lemma})`;
@@ -985,7 +1019,8 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
     // General Arabic-to-Source contextual compatibility guard across ALL rules (G1, G1B, G2, G2B, G3)
     const arCtxReject = checkArabicSourceContextualCompatibility(r.arWord, finalMorphPos, ruleId, r.morphPos, isGreek, targetStrongs, d)
       || checkCompoundPrepMissingLexicalHead(r.arWord, r.arPos, chosen, isGreek, tokens, dbRows)
-      || checkCompoundConjMissingLexicalHead(r.arWord, isGreek, targetStrongs, chosen);
+      || checkCompoundConjMissingLexicalHead(r.arWord, isGreek, targetStrongs, chosen)
+      || checkArabicPrepPronounCopulaContext(r.arWord, r.arPos, isGreek, targetStrongs, ruleId, chosen, tokens, dbRows);
     if (arCtxReject) {
       rawProposals.push({
         id: r.id, arPos: r.arPos, arWord: r.arWord,

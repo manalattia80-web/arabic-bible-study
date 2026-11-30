@@ -784,6 +784,32 @@ assert(
   JSON.stringify(g2_10_9 && { status: g2_10_9.status, ruleId: g2_10_9.ruleId })
 );
 
+// 50. Negative Gate (v1.8.5 Prep+Pronoun Copula Contextual Guard): Rev 19:9 #2 («لِيَ» -> G1510 εἰσιν @ w24 via RULE_G1C) MUST be REJECTED!
+const rev19_9_rows = loadVerseRows(prodDb, 66, 19, 9);
+const rev19_9_res = evaluateVerse({ book: 66, ch: 19, vs: 9, lang: 'greek', name: 'Rev 19:9' }, rev19_9_rows, sources, strongsLexicon);
+const r19_9_2 = rev19_9_res.proposals.find(p => p.arPos === 2);
+assert(
+  Boolean(r19_9_2 && r19_9_2.status === 'PENDING_REVIEW' && r19_9_2.proposed === null && String(r19_9_2.ruleId).includes('REJECT_ARABIC_PREP_PRONOUN_COPULA_CONTEXT_MISMATCH')),
+  'Negative Gate 50 (v1.8.5 Prep+Pronoun Copula Guard): Rev 19:9 #2 («لِيَ» -> G1510 εἰσιν @ w24) is strictly REJECTED by REJECT_ARABIC_PREP_PRONOUN_COPULA_CONTEXT_MISMATCH',
+  JSON.stringify(r19_9_2 && { status: r19_9_2.status, ruleId: r19_9_2.ruleId })
+);
+
+// 51. Positive Gate (v1.8.5 Legitimate Possessive Preservation): 2Cor 8:12 #17 («لَهُ» -> G2192 ἔχει @ w13) AND dative-of-possession εἰμί (Heb 1:5 #19 «لِيَ» when not preceded by a separate Arabic copula) remain ACCEPTED!
+const c2_8_12_17 = cor2_8_12_res.proposals.find(p => p.arPos === 17);
+const heb1_5_poss_rows = loadVerseRows(prodDb, 58, 1, 5).map(r =>
+  r.arPos === 18 ? { ...r, arWord: 'وَهُوَ' } : r
+);
+const heb1_5_poss_res = evaluateVerse({ book: 58, ch: 1, vs: 5, lang: 'greek', name: 'Heb 1:5 (dative-of-possession)' }, heb1_5_poss_rows, sources, strongsLexicon);
+const h1_5_19_poss = heb1_5_poss_res.proposals.find(p => p.arPos === 19);
+assert(
+  Boolean(
+    c2_8_12_17 && c2_8_12_17.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && c2_8_12_17.proposed && c2_8_12_17.proposed.strongsId === 'G2192' &&
+    h1_5_19_poss && h1_5_19_poss.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && h1_5_19_poss.proposed && h1_5_19_poss.proposed.strongsId === 'G1510'
+  ),
+  'Positive Gate 51 (v1.8.5 Legitimate Possessive): 2Cor 8:12 #17 («لَهُ» -> G2192 ἔχει) and dative-of-possession εἰμί (Heb 1:5 #19 with adjacent μοι) are ACCEPTED',
+  JSON.stringify({ p17: c2_8_12_17 && { status: c2_8_12_17.status, ruleId: c2_8_12_17.ruleId }, h19: h1_5_19_poss && { status: h1_5_19_poss.status, ruleId: h1_5_19_poss.ruleId } })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];
