@@ -30,7 +30,11 @@ const {
 } = require('./full_66_books_audit_helpers.cjs');
 const {
   loadStrongsLexicon,
-  buildAtomicWmsSql
+  buildAtomicWmsSql,
+  checkArabicSourceContextualCompatibility,
+  canonArabicWord,
+  AR_PURE_PREPS,
+  AR_SUBJ_PRONOUN_AGREEMENT
 } = require('./whole_verse_general_repair_engine.cjs');
 const {
   loadProtectedAdjudicatedVerses,
@@ -40,6 +44,19 @@ const {
 const canonSemiticConsonants = s => String(s || '')
   .replace(/[\u0591-\u05C7\u05BE\u05C0\u05C3\u05C6\/\-]/g, '')
   .trim();
+
+const canonGreekLocal = s => String(s || '')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/[.,;·⸂⸃\[\]()—\-:'"«»]/g, '')
+  .toLowerCase()
+  .replace(/ς/g, 'σ')
+  .trim();
+
+const FUNCTION_WORD_POS = new Set([
+  'article', 'conjunction', 'preposition', 'pronoun',
+  'relative_pronoun', 'demonstrative', 'particle'
+]);
 
 const sqlVal = v => (v === null || v === undefined || v === '') ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`;
 
@@ -124,20 +141,34 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
       defer('DEFERRED_MULTIPLE_EXISTING_PRIMARIES'); continue;
     }
 
-    // Strict edition lock from existing locator (NEVER switch edition, NEVER invent edition from NULL)
+    // Strict full locator identity & edition lock (v1.10.1):
+    // Parse EDITION:B<book>.C<ch>.V<vs>.w<word> and verify EVERY component before accepting.
     const loc = String(r.verifiedLocator || '').trim();
-    if (!loc || (!loc.startsWith('OSHB:') && !loc.startsWith('SBLGNT:') && !loc.startsWith('TR:'))) {
+    const locMatch = loc.match(/^(OSHB|SBLGNT|TR):B(\d+)\.C(\d+)\.V(\d+)\.w(\d+)$/);
+    if (!locMatch) {
       defer('DEFERRED_NON_CANONICAL_OR_NULL_LOCATOR'); continue;
     }
-    const ed = getLocatorEdition(loc, isGreek, r.morphSource);
+    const ed = locMatch[1];
+    const locBook = parseInt(locMatch[2], 10);
+    const locCh = parseInt(locMatch[3], 10);
+    const locVs = parseInt(locMatch[4], 10);
+    const locWord = parseInt(locMatch[5], 10);
     if ((isGreek && ed === 'OSHB') || (!isGreek && ed !== 'OSHB')) {
       defer('DEFERRED_EDITION_LANGUAGE_MISMATCH'); continue;
     }
-
-    // Verify existing locator already points to the EXACT same word index r.origPos
-    const locWordMatch = loc.match(/\.w(\d+)$/);
-    if (!locWordMatch || parseInt(locWordMatch[1], 10) !== r.origPos) {
-      defer('DEFERRED_LOCATOR_WORD_POS_DISAGREEMENT'); continue;
+    if (locBook !== book || locWord !== r.origPos) {
+      defer('DEFERRED_LOCATOR_IDENTITY_MISMATCH'); continue;
+    }
+    if (isGreek) {
+      if (locCh !== ch || locVs !== vs) {
+        defer('DEFERRED_LOCATOR_IDENTITY_MISMATCH'); continue;
+      }
+    } else {
+      const matchesStd = (locCh === ch && locVs === vs);
+      const matchesBhs = (locCh === bhsCh && locVs === bhsVs);
+      if (!matchesStd && !matchesBhs) {
+        defer('DEFERRED_LOCATOR_IDENTITY_MISMATCH'); continue;
+      }
     }
 
     // Do not touch duplicate primary locator collisions
@@ -231,6 +262,58 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
       finalMorphPos = 'pronoun';
     }
     if (!finalMorphPos) { defer('DEFERRED_UNABLE_TO_DERIVE_MORPH_POS'); continue; }
+
+    // Engine v1.10.1 Guard 1: Arabic-to-Source contextual compatibility (blocks legacy wrong links
+    // such as Arabic copula 'كَانَ' -> Greek conjunction δέ, Arabic subject pronoun 'هُوَ' -> bare article τοῖς,
+    // or pure Arabic preposition 'فِي' -> noun head בְּמִדְבַּר from being normalized into 4-axis PASS).
+    const arCtxReject = checkArabicSourceContextualCompatibility(
+      r.arWord, finalMorphPos, 'V1_10_NORMALIZE', r.morphPos, isGreek, r.strongsId, d
+    );
+    if (arCtxReject) {
+      defer(`DEFERRED_ARABIC_CONTEXT_MISMATCH:${arCtxReject}`); continue;
+    }
+    const arClean = canonArabicWord(r.arWord);
+    if (AR_SUBJ_PRONOUN_AGREEMENT[arClean] && finalMorphPos === 'article') {
+      defer('DEFERRED_ARABIC_PRONOUN_ON_BARE_ARTICLE'); continue;
+    }
+    if (AR_PURE_PREPS.has(arClean) && finalMorphPos === 'noun') {
+      defer('DEFERRED_ARABIC_PREP_ON_NOUN_HEAD'); continue;
+    }
+
+    // Engine v1.10.1 Guard 2: Repeated-occurrence unverified context guard.
+    // If the same Strong's/lemma occurs more than once in this verse, do NOT normalize function words
+    // (article, conjunction, preposition, pronoun, particle, etc.) or ambiguous content-word occurrences
+    // without independent contextual verification (e.g., John 1:40 #9 'اللَّذَيْنِ' -> repeated article τῶν).
+    let sameLemmaCount = 1;
+    let sameSurfaceCount = 1;
+    let storedSurfaceMatched = false;
+    if (ed === 'OSHB') {
+      const targetCons = canonSemiticConsonants(targetOrigSurface);
+      sameLemmaCount = oshbTokens.filter(t => t.lemma && verifyHebrewStrongsAgainstLemma(r.strongsId, t.lemma)).length;
+      sameSurfaceCount = oshbTokens.filter(t => canonSemiticConsonants(t.text || t.surface) === targetCons).length;
+      storedSurfaceMatched = Boolean(r.origSurface && canonSemiticConsonants(r.origSurface) === targetCons);
+    } else if (ed === 'SBLGNT') {
+      const targetGrk = canonGreekLocal(targetOrigSurface);
+      sameLemmaCount = sblTokens.filter(t => t.lemma && greekStrongsMatchesLemma(r.strongsId, t.lemma)).length;
+      sameSurfaceCount = sblTokens.filter(t => canonGreekLocal(t.surfaceClean || t.surface) === targetGrk).length;
+      storedSurfaceMatched = Boolean(r.origSurface && canonGreekLocal(r.origSurface) === targetGrk);
+    } else if (ed === 'TR') {
+      const targetGrk = canonGreekLocal(targetOrigSurface);
+      sameLemmaCount = trTokens.filter(t =>
+        (t.strongsId && t.strongsId === r.strongsId) ||
+        (t.lemma && greekStrongsMatchesLemma(r.strongsId, t.lemma))
+      ).length;
+      sameSurfaceCount = trTokens.filter(t => canonGreekLocal(t.surface) === targetGrk).length;
+      storedSurfaceMatched = Boolean(r.origSurface && canonGreekLocal(r.origSurface) === targetGrk);
+    }
+    if (sameLemmaCount > 1) {
+      if (FUNCTION_WORD_POS.has(finalMorphPos)) {
+        defer('DEFERRED_REPEATED_FUNCTION_WORD_UNVERIFIED_CONTEXT'); continue;
+      }
+      if (sameSurfaceCount > 1 || !storedSurfaceMatched) {
+        defer('DEFERRED_REPEATED_LEMMA_UNVERIFIED_CONTEXT'); continue;
+      }
+    }
 
     // Preserve pronominal suffix person/gender/number on OSHB /Sp* prepositions if already present
     const hasSpSuffix = !isGreek && /\/Sp\d/.test(targetOrigMorph);

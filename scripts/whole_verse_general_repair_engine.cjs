@@ -1791,5 +1791,9 @@ module.exports = {
   loadProtectedAdjudicatedVerses,
   isGreekStrongsLemmaEquivalent,
   isGreekPureOrthographicVariant,
-  trGrammarMatchesSblMorph
+  trGrammarMatchesSblMorph,
+  checkArabicSourceContextualCompatibility,
+  canonArabicWord,
+  AR_PURE_PREPS,
+  AR_SUBJ_PRONOUN_AGREEMENT
 };

@@ -1,12 +1,12 @@
 {
-  "version": "engine_v1.10_independent_holdout_15_verses",
+  "version": "engine_v1.10.1_independent_holdout_15_verses_remeasurement",
+  "comparedAgainstPreservedReport": "scripts/engine_v1_10_0_holdout_15_verses_report_10023b7.json",
   "seed": "v1.10-independent-holdout-15-verses:commit=658fe6ac74dc:diff=e32fad360330",
   "frozenFingerprints": {
-    "commit": "658fe6ac74dc58eb9aabc936442feac48c3fdf6f",
-    "normalizerScriptSha256": "5b4b51a3beb043834f0d463b36aea6dd012d1dfe4ff8b13e5bc06d503893ca63",
+    "normalizerScriptSha256": "3ea18ed79b48d2a378fc915d39a3d8f70f2bac730971c4fce72865e885ec688d",
     "baselineV390DbSha256": "6d1dfe7691575af381664edb3c0ec38fc088c3f66e7814a6ac3cf2b542043b2e",
-    "isolatedV110DbSha256": "c614b32cb261fa7a408b2b18214583743da665fc39c799b29e6dcdf36bc57076",
-    "diffLogSha256": "e32fad360330d34634e6b3a5bbce0f5762ef93322f47238c28c076ddc72c3151"
+    "isolatedV1101DbSha256": "85179db94e6f218090ae86c9012aaecc478948c67189d71d488ce604eb0069ca",
+    "diffLogSha256": "00a03729daa840270c870d6abe30243114984aae105006c3ab04f331981cb38f"
   },
   "exclusionGuarantee": {
     "exclusionListFile": "scripts/engine_v1_10_holdout_exclusion_list.json",
@@ -155,16 +155,17 @@
   "summary": {
     "verseCount": 15,
     "totalUnits": 265,
-    "totalModifiedUnits": 19,
+    "totalModifiedUnitsV1101": 2,
+    "totalModifiedUnitsV1100Preserved": 19,
     "versesFullyCleanBefore": 0,
-    "versesFullyCleanAfter": 1,
-    "netVersesFullyCleanDelta": 1,
+    "versesFullyCleanAfter": 0,
+    "netVersesFullyCleanDelta": 0,
     "transitionsByAxis": {
       "overall": {
         "pp": 103,
-        "ap": 19,
+        "ap": 2,
         "pa": 0,
-        "aa": 143
+        "aa": 160
       },
       "lexical": {
         "pp": 128,
@@ -174,15 +175,15 @@
       },
       "lemmaSurface": {
         "pp": 109,
-        "ap": 16,
+        "ap": 1,
         "pa": 0,
-        "aa": 140
+        "aa": 155
       },
       "morphology": {
         "pp": 115,
-        "ap": 13,
+        "ap": 2,
         "pa": 0,
-        "aa": 137
+        "aa": 148
       },
       "sourceLocator": {
         "pp": 246,
@@ -196,1202 +197,162 @@
     {
       "index": 1,
       "verse": "1Kgs 21:8",
-      "key": "11:21:8",
       "lang": "hebrew",
+      "book": 11,
+      "ch": 21,
+      "vs": 8,
+      "modifiedCountInV110": 1,
       "totalUnits": 18,
-      "modifiedUnits": 1,
       "cleanBefore": 7,
-      "cleanAfter": 8,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 10
-        },
-        "lexical": {
-          "pp": 8,
-          "ap": 0,
-          "pa": 0,
-          "aa": 10
-        },
-        "lemmaSurface": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 10
-        },
-        "morphology": {
-          "pp": 8,
-          "ap": 0,
-          "pa": 0,
-          "aa": 10
-        },
-        "sourceLocator": {
-          "pp": 17,
-          "ap": 0,
-          "pa": 0,
-          "aa": 1
-        }
-      },
-      "modifications": [
-        {
-          "verse": "1Kgs 21:8",
-          "book": 11,
-          "ch": 21,
-          "vs": 8,
-          "lang": "hebrew",
-          "mappingId": "eb998077-743f-4efc-ae9d-597854afc516",
-          "arPos": 10,
-          "arWord": "إِلَى",
-          "inclusionReason": "LEMMA_SURFACE_ONLY_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H413",
-            "origWord": "אֵל",
-            "origSurface": "אֵל",
-            "origPos": 10,
-            "origMorph": "HR",
-            "morphPos": "preposition",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B11.C21.V8.w10",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "after": {
-            "strongsId": "H413",
-            "origWord": "אֵל",
-            "origSurface": "אֶל",
-            "origPos": 10,
-            "origMorph": "HR",
-            "morphPos": "preposition",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B11.C21.V8.w10",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B11.C21.V8.w10",
-            "tokenSurface": "אֶל",
-            "tokenLemma": "413",
-            "tokenMorph": "HR"
-          }
-        }
-      ]
+      "cleanAfter": 7,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 2,
       "verse": "1Sam 20:6",
-      "key": "9:20:6",
       "lang": "hebrew",
+      "book": 9,
+      "ch": 20,
+      "vs": 6,
+      "modifiedCountInV110": 1,
       "totalUnits": 21,
-      "modifiedUnits": 1,
       "cleanBefore": 15,
-      "cleanAfter": 16,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 15,
-          "ap": 1,
-          "pa": 0,
-          "aa": 5
-        },
-        "lexical": {
-          "pp": 20,
-          "ap": 0,
-          "pa": 0,
-          "aa": 1
-        },
-        "lemmaSurface": {
-          "pp": 18,
-          "ap": 1,
-          "pa": 0,
-          "aa": 2
-        },
-        "morphology": {
-          "pp": 20,
-          "ap": 1,
-          "pa": 0,
-          "aa": 0
-        },
-        "sourceLocator": {
-          "pp": 18,
-          "ap": 0,
-          "pa": 0,
-          "aa": 3
-        }
-      },
-      "modifications": [
-        {
-          "verse": "1Sam 20:6",
-          "book": 9,
-          "ch": 20,
-          "vs": 6,
-          "lang": "hebrew",
-          "mappingId": "2a3c6f0b-fc2d-44ae-8a6d-ce4965031986",
-          "arPos": 6,
-          "arWord": "طَلَبَ",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "morphStem",
-            "morphVoice",
-            "morphMood",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H7592",
-            "origWord": "שָׁאַל",
-            "origSurface": "שָׁאַל",
-            "origPos": 6,
-            "origMorph": null,
-            "morphPos": "verb",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B9.C20.V6.w6",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "after": {
-            "strongsId": "H7592",
-            "origWord": "שָׁאַל",
-            "origSurface": "נִשְׁאֹל֩",
-            "origPos": 6,
-            "origMorph": "HVNa",
-            "morphPos": "verb",
-            "morphStem": "niphal",
-            "morphTense": null,
-            "morphVoice": "passive",
-            "morphMood": "infinitive_absolute",
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B9.C20.V6.w6",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B9.C20.V6.w6",
-            "tokenSurface": "נִשְׁאֹל֩",
-            "tokenLemma": "7592",
-            "tokenMorph": "HVNa"
-          }
-        }
-      ]
+      "cleanAfter": 15,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 3,
       "verse": "Ezek 10:14",
-      "key": "26:10:14",
       "lang": "hebrew",
+      "book": 26,
+      "ch": 10,
+      "vs": 14,
+      "modifiedCountInV110": 1,
       "totalUnits": 18,
-      "modifiedUnits": 1,
       "cleanBefore": 0,
-      "cleanAfter": 1,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 0,
-          "ap": 1,
-          "pa": 0,
-          "aa": 17
-        },
-        "lexical": {
-          "pp": 1,
-          "ap": 0,
-          "pa": 0,
-          "aa": 17
-        },
-        "lemmaSurface": {
-          "pp": 0,
-          "ap": 1,
-          "pa": 0,
-          "aa": 17
-        },
-        "morphology": {
-          "pp": 0,
-          "ap": 1,
-          "pa": 0,
-          "aa": 17
-        },
-        "sourceLocator": {
-          "pp": 17,
-          "ap": 0,
-          "pa": 0,
-          "aa": 1
-        }
-      },
-      "modifications": [
-        {
-          "verse": "Ezek 10:14",
-          "book": 26,
-          "ch": 10,
-          "vs": 14,
-          "lang": "hebrew",
-          "mappingId": "7f0b839e-c2ba-4cd8-a2a0-c63621136fa0",
-          "arPos": 4,
-          "arWord": "أَوْجُهٍ",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "morphCase",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H6440",
-            "origWord": "פָּנִים",
-            "origSurface": "פָנִ֖ים",
-            "origPos": 4,
-            "origMorph": "HNcbpa",
-            "morphPos": "noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "plural",
-            "morphGender": "common",
-            "morphCase": "absolute",
-            "verifiedLocator": "OSHB:B26.C10.V14.w4",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "after": {
-            "strongsId": "H6440",
-            "origWord": "פָּנִים",
-            "origSurface": "פְּנֵ֨י",
-            "origPos": 4,
-            "origMorph": "HNcbpc",
-            "morphPos": "noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "plural",
-            "morphGender": "common",
-            "morphCase": "construct",
-            "verifiedLocator": "OSHB:B26.C10.V14.w4",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B26.C10.V14.w4",
-            "tokenSurface": "פְּנֵ֨י",
-            "tokenLemma": "6440",
-            "tokenMorph": "HNcbpc"
-          }
-        }
-      ]
+      "cleanAfter": 0,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 4,
       "verse": "Jer 14:3",
-      "key": "24:14:3",
       "lang": "hebrew",
+      "book": 24,
+      "ch": 14,
+      "vs": 3,
+      "modifiedCountInV110": 1,
       "totalUnits": 17,
-      "modifiedUnits": 1,
       "cleanBefore": 7,
-      "cleanAfter": 8,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 9
-        },
-        "lexical": {
-          "pp": 8,
-          "ap": 0,
-          "pa": 0,
-          "aa": 9
-        },
-        "lemmaSurface": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 9
-        },
-        "morphology": {
-          "pp": 8,
-          "ap": 0,
-          "pa": 0,
-          "aa": 9
-        },
-        "sourceLocator": {
-          "pp": 17,
-          "ap": 0,
-          "pa": 0,
-          "aa": 0
-        }
-      },
-      "modifications": [
-        {
-          "verse": "Jer 14:3",
-          "book": 24,
-          "ch": 14,
-          "vs": 3,
-          "lang": "hebrew",
-          "mappingId": "58d2c528-191a-46a4-8029-14b6f915cc6f",
-          "arPos": 3,
-          "arWord": "أَصَاغِرَهُمْ",
-          "inclusionReason": "LEMMA_SURFACE_ONLY_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H6810",
-            "origWord": "צָעִיר",
-            "origSurface": "(צְעִירֵיהֶם",
-            "origPos": 3,
-            "origMorph": "HAampc/Sp3mp",
-            "morphPos": "adjective",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "plural",
-            "morphGender": "masculine",
-            "morphCase": "construct",
-            "verifiedLocator": "OSHB:B24.C14.V3.w3",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "after": {
-            "strongsId": "H6810",
-            "origWord": "צָעִיר",
-            "origSurface": "צעוריהם",
-            "origPos": 3,
-            "origMorph": "HAampc/Sp3mp",
-            "morphPos": "adjective",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "plural",
-            "morphGender": "masculine",
-            "morphCase": "construct",
-            "verifiedLocator": "OSHB:B24.C14.V3.w3",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B24.C14.V3.w3",
-            "tokenSurface": "צעוריהם",
-            "tokenLemma": "6810",
-            "tokenMorph": "HAampc/Sp3mp"
-          }
-        }
-      ]
+      "cleanAfter": 7,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 5,
       "verse": "1Sam 23:25",
-      "key": "9:23:25",
       "lang": "hebrew",
+      "book": 9,
+      "ch": 23,
+      "vs": 25,
+      "modifiedCountInV110": 1,
       "totalUnits": 21,
-      "modifiedUnits": 1,
       "cleanBefore": 17,
-      "cleanAfter": 18,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 17,
-          "ap": 1,
-          "pa": 0,
-          "aa": 3
-        },
-        "lexical": {
-          "pp": 20,
-          "ap": 0,
-          "pa": 0,
-          "aa": 1
-        },
-        "lemmaSurface": {
-          "pp": 17,
-          "ap": 1,
-          "pa": 0,
-          "aa": 3
-        },
-        "morphology": {
-          "pp": 18,
-          "ap": 0,
-          "pa": 0,
-          "aa": 3
-        },
-        "sourceLocator": {
-          "pp": 20,
-          "ap": 0,
-          "pa": 0,
-          "aa": 1
-        }
-      },
-      "modifications": [
-        {
-          "verse": "1Sam 23:25",
-          "book": 9,
-          "ch": 23,
-          "vs": 25,
-          "lang": "hebrew",
-          "mappingId": "46c0c31f-85b9-4a5c-a97d-639dd6932961",
-          "arPos": 11,
-          "arWord": "فِي",
-          "inclusionReason": "LEMMA_SURFACE_ONLY_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H4057",
-            "origWord": "מִדְבָּר",
-            "origSurface": "מִדְבָּר",
-            "origPos": 10,
-            "origMorph": "HR/Ncmsc",
-            "morphPos": "noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": "construct",
-            "verifiedLocator": "OSHB:B9.C23.V25.w10",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "after": {
-            "strongsId": "H4057",
-            "origWord": "מִדְבָּר",
-            "origSurface": "בְּמִדְבַּ֣ר",
-            "origPos": 10,
-            "origMorph": "HR/Ncmsc",
-            "morphPos": "noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": "construct",
-            "verifiedLocator": "OSHB:B9.C23.V25.w10",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B9.C23.V25.w10",
-            "tokenSurface": "בְּמִדְבַּ֣ר",
-            "tokenLemma": "b/4057 b",
-            "tokenMorph": "HR/Ncmsc"
-          }
-        }
-      ]
+      "cleanAfter": 17,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 6,
       "verse": "Ps 118:5",
-      "key": "19:118:5",
       "lang": "hebrew",
+      "book": 19,
+      "ch": 118,
+      "vs": 5,
+      "modifiedCountInV110": 1,
       "totalUnits": 7,
-      "modifiedUnits": 1,
       "cleanBefore": 3,
-      "cleanAfter": 4,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 3,
-          "ap": 1,
-          "pa": 0,
-          "aa": 3
-        },
-        "lexical": {
-          "pp": 4,
-          "ap": 0,
-          "pa": 0,
-          "aa": 3
-        },
-        "lemmaSurface": {
-          "pp": 3,
-          "ap": 1,
-          "pa": 0,
-          "aa": 3
-        },
-        "morphology": {
-          "pp": 4,
-          "ap": 0,
-          "pa": 0,
-          "aa": 3
-        },
-        "sourceLocator": {
-          "pp": 7,
-          "ap": 0,
-          "pa": 0,
-          "aa": 0
-        }
-      },
-      "modifications": [
-        {
-          "verse": "Ps 118:5",
-          "book": 19,
-          "ch": 118,
-          "vs": 5,
-          "lang": "hebrew",
-          "mappingId": "09461ddd-6782-4c76-be58-6db57d0f4c2c",
-          "arPos": 4,
-          "arWord": "الرَّبَّ",
-          "inclusionReason": "LEMMA_SURFACE_ONLY_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H3050",
-            "origWord": "יָהּ",
-            "origSurface": "יָהּ",
-            "origPos": 4,
-            "origMorph": "HNp",
-            "morphPos": "proper_noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B19.C118.V5.w4",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "after": {
-            "strongsId": "H3050",
-            "origWord": "יָהּ",
-            "origSurface": "יָּ֑הּ",
-            "origPos": 4,
-            "origMorph": "HNp",
-            "morphPos": "proper_noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B19.C118.V5.w4",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "hebrew"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B19.C118.V5.w4",
-            "tokenSurface": "יָּ֑הּ",
-            "tokenLemma": "3050",
-            "tokenMorph": "HNp"
-          }
-        }
-      ]
+      "cleanAfter": 3,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 7,
       "verse": "Dan 2:10",
-      "key": "27:2:10",
       "lang": "aramaic",
+      "book": 27,
+      "ch": 2,
+      "vs": 10,
+      "modifiedCountInV110": 2,
       "totalUnits": 30,
-      "modifiedUnits": 2,
       "cleanBefore": 4,
-      "cleanAfter": 6,
-      "netCleanDelta": 2,
-      "transitions": {
-        "overall": {
-          "pp": 4,
-          "ap": 2,
-          "pa": 0,
-          "aa": 24
-        },
-        "lexical": {
-          "pp": 6,
-          "ap": 0,
-          "pa": 0,
-          "aa": 24
-        },
-        "lemmaSurface": {
-          "pp": 5,
-          "ap": 1,
-          "pa": 0,
-          "aa": 24
-        },
-        "morphology": {
-          "pp": 4,
-          "ap": 2,
-          "pa": 0,
-          "aa": 24
-        },
-        "sourceLocator": {
-          "pp": 26,
-          "ap": 0,
-          "pa": 0,
-          "aa": 4
-        }
-      },
-      "modifications": [
-        {
-          "verse": "Dan 2:10",
-          "book": 27,
-          "ch": 2,
-          "vs": 10,
-          "lang": "aramaic",
-          "mappingId": "0fcb8430-4f7b-4e72-ae34-144c7867fb7a",
-          "arPos": 2,
-          "arWord": "الْكَلْدَانِيُّونَ",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "morphNumber",
-            "morphGender",
-            "morphCase",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H3779",
-            "origWord": "כַּשְׂדַּי",
-            "origSurface": "כַּשְׂדַּי",
-            "origPos": 2,
-            "origMorph": null,
-            "morphPos": "noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B27.C2.V10.w2",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "aramaic"
-          },
-          "after": {
-            "strongsId": "H3779",
-            "origWord": "כַּשְׂדַּי",
-            "origSurface": "כשדיא",
-            "origPos": 2,
-            "origMorph": "ANgmsd/Td",
-            "morphPos": "noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": "determined",
-            "verifiedLocator": "OSHB:B27.C2.V10.w2",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "aramaic"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B27.C2.V10.w2",
-            "tokenSurface": "כשדיא",
-            "tokenLemma": "3779",
-            "tokenMorph": "ANgmsd/Td"
-          }
-        },
-        {
-          "verse": "Dan 2:10",
-          "book": 27,
-          "ch": 2,
-          "vs": 10,
-          "lang": "aramaic",
-          "mappingId": "3c850058-3f56-462d-9831-debefc72515a",
-          "arPos": 14,
-          "arWord": "الْمَلِكِ",
-          "inclusionReason": "MORPHOLOGY_ONLY_NORMALIZATION",
-          "changedFields": [
-            "morphCase",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H4430",
-            "origWord": "מֶלֶךְ",
-            "origSurface": "מַלְכָּ֔א",
-            "origPos": 14,
-            "origMorph": "ANcmsd/Td",
-            "morphPos": "noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B27.C2.V10.w14",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "aramaic"
-          },
-          "after": {
-            "strongsId": "H4430",
-            "origWord": "מֶלֶךְ",
-            "origSurface": "מַלְכָּ֔א",
-            "origPos": 14,
-            "origMorph": "ANcmsd/Td",
-            "morphPos": "noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": "determined",
-            "verifiedLocator": "OSHB:B27.C2.V10.w14",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "aramaic"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B27.C2.V10.w14",
-            "tokenSurface": "מַלְכָּ֔א",
-            "tokenLemma": "4430",
-            "tokenMorph": "ANcmsd/Td"
-          }
-        }
-      ]
+      "cleanAfter": 4,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 8,
       "verse": "Dan 2:11",
-      "key": "27:2:11",
       "lang": "aramaic",
+      "book": 27,
+      "ch": 2,
+      "vs": 11,
+      "modifiedCountInV110": 1,
       "totalUnits": 17,
-      "modifiedUnits": 1,
       "cleanBefore": 1,
-      "cleanAfter": 2,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 1,
-          "ap": 1,
-          "pa": 0,
-          "aa": 15
-        },
-        "lexical": {
-          "pp": 2,
-          "ap": 0,
-          "pa": 0,
-          "aa": 15
-        },
-        "lemmaSurface": {
-          "pp": 1,
-          "ap": 1,
-          "pa": 0,
-          "aa": 15
-        },
-        "morphology": {
-          "pp": 2,
-          "ap": 0,
-          "pa": 0,
-          "aa": 15
-        },
-        "sourceLocator": {
-          "pp": 14,
-          "ap": 0,
-          "pa": 0,
-          "aa": 3
-        }
-      },
-      "modifications": [
-        {
-          "verse": "Dan 2:11",
-          "book": 27,
-          "ch": 2,
-          "vs": 11,
-          "lang": "aramaic",
-          "mappingId": "bcc95ea4-c5d2-4d50-a253-c26c674a7733",
-          "arPos": 2,
-          "arWord": "الَّذِي",
-          "inclusionReason": "LEMMA_SURFACE_ONLY_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H1768",
-            "origWord": "דִּי",
-            "origSurface": "דִּי",
-            "origPos": 2,
-            "origMorph": "ATr",
-            "morphPos": "relative_pronoun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B27.C2.V11.w2",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "aramaic"
-          },
-          "after": {
-            "strongsId": "H1768",
-            "origWord": "דִּי",
-            "origSurface": "דִֽי",
-            "origPos": 2,
-            "origMorph": "ATr",
-            "morphPos": "relative_pronoun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B27.C2.V11.w2",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "aramaic"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B27.C2.V11.w2",
-            "tokenSurface": "דִֽי",
-            "tokenLemma": "1768",
-            "tokenMorph": "ATr"
-          }
-        }
-      ]
+      "cleanAfter": 1,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 9,
       "verse": "Dan 5:13",
-      "key": "27:5:13",
       "lang": "aramaic",
+      "book": 27,
+      "ch": 5,
+      "vs": 13,
+      "modifiedCountInV110": 1,
       "totalUnits": 23,
-      "modifiedUnits": 1,
       "cleanBefore": 4,
-      "cleanAfter": 5,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 4,
-          "ap": 1,
-          "pa": 0,
-          "aa": 18
-        },
-        "lexical": {
-          "pp": 5,
-          "ap": 0,
-          "pa": 0,
-          "aa": 18
-        },
-        "lemmaSurface": {
-          "pp": 4,
-          "ap": 1,
-          "pa": 0,
-          "aa": 18
-        },
-        "morphology": {
-          "pp": 6,
-          "ap": 0,
-          "pa": 0,
-          "aa": 17
-        },
-        "sourceLocator": {
-          "pp": 22,
-          "ap": 0,
-          "pa": 0,
-          "aa": 1
-        }
-      },
-      "modifications": [
-        {
-          "verse": "Dan 5:13",
-          "book": 27,
-          "ch": 5,
-          "vs": 13,
-          "lang": "aramaic",
-          "mappingId": "365ee787-573d-4790-858c-e72c00eb5a7a",
-          "arPos": 11,
-          "arWord": "أَأَنْتَ",
-          "inclusionReason": "LEMMA_SURFACE_ONLY_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "H607",
-            "origWord": "אַנְתָּה",
-            "origSurface": "[אַנְתָּה",
-            "origPos": 11,
-            "origMorph": "APp2ms",
-            "morphPos": "pronoun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": "2",
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B27.C5.V13.w11",
-            "verifiedSource": null,
-            "morphSource": "oshb_wlc",
-            "origWordLang": "aramaic"
-          },
-          "after": {
-            "strongsId": "H607",
-            "origWord": "אַנְתָּה",
-            "origSurface": "אַנְתְּ",
-            "origPos": 11,
-            "origMorph": "APp2ms",
-            "morphPos": "pronoun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": "2",
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": null,
-            "verifiedLocator": "OSHB:B27.C5.V13.w11",
-            "verifiedSource": "oshb_wlc",
-            "morphSource": "oshb_wlc",
-            "origWordLang": "aramaic"
-          },
-          "sourceWitness": {
-            "edition": "OSHB",
-            "locator": "OSHB:B27.C5.V13.w11",
-            "tokenSurface": "אַנְתְּ",
-            "tokenLemma": "607",
-            "tokenMorph": "APp2ms"
-          }
-        }
-      ]
+      "cleanAfter": 4,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 10,
       "verse": "Matt 20:7",
-      "key": "40:20:7",
       "lang": "greek",
+      "book": 40,
+      "ch": 20,
+      "vs": 7,
+      "modifiedCountInV110": 1,
       "totalUnits": 17,
-      "modifiedUnits": 1,
       "cleanBefore": 7,
-      "cleanAfter": 8,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 9
-        },
-        "lexical": {
-          "pp": 8,
-          "ap": 0,
-          "pa": 0,
-          "aa": 9
-        },
-        "lemmaSurface": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 9
-        },
-        "morphology": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 9
-        },
-        "sourceLocator": {
-          "pp": 15,
-          "ap": 0,
-          "pa": 0,
-          "aa": 2
-        }
-      },
-      "modifications": [
-        {
-          "verse": "Matt 20:7",
-          "book": 40,
-          "ch": 20,
-          "vs": 7,
-          "lang": "greek",
-          "mappingId": "d1cad80a-d6f2-43b6-bea0-284ec90fb92b",
-          "arPos": 2,
-          "arWord": "لَهُ:",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "morphNumber",
-            "morphGender",
-            "morphCase",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "G846",
-            "origWord": "αὐτός",
-            "origSurface": "αὐτός",
-            "origPos": 2,
-            "origMorph": null,
-            "morphPos": "pronoun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "SBLGNT:B40.C20.V7.w2",
-            "verifiedSource": null,
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "after": {
-            "strongsId": "G846",
-            "origWord": "αὐτός",
-            "origSurface": "αὐτῷ",
-            "origPos": 2,
-            "origMorph": "RP ----DSM-",
-            "morphPos": "pronoun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": "dative",
-            "verifiedLocator": "SBLGNT:B40.C20.V7.w2",
-            "verifiedSource": "morphgnt_sblgnt",
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "sourceWitness": {
-            "edition": "SBLGNT",
-            "locator": "SBLGNT:B40.C20.V7.w2",
-            "tokenSurface": "αὐτῷ",
-            "tokenLemma": "αὐτός",
-            "tokenMorph": "RP ----DSM-"
-          }
-        }
-      ]
+      "cleanAfter": 7,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 11,
       "verse": "Col 1:27",
-      "key": "51:1:27",
       "lang": "greek",
+      "book": 51,
+      "ch": 1,
+      "vs": 27,
+      "modifiedCountInV110": 3,
       "totalUnits": 19,
-      "modifiedUnits": 3,
       "cleanBefore": 7,
-      "cleanAfter": 10,
-      "netCleanDelta": 3,
-      "transitions": {
-        "overall": {
-          "pp": 7,
-          "ap": 3,
-          "pa": 0,
-          "aa": 9
-        },
-        "lexical": {
-          "pp": 10,
-          "ap": 0,
-          "pa": 0,
-          "aa": 9
-        },
-        "lemmaSurface": {
-          "pp": 8,
-          "ap": 2,
-          "pa": 0,
-          "aa": 9
-        },
-        "morphology": {
-          "pp": 7,
-          "ap": 3,
-          "pa": 0,
-          "aa": 9
-        },
-        "sourceLocator": {
-          "pp": 19,
-          "ap": 0,
-          "pa": 0,
-          "aa": 0
-        }
-      },
+      "cleanAfter": 8,
+      "modifiedInV1101": 1,
       "modifications": [
         {
-          "verse": "Col 1:27",
-          "book": 51,
-          "ch": 1,
-          "vs": 27,
-          "lang": "greek",
           "mappingId": "8b6f4aa1-778b-47f0-a5d1-ba55d2d4bcef",
           "arPos": 6,
           "arWord": "مَا",
-          "inclusionReason": "MORPHOLOGY_ONLY_NORMALIZATION",
+          "beforePass": 0,
+          "afterPass": 1,
           "changedFields": [
             "origMorph",
             "morphNumber",
@@ -1401,182 +362,19 @@
           ],
           "before": {
             "strongsId": "G5101",
-            "origWord": "τίς",
-            "origSurface": "τίς",
             "origPos": 6,
+            "origSurface": "τίς",
             "origMorph": null,
             "morphPos": "pronoun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "TR:B51.C1.V27.w6",
-            "verifiedSource": null,
-            "morphSource": "morphgnt_tr",
-            "origWordLang": "greek"
+            "verifiedLocator": "TR:B51.C1.V27.w6"
           },
           "after": {
             "strongsId": "G5101",
-            "origWord": "τίς",
-            "origSurface": "τίς",
             "origPos": 6,
+            "origSurface": "τίς",
             "origMorph": "I-NSM",
             "morphPos": "pronoun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": "nominative",
-            "verifiedLocator": "TR:B51.C1.V27.w6",
-            "verifiedSource": "scrivener_tr",
-            "morphSource": "morphgnt_tr",
-            "origWordLang": "greek"
-          },
-          "sourceWitness": {
-            "edition": "TR",
-            "locator": "TR:B51.C1.V27.w6",
-            "tokenSurface": "τίς",
-            "tokenLemma": "τίς",
-            "tokenMorph": "I-NSM"
-          }
-        },
-        {
-          "verse": "Col 1:27",
-          "book": 51,
-          "ch": 1,
-          "vs": 27,
-          "lang": "greek",
-          "mappingId": "1e8d7107-4aea-4af1-ab96-d07b80d71bca",
-          "arPos": 7,
-          "arWord": "هُوَ",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "morphNumber",
-            "morphGender",
-            "morphCase",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "ὁ",
-            "origPos": 7,
-            "origMorph": null,
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "SBLGNT:B51.C1.V27.w7",
-            "verifiedSource": null,
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "after": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "τὸ",
-            "origPos": 7,
-            "origMorph": "RA ----NSN-",
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "neuter",
-            "morphCase": "nominative",
-            "verifiedLocator": "SBLGNT:B51.C1.V27.w7",
-            "verifiedSource": "morphgnt_sblgnt",
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "sourceWitness": {
-            "edition": "SBLGNT",
-            "locator": "SBLGNT:B51.C1.V27.w7",
-            "tokenSurface": "τὸ",
-            "tokenLemma": "ὁ",
-            "tokenMorph": "RA ----NSN-"
-          }
-        },
-        {
-          "verse": "Col 1:27",
-          "book": 51,
-          "ch": 1,
-          "vs": 27,
-          "lang": "greek",
-          "mappingId": "bfabee2b-7e81-475b-8373-4cda3123532e",
-          "arPos": 15,
-          "arWord": "هُوَ",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "morphNumber",
-            "morphGender",
-            "morphCase",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "ὁ",
-            "origPos": 15,
-            "origMorph": null,
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "SBLGNT:B51.C1.V27.w15",
-            "verifiedSource": null,
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "after": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "τοῖς",
-            "origPos": 15,
-            "origMorph": "RA ----DPN-",
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "plural",
-            "morphGender": "neuter",
-            "morphCase": "dative",
-            "verifiedLocator": "SBLGNT:B51.C1.V27.w15",
-            "verifiedSource": "morphgnt_sblgnt",
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "sourceWitness": {
-            "edition": "SBLGNT",
-            "locator": "SBLGNT:B51.C1.V27.w15",
-            "tokenSurface": "τοῖς",
-            "tokenLemma": "ὁ",
-            "tokenMorph": "RA ----DPN-"
+            "verifiedLocator": "TR:B51.C1.V27.w6"
           }
         }
       ]
@@ -1584,56 +382,22 @@
     {
       "index": 12,
       "verse": "Luke 23:6",
-      "key": "42:23:6",
       "lang": "greek",
+      "book": 42,
+      "ch": 23,
+      "vs": 6,
+      "modifiedCountInV110": 1,
       "totalUnits": 9,
-      "modifiedUnits": 1,
       "cleanBefore": 7,
       "cleanAfter": 8,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 1
-        },
-        "lexical": {
-          "pp": 8,
-          "ap": 0,
-          "pa": 0,
-          "aa": 1
-        },
-        "lemmaSurface": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 1
-        },
-        "morphology": {
-          "pp": 7,
-          "ap": 1,
-          "pa": 0,
-          "aa": 1
-        },
-        "sourceLocator": {
-          "pp": 9,
-          "ap": 0,
-          "pa": 0,
-          "aa": 0
-        }
-      },
+      "modifiedInV1101": 1,
       "modifications": [
         {
-          "verse": "Luke 23:6",
-          "book": 42,
-          "ch": 23,
-          "vs": 6,
-          "lang": "greek",
           "mappingId": "d9dfc710-ef77-4510-962f-2f0c57202797",
           "arPos": 4,
           "arWord": "ذِكْرَ",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
+          "beforePass": 0,
+          "afterPass": 1,
           "changedFields": [
             "origSurface",
             "origMorph",
@@ -1644,50 +408,19 @@
           ],
           "before": {
             "strongsId": "G1056",
-            "origWord": "Γαλιλαία",
-            "origSurface": "Γαλιλαία",
             "origPos": 4,
+            "origSurface": "Γαλιλαία",
             "origMorph": null,
             "morphPos": "proper_noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "TR:B42.C23.V6.w4",
-            "verifiedSource": null,
-            "morphSource": "morphgnt_tr",
-            "origWordLang": "greek"
+            "verifiedLocator": "TR:B42.C23.V6.w4"
           },
           "after": {
             "strongsId": "G1056",
-            "origWord": "Γαλιλαία",
-            "origSurface": "Γαλιλαίαν",
             "origPos": 4,
+            "origSurface": "Γαλιλαίαν",
             "origMorph": "N-ASF",
             "morphPos": "proper_noun",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "feminine",
-            "morphCase": "accusative",
-            "verifiedLocator": "TR:B42.C23.V6.w4",
-            "verifiedSource": "scrivener_tr",
-            "morphSource": "morphgnt_tr",
-            "origWordLang": "greek"
-          },
-          "sourceWitness": {
-            "edition": "TR",
-            "locator": "TR:B42.C23.V6.w4",
-            "tokenSurface": "Γαλιλαίαν",
-            "tokenLemma": "Γαλιλαία",
-            "tokenMorph": "N-ASF"
+            "verifiedLocator": "TR:B42.C23.V6.w4"
           }
         }
       ]
@@ -1695,398 +428,44 @@
     {
       "index": 13,
       "verse": "Matt 7:3",
-      "key": "40:7:3",
       "lang": "greek",
+      "book": 40,
+      "ch": 7,
+      "vs": 3,
+      "modifiedCountInV110": 2,
       "totalUnits": 15,
-      "modifiedUnits": 2,
       "cleanBefore": 7,
-      "cleanAfter": 9,
-      "netCleanDelta": 2,
-      "transitions": {
-        "overall": {
-          "pp": 7,
-          "ap": 2,
-          "pa": 0,
-          "aa": 6
-        },
-        "lexical": {
-          "pp": 9,
-          "ap": 0,
-          "pa": 0,
-          "aa": 6
-        },
-        "lemmaSurface": {
-          "pp": 7,
-          "ap": 2,
-          "pa": 0,
-          "aa": 6
-        },
-        "morphology": {
-          "pp": 7,
-          "ap": 2,
-          "pa": 0,
-          "aa": 6
-        },
-        "sourceLocator": {
-          "pp": 14,
-          "ap": 0,
-          "pa": 0,
-          "aa": 1
-        }
-      },
-      "modifications": [
-        {
-          "verse": "Matt 7:3",
-          "book": 40,
-          "ch": 7,
-          "vs": 3,
-          "lang": "greek",
-          "mappingId": "7b163eed-80b8-4c0e-8901-3bba55e29df1",
-          "arPos": 4,
-          "arWord": "الَّذِي",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "morphNumber",
-            "morphGender",
-            "morphCase",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "ὁ",
-            "origPos": 4,
-            "origMorph": null,
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "SBLGNT:B40.C7.V3.w4",
-            "verifiedSource": null,
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "after": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "τὸ",
-            "origPos": 4,
-            "origMorph": "RA ----ASN-",
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "neuter",
-            "morphCase": "accusative",
-            "verifiedLocator": "SBLGNT:B40.C7.V3.w4",
-            "verifiedSource": "morphgnt_sblgnt",
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "sourceWitness": {
-            "edition": "SBLGNT",
-            "locator": "SBLGNT:B40.C7.V3.w4",
-            "tokenSurface": "τὸ",
-            "tokenLemma": "ὁ",
-            "tokenMorph": "RA ----ASN-"
-          }
-        },
-        {
-          "verse": "Matt 7:3",
-          "book": 40,
-          "ch": 7,
-          "vs": 3,
-          "lang": "greek",
-          "mappingId": "d99d3ddd-62c8-4576-b0a4-2d3404bb4180",
-          "arPos": 10,
-          "arWord": "الَّتِي",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "morphNumber",
-            "morphGender",
-            "morphCase",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "ὁ",
-            "origPos": 10,
-            "origMorph": null,
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "SBLGNT:B40.C7.V3.w10",
-            "verifiedSource": null,
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "after": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "τοῦ",
-            "origPos": 10,
-            "origMorph": "RA ----GSM-",
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "singular",
-            "morphGender": "masculine",
-            "morphCase": "genitive",
-            "verifiedLocator": "SBLGNT:B40.C7.V3.w10",
-            "verifiedSource": "morphgnt_sblgnt",
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "sourceWitness": {
-            "edition": "SBLGNT",
-            "locator": "SBLGNT:B40.C7.V3.w10",
-            "tokenSurface": "τοῦ",
-            "tokenLemma": "ὁ",
-            "tokenMorph": "RA ----GSM-"
-          }
-        }
-      ]
+      "cleanAfter": 7,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 14,
       "verse": "John 1:40",
-      "key": "43:1:40",
       "lang": "greek",
+      "book": 43,
+      "ch": 1,
+      "vs": 40,
+      "modifiedCountInV110": 1,
       "totalUnits": 12,
-      "modifiedUnits": 1,
       "cleanBefore": 11,
-      "cleanAfter": 12,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 11,
-          "ap": 1,
-          "pa": 0,
-          "aa": 0
-        },
-        "lexical": {
-          "pp": 12,
-          "ap": 0,
-          "pa": 0,
-          "aa": 0
-        },
-        "lemmaSurface": {
-          "pp": 11,
-          "ap": 1,
-          "pa": 0,
-          "aa": 0
-        },
-        "morphology": {
-          "pp": 11,
-          "ap": 1,
-          "pa": 0,
-          "aa": 0
-        },
-        "sourceLocator": {
-          "pp": 12,
-          "ap": 0,
-          "pa": 0,
-          "aa": 0
-        }
-      },
-      "modifications": [
-        {
-          "verse": "John 1:40",
-          "book": 43,
-          "ch": 1,
-          "vs": 40,
-          "lang": "greek",
-          "mappingId": "e3ff6736-e1f7-40f8-9e88-0429c7d999a1",
-          "arPos": 9,
-          "arWord": "اللَّذَيْنِ",
-          "inclusionReason": "MORPH_AND_SURFACE_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "morphNumber",
-            "morphGender",
-            "morphCase",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "ὁ",
-            "origPos": 9,
-            "origMorph": null,
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "SBLGNT:B43.C1.V40.w9",
-            "verifiedSource": null,
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "after": {
-            "strongsId": "G3588",
-            "origWord": "ὁ",
-            "origSurface": "τῶν",
-            "origPos": 9,
-            "origMorph": "RA ----GPM-",
-            "morphPos": "article",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": "plural",
-            "morphGender": "masculine",
-            "morphCase": "genitive",
-            "verifiedLocator": "SBLGNT:B43.C1.V40.w9",
-            "verifiedSource": "morphgnt_sblgnt",
-            "morphSource": "morphgnt_sblgnt",
-            "origWordLang": "greek"
-          },
-          "sourceWitness": {
-            "edition": "SBLGNT",
-            "locator": "SBLGNT:B43.C1.V40.w9",
-            "tokenSurface": "τῶν",
-            "tokenLemma": "ὁ",
-            "tokenMorph": "RA ----GPM-"
-          }
-        }
-      ]
+      "cleanAfter": 11,
+      "modifiedInV1101": 0,
+      "modifications": []
     },
     {
       "index": 15,
       "verse": "1Cor 10:27",
-      "key": "46:10:27",
       "lang": "greek",
+      "book": 46,
+      "ch": 10,
+      "vs": 27,
+      "modifiedCountInV110": 1,
       "totalUnits": 21,
-      "modifiedUnits": 1,
       "cleanBefore": 6,
-      "cleanAfter": 7,
-      "netCleanDelta": 1,
-      "transitions": {
-        "overall": {
-          "pp": 6,
-          "ap": 1,
-          "pa": 0,
-          "aa": 14
-        },
-        "lexical": {
-          "pp": 7,
-          "ap": 0,
-          "pa": 0,
-          "aa": 14
-        },
-        "lemmaSurface": {
-          "pp": 7,
-          "ap": 0,
-          "pa": 0,
-          "aa": 14
-        },
-        "morphology": {
-          "pp": 6,
-          "ap": 1,
-          "pa": 0,
-          "aa": 14
-        },
-        "sourceLocator": {
-          "pp": 19,
-          "ap": 0,
-          "pa": 0,
-          "aa": 2
-        }
-      },
-      "modifications": [
-        {
-          "verse": "1Cor 10:27",
-          "book": 46,
-          "ch": 10,
-          "vs": 27,
-          "lang": "greek",
-          "mappingId": "b1cc075d-d030-430f-9bca-9c5c99838063",
-          "arPos": 2,
-          "arWord": "كَانَ",
-          "inclusionReason": "MORPHOLOGY_ONLY_NORMALIZATION",
-          "changedFields": [
-            "origSurface",
-            "origMorph",
-            "verifiedSource"
-          ],
-          "before": {
-            "strongsId": "G1161",
-            "origWord": "δέ",
-            "origSurface": "δέ",
-            "origPos": 2,
-            "origMorph": null,
-            "morphPos": "conjunction",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "TR:B46.C10.V27.w2",
-            "verifiedSource": null,
-            "morphSource": "morphgnt_tr",
-            "origWordLang": "greek"
-          },
-          "after": {
-            "strongsId": "G1161",
-            "origWord": "δέ",
-            "origSurface": "δέ",
-            "origPos": 2,
-            "origMorph": "CONJ",
-            "morphPos": "conjunction",
-            "morphStem": null,
-            "morphTense": null,
-            "morphVoice": null,
-            "morphMood": null,
-            "morphPerson": null,
-            "morphNumber": null,
-            "morphGender": null,
-            "morphCase": null,
-            "verifiedLocator": "TR:B46.C10.V27.w2",
-            "verifiedSource": "scrivener_tr",
-            "morphSource": "morphgnt_tr",
-            "origWordLang": "greek"
-          },
-          "sourceWitness": {
-            "edition": "TR",
-            "locator": "TR:B46.C10.V27.w2",
-            "tokenSurface": "δέ",
-            "tokenLemma": "δέ",
-            "tokenMorph": "CONJ"
-          }
-        }
-      ]
+      "cleanAfter": 6,
+      "modifiedInV1101": 0,
+      "modifications": []
     }
   ]
 }
