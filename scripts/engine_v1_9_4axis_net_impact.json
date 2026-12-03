@@ -1,17 +1,17 @@
 {
   "engineVersion": "whole_verse_general_repair_engine_v1.9",
   "baselineDbSha256": "e6f32d638acb3340e1d489abaebcb650395666b5d524da7c59c5c4ede5cbf9e5",
-  "isolatedDbSha256": "b9faa3d394d72b05847b581fb1b6955cd7c578fe095ac4b74099afecf424f14c",
-  "diffLogSha256": "31b590cbd33b0fed00a70d32b8856636f7f6d147461d9c5927566257fa66a22a",
-  "modifiedRecords": 8145,
+  "isolatedDbSha256": "424ebfc0cfe82ce64291acbcb78c068c11ab1d4fb6955b61dafe2ce9159e682c",
+  "diffLogSha256": "7f4b2b744d9fcf2fbeb1e4bb5ea4d0ea00f496e99aa86a3dc077583873648279",
+  "modifiedRecords": 8279,
   "totalRecords": 434351,
   "totalVerses": 31102,
   "all4AxesClean": {
     "before": 181195,
     "beforePct": 41.72,
-    "after": 183965,
-    "afterPct": 42.35,
-    "netDelta": 2770
+    "after": 184014,
+    "afterPct": 42.37,
+    "netDelta": 2819
   },
   "fullyCleanVerses": {
     "before": 1966,
@@ -21,33 +21,33 @@
   "perRecordTransitionMatrices_All434351": {
     "overall": {
       "pp": 181195,
-      "ap": 2770,
+      "ap": 2819,
       "pa": 0,
-      "aa": 250386
+      "aa": 250337
     },
     "lexical": {
       "pp": 195410,
-      "ap": 2582,
+      "ap": 2620,
       "pa": 0,
-      "aa": 236359
+      "aa": 236321
     },
     "lemmaSurface": {
       "pp": 188794,
-      "ap": 2677,
+      "ap": 2719,
       "pa": 0,
-      "aa": 242880
+      "aa": 242838
     },
     "morphology": {
       "pp": 193207,
-      "ap": 2622,
+      "ap": 2671,
       "pa": 0,
-      "aa": 238522
+      "aa": 238473
     },
     "sourceLocator": {
       "pp": 386407,
-      "ap": 85,
+      "ap": 94,
       "pa": 0,
-      "aa": 47859
+      "aa": 47850
     }
   },
   "regressionsByAxis": {
@@ -60,16 +60,16 @@
   "byLanguage": {
     "hebrew": {
       "cleanBefore": 127236,
-      "cleanAfter": 129957,
-      "netCleanDelta": 2721,
+      "cleanAfter": 130003,
+      "netCleanDelta": 2767,
       "versesBefore": 1388,
       "versesAfter": 1480,
       "netVersesDelta": 92
     },
     "aramaic": {
       "cleanBefore": 1513,
-      "cleanAfter": 1544,
-      "netCleanDelta": 31,
+      "cleanAfter": 1547,
+      "netCleanDelta": 34,
       "versesBefore": 7,
       "versesAfter": 7,
       "netVersesDelta": 0

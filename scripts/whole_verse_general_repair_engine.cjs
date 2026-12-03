@@ -143,6 +143,37 @@ function checkCompoundPrepMissingLexicalHead(arWord, arPos, chosen, isGreek, tok
   return `REJECT_COMPOUND_PREP_MISSING_LEXICAL_HEAD(ar=${arClean},prep=w${chosen.index},unclaimedHead=w${headTok.index}:${headTok.lemma})`;
 }
 
+const AR_STRICT_PREP_WITH_PRONOUN = new Set([
+  'به', 'بها', 'بهم', 'بهن', 'بهما', 'بك', 'بكم', 'بكن', 'بكما', 'بي', 'بنا',
+  'له', 'لها', 'لهم', 'لهن', 'لهما', 'لك', 'لكم', 'لكن', 'لكما', 'لي', 'لنا',
+  'فيه', 'فيها', 'فيهم', 'فيهن', 'فيهما', 'فيك', 'فيكم', 'فيكن', 'فيكما', 'فيي', 'فينا',
+  'منه', 'منها', 'منهم', 'منهن', 'منهما', 'منك', 'منكم', 'منكن', 'منكما', 'مني', 'منا',
+  'عليه', 'عليها', 'عليهم', 'عليهن', 'عليهما', 'عليك', 'عليكم', 'عليكن', 'عليكما', 'علينا',
+  'اليه', 'اليها', 'اليهم', 'اليهن', 'اليهما', 'اليك', 'اليكم', 'اليكن', 'اليكما', 'الينا',
+  'عنه', 'عنها', 'عنهم', 'عنهن', 'عنهما', 'عنك', 'عنكم', 'عنكن', 'عنكما', 'عني', 'عنا',
+  'معه', 'معها', 'معهم', 'معهن', 'معهما', 'معك', 'معكم', 'معكن', 'معكما', 'معي', 'معنا',
+  'عنده', 'عندها', 'عندهم', 'عندك', 'عندكم', 'عندي', 'عندنا',
+  'لديه', 'لديها', 'لديهم', 'لديك', 'لديكم', 'لدي', 'لدينا',
+  'بينه', 'بينها', 'بينهم', 'بينك', 'بينكم', 'بيني', 'بيننا',
+  'قدامه', 'قدامها', 'قدامهم', 'قدامك', 'قدامكم', 'قدامي', 'قدامنا'
+].flatMap(w => [w, `و${w}`, `ف${w}`]).map(canonArabicWord));
+
+/**
+ * General Hebrew/Aramaic prep+pronoun completeness guard (v1.9.1):
+ * Prevents accepting an Arabic preposition+pronoun (e.g. Lev 11:33 #5 «فِيهِ» = אֶל־תּוֹכוֹ w7+w8)
+ * onto a bare OSHB preposition (HR/AR without /Sp suffix) when no secondary component carries the pronoun.
+ * Preserves both bare Arabic prepositions (e.g. «قُدَّامَ» -> AR) and suffixed OSHB prepositions (HR/Sp*).
+ */
+function checkArabicPrepPronounMissingSuffixComponent(arWord, chosen, isGreek, row) {
+  if (isGreek || !chosen || !chosen.morph) return null;
+  if (!/^[HA](?:C\/)?R$/.test(String(chosen.morph).trim())) return null;
+  const arClean = canonArabicWord(arWord);
+  if (!arClean || !AR_STRICT_PREP_WITH_PRONOUN.has(arClean)) return null;
+  const hasSecondary = Boolean(row && row.secondaryPositions && row.secondaryPositions.length > 0);
+  if (hasSecondary) return null;
+  return `REJECT_ARABIC_PREP_PRONOUN_MISSING_SUFFIX_COMPONENT(ar=${arClean},prep=w${chosen.index}:${chosen.morph})`;
+}
+
 const G4_PRONOUN_POS = new Set(['pronoun', 'personal_pronoun', 'demonstrative', 'relative_pronoun', 'interrogative_pronoun']);
 const GREEK_BARE_COORD_CONJ_STRONGS = new Set(['G2532', 'G1161', 'G5037']);
 const AR_PURE_COORD_CONJ_WORDS = new Set([
@@ -1063,9 +1094,10 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
       finalMorphPos = 'pronoun';
     }
 
-    // General Arabic-to-Source contextual compatibility guard across ALL rules (G1, G1B, G2, G2B, G3)
+    // General Arabic-to-Source contextual compatibility guard across ALL rules (G1, G1B, G2, G2B, H2B, G3)
     const arCtxReject = checkArabicSourceContextualCompatibility(r.arWord, finalMorphPos, ruleId, r.morphPos, isGreek, targetStrongs, d)
       || checkCompoundPrepMissingLexicalHead(r.arWord, r.arPos, chosen, isGreek, tokens, dbRows)
+      || checkArabicPrepPronounMissingSuffixComponent(r.arWord, chosen, isGreek, r)
       || checkCompoundConjMissingLexicalHead(r.arWord, isGreek, targetStrongs, chosen)
       || checkArabicPrepPronounCopulaContext(r.arWord, r.arPos, isGreek, targetStrongs, ruleId, chosen, tokens, dbRows);
     if (arCtxReject) {
@@ -1498,7 +1530,7 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
           const morph = (tok && tok.morph) || (a.proposed && a.proposed.origMorph) || a.current.origMorph || '';
           const isFiniteVerb = isGreek
             ? /^V-\s+[123]/.test(morph)
-            : /^[HA](?:[^\/]+\/)*V[a-z][pqwiyv]/.test(morph);
+            : /^[HA](?:[^\/]+\/)*V[A-Za-z][pqwiyvj]/.test(morph);
           return { arPos: a.arPos, w, isFiniteVerb };
         });
 

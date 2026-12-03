@@ -949,6 +949,37 @@ assert(
   JSON.stringify(j2_33_10_noAnchor && { status: j2_33_10_noAnchor.status, ruleId: j2_33_10_noAnchor.ruleId })
 );
 
+// Gate 60 (v1.9.1 Negative Prep+Pronoun Completeness): Lev 11:33 #5 «فِيهِ» -> bare H413 אֶל @ w7 (HR, missing H8432 תּוֹכוֹ @ w8) REJECTED
+const lev11_33_rows = loadVerseRows(prodDb, 3, 11, 33);
+const lev11_33_res = evaluateVerse({ book: 3, ch: 11, vs: 33, lang: 'hebrew', name: 'Lev 11:33' }, lev11_33_rows, sources, strongsLexicon);
+const l11_33_5 = lev11_33_res.proposals.find(p => p.arPos === 5);
+assert(
+  Boolean(
+    l11_33_5 &&
+    l11_33_5.status === 'PENDING_REVIEW' &&
+    l11_33_5.proposed === null &&
+    String(l11_33_5.ruleId).includes('REJECT_ARABIC_PREP_PRONOUN_MISSING_SUFFIX_COMPONENT')
+  ),
+  'Gate 60 (v1.9.1 Prep+Pronoun Completeness Negative): Lev 11:33 #5 «فِيهِ» -> bare H413@w7 (HR) is strictly REJECTED',
+  JSON.stringify(l11_33_5 && { status: l11_33_5.status, ruleId: l11_33_5.ruleId })
+);
+
+// Gate 61 (v1.9.1 Positive Prep Completeness Preservation): Dan 5:17 #4 bare «قُدَّامَ» -> H6925 קֳדָם@w5 (AR) AND Lev 11:33 #5 with secondary component [8] are ACCEPTED
+const dan5_17_rows = loadVerseRows(prodDb, 27, 5, 17);
+const dan5_17_res = evaluateVerse({ book: 27, ch: 5, vs: 17, lang: 'aramaic', name: 'Dan 5:17' }, dan5_17_rows, sources, strongsLexicon);
+const d5_17_4 = dan5_17_res.proposals.find(p => p.arPos === 4);
+const lev11_33_complete_rows = lev11_33_rows.map(r => r.arPos === 5 ? { ...r, secondaryPositions: [8] } : r);
+const lev11_33_complete_res = evaluateVerse({ book: 3, ch: 11, vs: 33, lang: 'hebrew', name: 'Lev 11:33 (complete w7+w8)' }, lev11_33_complete_rows, sources, strongsLexicon);
+const l11_33_5_ok = lev11_33_complete_res.proposals.find(p => p.arPos === 5);
+assert(
+  Boolean(
+    d5_17_4 && d5_17_4.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && d5_17_4.targetTokenIndex === 5 &&
+    l11_33_5_ok && l11_33_5_ok.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && l11_33_5_ok.targetTokenIndex === 7
+  ),
+  'Gate 61 (v1.9.1 Prep Completeness Positive): Dan 5:17 #4 bare «قُدَّامَ» -> AR@w5 and complete multi-component Lev 11:33 #5 (w7+w8) are ACCEPTED',
+  JSON.stringify({ d5_17_4: d5_17_4 && { status: d5_17_4.status, target: d5_17_4.targetTokenIndex }, l11_33_5_ok: l11_33_5_ok && { status: l11_33_5_ok.status, target: l11_33_5_ok.targetTokenIndex } })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];
