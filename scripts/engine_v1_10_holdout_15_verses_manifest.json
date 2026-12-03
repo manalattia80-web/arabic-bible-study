@@ -1,0 +1,155 @@
+{
+  "version": "engine_v1.10_independent_holdout_15_verses",
+  "seed": "v1.10-independent-holdout-15-verses:commit=658fe6ac74dc:diff=e32fad360330",
+  "frozenFingerprints": {
+    "commit": "658fe6ac74dc58eb9aabc936442feac48c3fdf6f",
+    "normalizerScriptSha256": "5b4b51a3beb043834f0d463b36aea6dd012d1dfe4ff8b13e5bc06d503893ca63",
+    "baselineV390DbSha256": "6d1dfe7691575af381664edb3c0ec38fc088c3f66e7814a6ac3cf2b542043b2e",
+    "isolatedV110DbSha256": "c614b32cb261fa7a408b2b18214583743da665fc39c799b29e6dcdf36bc57076",
+    "diffLogSha256": "e32fad360330d34634e6b3a5bbce0f5762ef93322f47238c28c076ddc72c3151"
+  },
+  "exclusionGuarantee": {
+    "exclusionListFile": "scripts/engine_v1_10_holdout_exclusion_list.json",
+    "failFastMode": true,
+    "excludedVersesCount": 3253,
+    "eligibleUnseenModifiedVersesPool": 4122,
+    "verifiedZeroOverlap": true
+  },
+  "verses": [
+    {
+      "index": 1,
+      "verse": "1Kgs 21:8",
+      "lang": "hebrew",
+      "book": 11,
+      "ch": 21,
+      "vs": 8,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 2,
+      "verse": "1Sam 20:6",
+      "lang": "hebrew",
+      "book": 9,
+      "ch": 20,
+      "vs": 6,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 3,
+      "verse": "Ezek 10:14",
+      "lang": "hebrew",
+      "book": 26,
+      "ch": 10,
+      "vs": 14,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 4,
+      "verse": "Jer 14:3",
+      "lang": "hebrew",
+      "book": 24,
+      "ch": 14,
+      "vs": 3,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 5,
+      "verse": "1Sam 23:25",
+      "lang": "hebrew",
+      "book": 9,
+      "ch": 23,
+      "vs": 25,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 6,
+      "verse": "Ps 118:5",
+      "lang": "hebrew",
+      "book": 19,
+      "ch": 118,
+      "vs": 5,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 7,
+      "verse": "Dan 2:10",
+      "lang": "aramaic",
+      "book": 27,
+      "ch": 2,
+      "vs": 10,
+      "modifiedCountInV110": 2
+    },
+    {
+      "index": 8,
+      "verse": "Dan 2:11",
+      "lang": "aramaic",
+      "book": 27,
+      "ch": 2,
+      "vs": 11,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 9,
+      "verse": "Dan 5:13",
+      "lang": "aramaic",
+      "book": 27,
+      "ch": 5,
+      "vs": 13,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 10,
+      "verse": "Matt 20:7",
+      "lang": "greek",
+      "book": 40,
+      "ch": 20,
+      "vs": 7,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 11,
+      "verse": "Col 1:27",
+      "lang": "greek",
+      "book": 51,
+      "ch": 1,
+      "vs": 27,
+      "modifiedCountInV110": 3
+    },
+    {
+      "index": 12,
+      "verse": "Luke 23:6",
+      "lang": "greek",
+      "book": 42,
+      "ch": 23,
+      "vs": 6,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 13,
+      "verse": "Matt 7:3",
+      "lang": "greek",
+      "book": 40,
+      "ch": 7,
+      "vs": 3,
+      "modifiedCountInV110": 2
+    },
+    {
+      "index": 14,
+      "verse": "John 1:40",
+      "lang": "greek",
+      "book": 43,
+      "ch": 1,
+      "vs": 40,
+      "modifiedCountInV110": 1
+    },
+    {
+      "index": 15,
+      "verse": "1Cor 10:27",
+      "lang": "greek",
+      "book": 46,
+      "ch": 10,
+      "vs": 27,
+      "modifiedCountInV110": 1
+    }
+  ]
+}
