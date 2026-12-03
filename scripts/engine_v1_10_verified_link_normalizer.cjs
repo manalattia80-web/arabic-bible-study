@@ -58,6 +58,44 @@ const FUNCTION_WORD_POS = new Set([
   'relative_pronoun', 'demonstrative', 'particle'
 ]);
 
+// Engine v1.10.2: General Arabic preposition + pronominal suffix forms (never map to a bare conjunction)
+const AR_PREP_PRONOUNS = new Set([
+  'لي', 'لك', 'له', 'لها', 'لنا', 'لكم', 'لهم', 'لهن', 'لكما', 'لهما',
+  'بي', 'بك', 'به', 'بها', 'بنا', 'بكم', 'بهم', 'بهن', 'بكما', 'بهما',
+  'فيك', 'فيه', 'فيها', 'فينا', 'فيكم', 'فيهم', 'فيهن', 'فيكما', 'فيهما',
+  'عليك', 'عليه', 'عليها', 'علينا', 'عليكم', 'عليهم', 'عليهن', 'عليكما', 'عليهما',
+  'مني', 'منك', 'منه', 'منها', 'منا', 'منكم', 'منهم', 'منهن', 'منكما', 'منهما',
+  'اليك', 'اليه', 'اليها', 'الينا', 'اليكم', 'اليهم', 'اليهن', 'اليكما', 'اليهما',
+  'عني', 'عنك', 'عنه', 'عنها', 'عنا', 'عنكم', 'عنهم', 'عنهن', 'عنكما', 'عنهما',
+  'معي', 'معك', 'معه', 'معها', 'معنا', 'معكم', 'معهم', 'معهن', 'معكما', 'معهما',
+  'لدي', 'لديك', 'لديه', 'لديها', 'لدينا', 'لديكم', 'لديهم', 'لديهن'
+]);
+
+function isArabicPrepPronoun(arClean) {
+  if (!arClean) return false;
+  if (AR_PREP_PRONOUNS.has(arClean)) return true;
+  if (/^[وف]/.test(arClean) && AR_PREP_PRONOUNS.has(arClean.slice(1))) return true;
+  return false;
+}
+
+function oshbLemmaMatchesStrongsIncludingPlus(strongsId, rawLemma) {
+  if (!rawLemma) return false;
+  const cleaned = String(rawLemma).replace(/\+/g, '');
+  return verifyHebrewStrongsAgainstLemma(strongsId, cleaned);
+}
+
+function oshbLemmaHasPlusForStrongs(strongsId, rawLemma) {
+  if (!rawLemma || !String(rawLemma).includes('+')) return false;
+  const segs = String(rawLemma).split('/');
+  for (const seg of segs) {
+    if (seg.includes('+')) {
+      const stripped = seg.replace(/\+/g, '').trim();
+      if (stripped && verifyHebrewStrongsAgainstLemma(strongsId, stripped)) return true;
+    }
+  }
+  return false;
+}
+
 const sqlVal = v => (v === null || v === undefined || v === '') ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`;
 
 /**
@@ -279,17 +317,24 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
     if (AR_PURE_PREPS.has(arClean) && finalMorphPos === 'noun') {
       defer('DEFERRED_ARABIC_PREP_ON_NOUN_HEAD'); continue;
     }
+    // Engine v1.10.2 Guard 1B: Arabic preposition+pronoun (e.g. 'لِي' in Ps 31:4 #6) NEVER maps to a bare conjunction (כִּי / δέ).
+    if (isArabicPrepPronoun(arClean) && finalMorphPos === 'conjunction') {
+      defer('DEFERRED_ARABIC_PREP_PRONOUN_ON_CONJUNCTION'); continue;
+    }
 
-    // Engine v1.10.1 Guard 2: Repeated-occurrence unverified context guard.
-    // If the same Strong's/lemma occurs more than once in this verse, do NOT normalize function words
-    // (article, conjunction, preposition, pronoun, particle, etc.) or ambiguous content-word occurrences
-    // without independent contextual verification (e.g., John 1:40 #9 'اللَّذَيْنِ' -> repeated article τῶν).
+    // Engine v1.10.1/v1.10.2 Guard 2: Repeated-occurrence, OSHB '+' compound-split, and alignment-witness guards.
     let sameLemmaCount = 1;
     let sameSurfaceCount = 1;
     let storedSurfaceMatched = false;
     if (ed === 'OSHB') {
+      // Engine v1.10.2 Guard 2B: OSHB multi-token '+' compound lemmas (e.g. Judg 21:2 w3='1008+' בֵּית + w4='1008' אֵל)
+      // must NOT be single-token normalized; defer for proper compound-unit documentation.
+      const hasPlusCompound = oshbTokens.some(t => t.lemma && oshbLemmaHasPlusForStrongs(r.strongsId, t.lemma));
+      if (hasPlusCompound) {
+        defer('DEFERRED_COMPOUND_PLUS_OSHB_LEMMA_SPLIT'); continue;
+      }
       const targetCons = canonSemiticConsonants(targetOrigSurface);
-      sameLemmaCount = oshbTokens.filter(t => t.lemma && verifyHebrewStrongsAgainstLemma(r.strongsId, t.lemma)).length;
+      sameLemmaCount = oshbTokens.filter(t => t.lemma && oshbLemmaMatchesStrongsIncludingPlus(r.strongsId, t.lemma)).length;
       sameSurfaceCount = oshbTokens.filter(t => canonSemiticConsonants(t.text || t.surface) === targetCons).length;
       storedSurfaceMatched = Boolean(r.origSurface && canonSemiticConsonants(r.origSurface) === targetCons);
     } else if (ed === 'SBLGNT') {
@@ -313,6 +358,14 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
       if (sameSurfaceCount > 1 || !storedSurfaceMatched) {
         defer('DEFERRED_REPEATED_LEMMA_UNVERIFIED_CONTEXT'); continue;
       }
+    }
+    // Engine v1.10.2 Guard 2C: Require at least ONE independent alignment witness before normalizing
+    // a legacy link into 4-axis PASS (stored origMorph, OR verifiedSource, OR stored inflected surface
+    // matching the verse token). Blocks shifted unverified citation-form copies such as Luke 23:6 #4
+    // ('ذِكْرَ' -> TR: Γαλιλαίαν with origMorph=null, verifiedSource=null, origSurface=Γαλιλαία),
+    // while preserving legitimate TR readings that carry a real surface/alignment witness (e.g. Col 1:27 #6, Matt 1:1 #6, Heb 10:8 #6).
+    if (!r.origMorph && !r.verifiedSource && !storedSurfaceMatched) {
+      defer('DEFERRED_UNVERIFIED_LINK_NO_ALIGNMENT_WITNESS'); continue;
     }
 
     // Preserve pronominal suffix person/gender/number on OSHB /Sp* prepositions if already present

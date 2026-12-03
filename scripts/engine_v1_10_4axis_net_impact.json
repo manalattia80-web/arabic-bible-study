@@ -1,31 +1,31 @@
 {
   "engineVersion": "engine_v1.10_verified_link_deterministic_normalizer",
   "baselineDbSha256": "6d1dfe7691575af381664edb3c0ec38fc088c3f66e7814a6ac3cf2b542043b2e",
-  "isolatedDbSha256": "85179db94e6f218090ae86c9012aaecc478948c67189d71d488ce604eb0069ca",
-  "frozenCandidateManifestSha256": "ebc2e5e158da80095138452fc9577a48bbf05d770a3aa38c96a1c698af48dd7c",
-  "diffLogSha256": "00a03729daa840270c870d6abe30243114984aae105006c3ab04f331981cb38f",
+  "isolatedDbSha256": "983f74b0413ab15c1e3961875c9bf87742fd3baf2f6f3f469f4b711496310aa3",
+  "frozenCandidateManifestSha256": "d8e8e24b5fa686f2e0236d0c559e2248caab48a2c469b1ff136e86118debb1f4",
+  "diffLogSha256": "58b55bb0619c5adbdf9ba19e7af986388883ec79ea8dac96f54de58d0129e828",
   "totalCandidatesFrozen": 11417,
-  "modifiedRecords": 1393,
+  "modifiedRecords": 862,
   "totalRecords": 434351,
   "totalVerses": 31102,
   "all4AxesClean": {
     "before": 184014,
     "beforePct": 42.37,
-    "after": 185406,
-    "afterPct": 42.69,
-    "netAlertToPassGain": 1392
+    "after": 184876,
+    "afterPct": 42.56,
+    "netAlertToPassGain": 862
   },
   "fullyCleanVerses": {
     "before": 2058,
-    "after": 2089,
-    "netDelta": 31
+    "after": 2070,
+    "netDelta": 12
   },
   "perRecordTransitionMatrices_All434351": {
     "overall": {
       "pp": 184014,
-      "ap": 1392,
+      "ap": 862,
       "pa": 0,
-      "aa": 248945
+      "aa": 249475
     },
     "lexical": {
       "pp": 198030,
@@ -35,21 +35,21 @@
     },
     "lemmaSurface": {
       "pp": 191513,
-      "ap": 900,
+      "ap": 371,
       "pa": 0,
-      "aa": 241938
+      "aa": 242467
     },
     "morphology": {
       "pp": 195878,
-      "ap": 1062,
+      "ap": 568,
       "pa": 0,
-      "aa": 237411
+      "aa": 237905
     },
     "sourceLocator": {
       "pp": 386501,
-      "ap": 45,
+      "ap": 44,
       "pa": 0,
-      "aa": 47805
+      "aa": 47806
     }
   },
   "regressionsByAxis": {
@@ -62,27 +62,27 @@
   "byLanguage": {
     "hebrew": {
       "cleanBefore": 130003,
-      "cleanAfter": 130718,
-      "netCleanDelta": 715,
+      "cleanAfter": 130468,
+      "netCleanDelta": 465,
       "versesBefore": 1480,
-      "versesAfter": 1490,
-      "netVersesDelta": 10
+      "versesAfter": 1481,
+      "netVersesDelta": 1
     },
     "aramaic": {
       "cleanBefore": 1547,
-      "cleanAfter": 1557,
-      "netCleanDelta": 10,
+      "cleanAfter": 1555,
+      "netCleanDelta": 8,
       "versesBefore": 7,
       "versesAfter": 7,
       "netVersesDelta": 0
     },
     "greek": {
       "cleanBefore": 52464,
-      "cleanAfter": 53131,
-      "netCleanDelta": 667,
+      "cleanAfter": 52853,
+      "netCleanDelta": 389,
       "versesBefore": 571,
-      "versesAfter": 592,
-      "netVersesDelta": 21
+      "versesAfter": 582,
+      "netVersesDelta": 11
     }
   }
 }

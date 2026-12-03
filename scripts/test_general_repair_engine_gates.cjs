@@ -1142,6 +1142,52 @@ assert(
   JSON.stringify({ adv_book_6: adv_book_6 && adv_book_6.decision, adv_ed_6: adv_ed_6 && adv_ed_6.decision })
 );
 
+// Gate 71 (v1.10.2 Negative Prep+Pronoun on Bare Conjunction): Ps 31:4 #6 'لِي' -> H3588 כִּי (HC) MUST be strictly DEFERRED
+const ps31_4_rows = loadVerseRows(prodDb, 19, 31, 4);
+const ps31_4_res = evaluateVerseVerifiedLinkNormalization({ book: 19, ch: 31, vs: 4, lang: 'hebrew', name: 'Ps 31:4' }, ps31_4_rows, sources, strongsLexicon, { protectedVerseKeys });
+const ps31_4_6 = ps31_4_res.decisions.find(d => d.arPos === 6);
+assert(
+  Boolean(ps31_4_6 && ps31_4_6.decision === 'DEFERRED_ARABIC_PREP_PRONOUN_ON_CONJUNCTION'),
+  'Gate 71 (v1.10.2 Negative Prep+Pronoun on Conjunction): Ps 31:4 #6 "لِي" -> H3588 כִּי (HC) is strictly DEFERRED',
+  JSON.stringify(ps31_4_6 && { decision: ps31_4_6.decision })
+);
+
+// Gate 72 (v1.10.2 Negative OSHB '+' Multi-Token Compound Lemma Split): Judg 21:2 #4 'بَيْتِ' -> H1008 @ w4 (אֵל, while w3 has lemma='1008+') MUST be strictly DEFERRED
+const judg21_2_rows = loadVerseRows(prodDb, 7, 21, 2);
+const judg21_2_res = evaluateVerseVerifiedLinkNormalization({ book: 7, ch: 21, vs: 2, lang: 'hebrew', name: 'Judg 21:2' }, judg21_2_rows, sources, strongsLexicon, { protectedVerseKeys });
+const judg21_2_4 = judg21_2_res.decisions.find(d => d.arPos === 4);
+assert(
+  Boolean(judg21_2_4 && judg21_2_4.decision === 'DEFERRED_COMPOUND_PLUS_OSHB_LEMMA_SPLIT'),
+  'Gate 72 (v1.10.2 Negative OSHB "+" Compound Split): Judg 21:2 #4 "بَيْتِ" -> H1008 @ w4 (w3 has lemma="1008+") is strictly DEFERRED',
+  JSON.stringify(judg21_2_4 && { decision: judg21_2_4.decision })
+);
+
+// Gate 73 (v1.10.2 Negative Unverified Link Lacking Alignment Witness): Luke 23:6 #4 'ذِكْرَ' -> TR: Γαλιλαίαν @ w4 (origMorph=null, verifiedSource=null, citation-form copy) MUST be strictly DEFERRED
+const luke23_6_rows = loadVerseRows(prodDb, 42, 23, 6);
+const luke23_6_res = evaluateVerseVerifiedLinkNormalization({ book: 42, ch: 23, vs: 6, lang: 'greek', name: 'Luke 23:6' }, luke23_6_rows, sources, strongsLexicon, { protectedVerseKeys });
+const luke23_6_4 = luke23_6_res.decisions.find(d => d.arPos === 4);
+assert(
+  Boolean(luke23_6_4 && luke23_6_4.decision === 'DEFERRED_UNVERIFIED_LINK_NO_ALIGNMENT_WITNESS'),
+  'Gate 73 (v1.10.2 Negative No Alignment Witness): Luke 23:6 #4 "ذِكْرَ" -> TR: Γαλιλαίαν @ w4 (citation copy, no witness) is strictly DEFERRED',
+  JSON.stringify(luke23_6_4 && { decision: luke23_6_4.decision })
+);
+
+// Gate 74 (v1.10.2 Positive Legitimate TR Preservation): Col 1:27 #6 'مَا' (TR: τίς) & Heb 10:8 #6 'وَقُرْبَانًا' (TR: προσφορὰν) both have origMorph=null yet carry real surface alignment witness -> ACCEPTED with TR locked
+const col1_27_6 = col1_27_res.decisions.find(d => d.arPos === 6);
+const heb10_8_rows = loadVerseRows(prodDb, 58, 10, 8);
+const heb10_8_res = evaluateVerseVerifiedLinkNormalization({ book: 58, ch: 10, vs: 8, lang: 'greek', name: 'Heb 10:8' }, heb10_8_rows, sources, strongsLexicon, { protectedVerseKeys });
+const heb10_8_6 = heb10_8_res.decisions.find(d => d.arPos === 6);
+assert(
+  Boolean(
+    col1_27_6 && col1_27_6.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
+    col1_27_6.after.verifiedLocator === 'TR:B51.C1.V27.w6' && col1_27_6.after.origMorph === 'I-NSM' && col1_27_6.after.morphSource === 'morphgnt_tr' &&
+    heb10_8_6 && heb10_8_6.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
+    heb10_8_6.after.verifiedLocator === 'TR:B58.C10.V8.w6' && heb10_8_6.after.origMorph === 'N-ASF' && heb10_8_6.after.morphSource === 'morphgnt_tr'
+  ),
+  'Gate 74 (v1.10.2 Positive Legitimate TR Readings Preserved): Col 1:27 #6 (TR τίς) & Heb 10:8 #6 (TR προσφορὰν) ACCEPTED despite origMorph=null',
+  JSON.stringify({ col1_27_6: col1_27_6 && { dec: col1_27_6.decision, morph: col1_27_6.after && col1_27_6.after.origMorph }, heb10_8_6: heb10_8_6 && { dec: heb10_8_6.decision, morph: heb10_8_6.after && heb10_8_6.after.origMorph } })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];
