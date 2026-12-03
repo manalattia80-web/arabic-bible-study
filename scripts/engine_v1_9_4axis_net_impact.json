@@ -1,0 +1,86 @@
+{
+  "engineVersion": "whole_verse_general_repair_engine_v1.9",
+  "baselineDbSha256": "e6f32d638acb3340e1d489abaebcb650395666b5d524da7c59c5c4ede5cbf9e5",
+  "isolatedDbSha256": "b9faa3d394d72b05847b581fb1b6955cd7c578fe095ac4b74099afecf424f14c",
+  "diffLogSha256": "31b590cbd33b0fed00a70d32b8856636f7f6d147461d9c5927566257fa66a22a",
+  "modifiedRecords": 8145,
+  "totalRecords": 434351,
+  "totalVerses": 31102,
+  "all4AxesClean": {
+    "before": 181195,
+    "beforePct": 41.72,
+    "after": 183965,
+    "afterPct": 42.35,
+    "netDelta": 2770
+  },
+  "fullyCleanVerses": {
+    "before": 1966,
+    "after": 2058,
+    "netDelta": 92
+  },
+  "perRecordTransitionMatrices_All434351": {
+    "overall": {
+      "pp": 181195,
+      "ap": 2770,
+      "pa": 0,
+      "aa": 250386
+    },
+    "lexical": {
+      "pp": 195410,
+      "ap": 2582,
+      "pa": 0,
+      "aa": 236359
+    },
+    "lemmaSurface": {
+      "pp": 188794,
+      "ap": 2677,
+      "pa": 0,
+      "aa": 242880
+    },
+    "morphology": {
+      "pp": 193207,
+      "ap": 2622,
+      "pa": 0,
+      "aa": 238522
+    },
+    "sourceLocator": {
+      "pp": 386407,
+      "ap": 85,
+      "pa": 0,
+      "aa": 47859
+    }
+  },
+  "regressionsByAxis": {
+    "overall": [],
+    "lexical": [],
+    "lemmaSurface": [],
+    "morphology": [],
+    "sourceLocator": []
+  },
+  "byLanguage": {
+    "hebrew": {
+      "cleanBefore": 127236,
+      "cleanAfter": 129957,
+      "netCleanDelta": 2721,
+      "versesBefore": 1388,
+      "versesAfter": 1480,
+      "netVersesDelta": 92
+    },
+    "aramaic": {
+      "cleanBefore": 1513,
+      "cleanAfter": 1544,
+      "netCleanDelta": 31,
+      "versesBefore": 7,
+      "versesAfter": 7,
+      "netVersesDelta": 0
+    },
+    "greek": {
+      "cleanBefore": 52446,
+      "cleanAfter": 52464,
+      "netCleanDelta": 18,
+      "versesBefore": 571,
+      "versesAfter": 571,
+      "netVersesDelta": 0
+    }
+  }
+}

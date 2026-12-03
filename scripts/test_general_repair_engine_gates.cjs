@@ -885,6 +885,70 @@ assert(
   JSON.stringify(a27_25_9 && { status: a27_25_9.status, ruleId: a27_25_9.ruleId, target: a27_25_9.targetTokenIndex })
 );
 
+// Gate 56 (v1.9 Positive Hebrew H2B): Jer 2:33 #10 «طُرُقَكِ» (H1870, unique inflected דְּרָכָיִךְ -> w13 while H1870 repeats) ACCEPTED
+const jer2_33_rows = loadVerseRows(prodDb, 24, 2, 33);
+const jer2_33_res = evaluateVerse({ book: 24, ch: 2, vs: 33, lang: 'hebrew', name: 'Jer 2:33' }, jer2_33_rows, sources, strongsLexicon);
+const j2_33_10 = jer2_33_res.proposals.find(p => p.arPos === 10);
+assert(
+  Boolean(
+    j2_33_10 &&
+    j2_33_10.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' &&
+    j2_33_10.ruleId === 'RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA' &&
+    j2_33_10.targetTokenIndex === 13
+  ),
+  'Gate 56 (v1.9 Hebrew H2B Positive): Jer 2:33 #10 «طُرُقَكِ» -> דְּרָכָיִךְ@w13 ACCEPTED via RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA',
+  JSON.stringify(j2_33_10 && { status: j2_33_10.status, ruleId: j2_33_10.ruleId, target: j2_33_10.targetTokenIndex })
+);
+
+// Gate 57 (v1.9 Positive Aramaic H2B): Dan 7:8 #13 «الْقُرُونِ» (H7162, unique Aramaic emphatic plural קַרְנַיָּא -> w13 while H7162 repeats) ACCEPTED
+const dan7_8_rows = loadVerseRows(prodDb, 27, 7, 8);
+const dan7_8_res = evaluateVerse({ book: 27, ch: 7, vs: 8, lang: 'aramaic', name: 'Dan 7:8' }, dan7_8_rows, sources, strongsLexicon);
+const d7_8_13 = dan7_8_res.proposals.find(p => p.arPos === 13);
+assert(
+  Boolean(
+    d7_8_13 &&
+    d7_8_13.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' &&
+    d7_8_13.ruleId === 'RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA' &&
+    d7_8_13.targetTokenIndex === 13
+  ),
+  'Gate 57 (v1.9 Aramaic H2B Positive): Dan 7:8 #13 «الْقُرُونِ» -> קַרְנַיָּא@w13 ACCEPTED via RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA',
+  JSON.stringify(d7_8_13 && { status: d7_8_13.status, ruleId: d7_8_13.ruleId, target: d7_8_13.targetTokenIndex })
+);
+
+// Gate 58 (v1.9 Negative H2B Stored Morph Guard): Jer 2:33 #10 with conflicting stored OSHB morph (HNcmsa != HNcbpc/Sp2fs) REJECTED
+const jer2_33_badMorphRows = jer2_33_rows.map(r =>
+  r.arPos === 10 ? { ...r, origMorph: 'HNcmsa', hasCleanPrimaryWms: false } : r
+);
+const jer2_33_badMorphRes = evaluateVerse({ book: 24, ch: 2, vs: 33, lang: 'hebrew', name: 'Jer 2:33 (bad morph)' }, jer2_33_badMorphRows, sources, strongsLexicon);
+const j2_33_10_badMorph = jer2_33_badMorphRes.proposals.find(p => p.arPos === 10);
+assert(
+  Boolean(
+    j2_33_10_badMorph &&
+    j2_33_10_badMorph.status === 'PENDING_REVIEW' &&
+    j2_33_10_badMorph.proposed === null &&
+    String(j2_33_10_badMorph.ruleId).includes('REJECT_H2B_STORED_MORPH_MISMATCH')
+  ),
+  'Gate 58 (v1.9 H2B Stored Morph Guard Negative): Jer 2:33 #10 with conflicting stored OSHB morph HNcmsa is strictly REJECTED',
+  JSON.stringify(j2_33_10_badMorph && { status: j2_33_10_badMorph.status, ruleId: j2_33_10_badMorph.ruleId })
+);
+
+// Gate 59 (v1.9 Negative H2B Independent Anchor Witness): Jer 2:33 #10 with all other anchors stripped is strictly REJECTED by REJECT_H2B_NO_INDEPENDENT_ANCHOR_WITNESS
+const jer2_33_noAnchorRows = jer2_33_rows.map(r =>
+  r.arPos !== 10 ? { ...r, strongsId: null, origWord: null, origSurface: null, origMorph: null, verifiedLocator: null, hasCleanPrimaryWms: false } : r
+);
+const jer2_33_noAnchorRes = evaluateVerse({ book: 24, ch: 2, vs: 33, lang: 'hebrew', name: 'Jer 2:33 (no anchors)' }, jer2_33_noAnchorRows, sources, strongsLexicon);
+const j2_33_10_noAnchor = jer2_33_noAnchorRes.proposals.find(p => p.arPos === 10);
+assert(
+  Boolean(
+    j2_33_10_noAnchor &&
+    j2_33_10_noAnchor.status === 'PENDING_REVIEW' &&
+    j2_33_10_noAnchor.proposed === null &&
+    String(j2_33_10_noAnchor.ruleId).includes('REJECT_H2B_NO_INDEPENDENT_ANCHOR_WITNESS')
+  ),
+  'Gate 59 (v1.9 H2B Independent Anchor Witness Negative): Jer 2:33 #10 without independent anchors is strictly REJECTED',
+  JSON.stringify(j2_33_10_noAnchor && { status: j2_33_10_noAnchor.status, ruleId: j2_33_10_noAnchor.ruleId })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];

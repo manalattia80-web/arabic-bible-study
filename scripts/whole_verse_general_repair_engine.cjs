@@ -838,6 +838,45 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
       return 'OK';
     };
 
+    const checkH2BUniqueSurfaceRepeatedLemma = (t) => {
+      if (isGreek || !r.strongsId || !r.strongsId.startsWith('H')) return null;
+      // Guard 1: Content-word core POS only (strip leading H/A + prefix segments C/R/Td/Tr/Ti; core must be N/V/A/D)
+      const morphStr = String(t.morph || '').trim();
+      const segs = morphStr.replace(/^[HA]/, '').split('/');
+      const coreSeg = segs.find(s => /^(N|V|A|D)/.test(s));
+      if (!coreSeg) return 'REJECT_H2B_NON_CONTENT_POS';
+      // Guard 2: Stored OSHB morphology (if present) must NOT contradict target token morphology
+      const hasStoredOshbMorph = Boolean(r.origMorph && /^[HA]/.test(String(r.origMorph).trim()));
+      if (hasStoredOshbMorph && String(r.origMorph).trim() !== morphStr) {
+        return `REJECT_H2B_STORED_MORPH_MISMATCH(stored=${r.origMorph},oshb=${morphStr})`;
+      }
+      // Guard 3: Anti-lemma-copy guard — if stored consonantal surface equals dictionary lemma without exact matching OSHB morph, reject
+      const storedWordCons = canonSemiticConsonants(r.origWord);
+      if (storedWordCons && rSurfCanon === storedWordCons && !hasStoredOshbMorph) {
+        return 'REJECT_H2B_AMBIGUOUS_UNINFLECTED_CITATION_FORM';
+      }
+      // Guard 4: Standalone Arabic preposition context guard (mirrors Greek G2B Guard 5)
+      if (/^(N|A)/.test(coreSeg)) {
+        const prevArRow = dbRows.find(x => x.arPos === r.arPos - 1);
+        const prevArClean = prevArRow ? canonArabicWord(prevArRow.arWord) : '';
+        if (prevArClean && AR_STANDALONE_PREPS.has(prevArClean)) {
+          const hasOshbPrep = (tok) => {
+            if (/^[HA](?:C\/)?R/.test(String(tok.morph || ''))) return true;
+            const prevTok = tokens.find(x => x.index === tok.index - 1);
+            return Boolean(prevTok && /^[HA](?:C\/)?R/.test(String(prevTok.morph || '')));
+          };
+          const targetHasPrep = hasOshbPrep(t);
+          const otherSameLemmaHasPrep = tokens.some(
+            ot => ot.index !== t.index && ot.lemmaCanon === t.lemmaCanon && hasOshbPrep(ot)
+          );
+          if (!targetHasPrep && otherSameLemmaHasPrep) {
+            return `REJECT_H2B_PREP_CASE_CONTEXT_MISMATCH(arPrev=${prevArClean},w${t.index}:${t.surface})`;
+          }
+        }
+      }
+      return 'OK';
+    };
+
     if (bothMatches.length === 1) {
       const t = bothMatches[0];
       const sCount = surfFreq.get(t.surfaceCanon) || 0;
@@ -852,6 +891,14 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
           ruleId = 'RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA';
         } else {
           rejectReason = g2bCheck || `REJECT_DUPLICATE_OCCURRENCE_IN_VERSE(surfCount=${sCount},lexCount=${lCount})`;
+        }
+      } else if (sCount === 1 && lCount > 1 && !isGreek) {
+        const h2bCheck = checkH2BUniqueSurfaceRepeatedLemma(t);
+        if (h2bCheck === 'OK') {
+          chosen = t;
+          ruleId = 'RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA';
+        } else {
+          rejectReason = h2bCheck || `REJECT_DUPLICATE_OCCURRENCE_IN_VERSE(surfCount=${sCount},lexCount=${lCount})`;
         }
       } else {
         rejectReason = `REJECT_DUPLICATE_OCCURRENCE_IN_VERSE(surfCount=${sCount},lexCount=${lCount})`;
@@ -1377,25 +1424,31 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
       }
     }
 
-    // 3b. v1.8.6 Independent contextual anchor witness for RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA:
-    //     When a Greek lemma repeats in the verse, verify against independent non-G2B/non-G4 surviving anchors:
-    //     (a) ZERO cross-anchor inversion toward another occurrence of the same lemma (blocks Acts 12:15 #1 -> w14),
-    //     (b) For separated relocations (|t - ot| > 2 and curPos != targetPos), REQUIRE >= 1 supporting independent
-    //         anchor strictly between t and ot placing arPos on the t side (keeps 1Cor 16:4 #8 -> w10 via #6 -> w9).
-    if (isGreek) {
+    // 3b. v1.8.6 / v1.9 Independent contextual anchor witness for RULE_G2B (Greek) & RULE_H2B (Hebrew/Aramaic):
+    //     When a lemma/Strong's root repeats in the verse, verify against independent non-G2B/non-H2B/non-G4 surviving anchors:
+    //     (a) ZERO cross-anchor inversion toward another occurrence of the same lemma,
+    //     (b) For every relocation (curPos != targetPos), REQUIRE >= 1 supporting independent
+    //         anchor strictly between t and ot placing arPos on the t side.
+    {
       const indAnchors = rawProposals
         .filter(a =>
           (a.status === 'ALREADY_CANONICAL' && a.current.origPos) ||
-          (a.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && !a._isG4 && a.ruleId !== 'RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA' && a.targetTokenIndex)
+          (a.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && !a._isG4 &&
+            a.ruleId !== 'RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA' &&
+            a.ruleId !== 'RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA' &&
+            a.targetTokenIndex)
         )
         .map(a => ({ arPos: a.arPos, w: a.status === 'ALREADY_CANONICAL' ? a.current.origPos : a.targetTokenIndex }));
 
       for (const p of rawProposals) {
-        if (p.status !== 'AUTO_PROPOSED_HIGH_CONFIDENCE' || p.ruleId !== 'RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA' || !p.proposed) continue;
+        const isG2B = isGreek && p.ruleId === 'RULE_G2B_UNIQUE_SURFACE_REPEATED_LEMMA';
+        const isH2B = !isGreek && p.ruleId === 'RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA';
+        if (p.status !== 'AUTO_PROPOSED_HIGH_CONFIDENCE' || (!isG2B && !isH2B) || !p.proposed) continue;
         const wTarget = p.targetTokenIndex;
-        const targetLemCanon = canonGreek(p.proposed.origWord);
+        const targetLemCanon = isGreek ? canonGreek(p.proposed.origWord) : p.proposed.strongsId;
         const otherSameLemma = tokens.filter(ot => ot.lemmaCanon === targetLemCanon && ot.index !== wTarget);
-        let g2bAnchorReject = null;
+        const tagPrefix = isGreek ? 'REJECT_G2B' : 'REJECT_H2B';
+        let x2bAnchorReject = null;
         for (const ot of otherSameLemma) {
           const wLo = Math.min(wTarget, ot.index);
           const wHi = Math.max(wTarget, ot.index);
@@ -1406,35 +1459,34 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
               : (a.arPos < p.arPos && !(p.arPos === a.arPos + 1 && a.w - wTarget <= 2))
           );
           if (contra) {
-            g2bAnchorReject = `REJECT_G2B_CROSS_ANCHOR_LEMMA_INVERSION(w${wTarget},otherW=${ot.index},contraAr=${contra.arPos}:w${contra.w})`;
+            x2bAnchorReject = `${tagPrefix}_CROSS_ANCHOR_LEMMA_INVERSION(w${wTarget},otherW=${ot.index},contraAr=${contra.arPos}:w${contra.w})`;
             break;
           }
           if (p.current.origPos !== wTarget) {
             const support = between.find(a => (ot.index < wTarget ? a.arPos < p.arPos : a.arPos > p.arPos));
             if (!support) {
-              g2bAnchorReject = `REJECT_G2B_NO_INDEPENDENT_ANCHOR_WITNESS(w${wTarget},otherW=${ot.index})`;
+              x2bAnchorReject = `${tagPrefix}_NO_INDEPENDENT_ANCHOR_WITNESS(w${wTarget},otherW=${ot.index})`;
               break;
             }
           }
         }
-        if (g2bAnchorReject) {
+        if (x2bAnchorReject) {
           p.status = 'PENDING_REVIEW';
-          p.ruleId = g2bAnchorReject;
+          p.ruleId = x2bAnchorReject;
           p.proposed = null;
           p.targetTokenIndex = null;
-          p.evidence.reason = g2bAnchorReject;
+          p.evidence.reason = x2bAnchorReject;
           changed = true;
         }
       }
     }
 
-    // 3c. v1.8.7 General Greek copula cross-clause anchor boundary guard:
-    //     Rejects relocating a Greek copula (G1510/G1096/G5225/G3918/G4295) across an independent
-    //     clause boundary established by contextual anchors (either crossing an anchored finite verb,
-    //     or crossing an independent anchor with a Greek clause conjunction C- strictly between the
-    //     crossed anchor and wTarget). Blocks Acts 17:3 #4 «كَانَ» -> ἐστιν@w16 while preserving
-    //     legitimate intra-clause transpositions such as Acts 27:25 #9 «يَكُونُ» -> ἔσται@w10.
-    if (isGreek) {
+    // 3c. v1.8.7 / v1.9 General copula cross-clause anchor boundary guard (Greek G1510/G1096/G5225/G3918/G4295 & Semitic H1961/H1934):
+    //     Rejects relocating a copula across an independent clause boundary established by contextual anchors
+    //     (either crossing an anchored finite verb, or crossing an independent anchor with a clause conjunction
+    //     strictly between the crossed anchor and wTarget).
+    {
+      const SEMITIC_COPULA_STRONGS = new Set(['H1961', 'H1934']);
       const copulaAnchors = rawProposals
         .filter(a =>
           (a.status === 'ALREADY_CANONICAL' && a.current.origPos) ||
@@ -1444,13 +1496,18 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
           const w = a.status === 'ALREADY_CANONICAL' ? a.current.origPos : a.targetTokenIndex;
           const tok = tokens.find(t => t.index === w);
           const morph = (tok && tok.morph) || (a.proposed && a.proposed.origMorph) || a.current.origMorph || '';
-          const isFiniteVerb = /^V-\s+[123]/.test(morph);
+          const isFiniteVerb = isGreek
+            ? /^V-\s+[123]/.test(morph)
+            : /^[HA](?:[^\/]+\/)*V[a-z][pqwiyv]/.test(morph);
           return { arPos: a.arPos, w, isFiniteVerb };
         });
 
       for (const p of rawProposals) {
         if (p.status !== 'AUTO_PROPOSED_HIGH_CONFIDENCE' || !p.proposed || !p.targetTokenIndex) continue;
-        if (!GREEK_COPULA_STRONGS.has(p.proposed.strongsId)) continue;
+        const isCopula = isGreek
+          ? GREEK_COPULA_STRONGS.has(p.proposed.strongsId)
+          : SEMITIC_COPULA_STRONGS.has(p.proposed.strongsId);
+        if (!isCopula) continue;
         if (p.current.origPos === p.targetTokenIndex) continue;
         const wTarget = p.targetTokenIndex;
         const crossed = copulaAnchors.filter(a =>
@@ -1469,7 +1526,9 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
           for (const a of crossed) {
             const wLo = Math.min(a.w, wTarget);
             const wHi = Math.max(a.w, wTarget);
-            const sepConj = tokens.find(t => t.index > wLo && t.index < wHi && t.morph && t.morph.startsWith('C-'));
+            const sepConj = tokens.find(t => t.index > wLo && t.index < wHi && t.morph && (
+              isGreek ? t.morph.startsWith('C-') : /^[HA]C(?:$|\/)/.test(t.morph)
+            ));
             if (sepConj) {
               crossClauseReject = `REJECT_G1_COPULA_CROSS_CLAUSE_ANCHOR(w${wTarget},crossedAr=${a.arPos}:w${a.w},conj=w${sepConj.index}:${sepConj.lemma})`;
               break;
