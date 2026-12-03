@@ -1,0 +1,1397 @@
+{
+  "version": "engine_v1.9_independent_holdout_15_verses",
+  "seed": "v1.9-independent-holdout-15-verses:commit=f268b9855526:diff=31b590cbd33b",
+  "frozenFingerprints": {
+    "commit": "f268b9855526281c2cad6b802cd7d25f19fb453c",
+    "engineScriptSha256": "5593239ae12a1dd6879cfed0931b494139c42faf48a5431c6a815c9eeb5df523",
+    "baselineV389DbSha256": "e6f32d638acb3340e1d489abaebcb650395666b5d524da7c59c5c4ede5cbf9e5",
+    "isolatedV19DbSha256": "b9faa3d394d72b05847b581fb1b6955cd7c578fe095ac4b74099afecf424f14c",
+    "diffLogSha256": "31b590cbd33b0fed00a70d32b8856636f7f6d147461d9c5927566257fa66a22a"
+  },
+  "exclusionGuarantee": {
+    "exclusionListFile": "scripts/engine_v1_9_holdout_exclusion_list.json",
+    "failFastMode": true,
+    "excludedVersesCount": 3177,
+    "eligibleUnseenModifiedVersesPool": 3360,
+    "verifiedZeroOverlap": true
+  },
+  "verses": [
+    {
+      "index": 1,
+      "verse": "Num 1:10",
+      "lang": "hebrew",
+      "book": 4,
+      "ch": 1,
+      "vs": 10,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 2,
+      "verse": "Num 20:26",
+      "lang": "hebrew",
+      "book": 4,
+      "ch": 20,
+      "vs": 26,
+      "modifiedCountInV19": 2
+    },
+    {
+      "index": 3,
+      "verse": "Exod 7:2",
+      "lang": "hebrew",
+      "book": 2,
+      "ch": 7,
+      "vs": 2,
+      "modifiedCountInV19": 5
+    },
+    {
+      "index": 4,
+      "verse": "Num 18:26",
+      "lang": "hebrew",
+      "book": 4,
+      "ch": 18,
+      "vs": 26,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 5,
+      "verse": "1Kgs 7:39",
+      "lang": "hebrew",
+      "book": 11,
+      "ch": 7,
+      "vs": 39,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 6,
+      "verse": "2Kgs 19:13",
+      "lang": "hebrew",
+      "book": 12,
+      "ch": 19,
+      "vs": 13,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 7,
+      "verse": "Josh 21:4",
+      "lang": "hebrew",
+      "book": 6,
+      "ch": 21,
+      "vs": 4,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 8,
+      "verse": "1Chr 11:5",
+      "lang": "hebrew",
+      "book": 13,
+      "ch": 11,
+      "vs": 5,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 9,
+      "verse": "Jer 3:13",
+      "lang": "hebrew",
+      "book": 24,
+      "ch": 3,
+      "vs": 13,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 10,
+      "verse": "Jer 52:17",
+      "lang": "hebrew",
+      "book": 24,
+      "ch": 52,
+      "vs": 17,
+      "modifiedCountInV19": 4
+    },
+    {
+      "index": 11,
+      "verse": "Ezek 37:4",
+      "lang": "hebrew",
+      "book": 26,
+      "ch": 37,
+      "vs": 4,
+      "modifiedCountInV19": 2
+    },
+    {
+      "index": 12,
+      "verse": "Jer 11:3",
+      "lang": "hebrew",
+      "book": 24,
+      "ch": 11,
+      "vs": 3,
+      "modifiedCountInV19": 2
+    },
+    {
+      "index": 13,
+      "verse": "Ezra 5:12",
+      "lang": "aramaic",
+      "book": 15,
+      "ch": 5,
+      "vs": 12,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 14,
+      "verse": "Dan 2:39",
+      "lang": "aramaic",
+      "book": 27,
+      "ch": 2,
+      "vs": 39,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 15,
+      "verse": "Ezra 6:6",
+      "lang": "aramaic",
+      "book": 15,
+      "ch": 6,
+      "vs": 6,
+      "modifiedCountInV19": 1
+    }
+  ],
+  "summary": {
+    "verseCount": 15,
+    "totalUnits": 251,
+    "totalModifiedUnits": 25,
+    "versesFullyCleanBefore": 0,
+    "versesFullyCleanAfter": 0,
+    "netVersesFullyCleanDelta": 0,
+    "transitionsByAxis": {
+      "overall": {
+        "pp": 115,
+        "ap": 8,
+        "pa": 0,
+        "aa": 128
+      },
+      "lexical": {
+        "pp": 122,
+        "ap": 8,
+        "pa": 0,
+        "aa": 121
+      },
+      "lemmaSurface": {
+        "pp": 122,
+        "ap": 8,
+        "pa": 0,
+        "aa": 121
+      },
+      "morphology": {
+        "pp": 116,
+        "ap": 8,
+        "pa": 0,
+        "aa": 127
+      },
+      "sourceLocator": {
+        "pp": 239,
+        "ap": 0,
+        "pa": 0,
+        "aa": 12
+      }
+    }
+  },
+  "perVerse": [
+    {
+      "index": 1,
+      "verse": "Num 1:10",
+      "key": "4:1:10",
+      "lang": "hebrew",
+      "totalUnits": 10,
+      "modifiedUnits": 1,
+      "cleanBefore": 8,
+      "cleanAfter": 8,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 8,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "lexical": {
+          "pp": 8,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "lemmaSurface": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 1
+        },
+        "morphology": {
+          "pp": 8,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "sourceLocator": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 1
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 1,
+          "arWord": "لابْنَيْ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H1121",
+            "origWord": "בֵּן",
+            "origSurface": "לִבְנֵ֣י",
+            "origPos": 1,
+            "origMorph": "HR/Ncmpc",
+            "verifiedLocator": "OSHB:B4.C1.V10.w1"
+          },
+          "after": {
+            "strongsId": "H1121",
+            "origWord": "בֵּן",
+            "origSurface": "לִבְנֵ֣י",
+            "origPos": 1,
+            "origMorph": "HR/Ncmpc",
+            "verifiedLocator": "OSHB:B4.C1.V10.w1"
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "verse": "Num 20:26",
+      "key": "4:20:26",
+      "lang": "hebrew",
+      "totalUnits": 12,
+      "modifiedUnits": 2,
+      "cleanBefore": 7,
+      "cleanAfter": 7,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 7,
+          "ap": 0,
+          "pa": 0,
+          "aa": 5
+        },
+        "lexical": {
+          "pp": 7,
+          "ap": 0,
+          "pa": 0,
+          "aa": 5
+        },
+        "lemmaSurface": {
+          "pp": 7,
+          "ap": 0,
+          "pa": 0,
+          "aa": 5
+        },
+        "morphology": {
+          "pp": 7,
+          "ap": 0,
+          "pa": 0,
+          "aa": 5
+        },
+        "sourceLocator": {
+          "pp": 12,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 3,
+          "arWord": "هَارُونَ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H175",
+            "origWord": "אַהֲרוֹן",
+            "origSurface": "אַהֲרֹן֙",
+            "origPos": 3,
+            "origMorph": "HNp",
+            "verifiedLocator": "OSHB:B4.C20.V26.w3"
+          },
+          "after": {
+            "strongsId": "H175",
+            "origWord": "אַהֲרוֹן",
+            "origSurface": "אַהֲרֹן֙",
+            "origPos": 3,
+            "origMorph": "HNp",
+            "verifiedLocator": "OSHB:B4.C20.V26.w3"
+          }
+        },
+        {
+          "arPos": 10,
+          "arWord": "هَارُونُ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H175",
+            "origWord": "אַהֲרוֹן",
+            "origSurface": "וְאַהֲרֹ֥ן",
+            "origPos": 10,
+            "origMorph": "HC/Np",
+            "verifiedLocator": "OSHB:B4.C20.V26.w10"
+          },
+          "after": {
+            "strongsId": "H175",
+            "origWord": "אַהֲרוֹן",
+            "origSurface": "וְאַהֲרֹ֥ן",
+            "origPos": 10,
+            "origMorph": "HC/Np",
+            "verifiedLocator": "OSHB:B4.C20.V26.w10"
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "verse": "Exod 7:2",
+      "key": "2:7:2",
+      "lang": "hebrew",
+      "totalUnits": 14,
+      "modifiedUnits": 5,
+      "cleanBefore": 9,
+      "cleanAfter": 13,
+      "netCleanDelta": 4,
+      "transitions": {
+        "overall": {
+          "pp": 9,
+          "ap": 4,
+          "pa": 0,
+          "aa": 1
+        },
+        "lexical": {
+          "pp": 9,
+          "ap": 4,
+          "pa": 0,
+          "aa": 1
+        },
+        "lemmaSurface": {
+          "pp": 9,
+          "ap": 4,
+          "pa": 0,
+          "aa": 1
+        },
+        "morphology": {
+          "pp": 9,
+          "ap": 4,
+          "pa": 0,
+          "aa": 1
+        },
+        "sourceLocator": {
+          "pp": 14,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 2,
+          "arWord": "تَتَكَلَّمُ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H1696",
+            "origWord": "דָבַר",
+            "origSurface": "תְדַבֵּ֔ר",
+            "origPos": 2,
+            "origMorph": "HVpi2ms",
+            "verifiedLocator": "OSHB:B2.C7.V2.w2"
+          },
+          "after": {
+            "strongsId": "H1696",
+            "origWord": "דָבַר",
+            "origSurface": "תְדַבֵּ֔ר",
+            "origPos": 2,
+            "origMorph": "HVpi2ms",
+            "verifiedLocator": "OSHB:B2.C7.V2.w2"
+          }
+        },
+        {
+          "arPos": 5,
+          "arWord": "آمُرُكَ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "H6680",
+            "origWord": "צָוָה",
+            "origSurface": "אֲצַוֶּ֑ךָּ",
+            "origPos": 5,
+            "origMorph": "HVpi1cs/Sp2ms",
+            "verifiedLocator": "OSHB:B2.C7.V2.w5"
+          },
+          "after": {
+            "strongsId": "H6680",
+            "origWord": "צָוָה",
+            "origSurface": "אֲצַוֶּ֑ךָּ",
+            "origPos": 6,
+            "origMorph": "HVpi1cs/Sp2ms",
+            "verifiedLocator": "OSHB:B2.C7.V2.w6"
+          }
+        },
+        {
+          "arPos": 6,
+          "arWord": "وَهَارُونُ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "H175",
+            "origWord": "אַהֲרוֹן",
+            "origSurface": "וְאַהֲרֹ֤ן",
+            "origPos": 6,
+            "origMorph": "HC/Np",
+            "verifiedLocator": "OSHB:B2.C7.V2.w6"
+          },
+          "after": {
+            "strongsId": "H175",
+            "origWord": "אַהֲרוֹן",
+            "origSurface": "וְאַהֲרֹ֤ן",
+            "origPos": 7,
+            "origMorph": "HC/Np",
+            "verifiedLocator": "OSHB:B2.C7.V2.w7"
+          }
+        },
+        {
+          "arPos": 7,
+          "arWord": "أَخُوكَ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "H251",
+            "origWord": "אָח",
+            "origSurface": "אָחִ֨יךָ֙",
+            "origPos": 7,
+            "origMorph": "HNcmsc/Sp2ms",
+            "verifiedLocator": "OSHB:B2.C7.V2.w7"
+          },
+          "after": {
+            "strongsId": "H251",
+            "origWord": "אָח",
+            "origSurface": "אָחִ֨יךָ֙",
+            "origPos": 8,
+            "origMorph": "HNcmsc/Sp2ms",
+            "verifiedLocator": "OSHB:B2.C7.V2.w8"
+          }
+        },
+        {
+          "arPos": 8,
+          "arWord": "يُكَلِّمُ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H1696",
+            "origWord": "דָבַר",
+            "origSurface": "יְדַבֵּ֣ר",
+            "origPos": 8,
+            "origMorph": "HVpi3ms",
+            "verifiedLocator": "OSHB:B2.C7.V2.w8"
+          },
+          "after": {
+            "strongsId": "H1696",
+            "origWord": "דָבַר",
+            "origSurface": "יְדַבֵּ֣ר",
+            "origPos": 9,
+            "origMorph": "HVpi3ms",
+            "verifiedLocator": "OSHB:B2.C7.V2.w9"
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "verse": "Num 18:26",
+      "key": "4:18:26",
+      "lang": "hebrew",
+      "totalUnits": 24,
+      "modifiedUnits": 1,
+      "cleanBefore": 5,
+      "cleanAfter": 5,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 5,
+          "ap": 0,
+          "pa": 0,
+          "aa": 19
+        },
+        "lexical": {
+          "pp": 7,
+          "ap": 0,
+          "pa": 0,
+          "aa": 17
+        },
+        "lemmaSurface": {
+          "pp": 6,
+          "ap": 0,
+          "pa": 0,
+          "aa": 18
+        },
+        "morphology": {
+          "pp": 5,
+          "ap": 0,
+          "pa": 0,
+          "aa": 19
+        },
+        "sourceLocator": {
+          "pp": 24,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 22,
+          "arWord": "عُشْرًا",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H4643",
+            "origWord": "מַעֲשֵׂר",
+            "origSurface": "מַעֲשֵׂ֖ר",
+            "origPos": 22,
+            "origMorph": "HNcmsa",
+            "verifiedLocator": "OSHB:B4.C18.V26.w22"
+          },
+          "after": {
+            "strongsId": "H4643",
+            "origWord": "מַעֲשֵׂר",
+            "origSurface": "מַעֲשֵׂ֖ר",
+            "origPos": 22,
+            "origMorph": "HNcmsa",
+            "verifiedLocator": "OSHB:B4.C18.V26.w22"
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "verse": "1Kgs 7:39",
+      "key": "11:7:39",
+      "lang": "hebrew",
+      "totalUnits": 23,
+      "modifiedUnits": 1,
+      "cleanBefore": 3,
+      "cleanAfter": 3,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 3,
+          "ap": 0,
+          "pa": 0,
+          "aa": 20
+        },
+        "lexical": {
+          "pp": 4,
+          "ap": 0,
+          "pa": 0,
+          "aa": 19
+        },
+        "lemmaSurface": {
+          "pp": 3,
+          "ap": 0,
+          "pa": 0,
+          "aa": 20
+        },
+        "morphology": {
+          "pp": 3,
+          "ap": 0,
+          "pa": 0,
+          "aa": 20
+        },
+        "sourceLocator": {
+          "pp": 22,
+          "ap": 0,
+          "pa": 0,
+          "aa": 1
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 1,
+          "arWord": "وَجَعَلَ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H5414",
+            "origWord": "נָתַן",
+            "origSurface": "וַיִּתֵּן֙",
+            "origPos": 1,
+            "origMorph": "HC/Vqw3ms",
+            "verifiedLocator": "OSHB:B11.C7.V39.w1"
+          },
+          "after": {
+            "strongsId": "H5414",
+            "origWord": "נָתַן",
+            "origSurface": "וַיִּתֵּן֙",
+            "origPos": 1,
+            "origMorph": "HC/Vqw3ms",
+            "verifiedLocator": "OSHB:B11.C7.V39.w1"
+          }
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "verse": "2Kgs 19:13",
+      "key": "12:19:13",
+      "lang": "hebrew",
+      "totalUnits": 10,
+      "modifiedUnits": 1,
+      "cleanBefore": 8,
+      "cleanAfter": 8,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 8,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "lexical": {
+          "pp": 8,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "lemmaSurface": {
+          "pp": 8,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "morphology": {
+          "pp": 8,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "sourceLocator": {
+          "pp": 10,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 2,
+          "arWord": "مَلِكُ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H4428",
+            "origWord": "מֶלֶךְ",
+            "origSurface": "מֶֽלֶךְ",
+            "origPos": 2,
+            "origMorph": "HNcmsc",
+            "verifiedLocator": "OSHB:B12.C19.V13.w2"
+          },
+          "after": {
+            "strongsId": "H4428",
+            "origWord": "מֶלֶךְ",
+            "origSurface": "מֶֽלֶךְ",
+            "origPos": 2,
+            "origMorph": "HNcmsc",
+            "verifiedLocator": "OSHB:B12.C19.V13.w2"
+          }
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "verse": "Josh 21:4",
+      "key": "6:21:4",
+      "lang": "hebrew",
+      "totalUnits": 23,
+      "modifiedUnits": 1,
+      "cleanBefore": 9,
+      "cleanAfter": 9,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 14
+        },
+        "lexical": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 14
+        },
+        "lemmaSurface": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 12
+        },
+        "morphology": {
+          "pp": 9,
+          "ap": 0,
+          "pa": 0,
+          "aa": 14
+        },
+        "sourceLocator": {
+          "pp": 20,
+          "ap": 0,
+          "pa": 0,
+          "aa": 3
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 2,
+          "arWord": "الْقُرْعَةُ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H1486",
+            "origWord": "גּוֹרָל",
+            "origSurface": "הַגּוֹרָ֖ל",
+            "origPos": 2,
+            "origMorph": "HTd/Ncmsa",
+            "verifiedLocator": "OSHB:B6.C21.V4.w2"
+          },
+          "after": {
+            "strongsId": "H1486",
+            "origWord": "גּוֹרָל",
+            "origSurface": "הַגּוֹרָ֖ל",
+            "origPos": 2,
+            "origMorph": "HTd/Ncmsa",
+            "verifiedLocator": "OSHB:B6.C21.V4.w2"
+          }
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "verse": "1Chr 11:5",
+      "key": "13:11:5",
+      "lang": "hebrew",
+      "totalUnits": 15,
+      "modifiedUnits": 1,
+      "cleanBefore": 11,
+      "cleanAfter": 11,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 4
+        },
+        "lexical": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 4
+        },
+        "lemmaSurface": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 4
+        },
+        "morphology": {
+          "pp": 11,
+          "ap": 0,
+          "pa": 0,
+          "aa": 4
+        },
+        "sourceLocator": {
+          "pp": 15,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 4,
+          "arWord": "لِدَاوُدَ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H1732",
+            "origWord": "דָּוִד",
+            "origSurface": "לְדָוִ֔יד",
+            "origPos": 4,
+            "origMorph": "HR/Np",
+            "verifiedLocator": "OSHB:B13.C11.V5.w4"
+          },
+          "after": {
+            "strongsId": "H1732",
+            "origWord": "דָּוִד",
+            "origSurface": "לְדָוִ֔יד",
+            "origPos": 4,
+            "origMorph": "HR/Np",
+            "verifiedLocator": "OSHB:B13.C11.V5.w4"
+          }
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "verse": "Jer 3:13",
+      "key": "24:3:13",
+      "lang": "hebrew",
+      "totalUnits": 20,
+      "modifiedUnits": 1,
+      "cleanBefore": 14,
+      "cleanAfter": 14,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 14,
+          "ap": 0,
+          "pa": 0,
+          "aa": 6
+        },
+        "lexical": {
+          "pp": 14,
+          "ap": 0,
+          "pa": 0,
+          "aa": 6
+        },
+        "lemmaSurface": {
+          "pp": 14,
+          "ap": 0,
+          "pa": 0,
+          "aa": 6
+        },
+        "morphology": {
+          "pp": 14,
+          "ap": 0,
+          "pa": 0,
+          "aa": 6
+        },
+        "sourceLocator": {
+          "pp": 20,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 20,
+          "arWord": "الرَّبُّ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H3068",
+            "origWord": "יְהֹוָה",
+            "origSurface": "יְהֹוָֽה",
+            "origPos": 20,
+            "origMorph": "HNp",
+            "verifiedLocator": "OSHB:B24.C3.V13.w20"
+          },
+          "after": {
+            "strongsId": "H3068",
+            "origWord": "יְהֹוָה",
+            "origSurface": "יְהֹוָֽה",
+            "origPos": 20,
+            "origMorph": "HNp",
+            "verifiedLocator": "OSHB:B24.C3.V13.w20"
+          }
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "verse": "Jer 52:17",
+      "key": "24:52:17",
+      "lang": "hebrew",
+      "totalUnits": 19,
+      "modifiedUnits": 4,
+      "cleanBefore": 7,
+      "cleanAfter": 10,
+      "netCleanDelta": 3,
+      "transitions": {
+        "overall": {
+          "pp": 7,
+          "ap": 3,
+          "pa": 0,
+          "aa": 9
+        },
+        "lexical": {
+          "pp": 7,
+          "ap": 3,
+          "pa": 0,
+          "aa": 9
+        },
+        "lemmaSurface": {
+          "pp": 7,
+          "ap": 3,
+          "pa": 0,
+          "aa": 9
+        },
+        "morphology": {
+          "pp": 7,
+          "ap": 3,
+          "pa": 0,
+          "aa": 9
+        },
+        "sourceLocator": {
+          "pp": 19,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 1,
+          "arWord": "وَكَسَّرَ",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "H7665",
+            "origWord": "שָׁבַר",
+            "origSurface": "שִׁבְּר֣וּ",
+            "origPos": 1,
+            "origMorph": "HVpp3cp",
+            "verifiedLocator": "OSHB:B24.C52.V17.w1"
+          },
+          "after": {
+            "strongsId": "H7665",
+            "origWord": "שָׁבַר",
+            "origSurface": "שִׁבְּר֣וּ",
+            "origPos": 15,
+            "origMorph": "HVpp3cp",
+            "verifiedLocator": "OSHB:B24.C52.V17.w15"
+          }
+        },
+        {
+          "arPos": 13,
+          "arWord": "بَيْتِ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H1004",
+            "origWord": "בַּיִת",
+            "origSurface": "בְּבֵית",
+            "origPos": 13,
+            "origMorph": "HR/Ncmsc",
+            "verifiedLocator": "OSHB:B24.C52.V17.w13"
+          },
+          "after": {
+            "strongsId": "H1004",
+            "origWord": "בַּיִת",
+            "origSurface": "בְּבֵית",
+            "origPos": 13,
+            "origMorph": "HR/Ncmsc",
+            "verifiedLocator": "OSHB:B24.C52.V17.w13"
+          }
+        },
+        {
+          "arPos": 15,
+          "arWord": "وَحَمَلُوا",
+          "ruleId": "RULE_G1_UNIQUE_BIJECTIVE_RELOC",
+          "before": {
+            "strongsId": "H5375",
+            "origWord": "נָשָׂא",
+            "origSurface": "וַיִּשְׂא֥וּ",
+            "origPos": 15,
+            "origMorph": "HC/Vqw3mp",
+            "verifiedLocator": "OSHB:B24.C52.V17.w15"
+          },
+          "after": {
+            "strongsId": "H5375",
+            "origWord": "נָשָׂא",
+            "origSurface": "וַיִּשְׂא֥וּ",
+            "origPos": 17,
+            "origMorph": "HC/Vqw3mp",
+            "verifiedLocator": "OSHB:B24.C52.V17.w17"
+          }
+        },
+        {
+          "arPos": 17,
+          "arWord": "نُحَاسِهَا",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H5178",
+            "origWord": "נְחֹשֶׁת",
+            "origSurface": "נְחֻשְׁתָּ֖ם",
+            "origPos": 17,
+            "origMorph": "HNcfsc/Sp3mp",
+            "verifiedLocator": "OSHB:B24.C52.V17.w17"
+          },
+          "after": {
+            "strongsId": "H5178",
+            "origWord": "נְחֹשֶׁת",
+            "origSurface": "נְחֻשְׁתָּ֖ם",
+            "origPos": 20,
+            "origMorph": "HNcfsc/Sp3mp",
+            "verifiedLocator": "OSHB:B24.C52.V17.w20"
+          }
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "verse": "Ezek 37:4",
+      "key": "26:37:4",
+      "lang": "hebrew",
+      "totalUnits": 14,
+      "modifiedUnits": 2,
+      "cleanBefore": 5,
+      "cleanAfter": 5,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 5,
+          "ap": 0,
+          "pa": 0,
+          "aa": 9
+        },
+        "lexical": {
+          "pp": 7,
+          "ap": 0,
+          "pa": 0,
+          "aa": 7
+        },
+        "lemmaSurface": {
+          "pp": 7,
+          "ap": 0,
+          "pa": 0,
+          "aa": 7
+        },
+        "morphology": {
+          "pp": 5,
+          "ap": 0,
+          "pa": 0,
+          "aa": 9
+        },
+        "sourceLocator": {
+          "pp": 13,
+          "ap": 0,
+          "pa": 0,
+          "aa": 1
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 1,
+          "arWord": "فَقَالَ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H559",
+            "origWord": "אָמַר",
+            "origSurface": "וַיֹּ֣אמֶר",
+            "origPos": 1,
+            "origMorph": "HC/Vqw3ms",
+            "verifiedLocator": "OSHB:B26.C37.V4.w1"
+          },
+          "after": {
+            "strongsId": "H559",
+            "origWord": "אָמַר",
+            "origSurface": "וַיֹּ֣אמֶר",
+            "origPos": 1,
+            "origMorph": "HC/Vqw3ms",
+            "verifiedLocator": "OSHB:B26.C37.V4.w1"
+          }
+        },
+        {
+          "arPos": 7,
+          "arWord": "وَقُلْ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H559",
+            "origWord": "אָמַר",
+            "origSurface": "וְאָמַרְתָּ֣",
+            "origPos": 7,
+            "origMorph": "HC/Vqq2ms",
+            "verifiedLocator": "OSHB:B26.C37.V4.w7"
+          },
+          "after": {
+            "strongsId": "H559",
+            "origWord": "אָמַר",
+            "origSurface": "וְאָמַרְתָּ֣",
+            "origPos": 7,
+            "origMorph": "HC/Vqq2ms",
+            "verifiedLocator": "OSHB:B26.C37.V4.w7"
+          }
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "verse": "Jer 11:3",
+      "key": "24:11:3",
+      "lang": "hebrew",
+      "totalUnits": 15,
+      "modifiedUnits": 2,
+      "cleanBefore": 13,
+      "cleanAfter": 13,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 13,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "lexical": {
+          "pp": 13,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "lemmaSurface": {
+          "pp": 13,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "morphology": {
+          "pp": 13,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        },
+        "sourceLocator": {
+          "pp": 15,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 1,
+          "arWord": "فَتَقُولُ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H559",
+            "origWord": "אָמַר",
+            "origSurface": "וְאָמַרְתָּ֣",
+            "origPos": 1,
+            "origMorph": "HC/Vqq2ms",
+            "verifiedLocator": "OSHB:B24.C11.V3.w1"
+          },
+          "after": {
+            "strongsId": "H559",
+            "origWord": "אָמַר",
+            "origSurface": "וְאָמַרְתָּ֣",
+            "origPos": 1,
+            "origMorph": "HC/Vqq2ms",
+            "verifiedLocator": "OSHB:B24.C11.V3.w1"
+          }
+        },
+        {
+          "arPos": 4,
+          "arWord": "قَالَ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H559",
+            "origWord": "אָמַר",
+            "origSurface": "אָמַ֥ר",
+            "origPos": 4,
+            "origMorph": "HVqp3ms",
+            "verifiedLocator": "OSHB:B24.C11.V3.w4"
+          },
+          "after": {
+            "strongsId": "H559",
+            "origWord": "אָמַר",
+            "origSurface": "אָמַ֥ר",
+            "origPos": 4,
+            "origMorph": "HVqp3ms",
+            "verifiedLocator": "OSHB:B24.C11.V3.w4"
+          }
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "verse": "Ezra 5:12",
+      "key": "15:5:12",
+      "lang": "aramaic",
+      "totalUnits": 21,
+      "modifiedUnits": 1,
+      "cleanBefore": 6,
+      "cleanAfter": 6,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 6,
+          "ap": 0,
+          "pa": 0,
+          "aa": 15
+        },
+        "lexical": {
+          "pp": 8,
+          "ap": 0,
+          "pa": 0,
+          "aa": 13
+        },
+        "lemmaSurface": {
+          "pp": 7,
+          "ap": 0,
+          "pa": 0,
+          "aa": 14
+        },
+        "morphology": {
+          "pp": 6,
+          "ap": 0,
+          "pa": 0,
+          "aa": 15
+        },
+        "sourceLocator": {
+          "pp": 19,
+          "ap": 0,
+          "pa": 0,
+          "aa": 2
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 21,
+          "arWord": "بَابِلَ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H895",
+            "origWord": "בַּבֶל",
+            "origSurface": "לְבָבֶֽל",
+            "origPos": 21,
+            "origMorph": "AR/Np",
+            "verifiedLocator": "OSHB:B15.C5.V12.w21"
+          },
+          "after": {
+            "strongsId": "H895",
+            "origWord": "בַּבֶל",
+            "origSurface": "לְבָבֶֽל",
+            "origPos": 21,
+            "origMorph": "AR/Np",
+            "verifiedLocator": "OSHB:B15.C5.V12.w21"
+          }
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "verse": "Dan 2:39",
+      "key": "27:2:39",
+      "lang": "aramaic",
+      "totalUnits": 15,
+      "modifiedUnits": 1,
+      "cleanBefore": 4,
+      "cleanAfter": 4,
+      "netCleanDelta": 0,
+      "transitions": {
+        "overall": {
+          "pp": 4,
+          "ap": 0,
+          "pa": 0,
+          "aa": 11
+        },
+        "lexical": {
+          "pp": 4,
+          "ap": 0,
+          "pa": 0,
+          "aa": 11
+        },
+        "lemmaSurface": {
+          "pp": 4,
+          "ap": 0,
+          "pa": 0,
+          "aa": 11
+        },
+        "morphology": {
+          "pp": 4,
+          "ap": 0,
+          "pa": 0,
+          "aa": 11
+        },
+        "sourceLocator": {
+          "pp": 15,
+          "ap": 0,
+          "pa": 0,
+          "aa": 0
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 3,
+          "arWord": "مَمْلَكَةٌ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H4437",
+            "origWord": "מַלְכוּ",
+            "origSurface": "מַלְכ֥וּ",
+            "origPos": 3,
+            "origMorph": "ANcfsa",
+            "verifiedLocator": "OSHB:B27.C2.V39.w3"
+          },
+          "after": {
+            "strongsId": "H4437",
+            "origWord": "מַלְכוּ",
+            "origSurface": "מַלְכ֥וּ",
+            "origPos": 3,
+            "origMorph": "ANcfsa",
+            "verifiedLocator": "OSHB:B27.C2.V39.w3"
+          }
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "verse": "Ezra 6:6",
+      "key": "15:6:6",
+      "lang": "aramaic",
+      "totalUnits": 16,
+      "modifiedUnits": 1,
+      "cleanBefore": 6,
+      "cleanAfter": 7,
+      "netCleanDelta": 1,
+      "transitions": {
+        "overall": {
+          "pp": 6,
+          "ap": 1,
+          "pa": 0,
+          "aa": 9
+        },
+        "lexical": {
+          "pp": 6,
+          "ap": 1,
+          "pa": 0,
+          "aa": 9
+        },
+        "lemmaSurface": {
+          "pp": 6,
+          "ap": 1,
+          "pa": 0,
+          "aa": 9
+        },
+        "morphology": {
+          "pp": 7,
+          "ap": 1,
+          "pa": 0,
+          "aa": 8
+        },
+        "sourceLocator": {
+          "pp": 12,
+          "ap": 0,
+          "pa": 0,
+          "aa": 4
+        }
+      },
+      "modifications": [
+        {
+          "arPos": 12,
+          "arWord": "عَبْرِ",
+          "ruleId": "RULE_H2B_UNIQUE_SURFACE_REPEATED_LEMMA",
+          "before": {
+            "strongsId": "H5675",
+            "origWord": "עֲבַר",
+            "origSurface": "בַּעֲבַ֣ר",
+            "origPos": 13,
+            "origMorph": "AR/Np",
+            "verifiedLocator": "OSHB:B15.C6.V6.w13"
+          },
+          "after": {
+            "strongsId": "H5675",
+            "origWord": "עֲבַר",
+            "origSurface": "בַּעֲבַ֣ר",
+            "origPos": 11,
+            "origMorph": "AR/Np",
+            "verifiedLocator": "OSHB:B15.C6.V6.w11"
+          }
+        }
+      ]
+    }
+  ]
+}

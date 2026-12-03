@@ -1,0 +1,155 @@
+{
+  "version": "engine_v1.9_independent_holdout_15_verses",
+  "seed": "v1.9-independent-holdout-15-verses:commit=f268b9855526:diff=31b590cbd33b",
+  "frozenFingerprints": {
+    "commit": "f268b9855526281c2cad6b802cd7d25f19fb453c",
+    "engineScriptSha256": "5593239ae12a1dd6879cfed0931b494139c42faf48a5431c6a815c9eeb5df523",
+    "baselineV389DbSha256": "e6f32d638acb3340e1d489abaebcb650395666b5d524da7c59c5c4ede5cbf9e5",
+    "isolatedV19DbSha256": "b9faa3d394d72b05847b581fb1b6955cd7c578fe095ac4b74099afecf424f14c",
+    "diffLogSha256": "31b590cbd33b0fed00a70d32b8856636f7f6d147461d9c5927566257fa66a22a"
+  },
+  "exclusionGuarantee": {
+    "exclusionListFile": "scripts/engine_v1_9_holdout_exclusion_list.json",
+    "failFastMode": true,
+    "excludedVersesCount": 3177,
+    "eligibleUnseenModifiedVersesPool": 3360,
+    "verifiedZeroOverlap": true
+  },
+  "verses": [
+    {
+      "index": 1,
+      "verse": "Num 1:10",
+      "lang": "hebrew",
+      "book": 4,
+      "ch": 1,
+      "vs": 10,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 2,
+      "verse": "Num 20:26",
+      "lang": "hebrew",
+      "book": 4,
+      "ch": 20,
+      "vs": 26,
+      "modifiedCountInV19": 2
+    },
+    {
+      "index": 3,
+      "verse": "Exod 7:2",
+      "lang": "hebrew",
+      "book": 2,
+      "ch": 7,
+      "vs": 2,
+      "modifiedCountInV19": 5
+    },
+    {
+      "index": 4,
+      "verse": "Num 18:26",
+      "lang": "hebrew",
+      "book": 4,
+      "ch": 18,
+      "vs": 26,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 5,
+      "verse": "1Kgs 7:39",
+      "lang": "hebrew",
+      "book": 11,
+      "ch": 7,
+      "vs": 39,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 6,
+      "verse": "2Kgs 19:13",
+      "lang": "hebrew",
+      "book": 12,
+      "ch": 19,
+      "vs": 13,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 7,
+      "verse": "Josh 21:4",
+      "lang": "hebrew",
+      "book": 6,
+      "ch": 21,
+      "vs": 4,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 8,
+      "verse": "1Chr 11:5",
+      "lang": "hebrew",
+      "book": 13,
+      "ch": 11,
+      "vs": 5,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 9,
+      "verse": "Jer 3:13",
+      "lang": "hebrew",
+      "book": 24,
+      "ch": 3,
+      "vs": 13,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 10,
+      "verse": "Jer 52:17",
+      "lang": "hebrew",
+      "book": 24,
+      "ch": 52,
+      "vs": 17,
+      "modifiedCountInV19": 4
+    },
+    {
+      "index": 11,
+      "verse": "Ezek 37:4",
+      "lang": "hebrew",
+      "book": 26,
+      "ch": 37,
+      "vs": 4,
+      "modifiedCountInV19": 2
+    },
+    {
+      "index": 12,
+      "verse": "Jer 11:3",
+      "lang": "hebrew",
+      "book": 24,
+      "ch": 11,
+      "vs": 3,
+      "modifiedCountInV19": 2
+    },
+    {
+      "index": 13,
+      "verse": "Ezra 5:12",
+      "lang": "aramaic",
+      "book": 15,
+      "ch": 5,
+      "vs": 12,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 14,
+      "verse": "Dan 2:39",
+      "lang": "aramaic",
+      "book": 27,
+      "ch": 2,
+      "vs": 39,
+      "modifiedCountInV19": 1
+    },
+    {
+      "index": 15,
+      "verse": "Ezra 6:6",
+      "lang": "aramaic",
+      "book": 15,
+      "ch": 6,
+      "vs": 6,
+      "modifiedCountInV19": 1
+    }
+  ]
+}
