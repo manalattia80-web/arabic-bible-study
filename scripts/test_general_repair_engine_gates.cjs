@@ -28,6 +28,7 @@ const {
   loadVerseRows,
   loadStrongsLexicon,
   applyProposalsToIsolatedDb,
+  buildAtomicWmsSql,
   isGreekStrongsLemmaEquivalent,
   isGreekPureOrthographicVariant,
   trGrammarMatchesSblMorph
@@ -964,20 +965,57 @@ assert(
   JSON.stringify(l11_33_5 && { status: l11_33_5.status, ruleId: l11_33_5.ruleId })
 );
 
-// Gate 61 (v1.9.1 Positive Prep Completeness Preservation): Dan 5:17 #4 bare «قُدَّامَ» -> H6925 קֳדָם@w5 (AR) AND Lev 11:33 #5 with secondary component [8] are ACCEPTED
+// Gate 61 (v1.9.2 Positive Prep Completeness + Real WMS Persistence): Dan 5:17 #4 bare «قُدَّامَ» -> AR@w5 AND Lev 11:33 #5 with real pronominal H8432@w8 secondary in existingWms are ACCEPTED and persisted atomically
 const dan5_17_rows = loadVerseRows(prodDb, 27, 5, 17);
 const dan5_17_res = evaluateVerse({ book: 27, ch: 5, vs: 17, lang: 'aramaic', name: 'Dan 5:17' }, dan5_17_rows, sources, strongsLexicon);
 const d5_17_4 = dan5_17_res.proposals.find(p => p.arPos === 4);
-const lev11_33_complete_rows = lev11_33_rows.map(r => r.arPos === 5 ? { ...r, secondaryPositions: [8] } : r);
+const lev11_33_complete_rows = lev11_33_rows.map(r => r.arPos === 5 ? {
+  ...r,
+  secondaryPositions: [8],
+  existingWms: [
+    ...(r.existingWms || []).filter(w => w.role === 'primary'),
+    { order: 2, role: 'secondary', sid: 'H8432', comp: 'תּוֹכֽוֹ', pos: 8, morph: 'HNcmsc/Sp3ms', msrc: 'oshb_wlc' }
+  ]
+} : r);
 const lev11_33_complete_res = evaluateVerse({ book: 3, ch: 11, vs: 33, lang: 'hebrew', name: 'Lev 11:33 (complete w7+w8)' }, lev11_33_complete_rows, sources, strongsLexicon);
 const l11_33_5_ok = lev11_33_complete_res.proposals.find(p => p.arPos === 5);
+const l11_33_5_sql = (l11_33_5_ok && l11_33_5_ok.proposed) ? buildAtomicWmsSql(l11_33_5_ok.id, l11_33_5_ok.proposed, l11_33_5_ok.existingWms) : [];
+const persistedBoth = l11_33_5_sql.some(s => s.includes("'H413'") && s.includes("'primary'")) &&
+  l11_33_5_sql.some(s => s.includes("'H8432'") && s.includes("'secondary'") && s.includes('HNcmsc/Sp3ms'));
 assert(
   Boolean(
     d5_17_4 && d5_17_4.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && d5_17_4.targetTokenIndex === 5 &&
-    l11_33_5_ok && l11_33_5_ok.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && l11_33_5_ok.targetTokenIndex === 7
+    l11_33_5_ok && l11_33_5_ok.status === 'AUTO_PROPOSED_HIGH_CONFIDENCE' && l11_33_5_ok.targetTokenIndex === 7 &&
+    persistedBoth
   ),
-  'Gate 61 (v1.9.1 Prep Completeness Positive): Dan 5:17 #4 bare «قُدَّامَ» -> AR@w5 and complete multi-component Lev 11:33 #5 (w7+w8) are ACCEPTED',
-  JSON.stringify({ d5_17_4: d5_17_4 && { status: d5_17_4.status, target: d5_17_4.targetTokenIndex }, l11_33_5_ok: l11_33_5_ok && { status: l11_33_5_ok.status, target: l11_33_5_ok.targetTokenIndex } })
+  'Gate 61 (v1.9.2 Prep Completeness Positive + Persistence): Dan 5:17 #4 bare «قُدَّامَ» -> AR@w5 and Lev 11:33 #5 with real H8432@w8 (HNcmsc/Sp3ms) are ACCEPTED and both components persisted in SQL',
+  JSON.stringify({ d5_17_4: d5_17_4 && { status: d5_17_4.status, target: d5_17_4.targetTokenIndex }, l11_33_5_ok: l11_33_5_ok && { status: l11_33_5_ok.status, target: l11_33_5_ok.targetTokenIndex, persistedBoth } })
+);
+
+// Gate 62 (v1.9.2 Negative Fake/Non-Pronominal Secondary Component): Lev 11:33 #5 with (a) secondaryPositions:[8] alone (no existingWms secondary) OR (b) non-pronominal secondary (bare noun/HR without /Sp) MUST be REJECTED
+const lev11_33_fakePosOnly_rows = lev11_33_rows.map(r => r.arPos === 5 ? { ...r, secondaryPositions: [8] } : r);
+const lev11_33_fakePosOnly_res = evaluateVerse({ book: 3, ch: 11, vs: 33, lang: 'hebrew', name: 'Lev 11:33 (pos only)' }, lev11_33_fakePosOnly_rows, sources, strongsLexicon);
+const l11_33_5_posOnly = lev11_33_fakePosOnly_res.proposals.find(p => p.arPos === 5);
+
+const lev11_33_nonPronSec_rows = lev11_33_rows.map(r => r.arPos === 5 ? {
+  ...r,
+  secondaryPositions: [2],
+  existingWms: [
+    ...(r.existingWms || []).filter(w => w.role === 'primary'),
+    { order: 2, role: 'secondary', sid: 'H3627', comp: 'כְּלִי', pos: 2, morph: 'HNcmsc', msrc: 'oshb_wlc' }
+  ]
+} : r);
+const lev11_33_nonPronSec_res = evaluateVerse({ book: 3, ch: 11, vs: 33, lang: 'hebrew', name: 'Lev 11:33 (non-pron sec)' }, lev11_33_nonPronSec_rows, sources, strongsLexicon);
+const l11_33_5_nonPron = lev11_33_nonPronSec_res.proposals.find(p => p.arPos === 5);
+assert(
+  Boolean(
+    l11_33_5_posOnly && l11_33_5_posOnly.status === 'PENDING_REVIEW' && l11_33_5_posOnly.proposed === null &&
+    String(l11_33_5_posOnly.ruleId).includes('REJECT_ARABIC_PREP_PRONOUN_MISSING_SUFFIX_COMPONENT') &&
+    l11_33_5_nonPron && l11_33_5_nonPron.status === 'PENDING_REVIEW' && l11_33_5_nonPron.proposed === null &&
+    String(l11_33_5_nonPron.ruleId).includes('REJECT_ARABIC_PREP_PRONOUN_MISSING_SUFFIX_COMPONENT')
+  ),
+  'Gate 62 (v1.9.2 Negative Non-Pronominal/Missing Secondary): Lev 11:33 #5 rejects BOTH secondaryPositions-only (missing existingWms) AND non-pronominal secondary components',
+  JSON.stringify({ posOnly: l11_33_5_posOnly && { status: l11_33_5_posOnly.status, ruleId: l11_33_5_posOnly.ruleId }, nonPron: l11_33_5_nonPron && { status: l11_33_5_nonPron.status, ruleId: l11_33_5_nonPron.ruleId } })
 );
 
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)

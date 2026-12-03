@@ -159,18 +159,27 @@ const AR_STRICT_PREP_WITH_PRONOUN = new Set([
 ].flatMap(w => [w, `و${w}`, `ف${w}`]).map(canonArabicWord));
 
 /**
- * General Hebrew/Aramaic prep+pronoun completeness guard (v1.9.1):
+ * General Hebrew/Aramaic prep+pronoun completeness guard (v1.9.1 / v1.9.2):
  * Prevents accepting an Arabic preposition+pronoun (e.g. Lev 11:33 #5 «فِيهِ» = אֶל־תּוֹכוֹ w7+w8)
- * onto a bare OSHB preposition (HR/AR without /Sp suffix) when no secondary component carries the pronoun.
+ * onto a bare OSHB preposition (HR/AR without /Sp suffix) unless row.existingWms contains a REAL,
+ * source-matched non-primary component whose OSHB token carries a pronominal suffix (/Sp) or pronoun (P).
  * Preserves both bare Arabic prepositions (e.g. «قُدَّامَ» -> AR) and suffixed OSHB prepositions (HR/Sp*).
  */
-function checkArabicPrepPronounMissingSuffixComponent(arWord, chosen, isGreek, row) {
+function checkArabicPrepPronounMissingSuffixComponent(arWord, chosen, isGreek, row, tokens) {
   if (isGreek || !chosen || !chosen.morph) return null;
   if (!/^[HA](?:C\/)?R$/.test(String(chosen.morph).trim())) return null;
   const arClean = canonArabicWord(arWord);
   if (!arClean || !AR_STRICT_PREP_WITH_PRONOUN.has(arClean)) return null;
-  const hasSecondary = Boolean(row && row.secondaryPositions && row.secondaryPositions.length > 0);
-  if (hasSecondary) return null;
+  const secondaries = ((row && row.existingWms) || []).filter(w => w && w.role !== 'primary');
+  const hasVerifiedPronSecondary = secondaries.some(sec => {
+    if (!Number.isInteger(sec.pos) || sec.pos === chosen.index) return false;
+    const secTok = (tokens || []).find(t => t.index === sec.pos);
+    if (!secTok || !secTok.morph) return false;
+    if (!sec.sid || !secTok.strongsId || sec.sid !== secTok.strongsId) return false;
+    if (sec.morph && String(sec.morph).trim() !== String(secTok.morph).trim()) return false;
+    return /\/Sp\d/.test(secTok.morph) || /^[HA](?:[^\/]+\/)*P/.test(secTok.morph);
+  });
+  if (hasVerifiedPronSecondary) return null;
   return `REJECT_ARABIC_PREP_PRONOUN_MISSING_SUFFIX_COMPONENT(ar=${arClean},prep=w${chosen.index}:${chosen.morph})`;
 }
 
@@ -1097,7 +1106,7 @@ function evaluateVerse(verseInfo, dbRows, sources, strongsLexicon = null, option
     // General Arabic-to-Source contextual compatibility guard across ALL rules (G1, G1B, G2, G2B, H2B, G3)
     const arCtxReject = checkArabicSourceContextualCompatibility(r.arWord, finalMorphPos, ruleId, r.morphPos, isGreek, targetStrongs, d)
       || checkCompoundPrepMissingLexicalHead(r.arWord, r.arPos, chosen, isGreek, tokens, dbRows)
-      || checkArabicPrepPronounMissingSuffixComponent(r.arWord, chosen, isGreek, r)
+      || checkArabicPrepPronounMissingSuffixComponent(r.arWord, chosen, isGreek, r, tokens)
       || checkCompoundConjMissingLexicalHead(r.arWord, isGreek, targetStrongs, chosen)
       || checkArabicPrepPronounCopulaContext(r.arWord, r.arPos, isGreek, targetStrongs, ruleId, chosen, tokens, dbRows);
     if (arCtxReject) {
