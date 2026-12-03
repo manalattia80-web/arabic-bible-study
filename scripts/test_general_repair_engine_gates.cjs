@@ -887,7 +887,9 @@ assert(
 );
 
 // Gate 56 (v1.9 Positive Hebrew H2B): Jer 2:33 #10 «طُرُقَكِ» (H1870, unique inflected דְּרָכָיִךְ -> w13 while H1870 repeats) ACCEPTED
-const jer2_33_rows = loadVerseRows(prodDb, 24, 2, 33);
+const jer2_33_rows = loadVerseRows(prodDb, 24, 2, 33).map(r =>
+  r.arPos === 10 ? { ...r, origPos: 10, verifiedLocator: 'OSHB:B24.C2.V33.w10', hasCleanPrimaryWms: false } : r
+);
 const jer2_33_res = evaluateVerse({ book: 24, ch: 2, vs: 33, lang: 'hebrew', name: 'Jer 2:33' }, jer2_33_rows, sources, strongsLexicon);
 const j2_33_10 = jer2_33_res.proposals.find(p => p.arPos === 10);
 assert(
@@ -902,7 +904,9 @@ assert(
 );
 
 // Gate 57 (v1.9 Positive Aramaic H2B): Dan 7:8 #13 «الْقُرُونِ» (H7162, unique Aramaic emphatic plural קַרְנַיָּא -> w13 while H7162 repeats) ACCEPTED
-const dan7_8_rows = loadVerseRows(prodDb, 27, 7, 8);
+const dan7_8_rows = loadVerseRows(prodDb, 27, 7, 8).map(r =>
+  r.arPos === 13 ? { ...r, hasCleanPrimaryWms: false } : r
+);
 const dan7_8_res = evaluateVerse({ book: 27, ch: 7, vs: 8, lang: 'aramaic', name: 'Dan 7:8' }, dan7_8_rows, sources, strongsLexicon);
 const d7_8_13 = dan7_8_res.proposals.find(p => p.arPos === 13);
 assert(
@@ -966,7 +970,9 @@ assert(
 );
 
 // Gate 61 (v1.9.2 Positive Prep Completeness + Real WMS Persistence): Dan 5:17 #4 bare «قُدَّامَ» -> AR@w5 AND Lev 11:33 #5 with real pronominal H8432@w8 secondary in existingWms are ACCEPTED and persisted atomically
-const dan5_17_rows = loadVerseRows(prodDb, 27, 5, 17);
+const dan5_17_rows = loadVerseRows(prodDb, 27, 5, 17).map(r =>
+  r.arPos === 4 ? { ...r, origPos: 4, verifiedLocator: 'OSHB:B27.C5.V17.w4', hasCleanPrimaryWms: false } : r
+);
 const dan5_17_res = evaluateVerse({ book: 27, ch: 5, vs: 17, lang: 'aramaic', name: 'Dan 5:17' }, dan5_17_rows, sources, strongsLexicon);
 const d5_17_4 = dan5_17_res.proposals.find(p => p.arPos === 4);
 const lev11_33_complete_rows = lev11_33_rows.map(r => r.arPos === 5 ? {
