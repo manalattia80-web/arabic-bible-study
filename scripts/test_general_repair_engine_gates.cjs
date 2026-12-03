@@ -37,6 +37,7 @@ const {
   loadProtectedAdjudicatedVerses,
   computeProtectedRegistryFingerprint
 } = require('./protected_adjudicated_registry.cjs');
+const { evaluateVerseVerifiedLinkNormalization } = require('./engine_v1_10_verified_link_normalizer.cjs');
 
 const repoRoot = path.resolve(__dirname, '..');
 const isWin = process.platform === 'win32';
@@ -1022,6 +1023,75 @@ assert(
   ),
   'Gate 62 (v1.9.2 Negative Non-Pronominal/Missing Secondary): Lev 11:33 #5 rejects BOTH secondaryPositions-only (missing existingWms) AND non-pronominal secondary components',
   JSON.stringify({ posOnly: l11_33_5_posOnly && { status: l11_33_5_posOnly.status, ruleId: l11_33_5_posOnly.ruleId }, nonPron: l11_33_5_nonPron && { status: l11_33_5_nonPron.status, ruleId: l11_33_5_nonPron.ruleId } })
+);
+
+// Gate 63 (v1.10 Negative Prefix-Only Strongs on Compound OSHB Token): 1Kgs 15:21 #5 «عَنْ» (H4480 on m/1129 HR/Vqc) MUST be DEFERRED
+const kgs1_15_21_rows = loadVerseRows(prodDb, 11, 15, 21);
+const kgs1_15_21_res = evaluateVerseVerifiedLinkNormalization({ book: 11, ch: 15, vs: 21, lang: 'hebrew', name: '1Kgs 15:21' }, kgs1_15_21_rows, sources, strongsLexicon, { protectedVerseKeys });
+const k15_21_5 = kgs1_15_21_res.decisions.find(d => d.arPos === 5);
+assert(
+  Boolean(k15_21_5 && k15_21_5.decision === 'DEFERRED_PREFIX_ONLY_STRONGS_ON_COMPOUND_OSHB_TOKEN' && k15_21_5.after === null),
+  'Gate 63 (v1.10 Negative Prefix-Only Guard): 1Kgs 15:21 #5 «عَنْ» (H4480 on OSHB m/1129 HR/Vqc) is strictly DEFERRED',
+  JSON.stringify(k15_21_5 && { decision: k15_21_5.decision })
+);
+
+// Gate 64 (v1.10 Positive BHS Versification Locator Normalization): Gen 32:26 #3 (V26->V27) & Dan 4:10 #3 (V10->V7) ACCEPTED with locked strongsId & origPos
+const gen32_26_rows = loadVerseRows(prodDb, 1, 32, 26);
+const gen32_26_res = evaluateVerseVerifiedLinkNormalization({ book: 1, ch: 32, vs: 26, lang: 'hebrew', name: 'Gen 32:26' }, gen32_26_rows, sources, strongsLexicon, { protectedVerseKeys });
+const g32_26_3 = gen32_26_res.decisions.find(d => d.arPos === 3);
+const dan4_10_rows = loadVerseRows(prodDb, 27, 4, 10);
+const dan4_10_res = evaluateVerseVerifiedLinkNormalization({ book: 27, ch: 4, vs: 10, lang: 'aramaic', name: 'Dan 4:10' }, dan4_10_rows, sources, strongsLexicon, { protectedVerseKeys });
+const d4_10_3 = dan4_10_res.decisions.find(d => d.arPos === 3);
+assert(
+  Boolean(
+    g32_26_3 && g32_26_3.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
+    g32_26_3.after.strongsId === g32_26_3.before.strongsId && g32_26_3.after.origPos === g32_26_3.before.origPos &&
+    g32_26_3.after.verifiedLocator === 'OSHB:B1.C32.V27.w3' &&
+    d4_10_3 && d4_10_3.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
+    d4_10_3.after.strongsId === d4_10_3.before.strongsId && d4_10_3.after.origPos === d4_10_3.before.origPos &&
+    d4_10_3.after.verifiedLocator === 'OSHB:B27.C4.V7.w3'
+  ),
+  'Gate 64 (v1.10 Positive BHS Versification): Gen 32:26 #3 (V26->V27) & Dan 4:10 #3 (V10->V7) ACCEPTED with link identity locked',
+  JSON.stringify({ g32_26_3: g32_26_3 && { decision: g32_26_3.decision, loc: g32_26_3.after && g32_26_3.after.verifiedLocator }, d4_10_3: d4_10_3 && { decision: d4_10_3.decision, loc: d4_10_3.after && d4_10_3.after.verifiedLocator } })
+);
+
+// Gate 65 (v1.10 Positive Greek TR & SBLGNT Edition Lock): Matt 1:1 #6 (TR Δαβίδ N-PRI) & Luke 13:23 #8 (SBLGNT οἱ RA ----NPM-) ACCEPTED without switching edition
+const matt1_1_rows = loadVerseRows(prodDb, 40, 1, 1);
+const matt1_1_res = evaluateVerseVerifiedLinkNormalization({ book: 40, ch: 1, vs: 1, lang: 'greek', name: 'Matt 1:1' }, matt1_1_rows, sources, strongsLexicon, { protectedVerseKeys });
+const m1_1_6 = matt1_1_res.decisions.find(d => d.arPos === 6);
+const luke13_23_rows = loadVerseRows(prodDb, 42, 13, 23);
+const luke13_23_res = evaluateVerseVerifiedLinkNormalization({ book: 42, ch: 13, vs: 23, lang: 'greek', name: 'Luke 13:23' }, luke13_23_rows, sources, strongsLexicon, { protectedVerseKeys });
+const lk13_23_8 = luke13_23_res.decisions.find(d => d.arPos === 8);
+assert(
+  Boolean(
+    m1_1_6 && m1_1_6.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
+    m1_1_6.after.verifiedLocator === 'TR:B40.C1.V1.w6' && m1_1_6.after.origMorph === 'N-PRI' && m1_1_6.after.morphSource === 'morphgnt_tr' &&
+    lk13_23_8 && lk13_23_8.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
+    lk13_23_8.after.verifiedLocator === 'SBLGNT:B42.C13.V23.w8' && lk13_23_8.after.origMorph === 'RA ----NPM-' && lk13_23_8.after.morphSource === 'morphgnt_sblgnt'
+  ),
+  'Gate 65 (v1.10 Positive Greek TR & SBLGNT Edition Lock): Matt 1:1 #6 (TR) & Luke 13:23 #8 (SBLGNT) normalized with edition & link identity locked',
+  JSON.stringify({ m1_1_6: m1_1_6 && { decision: m1_1_6.decision, morph: m1_1_6.after && m1_1_6.after.origMorph }, lk13_23_8: lk13_23_8 && { decision: lk13_23_8.decision, morph: lk13_23_8.after && lk13_23_8.after.origMorph } })
+);
+
+// Gate 66 (v1.10 Negative Preservation Guards): Protected verse, grammar_notes, range locator, and split-prefix H900x are strictly DEFERRED
+const v110GuardRows = gen32_26_rows.map(r => {
+  if (r.arPos === 1) return { ...r, grammarNotes: 'Scholarly note' };
+  if (r.arPos === 2) return { ...r, verifiedLocator: 'OSHB:B1.C32.V27.w2-w3' };
+  if (r.arPos === 3) return { ...r, strongsId: 'H9003' };
+  return r;
+});
+const v110GuardRes = evaluateVerseVerifiedLinkNormalization({ book: 1, ch: 32, vs: 26, lang: 'hebrew', name: 'Gen 32:26 (guards)' }, v110GuardRows, sources, strongsLexicon, { protectedVerseKeys });
+const g_notes = v110GuardRes.decisions.find(d => d.arPos === 1);
+const g_range = v110GuardRes.decisions.find(d => d.arPos === 2);
+const g_h900 = v110GuardRes.decisions.find(d => d.arPos === 3);
+assert(
+  Boolean(
+    g_notes && g_notes.decision === 'DEFERRED_EXPLICIT_GRAMMAR_NOTES' &&
+    g_range && g_range.decision === 'DEFERRED_RANGE_OR_ARROW_LOCATOR' &&
+    g_h900 && g_h900.decision === 'DEFERRED_SPLIT_PREFIX_ISOLATION'
+  ),
+  'Gate 66 (v1.10 Negative Structural Preservation): grammar_notes, range locators, and H900x split prefixes are strictly DEFERRED',
+  JSON.stringify({ notes: g_notes && g_notes.decision, range: g_range && g_range.decision, h900: g_h900 && g_h900.decision })
 );
 
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)

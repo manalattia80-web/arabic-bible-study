@@ -1,0 +1,34 @@
+{
+  "engineVersion": "engine_v1.10_verified_link_deterministic_normalizer",
+  "productionDbSha256Untouched": "6d1dfe7691575af381664edb3c0ec38fc088c3f66e7814a6ac3cf2b542043b2e",
+  "isolatedDbSha256": "c614b32cb261fa7a408b2b18214583743da665fc39c799b29e6dcdf36bc57076",
+  "frozenCandidateManifestSha256": "087a9dc903f5451f96e433a4a6eb74a93f449a4f5e5bc1871f61604064f17819",
+  "diffLogSha256": "e32fad360330d34634e6b3a5bbce0f5762ef93322f47238c28c076ddc72c3151",
+  "totalCandidatesFrozen": 11417,
+  "modifiedRecords": 5760,
+  "acceptedByLang": {
+    "hebrew": 3694,
+    "aramaic": 75,
+    "greek": 1991
+  },
+  "acceptedByInclusion": {
+    "LEMMA_SURFACE_ONLY_NORMALIZATION": 1394,
+    "MORPH_AND_SURFACE_NORMALIZATION": 3168,
+    "MORPHOLOGY_ONLY_NORMALIZATION": 1073,
+    "LOCATOR_FORMAT_OR_VERSIFICATION_ONLY": 125
+  },
+  "decisionCounts": {
+    "DEFERRED_EXPLICIT_GRAMMAR_NOTES": 2883,
+    "DEFERRED_RANGE_OR_ARROW_LOCATOR": 6,
+    "ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION": 5760,
+    "DEFERRED_STORED_LEMMA_CONFLICTS_WITH_LEXICON": 79,
+    "DEFERRED_PREFIX_ONLY_STRONGS_ON_COMPOUND_OSHB_TOKEN": 1736,
+    "DEFERRED_PROTECTED_VERSE": 157,
+    "DEFERRED_DUPLICATE_PRIMARY_COLLISION": 784,
+    "DEFERRED_SPECIAL_RELATION": 10,
+    "DEFERRED_NO_OP_ALREADY_CANONICAL": 2
+  },
+  "multiplePrimaryComponentsCount": 0,
+  "protectedRegistryBitwiseIdentical": true,
+  "elapsedSeconds": 28.2
+}

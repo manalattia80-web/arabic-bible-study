@@ -1,0 +1,531 @@
+/**
+ * scripts/engine_v1_10_verified_link_normalizer.cjs
+ *
+ * Engine v1.10 (Option B): Verified-Link Deterministic Normalization.
+ *
+ * STRICT INVARIANTS:
+ *   1. Link identity is 100% LOCKED: strongs_id and orig_word_position NEVER change.
+ *   2. Edition is 100% LOCKED: OSHB stays OSHB, SBLGNT stays SBLGNT, TR stays TR.
+ *      Locator normalization is allowed ONLY to canonicalize BHS versification or format
+ *      while pointing to the exact same edition, book, chapter, verse, and word.
+ *   3. Protected 92 adjudicated verses, grammar_notes, compound_phrase, syntactic_ar,
+ *      range locators, split-prefix H900x rows/tokens, duplicate primary collisions,
+ *      and multi-primary WMS rows are NEVER modified (deferred cleanly).
+ *   4. All secondary components in word_mapping_strongs are preserved atomically.
+ *   5. Freezes the full candidate manifest BEFORE applying any isolated DB update.
+ */
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { execFileSync } = require('child_process');
+const {
+  loadAllSources,
+  isBiblicalAramaicVerse,
+  OT_BOOK_MAP,
+  TR_BOOK_OSIS_MAP,
+  getBhsChapterVerse,
+  verifyHebrewStrongsAgainstLemma,
+  greekStrongsMatchesLemma,
+  deriveCanonicalMorphFields
+} = require('./full_66_books_audit_helpers.cjs');
+const {
+  loadStrongsLexicon,
+  buildAtomicWmsSql
+} = require('./whole_verse_general_repair_engine.cjs');
+const {
+  loadProtectedAdjudicatedVerses,
+  computeProtectedRegistryFingerprint
+} = require('./protected_adjudicated_registry.cjs');
+
+const canonSemiticConsonants = s => String(s || '')
+  .replace(/[\u0591-\u05C7\u05BE\u05C0\u05C3\u05C6\/\-]/g, '')
+  .trim();
+
+const sqlVal = v => (v === null || v === undefined || v === '') ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`;
+
+/**
+ * Evaluate a single verse's verified-link normalization candidates.
+ * Only evaluates rows flagged as verified-link alerted (lexical=1, overall=0) OR when
+ * opts.evaluateAllRows is true (for unit gate tests).
+ */
+function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, strongsLexicon, opts = {}) {
+  const { book, ch, vs, lang, name } = verseMeta;
+  const protectedVerseKeys = opts.protectedVerseKeys || new Set();
+  const statusMap = opts.statusMap || null;
+  const vk = `${book}:${ch}:${vs}`;
+  const isGreek = lang === 'greek';
+
+  const decisions = [];
+
+  if (protectedVerseKeys.has(vk)) {
+    for (const r of dbRows) {
+      if (statusMap && !isEligibleByStatus(statusMap.get(r.id))) continue;
+      decisions.push({ id: r.id, arPos: r.arPos, decision: 'DEFERRED_PROTECTED_VERSE', inclusionReason: getInclusionReason(statusMap && statusMap.get(r.id)) });
+    }
+    return { verse: name, book, ch, vs, lang, decisions };
+  }
+
+  // Pre-scan verse for split-prefix H900x tokens & duplicate primary positions
+  const splitPrefixTokens = new Set();
+  const primaryPosCount = new Map();
+  for (const r of dbRows) {
+    if (r.strongsId && /^H900\d$/.test(r.strongsId) && r.origPos !== null) {
+      splitPrefixTokens.add(r.origPos);
+    }
+    if (r.origPos !== null && r.relationType !== 'compound_phrase' && r.relationType !== 'syntactic_ar' && r.verifiedSource !== 'syntactic_ar') {
+      const ed = getLocatorEdition(r.verifiedLocator, isGreek, r.morphSource);
+      const key = `${ed}:${r.origPos}`;
+      primaryPosCount.set(key, (primaryPosCount.get(key) || 0) + 1);
+    }
+  }
+
+  // Load source tokens for this verse
+  let oshbTokens = null, sblTokens = null, trTokens = null;
+  let bhsCh = ch, bhsVs = vs;
+  if (isGreek) {
+    sblTokens = sources.sblByBook[book] ? sources.sblByBook[book].get(`${ch}:${vs}`) : null;
+    const trOsis = TR_BOOK_OSIS_MAP[book];
+    trTokens = (trOsis && sources.trByOsis) ? sources.trByOsis.get(`${trOsis}:${ch}:${vs}`) : null;
+  } else {
+    [bhsCh, bhsVs] = getBhsChapterVerse(book, ch, vs);
+    const osis = `${OT_BOOK_MAP[book]}.${bhsCh}.${bhsVs}`;
+    oshbTokens = sources.oshbByBook[book] ? sources.oshbByBook[book].get(osis) : null;
+  }
+
+  for (const r of dbRows) {
+    const st = statusMap ? statusMap.get(r.id) : null;
+    if (statusMap && !isEligibleByStatus(st)) continue;
+    const inclusionReason = getInclusionReason(st);
+
+    const defer = (reason) => {
+      decisions.push({
+        id: r.id, arPos: r.arPos, arWord: r.arWord,
+        inclusionReason, decision: reason,
+        before: snapshotRow(r), after: null, sourceWitness: null
+      });
+    };
+
+    // Structural preservation guards
+    if (r.grammarNotes) { defer('DEFERRED_EXPLICIT_GRAMMAR_NOTES'); continue; }
+    if (r.relationType === 'compound_phrase' || r.relationType === 'syntactic_ar' || r.verifiedSource === 'syntactic_ar' || r.morphPos === 'syntactic_ar') {
+      defer('DEFERRED_SPECIAL_RELATION'); continue;
+    }
+    if (r.verifiedLocator && r.verifiedLocator.includes('-')) {
+      defer('DEFERRED_RANGE_OR_ARROW_LOCATOR'); continue;
+    }
+    if (!r.strongsId || r.origPos === null || r.origPos === undefined) {
+      defer('DEFERRED_MISSING_STRONGS_OR_POS'); continue;
+    }
+    if (!isGreek && (/^H900\d$/.test(r.strongsId) || splitPrefixTokens.has(r.origPos))) {
+      defer('DEFERRED_SPLIT_PREFIX_ISOLATION'); continue;
+    }
+    const existingPrims = (r.existingWms || []).filter(w => w.role === 'primary');
+    if (existingPrims.length > 1) {
+      defer('DEFERRED_MULTIPLE_EXISTING_PRIMARIES'); continue;
+    }
+
+    // Strict edition lock from existing locator (NEVER switch edition, NEVER invent edition from NULL)
+    const loc = String(r.verifiedLocator || '').trim();
+    if (!loc || (!loc.startsWith('OSHB:') && !loc.startsWith('SBLGNT:') && !loc.startsWith('TR:'))) {
+      defer('DEFERRED_NON_CANONICAL_OR_NULL_LOCATOR'); continue;
+    }
+    const ed = getLocatorEdition(loc, isGreek, r.morphSource);
+    if ((isGreek && ed === 'OSHB') || (!isGreek && ed !== 'OSHB')) {
+      defer('DEFERRED_EDITION_LANGUAGE_MISMATCH'); continue;
+    }
+
+    // Verify existing locator already points to the EXACT same word index r.origPos
+    const locWordMatch = loc.match(/\.w(\d+)$/);
+    if (!locWordMatch || parseInt(locWordMatch[1], 10) !== r.origPos) {
+      defer('DEFERRED_LOCATOR_WORD_POS_DISAGREEMENT'); continue;
+    }
+
+    // Do not touch duplicate primary locator collisions
+    if ((primaryPosCount.get(`${ed}:${r.origPos}`) || 0) > 1) {
+      defer('DEFERRED_DUPLICATE_PRIMARY_COLLISION'); continue;
+    }
+
+    // Resolve exact source token at locked w${r.origPos}
+    let srcTok = null;
+    let targetLocator = null;
+    let targetMorphSource = null;
+    let targetVerifiedSource = null;
+    let targetOrigWord = null;
+    let targetOrigSurface = null;
+    let targetOrigMorph = null;
+    let isTr = false;
+
+    if (ed === 'OSHB') {
+      if (!oshbTokens) { defer('DEFERRED_NO_OSHB_TOKENS'); continue; }
+      srcTok = oshbTokens.find(t => t.index === r.origPos);
+      if (!srcTok || !srcTok.morph) { defer('DEFERRED_OSHB_TOKEN_NOT_FOUND'); continue; }
+      // Double-check lexical match at locked w${r.origPos}
+      const lexOk = verifyHebrewStrongsAgainstLemma(r.strongsId, srcTok.lemma);
+      if (!lexOk) { defer('DEFERRED_OSHB_LEXICAL_VERIFY_FAILED'); continue; }
+      // Rule 3 guard: If OSHB lemma is a compound prefix+root (e.g. m/1129, m/639), ensure r.strongsId
+      // matches the content ROOT segment (not solely a prefix like m/=H4480) so we never derive verb/noun morph for a preposition!
+      if (srcTok.lemma && String(srcTok.lemma).includes('/')) {
+        const rootSegs = String(srcTok.lemma).split('/').filter(seg => /\d/.test(seg));
+        const rootOnlyLemma = rootSegs.join('/');
+        if (rootOnlyLemma && !verifyHebrewStrongsAgainstLemma(r.strongsId, rootOnlyLemma)) {
+          defer('DEFERRED_PREFIX_ONLY_STRONGS_ON_COMPOUND_OSHB_TOKEN'); continue;
+        }
+      }
+      const lexLemma = strongsLexicon && strongsLexicon.get(r.strongsId);
+      if (!lexLemma) { defer('DEFERRED_MISSING_LEXICON_ENTRY'); continue; }
+      const storedCons = canonSemiticConsonants(r.origWord);
+      const lexCons = canonSemiticConsonants(lexLemma);
+      if (storedCons.length >= 2 && lexCons.length >= 2 && storedCons !== lexCons) {
+        defer('DEFERRED_STORED_LEMMA_CONFLICTS_WITH_LEXICON'); continue;
+      }
+      const rawSurf = srcTok.text || srcTok.surface || '';
+      if (!rawSurf) { defer('DEFERRED_EMPTY_OSHB_SURFACE'); continue; }
+      targetLocator = `OSHB:B${book}.C${bhsCh}.V${bhsVs}.w${r.origPos}`;
+      targetMorphSource = 'oshb_wlc';
+      targetVerifiedSource = 'oshb_wlc';
+      targetOrigWord = lexLemma;
+      targetOrigSurface = (r.origSurface && r.origSurface.endsWith('־') && canonSemiticConsonants(r.origSurface) === canonSemiticConsonants(rawSurf))
+        ? r.origSurface
+        : rawSurf;
+      targetOrigMorph = srcTok.morph;
+    } else if (ed === 'SBLGNT') {
+      if (!sblTokens) { defer('DEFERRED_NO_SBLGNT_TOKENS'); continue; }
+      srcTok = sblTokens.find(t => t.index === r.origPos);
+      if (!srcTok || !srcTok.morph) { defer('DEFERRED_SBLGNT_TOKEN_NOT_FOUND'); continue; }
+      if (!greekStrongsMatchesLemma(r.strongsId, srcTok.lemma)) {
+        defer('DEFERRED_SBLGNT_LEXICAL_VERIFY_FAILED'); continue;
+      }
+      targetLocator = `SBLGNT:B${book}.C${ch}.V${vs}.w${r.origPos}`;
+      targetMorphSource = 'morphgnt_sblgnt';
+      targetVerifiedSource = 'morphgnt_sblgnt';
+      targetOrigWord = srcTok.lemma;
+      targetOrigSurface = srcTok.surfaceClean || srcTok.surface || '';
+      targetOrigMorph = srcTok.morph;
+    } else if (ed === 'TR') {
+      isTr = true;
+      if (!trTokens) { defer('DEFERRED_NO_TR_TOKENS'); continue; }
+      srcTok = trTokens[r.origPos - 1];
+      if (!srcTok || !srcTok.grammar) { defer('DEFERRED_TR_TOKEN_NOT_FOUND'); continue; }
+      if (srcTok.strongsId && srcTok.strongsId !== r.strongsId) {
+        defer('DEFERRED_TR_STRONGS_MISMATCH'); continue;
+      }
+      const lexLemma = strongsLexicon && strongsLexicon.get(r.strongsId);
+      if (!lexLemma || !greekStrongsMatchesLemma(r.strongsId, lexLemma)) {
+        defer('DEFERRED_TR_LEXICON_VERIFY_FAILED'); continue;
+      }
+      targetLocator = `TR:B${book}.C${ch}.V${vs}.w${r.origPos}`;
+      targetMorphSource = 'morphgnt_tr';
+      targetVerifiedSource = 'scrivener_tr';
+      targetOrigWord = srcTok.lemma || lexLemma;
+      targetOrigSurface = String(srcTok.surface || '').replace(/[.,;·⸂⸃\[\]()]/g, '').trim() || srcTok.surface;
+      targetOrigMorph = srcTok.grammar;
+    }
+
+    // Derive canonical morphology fields from exact source token
+    const d = deriveCanonicalMorphFields(lang, targetOrigMorph, isTr, {
+      morphPos: r.morphPos,
+      morphNumber: r.morphNumber
+    });
+    let finalMorphPos = (isGreek && !isTr && targetOrigMorph.startsWith('N-')) ? 'noun' : d.morphPos;
+    if (isGreek && !isTr && targetOrigMorph.startsWith('RI') && (r.morphPos === 'pronoun' || r.strongsId === 'G5100')) {
+      finalMorphPos = 'pronoun';
+    }
+    if (!finalMorphPos) { defer('DEFERRED_UNABLE_TO_DERIVE_MORPH_POS'); continue; }
+
+    // Preserve pronominal suffix person/gender/number on OSHB /Sp* prepositions if already present
+    const hasSpSuffix = !isGreek && /\/Sp\d/.test(targetOrigMorph);
+    const finalPerson = (hasSpSuffix && !d.morphPerson && r.morphPerson) ? r.morphPerson : d.morphPerson;
+    const finalGender = (hasSpSuffix && !d.morphGender && r.morphGender) ? r.morphGender : d.morphGender;
+    const finalNumber = (hasSpSuffix && !d.morphNumber && r.morphNumber) ? r.morphNumber : d.morphNumber;
+
+    // For multi-component rows with existing secondary components, preserve them atomically!
+    const proposed = {
+      strongsId: r.strongsId,           // LOCKED!
+      origWord: targetOrigWord,
+      origSurface: targetOrigSurface,
+      origPos: r.origPos,               // LOCKED!
+      origMorph: targetOrigMorph,
+      morphPos: finalMorphPos,
+      morphStem: d.morphStem || null,
+      morphTense: d.morphTense || null,
+      morphVoice: d.morphVoice || null,
+      morphMood: d.morphMood || null,
+      morphPerson: finalPerson || null,
+      morphNumber: finalNumber || null,
+      morphGender: finalGender || null,
+      morphCase: d.morphCase || null,
+      verifiedLocator: targetLocator,
+      verifiedSource: targetVerifiedSource,
+      morphSource: targetMorphSource,
+      origWordLang: lang
+    };
+
+    // Assert link-identity lock!
+    if (proposed.strongsId !== r.strongsId || proposed.origPos !== r.origPos) {
+      throw new Error(`FATAL INVARIANT VIOLATION: Link identity mutated on ${vk}#${r.arPos}`);
+    }
+
+    // Check if anything actually changed (word_mappings fields OR primary WMS completeness)
+    const beforeSnap = snapshotRow(r);
+    const changedFields = diffSnapshots(beforeSnap, proposed);
+    if (changedFields.length === 0 && r.hasCleanPrimaryWms) {
+      defer('DEFERRED_NO_OP_ALREADY_CANONICAL'); continue;
+    }
+
+    decisions.push({
+      id: r.id,
+      arPos: r.arPos,
+      arWord: r.arWord,
+      inclusionReason,
+      decision: 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION',
+      changedFields,
+      before: beforeSnap,
+      after: proposed,
+      existingWms: r.existingWms || [],
+      sourceWitness: {
+        edition: ed,
+        locator: targetLocator,
+        tokenSurface: targetOrigSurface,
+        tokenLemma: isGreek ? (srcTok.lemma || targetOrigWord) : srcTok.lemma,
+        tokenMorph: targetOrigMorph
+      }
+    });
+  }
+
+  return { verse: name, book, ch, vs, lang, decisions };
+}
+
+function isEligibleByStatus(st) {
+  if (!st || st.overall || !st.lexical) return false;
+  const isMorphSurfOnly = st.sourceLocator && (!st.morphology || !st.lemmaSurface);
+  const isLocOnly = !st.sourceLocator && st.morphology && st.lemmaSurface;
+  return isMorphSurfOnly || isLocOnly;
+}
+
+function getInclusionReason(st) {
+  if (!st) return 'UNIT_TEST';
+  if (!st.sourceLocator && st.morphology && st.lemmaSurface) return 'LOCATOR_FORMAT_OR_VERSIFICATION_ONLY';
+  if (!st.morphology && !st.lemmaSurface) return 'MORPH_AND_SURFACE_NORMALIZATION';
+  if (!st.morphology) return 'MORPHOLOGY_ONLY_NORMALIZATION';
+  return 'LEMMA_SURFACE_ONLY_NORMALIZATION';
+}
+
+function getLocatorEdition(loc, isGreek, morphSource) {
+  if (!isGreek) return 'OSHB';
+  if (loc && loc.startsWith('TR:')) return 'TR';
+  if (loc && loc.startsWith('SBLGNT:')) return 'SBLGNT';
+  return (morphSource === 'morphgnt_tr') ? 'TR' : 'SBLGNT';
+}
+
+function snapshotRow(r) {
+  return {
+    strongsId: r.strongsId || null,
+    origWord: r.origWord || null,
+    origSurface: r.origSurface || null,
+    origPos: r.origPos === undefined ? null : r.origPos,
+    origMorph: r.origMorph || null,
+    morphPos: r.morphPos || null,
+    morphStem: r.morphStem || null,
+    morphTense: r.morphTense || null,
+    morphVoice: r.morphVoice || null,
+    morphMood: r.morphMood || null,
+    morphPerson: r.morphPerson || null,
+    morphNumber: r.morphNumber || null,
+    morphGender: r.morphGender || null,
+    morphCase: r.morphCase || null,
+    verifiedLocator: r.verifiedLocator || null,
+    verifiedSource: r.verifiedSource || null,
+    morphSource: r.morphSource || null,
+    origWordLang: r.origWordLang || null
+  };
+}
+
+function diffSnapshots(b, a) {
+  const keys = Object.keys(a);
+  const changed = [];
+  for (const k of keys) {
+    if ((b[k] ?? null) !== (a[k] ?? null)) changed.push(k);
+  }
+  return changed;
+}
+
+function buildUpdateSqlForDecision(d) {
+  const pr = d.after;
+  const stmts = [
+    `UPDATE word_mappings SET orig_word = ${sqlVal(pr.origWord)}, orig_surface = ${sqlVal(pr.origSurface)}, orig_morphology = ${sqlVal(pr.origMorph)}, morph_pos = ${sqlVal(pr.morphPos)}, morph_stem = ${sqlVal(pr.morphStem)}, morph_tense = ${sqlVal(pr.morphTense)}, morph_voice = ${sqlVal(pr.morphVoice)}, morph_mood = ${sqlVal(pr.morphMood)}, morph_person = ${sqlVal(pr.morphPerson)}, morph_number = ${sqlVal(pr.morphNumber)}, morph_gender = ${sqlVal(pr.morphGender)}, morph_case = ${sqlVal(pr.morphCase)}, verified_locator = ${sqlVal(pr.verifiedLocator)}, verified_source = ${sqlVal(pr.verifiedSource)}, morph_source = ${sqlVal(pr.morphSource)}, orig_word_lang = ${sqlVal(pr.origWordLang)} WHERE id = ${sqlVal(d.id)};`
+  ];
+  stmts.push(...buildAtomicWmsSql(d.id, pr, d.existingWms));
+  return stmts;
+}
+
+module.exports = {
+  evaluateVerseVerifiedLinkNormalization,
+  buildUpdateSqlForDecision
+};
+
+// CLI Execution: Freeze candidate manifest -> Apply to isolated DB copy -> Verify protected registry
+if (require.main === module) {
+  const repoRoot = path.resolve(__dirname, '..');
+  const sqlitePath = process.platform === 'win32' && fs.existsSync(path.join(repoRoot, 'sqlite_dist/sqlite3.exe'))
+    ? path.join(repoRoot, 'sqlite_dist/sqlite3.exe')
+    : 'sqlite3';
+  const prodDb = path.join(repoRoot, 'mobile/assets/bible_study.db');
+  const outDb = path.join(repoRoot, 'scratch/isolated_full_66books_engine_v1_10.db');
+  const frozenCandPath = path.join(repoRoot, 'scratch/engine_v1_10_candidate_manifest_frozen.jsonl');
+  const diffPath = path.join(repoRoot, 'scratch/full_66books_engine_v1_10_diff.jsonl');
+  const summaryPath = path.join(repoRoot, 'scripts/engine_v1_10_isolated_summary.json');
+  const tmpSqlPath = path.join(repoRoot, 'scratch/tmp_full_66books_engine_v1_10.sql');
+
+  const sha256File = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+  const t0 = Date.now();
+  const baseSha = sha256File(prodDb);
+  const protectedVerseKeys = loadProtectedAdjudicatedVerses();
+  const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
+
+  console.log(`=== ENGINE v1.10 VERIFIED-LINK DETERMINISTIC NORMALIZER (ISOLATED ON v390) ===`);
+  console.log(`Base DB (UNTOUCHED): ${baseSha}`);
+
+  const sources = loadAllSources();
+  const strongsLexicon = loadStrongsLexicon(prodDb);
+
+  const statusMap = new Map();
+  for (const line of fs.readFileSync(path.join(repoRoot, 'scratch/status_434351_v1_9_isolated.tsv'), 'utf8').trim().split('\n')) {
+    const f = line.split('\t');
+    statusMap.set(f[0], {
+      overall: f[3] === '1', lexical: f[4] === '1',
+      lemmaSurface: f[5] === '1', morphology: f[6] === '1', sourceLocator: f[7] === '1'
+    });
+  }
+
+  // Bulk load word_mapping_strongs
+  const tmpWms = path.join(repoRoot, 'scratch/tmp_v110_wms.tsv');
+  execFileSync(sqlitePath, [prodDb], {
+    input: `.mode tabs\n.output ${tmpWms.replace(/\\/g, '/')}\nSELECT mapping_id, link_order, COALESCE(link_role,''), COALESCE(strongs_id,''), COALESCE(orig_component,''), COALESCE(orig_word_position,''), COALESCE(orig_morphology,''), COALESCE(morph_source,'') FROM word_mapping_strongs ORDER BY mapping_id, link_order;\n.output stdout\n`,
+    encoding: 'utf8'
+  });
+  const wmsByMapping = new Map();
+  for (const line of fs.readFileSync(tmpWms, 'utf8').replace(/\r/g, '').split('\n')) {
+    if (!line) continue;
+    const [mid, orderStr, role, sid, comp, posStr, morph, msrc] = line.split('\t');
+    let arr = wmsByMapping.get(mid);
+    if (!arr) { arr = []; wmsByMapping.set(mid, arr); }
+    arr.push({ order: parseInt(orderStr, 10), role, sid, comp: comp || null, pos: posStr ? parseInt(posStr, 10) : null, morph: morph || null, msrc: msrc || null });
+  }
+  try { fs.unlinkSync(tmpWms); } catch (_) {}
+
+  // Bulk load all 434,351 word_mappings
+  const tmpWm = path.join(repoRoot, 'scratch/tmp_v110_wm.tsv');
+  execFileSync(sqlitePath, [prodDb], {
+    input: `.mode tabs\n.output ${tmpWm.replace(/\\/g, '/')}\nSELECT vr.book_id, vr.chapter_num, vr.verse_num, wm.id, wm.ar_word_position, wm.ar_word, COALESCE(wm.strongs_id,''), COALESCE(wm.orig_word,''), COALESCE(wm.orig_surface,''), COALESCE(wm.orig_word_position,''), COALESCE(wm.orig_morphology,''), COALESCE(wm.morph_pos,''), COALESCE(wm.morph_stem,''), COALESCE(wm.morph_tense,''), COALESCE(wm.morph_voice,''), COALESCE(wm.morph_mood,''), COALESCE(wm.morph_person,''), COALESCE(wm.morph_number,''), COALESCE(wm.morph_gender,''), COALESCE(wm.morph_case,''), COALESCE(wm.verified_locator,''), COALESCE(wm.verified_source,''), COALESCE(wm.morph_source,''), COALESCE(wm.orig_word_lang,''), COALESCE(wm.relation_type,''), COALESCE(replace(replace(wm.grammar_notes, char(10), ' '), char(9), ' '),'') FROM word_mappings wm JOIN verses vr ON wm.verse_id = vr.id ORDER BY vr.book_id ASC, vr.chapter_num ASC, vr.verse_num ASC, wm.ar_word_position ASC;\n.output stdout\n`,
+    encoding: 'utf8'
+  });
+
+  const versesMap = new Map();
+  for (const line of fs.readFileSync(tmpWm, 'utf8').replace(/\r/g, '').split('\n')) {
+    if (!line) continue;
+    const f = line.split('\t');
+    const book = parseInt(f[0], 10), ch = parseInt(f[1], 10), vs = parseInt(f[2], 10);
+    const vk = `${book}:${ch}:${vs}`;
+    const existingWms = wmsByMapping.get(f[3]) || [];
+    const prims = existingWms.filter(x => x.role === 'primary');
+    const hasCleanPrimaryWms = prims.length === 1 && Boolean(prims[0].comp && prims[0].morph && prims[0].msrc && prims[0].pos);
+    if (!versesMap.has(vk)) versesMap.set(vk, { book, ch, vs, rows: [] });
+    versesMap.get(vk).rows.push({
+      id: f[3], arPos: parseInt(f[4], 10), arWord: f[5],
+      strongsId: f[6] || null, origWord: f[7] || null, origSurface: f[8] || null,
+      origPos: f[9] ? parseInt(f[9], 10) : null, origMorph: f[10] || null,
+      morphPos: f[11] || null, morphStem: f[12] || null, morphTense: f[13] || null,
+      morphVoice: f[14] || null, morphMood: f[15] || null, morphPerson: f[16] || null,
+      morphNumber: f[17] || null, morphGender: f[18] || null, morphCase: f[19] || null,
+      verifiedLocator: f[20] || null, verifiedSource: f[21] || null, morphSource: f[22] || null,
+      origWordLang: f[23] || null, relationType: f[24] || null, grammarNotes: f[25] || null,
+      existingWms, hasCleanPrimaryWms
+    });
+  }
+  try { fs.unlinkSync(tmpWm); } catch (_) {}
+
+  const candidateLines = [];
+  const diffLines = [];
+  const sqlStmts = ['BEGIN TRANSACTION;'];
+  const decisionCounts = {};
+  const acceptedByLang = { hebrew: 0, aramaic: 0, greek: 0 };
+  const acceptedByInclusion = {};
+  let totalCandidates = 0, totalAccepted = 0;
+
+  for (const [vk, vObj] of versesMap.entries()) {
+    const { book, ch, vs, rows } = vObj;
+    const lang = book >= 40 ? 'greek' : (isBiblicalAramaicVerse(book, ch, vs) ? 'aramaic' : 'hebrew');
+    const name = book >= 40 ? `${TR_BOOK_OSIS_MAP[book] || book} ${ch}:${vs}` : `${OT_BOOK_MAP[book] || book} ${ch}:${vs}`;
+    const res = evaluateVerseVerifiedLinkNormalization({ book, ch, vs, lang, name }, rows, sources, strongsLexicon, { protectedVerseKeys, statusMap });
+
+    for (const d of res.decisions) {
+      totalCandidates++;
+      decisionCounts[d.decision] = (decisionCounts[d.decision] || 0) + 1;
+      candidateLines.push(JSON.stringify({
+        verse: name, book, ch, vs, lang,
+        mappingId: d.id, arPos: d.arPos, arWord: d.arWord,
+        inclusionReason: d.inclusionReason, decision: d.decision,
+        changedFields: d.changedFields || [],
+        before: d.before || null, after: d.after || null,
+        sourceWitness: d.sourceWitness || null
+      }));
+      if (d.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION') {
+        totalAccepted++;
+        acceptedByLang[lang]++;
+        acceptedByInclusion[d.inclusionReason] = (acceptedByInclusion[d.inclusionReason] || 0) + 1;
+        diffLines.push(JSON.stringify({
+          verse: name, book, ch, vs, lang,
+          mappingId: d.id, arPos: d.arPos, arWord: d.arWord,
+          inclusionReason: d.inclusionReason,
+          changedFields: d.changedFields,
+          before: d.before, after: d.after,
+          sourceWitness: d.sourceWitness
+        }));
+        sqlStmts.push(...buildUpdateSqlForDecision(d));
+      }
+    }
+  }
+  sqlStmts.push('COMMIT;');
+
+  // 1. Freeze candidate manifest BEFORE applying!
+  fs.writeFileSync(frozenCandPath, candidateLines.join('\n') + '\n', 'utf8');
+  const frozenCandSha = sha256File(frozenCandPath);
+  fs.writeFileSync(diffPath, diffLines.join('\n') + '\n', 'utf8');
+  const diffSha = sha256File(diffPath);
+
+  // 2. Apply atomically to isolated copy of v390 DB
+  fs.copyFileSync(prodDb, outDb);
+  fs.writeFileSync(tmpSqlPath, sqlStmts.join('\n') + '\n', 'utf8');
+  execFileSync(sqlitePath, [outDb], { input: `.read ${tmpSqlPath.replace(/\\/g, '/')}\n`, encoding: 'utf8' });
+  try { fs.unlinkSync(tmpSqlPath); } catch (_) {}
+
+  const postProtFp = computeProtectedRegistryFingerprint(outDb, protectedVerseKeys);
+  const multiPrimCnt = parseInt(execFileSync(sqlitePath, [outDb], {
+    input: "SELECT COUNT(*) FROM (SELECT mapping_id FROM word_mapping_strongs WHERE link_role='primary' GROUP BY mapping_id HAVING COUNT(*) > 1);\n",
+    encoding: 'utf8'
+  }).trim(), 10);
+  const postBaseSha = sha256File(prodDb);
+  if (postBaseSha !== baseSha) throw new Error('FATAL: Production DB SHA changed!');
+  if (multiPrimCnt !== 0) throw new Error(`FATAL: multiple_primary_components = ${multiPrimCnt}`);
+  if (postProtFp.wordMappingsSha256 !== preProtFp.wordMappingsSha256 || postProtFp.wordMappingStrongsSha256 !== preProtFp.wordMappingStrongsSha256) {
+    throw new Error('FATAL: Protected registry drifted!');
+  }
+
+  const summary = {
+    engineVersion: 'engine_v1.10_verified_link_deterministic_normalizer',
+    productionDbSha256Untouched: baseSha,
+    isolatedDbSha256: sha256File(outDb),
+    frozenCandidateManifestSha256: frozenCandSha,
+    diffLogSha256: diffSha,
+    totalCandidatesFrozen: totalCandidates,
+    modifiedRecords: totalAccepted,
+    acceptedByLang,
+    acceptedByInclusion,
+    decisionCounts,
+    multiplePrimaryComponentsCount: multiPrimCnt,
+    protectedRegistryBitwiseIdentical: true,
+    elapsedSeconds: Number(((Date.now() - t0) / 1000).toFixed(1))
+  };
+  fs.writeFileSync(summaryPath, JSON.stringify(summary, null, 2) + '\n', 'utf8');
+  console.log(JSON.stringify(summary, null, 2));
+}
