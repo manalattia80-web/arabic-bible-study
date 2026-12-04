@@ -1360,8 +1360,11 @@ assert(
   JSON.stringify(luke2_42_8 && { decision: luke2_42_8.decision, morph: luke2_42_8.after && luke2_42_8.after.origMorph })
 );
 
+// Load frozen pre-v392 (v391) gate input fixtures so v1.11 positive/atomicity/applied gates remain 100% reproducible after v392 promotion
+const v111Fixtures = JSON.parse(fs.readFileSync(path.join(repoRoot, 'scripts/engine_v1_11_v391_gate_fixtures.json'), 'utf8')).verses;
+
 // Gate 90 (v1.11 Positive Hebrew Atomic Closed-Pair Swap): Gen 22:1 #3 'هذِهِ' (H428 w3->w4) <-> #4 'الأُمُورِ' (H1697 w4->w3) ACCEPTED atomically
-const gen22_1_rows = loadVerseRows(prodDb, 1, 22, 1);
+const gen22_1_rows = v111Fixtures['1:22:1'];
 const gen22_1_res = evaluateVerseAtomicClosedPairSwaps({ book: 1, ch: 22, vs: 1, lang: 'hebrew', name: 'Gen 22:1' }, gen22_1_rows, sources, strongsLexicon, { protectedVerseKeys });
 const g22_1_pair = gen22_1_res.pairDecisions.find(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP');
 assert(
@@ -1376,7 +1379,7 @@ assert(
 );
 
 // Gate 91 (v1.11.2 Positive Hebrew Rival-Free Atomic Closed-Pair Swap): Num 27:13 #6 'أَنْتَ' (H859 w6->w7) <-> #7 'أَيْضًا' (H1571 w7->w6) ACCEPTED atomically
-const num27_13_rows = loadVerseRows(prodDb, 4, 27, 13);
+const num27_13_rows = v111Fixtures['4:27:13'];
 const num27_13_res = evaluateVerseAtomicClosedPairSwaps({ book: 4, ch: 27, vs: 13, lang: 'hebrew', name: 'Num 27:13' }, num27_13_rows, sources, strongsLexicon, { protectedVerseKeys });
 const n27_13_pair = num27_13_res.pairDecisions.find(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP');
 assert(
@@ -1390,7 +1393,7 @@ assert(
 );
 
 // Gate 92 (v1.11 Positive Greek Atomic Closed-Pair Swap): 2Cor 11:2 #4 'غَيْرَةَ' (G2205 w4->w5) <-> #5 'اللهِ' (G2316 w5->w4) ACCEPTED atomically
-const cor2_11_2_rows = loadVerseRows(prodDb, 47, 11, 2);
+const cor2_11_2_rows = v111Fixtures['47:11:2'];
 const cor2_11_2_res = evaluateVerseAtomicClosedPairSwaps({ book: 47, ch: 11, vs: 2, lang: 'greek', name: '2Cor 11:2' }, cor2_11_2_rows, sources, strongsLexicon, { protectedVerseKeys });
 const c2_11_2_pair = cor2_11_2_res.pairDecisions.find(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP');
 assert(
@@ -1472,9 +1475,9 @@ assert(
   })
 );
 
-// Gate 98 (v1.11.2 Positive Greek Swaps Preserved): Phlm 1:18 (εἰ δέ) & Luke 11:30 (καὶ υἱὸς) remain ACCEPTED
-const phlm1_18_res = evaluateVerseAtomicClosedPairSwaps({ book: 57, ch: 1, vs: 18, lang: 'greek', name: 'Phlm 1:18' }, loadVerseRows(prodDb, 57, 1, 18), sources, strongsLexicon, { protectedVerseKeys });
-const luke11_30_res = evaluateVerseAtomicClosedPairSwaps({ book: 42, ch: 11, vs: 30, lang: 'greek', name: 'Luke 11:30' }, loadVerseRows(prodDb, 42, 11, 30), sources, strongsLexicon, { protectedVerseKeys });
+// Gate 98 (v1.11.2 Positive Greek Swaps Preserved): Phlm 1:18 (εἰ δέ) & Luke 11:30 (καὶ υἱὸς) remain ACCEPTED (from frozen v391 fixtures)
+const phlm1_18_res = evaluateVerseAtomicClosedPairSwaps({ book: 57, ch: 1, vs: 18, lang: 'greek', name: 'Phlm 1:18' }, v111Fixtures['57:1:18'], sources, strongsLexicon, { protectedVerseKeys });
+const luke11_30_res = evaluateVerseAtomicClosedPairSwaps({ book: 42, ch: 11, vs: 30, lang: 'greek', name: 'Luke 11:30' }, v111Fixtures['42:11:30'], sources, strongsLexicon, { protectedVerseKeys });
 assert(
   phlm1_18_res.pairDecisions.some(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP') &&
   luke11_30_res.pairDecisions.some(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP'),
@@ -1514,6 +1517,27 @@ assert(
     corpusRows: realCorpusSampleRaw.length,
     abadiyaCleanTot: realDeutWitnessIdx.diacTotalCount.get('الأَبَدِيَّةِ') || 0,
     decisions: deut33_15_res.pairDecisions.map(p => p.decision)
+  })
+);
+
+// Gate 100 (v1.11.3 Negative Cross-Clause Verb Boundary & Diacritized Verb 'أَمَرَ' on Noun + Positive Single-Clause Non-Adjacent Preserved):
+// Gen 49:27 (#7 غنيمة <-> #9 المساء, crosses verb יְחַלֵּק with clause-initial HC/) strictly DEFERRED,
+// Lev 9:6 (#4 ما <-> #5 أَمَرَ -> H1697 noun) strictly DEFERRED,
+// while single-clause 2Sam 15:8 (#2 عبدك <-> #4 نذرًا, no HC/, from frozen v391 fixture) remains ACCEPTED.
+const gen49_27_res = evaluateVerseAtomicClosedPairSwaps({ book: 1, ch: 49, vs: 27, lang: 'hebrew', name: 'Gen 49:27' }, loadVerseRows(prodDb, 1, 49, 27), sources, strongsLexicon, { protectedVerseKeys });
+const lev9_6_res = evaluateVerseAtomicClosedPairSwaps({ book: 3, ch: 9, vs: 6, lang: 'hebrew', name: 'Lev 9:6' }, loadVerseRows(prodDb, 3, 9, 6), sources, strongsLexicon, { protectedVerseKeys });
+const sam2_15_8_res = evaluateVerseAtomicClosedPairSwaps({ book: 10, ch: 15, vs: 8, lang: 'hebrew', name: '2Sam 15:8' }, v111Fixtures['10:15:8'], sources, strongsLexicon, { protectedVerseKeys });
+assert(
+  noAccept(gen49_27_res) &&
+  gen49_27_res.pairDecisions.some(p => p.decision === 'DEFERRED_CROSS_CLAUSE_VERB_BOUNDARY_SWAP') &&
+  noAccept(lev9_6_res) &&
+  lev9_6_res.pairDecisions.some(p => p.decision === 'B:DEFERRED_DIACRITIZED_VERB_AMARA_ON_NOUN') &&
+  sam2_15_8_res.pairDecisions.some(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP'),
+  'Gate 100 (v1.11.3 Cross-Clause & Diacritized أَمَرَ): Gen 49:27 and Lev 9:6 strictly DEFERRED atomically while single-clause 2Sam 15:8 remains ACCEPTED',
+  JSON.stringify({
+    gen49_27: gen49_27_res.pairDecisions.map(p => p.decision),
+    lev9_6: lev9_6_res.pairDecisions.map(p => p.decision),
+    sam2_15_8: sam2_15_8_res.pairDecisions.map(p => p.decision)
   })
 );
 

@@ -125,6 +125,13 @@ function isArabicQuantifierKull(rawArWord) {
   return /ل[\u064B-\u0650\u0652]*\u0651|\u0651[\u064B-\u0650\u0652]*$/.test(rawClean);
 }
 
+// Engine v1.11.3: Explicit diacritized Arabic 3ms perfect verb 'أَمَرَ' (fatha U+064E on م)
+// is strictly a verb and must NEVER map to a source noun (e.g. H1697 דָּבָר = 'أَمْر').
+function isArabicDiacritizedVerbAmara(rawArWord) {
+  const rawClean = String(rawArWord || '').replace(/[.,;:!?«»""''()\[\]—\-،؛؟]/g, '').trim();
+  return /^(?:[وف]\u064E?)?[أا]\u064E?م\u064Eر\u064E?$/.test(rawClean);
+}
+
 // Strict OSHB HEAD-ONLY Strong's matcher (forbids prefix-only b/l/k/m/c/d and '+' compound split)
 function oshbHeadMatchesStrongs(strongsId, rawLemma) {
   if (!rawLemma || !strongsId) return false;
@@ -239,6 +246,9 @@ function checkFullContextualGuards(r, srcTok, derived, isGreek, witnessIdx) {
   }
   if (isArabicQuantifierKull(r.arWord) && pos === 'verb') {
     return 'DEFERRED_QUANTIFIER_KULL_ON_VERB';
+  }
+  if (isArabicDiacritizedVerbAmara(r.arWord) && pos === 'noun') {
+    return 'DEFERRED_DIACRITIZED_VERB_AMARA_ON_NOUN';
   }
 
   // Diacritized POS consistency check
@@ -472,6 +482,25 @@ function evaluateVerseAtomicClosedPairSwaps(verseMeta, dbRows, sources, strongsL
       }
     }
 
+    // Engine v1.11.3 Guard (Cross-Clause Verb Boundary Guard):
+    // For non-adjacent swaps (|wA - wB| > 1) where one endpoint carries a clause-initial Hebrew/Aramaic
+    // conjunction prefix (HC/ or AC/, e.g. Gen 49:27 וְלָעֶרֶב) AND an intervening finite verb separates
+    // the two tokens (e.g. יְחַלֵּק), the pair crosses a clause boundary and MUST be deferred atomically.
+    if (!isGreek && Math.abs(wA - wB) > 1) {
+      const hasClauseConj = /^(?:HC|AC)\//.test(tokForA.morph || '') || /^(?:HC|AC)\//.test(tokForB.morph || '');
+      if (hasClauseConj) {
+        const lo = Math.min(wA, wB), hi = Math.max(wA, wB);
+        const crossesVerb = tokens.some(t => {
+          if (t.index <= lo || t.index >= hi) return false;
+          const dm = deriveCanonicalMorphFields(lang, t.morph, false, {});
+          return dm && dm.morphPos === 'verb';
+        });
+        if (crossesVerb) {
+          deferPair('DEFERRED_CROSS_CLAUSE_VERB_BOUNDARY_SWAP'); continue;
+        }
+      }
+    }
+
     // Viable rival claimant check across all other rows in the verse (Engine v1.11.2):
     // NEVER dismiss a rival claimant rC based on statistical clean-corpus witness or diacritized
     // POS frequency (e.g. Deut 33:15 #8 'الأَبَدِيَّةِ' H5769 vs #4 'الْقَدِيمَةِ' H5769, where
@@ -614,7 +643,7 @@ if (require.main === module) {
   const protectedVerseKeys = loadProtectedAdjudicatedVerses();
   const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 
-  console.log(`=== ENGINE v1.11.2 ATOMIC CLOSED-PAIR SWAP (ISOLATED ON v391) ===`);
+  console.log(`=== ENGINE v1.11.3 ATOMIC CLOSED-PAIR SWAP (ISOLATED ON v391) ===`);
   console.log(`Base DB (UNTOUCHED): ${baseSha}`);
 
   const sources = loadAllSources();
@@ -746,7 +775,7 @@ if (require.main === module) {
   ], { encoding: 'utf8' }).trim(), 10);
 
   const summary = {
-    engine: 'Engine v1.11.2 (Atomic Closed-Pair Swap)',
+    engine: 'Engine v1.11.3 (Atomic Closed-Pair Swap)',
     baseDbVersion: 'v391',
     baseDbSha256: baseSha,
     isolatedDbPath: 'scratch/isolated_full_66books_engine_v1_11.db',

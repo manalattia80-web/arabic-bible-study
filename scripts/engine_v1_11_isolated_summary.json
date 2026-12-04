@@ -1,26 +1,28 @@
 {
-  "engine": "Engine v1.11.2 (Atomic Closed-Pair Swap)",
+  "engine": "Engine v1.11.3 (Atomic Closed-Pair Swap)",
   "baseDbVersion": "v391",
   "baseDbSha256": "ac075fe56fe8a111b4098e6bf06741e4556f706dfb6385fc105a9ef550dd8abd",
   "isolatedDbPath": "scratch/isolated_full_66books_engine_v1_11.db",
-  "isolatedDbSha256": "777a8f2411333a75348e00af2e58cfe77266e9312c9128fc251b568b9e7b10d7",
-  "frozenCandidateManifestSha256": "c167b6bfbf0e11ec6bfca03100068c1ebb07d7fc4ae5ab27e59fb397565a97eb",
-  "diffLogSha256": "3685a53d6276d3ce6899b7f74ba001078dfc19c28b3e125de28ce96c0837c36f",
-  "acceptedPairs": 34,
-  "acceptedRecords": 68,
-  "touchedVerses": 34,
+  "isolatedDbSha256": "cd8bec22db7f03d2ec41c7eada57eacaccae2e56613e1b7720cbdaededb36aea",
+  "frozenCandidateManifestSha256": "e41a4f73cdaf816b5f487bbebc529103d8c91da231f8554dc6814edfcd40f5b2",
+  "diffLogSha256": "113ebbe4ca1caaf848dfe92cc8c4d277347780390c3ba7077a925dc01bedf7b3",
+  "acceptedPairs": 32,
+  "acceptedRecords": 64,
+  "touchedVerses": 32,
   "acceptedPairsByLang": {
-    "hebrew": 31,
+    "hebrew": 29,
     "aramaic": 0,
     "greek": 3
   },
   "deferredPairsByReason": {
     "DEFERRED_PROTECTED_VERSE": 92,
     "DEFERRED_ADJACENT_SHARED_STRONGS": 168,
-    "DEFERRED_VIABLE_RIVAL_CLAIMANT": 647,
+    "DEFERRED_VIABLE_RIVAL_CLAIMANT": 635,
+    "DEFERRED_CROSS_CLAUSE_VERB_BOUNDARY_SWAP": 14,
     "DEFERRED_INSUFFICIENT_CLEAN_WITNESS(A=0,B=71)": 1,
     "DEFERRED_EXPLICIT_GRAMMAR_NOTES": 5,
     "DEFERRED_INSUFFICIENT_CLEAN_WITNESS(A=1,B=0)": 1,
+    "B:DEFERRED_DIACRITIZED_VERB_AMARA_ON_NOUN": 1,
     "A:DEFERRED_QUANTIFIER_KULL_ON_VERB": 1,
     "DEFERRED_INSUFFICIENT_CLEAN_WITNESS(A=0,B=105)": 1,
     "A:REJECT_ARABIC_COPULA_NON_VERB_SOURCE(ar=وكانوا,pos=preposition)": 1,
@@ -29,7 +31,6 @@
     "DEFERRED_INSUFFICIENT_CLEAN_WITNESS(A=2602,B=1)": 1,
     "B:REJECT_ARABIC_CONJ_SOURCE_MISMATCH(ar=ام,pos=noun)": 1,
     "DEFERRED_INSUFFICIENT_CLEAN_WITNESS(A=14,B=0)": 1,
-    "A:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=كَمَا,targetPos=verb,cleanTot=430)": 1,
     "DEFERRED_INSUFFICIENT_CLEAN_WITNESS(A=1,B=15)": 1,
     "A:REJECT_ARABIC_VOCATIVE_SOURCE_MISMATCH(ar=يا,pos=proper_noun)": 1,
     "DEFERRED_INSUFFICIENT_CLEAN_WITNESS(A=0,B=1)": 1,
@@ -48,5 +49,5 @@
   },
   "protectedRegistry92VersesIdentical": true,
   "multiPrimaryWmsCount": 0,
-  "elapsedMs": 29765
+  "elapsedMs": 32907
 }
