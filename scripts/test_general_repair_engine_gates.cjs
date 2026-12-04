@@ -1035,25 +1035,25 @@ assert(
   JSON.stringify(k15_21_5 && { decision: k15_21_5.decision })
 );
 
-// Gate 64 (v1.10 Positive BHS Versification Locator Normalization): Gen 32:26 #3 (V26->V27) & Dan 4:10 #3 (V10->V7) ACCEPTED with locked strongsId & origPos
+// Gate 64 (v1.10 Positive BHS Versification Locator Normalization): Gen 32:27 #6 (V27->V28) & Exod 8:5 #1 (V5->V1) ACCEPTED with locked strongsId & origPos
 const gen32_26_rows = loadVerseRows(prodDb, 1, 32, 26);
 const gen32_27_rows = loadVerseRows(prodDb, 1, 32, 27);
 const gen32_27_res = evaluateVerseVerifiedLinkNormalization({ book: 1, ch: 32, vs: 27, lang: 'hebrew', name: 'Gen 32:27' }, gen32_27_rows, sources, strongsLexicon, { protectedVerseKeys });
 const g32_27_6 = gen32_27_res.decisions.find(d => d.arPos === 6);
-const dan4_10_rows = loadVerseRows(prodDb, 27, 4, 10);
-const dan4_10_res = evaluateVerseVerifiedLinkNormalization({ book: 27, ch: 4, vs: 10, lang: 'aramaic', name: 'Dan 4:10' }, dan4_10_rows, sources, strongsLexicon, { protectedVerseKeys });
-const d4_10_3 = dan4_10_res.decisions.find(d => d.arPos === 3);
+const exod8_5_rows = loadVerseRows(prodDb, 2, 8, 5);
+const exod8_5_res = evaluateVerseVerifiedLinkNormalization({ book: 2, ch: 8, vs: 5, lang: 'hebrew', name: 'Exod 8:5' }, exod8_5_rows, sources, strongsLexicon, { protectedVerseKeys });
+const e8_5_1 = exod8_5_res.decisions.find(d => d.arPos === 1);
 assert(
   Boolean(
     g32_27_6 && g32_27_6.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
     g32_27_6.after.strongsId === g32_27_6.before.strongsId && g32_27_6.after.origPos === g32_27_6.before.origPos &&
     g32_27_6.after.verifiedLocator === 'OSHB:B1.C32.V28.w6' &&
-    d4_10_3 && d4_10_3.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
-    d4_10_3.after.strongsId === d4_10_3.before.strongsId && d4_10_3.after.origPos === d4_10_3.before.origPos &&
-    d4_10_3.after.verifiedLocator === 'OSHB:B27.C4.V7.w3'
+    e8_5_1 && e8_5_1.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
+    e8_5_1.after.strongsId === e8_5_1.before.strongsId && e8_5_1.after.origPos === e8_5_1.before.origPos &&
+    e8_5_1.after.verifiedLocator === 'OSHB:B2.C8.V1.w1'
   ),
-  'Gate 64 (v1.10 Positive BHS Versification): Gen 32:27 #6 (V27->V28) & Dan 4:10 #3 (V10->V7) ACCEPTED with link identity locked',
-  JSON.stringify({ g32_27_6: g32_27_6 && { decision: g32_27_6.decision, loc: g32_27_6.after && g32_27_6.after.verifiedLocator }, d4_10_3: d4_10_3 && { decision: d4_10_3.decision, loc: d4_10_3.after && d4_10_3.after.verifiedLocator } })
+  'Gate 64 (v1.10 Positive BHS Versification): Gen 32:27 #6 (V27->V28) & Exod 8:5 #1 (V5->V1) ACCEPTED with link identity locked',
+  JSON.stringify({ g32_27_6: g32_27_6 && { decision: g32_27_6.decision, loc: g32_27_6.after && g32_27_6.after.verifiedLocator }, e8_5_1: e8_5_1 && { decision: e8_5_1.decision, loc: e8_5_1.after && e8_5_1.after.verifiedLocator } })
 );
 
 // Gate 65 (v1.10 Positive Greek TR & SBLGNT Edition Lock): Matt 1:1 #6 (TR Δαβίδ N-PRI) & Luke 13:23 #5 (SBLGNT κύριε N- ----VSM-) ACCEPTED without switching edition
@@ -1216,6 +1216,44 @@ assert(
   Boolean(ezek46_12_25 && ezek46_12_25.decision === 'DEFERRED_ARABIC_PURE_CONJ_ON_VERB'),
   'Gate 77 (v1.10.3 Negative Pure Conj on Verb): Ezek 46:12 #25 "ثُمَّ" -> H3318 וְיָצָא (verb) is strictly DEFERRED',
   JSON.stringify(ezek46_12_25 && { decision: ezek46_12_25.decision })
+);
+
+// Gate 78 (v1.10.4 Negative Complementizer on Bare Adverb): Eccl 4:13 #12 'أَنْ' -> H5750 עוֹד (HD adverb) MUST be strictly DEFERRED
+const eccl4_13_rows = loadVerseRows(prodDb, 21, 4, 13);
+const eccl4_13_res = evaluateVerseVerifiedLinkNormalization({ book: 21, ch: 4, vs: 13, lang: 'hebrew', name: 'Eccl 4:13' }, eccl4_13_rows, sources, strongsLexicon, { protectedVerseKeys });
+const eccl4_13_12 = eccl4_13_res.decisions.find(d => d.arPos === 12);
+assert(
+  Boolean(eccl4_13_12 && eccl4_13_12.decision === 'DEFERRED_ARABIC_COMPLEMENTIZER_ON_ADVERB'),
+  'Gate 78 (v1.10.4 Negative Complementizer on Adverb): Eccl 4:13 #12 "أَنْ" -> H5750 עוֹד (HD) is strictly DEFERRED',
+  JSON.stringify(eccl4_13_12 && { decision: eccl4_13_12.decision })
+);
+
+// Gate 79 (v1.10.4 Negative Explicit Arabic Plural on Singular Source): Ezra 10:18 #10 'بَنِي' -> H1121 בֶּן (HNcmsc singular @ w10) MUST be strictly DEFERRED
+const ezra10_18_rows = loadVerseRows(prodDb, 15, 10, 18);
+const ezra10_18_res = evaluateVerseVerifiedLinkNormalization({ book: 15, ch: 10, vs: 18, lang: 'hebrew', name: 'Ezra 10:18' }, ezra10_18_rows, sources, strongsLexicon, { protectedVerseKeys });
+const ezra10_18_10 = ezra10_18_res.decisions.find(d => d.arPos === 10);
+assert(
+  Boolean(ezra10_18_10 && ezra10_18_10.decision === 'DEFERRED_ARABIC_PLURAL_ON_SINGULAR_SOURCE'),
+  'Gate 79 (v1.10.4 Negative Arabic Plural on Singular Source): Ezra 10:18 #10 "بَنِي" -> H1121 בֶּן (HNcmsc) is strictly DEFERRED',
+  JSON.stringify(ezra10_18_10 && { decision: ezra10_18_10.decision })
+);
+
+// Gate 80 (v1.10.4 Negative Independent Overclaimed Strongs & Citation-Form Copy on Repeated Lemma):
+// Even when Ezra 10:18 #10 is given singular Arabic 'ابْنِ', (a) full verse (4 claims vs 3 OSHB H1121) defers via DEFERRED_STRONGS_OVERCLAIMED_IN_VERSE,
+// and (b) with extra claims removed (<=3), uninflected citation copy בֵּן==בֵּן (origMorph=null) STILL defers via DEFERRED_CITATION_FORM_COPY_ON_REPEATED_LEMMA
+const ezra10_18_sgRows = ezra10_18_rows.map(r => r.arPos === 10 ? { ...r, arWord: 'ابْنِ' } : r);
+const ezra10_18_overRes = evaluateVerseVerifiedLinkNormalization({ book: 15, ch: 10, vs: 18, lang: 'hebrew', name: 'Ezra 10:18 (overclaimed)' }, ezra10_18_sgRows, sources, strongsLexicon, { protectedVerseKeys });
+const ezra10_18_over10 = ezra10_18_overRes.decisions.find(d => d.arPos === 10);
+const ezra10_18_citRows = ezra10_18_sgRows.filter(r => r.arPos !== 2 && r.arPos !== 3);
+const ezra10_18_citRes = evaluateVerseVerifiedLinkNormalization({ book: 15, ch: 10, vs: 18, lang: 'hebrew', name: 'Ezra 10:18 (citation copy)' }, ezra10_18_citRows, sources, strongsLexicon, { protectedVerseKeys });
+const ezra10_18_cit10 = ezra10_18_citRes.decisions.find(d => d.arPos === 10);
+assert(
+  Boolean(
+    ezra10_18_over10 && ezra10_18_over10.decision === 'DEFERRED_STRONGS_OVERCLAIMED_IN_VERSE' &&
+    ezra10_18_cit10 && ezra10_18_cit10.decision === 'DEFERRED_CITATION_FORM_COPY_ON_REPEATED_LEMMA'
+  ),
+  'Gate 80 (v1.10.4 Negative Overclaimed Strongs & Citation Copy on Repeated Lemma): both independent structural guards strictly DEFER Ezra 10:18 #10',
+  JSON.stringify({ over: ezra10_18_over10 && ezra10_18_over10.decision, cit: ezra10_18_cit10 && ezra10_18_cit10.decision })
 );
 
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)

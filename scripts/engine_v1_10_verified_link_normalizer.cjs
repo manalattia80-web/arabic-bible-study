@@ -101,6 +101,18 @@ const AR_PURE_CONJ_NO_VERB = new Set([
   'ثم', 'او', 'بل', 'لكن', 'ولكن', 'اما', 'واما', 'ايضا', 'وايضا'
 ]);
 
+// Engine v1.10.4: Arabic complementizers (never map to a bare adverb such as עוֹד)
+const AR_COMPLEMENTIZERS_LOCAL = new Set([
+  'ان', 'انك', 'انكم', 'انه', 'انها', 'انهم', 'اننا', 'اني', 'انني',
+  'بان', 'لان', 'لانه', 'لانها', 'لانهم', 'لئلا', 'فان', 'فانه', 'وان', 'وانه'
+]);
+
+// Engine v1.10.4: Explicit Arabic plural construct/noun forms (never map to a singular source noun)
+const AR_EXPLICIT_PLURAL_NOUNS = new Set([
+  'بني', 'وبني', 'فبني', 'لبني', 'كبني', 'ابناء', 'وابناء', 'فابناء', 'لابناء',
+  'بنو', 'وبنو', 'فبنو', 'بنات', 'وبنات', 'فبنات', 'اخوة', 'واخوة', 'اخوته', 'واخوته'
+]);
+
 const sqlVal = v => (v === null || v === undefined || v === '') ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`;
 
 /**
@@ -126,9 +138,10 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
   }
 
   // Pre-scan verse for split-prefix H900x tokens, duplicate primary positions,
-  // and adjacent Arabic words sharing the same strongs_id without documented compound_phrase (Engine v1.10.3)
+  // adjacent Arabic words sharing the same strongs_id (v1.10.3), and per-Strongs claim counts (v1.10.4)
   const splitPrefixTokens = new Set();
   const primaryPosCount = new Map();
+  const dbStrongsClaimCount = new Map();
   const adjacentSharedStrongsArPos = new Set();
   const sortedByArPos = [...dbRows].sort((a, b) => a.arPos - b.arPos);
   for (let i = 0; i < sortedByArPos.length - 1; i++) {
@@ -140,6 +153,9 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
     }
   }
   for (const r of dbRows) {
+    if (r.strongsId && r.relationType !== 'compound_phrase' && r.relationType !== 'syntactic_ar' && r.verifiedSource !== 'syntactic_ar') {
+      dbStrongsClaimCount.set(r.strongsId, (dbStrongsClaimCount.get(r.strongsId) || 0) + 1);
+    }
     if (r.strongsId && /^H900\d$/.test(r.strongsId) && r.origPos !== null) {
       splitPrefixTokens.add(r.origPos);
     }
@@ -341,6 +357,18 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
     if (AR_PURE_CONJ_NO_VERB.has(arClean) && finalMorphPos === 'verb') {
       defer('DEFERRED_ARABIC_PURE_CONJ_ON_VERB'); continue;
     }
+    // Engine v1.10.4 Guard 1D: Arabic complementizer (e.g. 'أَنْ' in Eccl 4:13 #12) NEVER maps to a bare adverb (עוֹד HD).
+    if (AR_COMPLEMENTIZERS_LOCAL.has(arClean) && finalMorphPos === 'adverb') {
+      defer('DEFERRED_ARABIC_COMPLEMENTIZER_ON_ADVERB'); continue;
+    }
+    // Engine v1.10.4 Guard 1E: Explicit Arabic plural construct/noun (e.g. 'بَنِي' in Ezra 10:18 #10) NEVER maps to a singular source noun (בֶּן HNcmsc).
+    if (AR_EXPLICIT_PLURAL_NOUNS.has(arClean) && d.morphNumber === 'singular') {
+      defer('DEFERRED_ARABIC_PLURAL_ON_SINGULAR_SOURCE'); continue;
+    }
+    // Engine v1.10.4 Guard 1F: Compound Arabic conjunction+verb/pronoun (e.g. 'وَقَالَ', 'فَقَالَ', 'وَأَنَا') on a bare Greek conjunction (καί/δέ) without secondary lexical head component.
+    if (isGreek && finalMorphPos === 'conjunction' && /^(و|ف)(قال|قالت|قالوا|انا|انت|هو|هي|نحن|هم)$/.test(arClean) && (r.existingWms || []).filter(w => w.role !== 'primary').length === 0) {
+      defer('DEFERRED_COMPOUND_CONJ_MISSING_LEXICAL_HEAD'); continue;
+    }
 
     // Engine v1.10.1/v1.10.2 Guard 2: Repeated-occurrence, OSHB '+' compound-split, and alignment-witness guards.
     let sameLemmaCount = 1;
@@ -377,9 +405,19 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
     if (adjacentSharedStrongsArPos.has(r.arPos)) {
       defer('DEFERRED_ADJACENT_SHARED_STRONGS_UNVERIFIED_UNIT'); continue;
     }
+    // Engine v1.10.4 Guard 3B: More Arabic rows in this verse claim this strongs_id than there are tokens of it in the source verse
+    // (e.g. Eccl 4:13: 2 rows claim H5750 vs 1 in OSHB; Ezra 10:18: 4 rows claim H1121 vs 3 in OSHB).
+    if ((dbStrongsClaimCount.get(r.strongsId) || 0) > sameLemmaCount) {
+      defer('DEFERRED_STRONGS_OVERCLAIMED_IN_VERSE'); continue;
+    }
     if (sameLemmaCount > 1) {
       if (FUNCTION_WORD_POS.has(finalMorphPos)) {
         defer('DEFERRED_REPEATED_FUNCTION_WORD_UNVERIFIED_CONTEXT'); continue;
+      }
+      // Engine v1.10.4 Guard 3C: On a repeated lemma in the verse, an uninflected citation-form copy
+      // (origSurface === origWord with origMorph=null and verifiedSource=null, e.g. בֵּן == בֵּן) is NOT an inflected surface witness.
+      if (!r.origMorph && !r.verifiedSource && r.origSurface && r.origWord && r.origSurface === r.origWord) {
+        defer('DEFERRED_CITATION_FORM_COPY_ON_REPEATED_LEMMA'); continue;
       }
       if (sameSurfaceCount > 1 || !storedSurfaceMatched) {
         defer('DEFERRED_REPEATED_LEMMA_UNVERIFIED_CONTEXT'); continue;
