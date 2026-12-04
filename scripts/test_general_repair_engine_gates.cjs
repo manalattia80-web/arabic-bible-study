@@ -38,7 +38,7 @@ const {
   computeProtectedRegistryFingerprint
 } = require('./protected_adjudicated_registry.cjs');
 const { evaluateVerseVerifiedLinkNormalization } = require('./engine_v1_10_verified_link_normalizer.cjs');
-const { evaluateVerseAtomicClosedPairSwaps, applyAtomicSwapsToIsolatedDb, oshbHeadMatchesStrongs } = require('./engine_v1_11_atomic_closed_pair_swap.cjs');
+const { evaluateVerseAtomicClosedPairSwaps, applyAtomicSwapsToIsolatedDb, buildCleanCorpusWitnessIndex, oshbHeadMatchesStrongs } = require('./engine_v1_11_atomic_closed_pair_swap.cjs');
 
 const repoRoot = path.resolve(__dirname, '..');
 const isWin = process.platform === 'win32';
@@ -1375,19 +1375,18 @@ assert(
   JSON.stringify(g22_1_pair && { decision: g22_1_pair.decision, A: g22_1_pair.A.after.verifiedLocator, B: g22_1_pair.B.after.verifiedLocator })
 );
 
-// Gate 91 (v1.11 Positive Aramaic Atomic Closed-Pair Swap): Dan 5:24 #8 'هذِهِ' (H1836 w8->w9) <-> #9 'الْكِتَابَةُ' (H3792 w9->w8) ACCEPTED atomically
-const dan5_24_rows = loadVerseRows(prodDb, 27, 5, 24);
-const dan5_24_witness = { pairCount: new Map([['H1836|هذه', 2], ['H3792|الكتابة', 4]]), diacPosCount: new Map(), diacTotalCount: new Map() };
-const dan5_24_res = evaluateVerseAtomicClosedPairSwaps({ book: 27, ch: 5, vs: 24, lang: 'aramaic', name: 'Dan 5:24' }, dan5_24_rows, sources, strongsLexicon, { protectedVerseKeys, witnessIdx: dan5_24_witness });
-const d5_24_pair = dan5_24_res.pairDecisions.find(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP');
+// Gate 91 (v1.11.2 Positive Hebrew Rival-Free Atomic Closed-Pair Swap): Num 27:13 #6 'أَنْتَ' (H859 w6->w7) <-> #7 'أَيْضًا' (H1571 w7->w6) ACCEPTED atomically
+const num27_13_rows = loadVerseRows(prodDb, 4, 27, 13);
+const num27_13_res = evaluateVerseAtomicClosedPairSwaps({ book: 4, ch: 27, vs: 13, lang: 'hebrew', name: 'Num 27:13' }, num27_13_rows, sources, strongsLexicon, { protectedVerseKeys });
+const n27_13_pair = num27_13_res.pairDecisions.find(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP');
 assert(
   Boolean(
-    d5_24_pair &&
-    d5_24_pair.A.arPos === 8 && d5_24_pair.A.after.origPos === 9 && d5_24_pair.A.after.strongsId === 'H1836' &&
-    d5_24_pair.B.arPos === 9 && d5_24_pair.B.after.origPos === 8 && d5_24_pair.B.after.strongsId === 'H3792'
+    n27_13_pair &&
+    n27_13_pair.A.arPos === 6 && n27_13_pair.A.after.origPos === 7 && n27_13_pair.A.after.strongsId === 'H859' &&
+    n27_13_pair.B.arPos === 7 && n27_13_pair.B.after.origPos === 6 && n27_13_pair.B.after.strongsId === 'H1571'
   ),
-  'Gate 91 (v1.11 Positive Aramaic Atomic Swap): Dan 5:24 #8 "هذِهِ" (H1836 w8->w9) <-> #9 "الْكِتَابَةُ" (H3792 w9->w8) ACCEPTED atomically',
-  JSON.stringify(d5_24_pair && { decision: d5_24_pair.decision })
+  'Gate 91 (v1.11.2 Positive Hebrew Atomic Swap): Num 27:13 #6 "أَنْتَ" (H859 w6->w7) <-> #7 "أَيْضًا" (H1571 w7->w6) ACCEPTED atomically',
+  JSON.stringify(n27_13_pair && { decision: n27_13_pair.decision })
 );
 
 // Gate 92 (v1.11 Positive Greek Atomic Closed-Pair Swap): 2Cor 11:2 #4 'غَيْرَةَ' (G2205 w4->w5) <-> #5 'اللهِ' (G2316 w5->w4) ACCEPTED atomically
@@ -1473,17 +1472,48 @@ assert(
   })
 );
 
-// Gate 98 (v1.11.1 Positive Greek Postpositive/Content Swaps Preserved): Phlm 1:18 & Heb 9:28 remain ACCEPTED
+// Gate 98 (v1.11.2 Positive Greek Swaps Preserved): Phlm 1:18 (εἰ δέ) & Luke 11:30 (καὶ υἱὸς) remain ACCEPTED
 const phlm1_18_res = evaluateVerseAtomicClosedPairSwaps({ book: 57, ch: 1, vs: 18, lang: 'greek', name: 'Phlm 1:18' }, loadVerseRows(prodDb, 57, 1, 18), sources, strongsLexicon, { protectedVerseKeys });
-const heb9_28_witness = { pairCount: new Map([['G4374|قدم', 8], ['G530|مرة', 6]]), diacPosCount: new Map(), diacTotalCount: new Map() };
-const heb9_28_res = evaluateVerseAtomicClosedPairSwaps({ book: 58, ch: 9, vs: 28, lang: 'greek', name: 'Heb 9:28' }, loadVerseRows(prodDb, 58, 9, 28), sources, strongsLexicon, { protectedVerseKeys, witnessIdx: heb9_28_witness });
+const luke11_30_res = evaluateVerseAtomicClosedPairSwaps({ book: 42, ch: 11, vs: 30, lang: 'greek', name: 'Luke 11:30' }, loadVerseRows(prodDb, 42, 11, 30), sources, strongsLexicon, { protectedVerseKeys });
 assert(
   phlm1_18_res.pairDecisions.some(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP') &&
-  heb9_28_res.pairDecisions.some(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP'),
-  'Gate 98 (v1.11.1 Positive Greek Swaps Preserved): Phlm 1:18 (εἰ δέ) and Heb 9:28 (ἅπαξ προσενεχθεὶς) remain ACCEPTED',
+  luke11_30_res.pairDecisions.some(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP'),
+  'Gate 98 (v1.11.2 Positive Greek Swaps Preserved): Phlm 1:18 (εἰ δέ) and Luke 11:30 (καὶ υἱὸς) remain ACCEPTED',
   JSON.stringify({
     phlm1_18: phlm1_18_res.pairDecisions.map(p => p.decision),
-    heb9_28: heb9_28_res.pairDecisions.map(p => p.decision)
+    luke11_30: luke11_30_res.pairDecisions.map(p => p.decision)
+  })
+);
+
+// Gate 99 (v1.11.2 Negative Rival-Claimant Guard with REAL Corpus Witness Index):
+// Deut 33:15 #4 'الْقَدِيمَةِ' (H5769 -> w6 עוֹלָם) <-> #6 'نَفَائِسِ' (H4022 -> w4) MUST be strictly DEFERRED
+// atomically even when evaluated with the REAL corpus witness index (where #8 'الأَبَدِيَّةِ' H5769 has 0 clean
+// H5769 witness and >=5 Greek adjective occurrences, which previously dismissed #8 as a non-rival).
+const deut33_15_rows = loadVerseRows(prodDb, 5, 33, 15);
+const realCorpusSampleRaw = execFileSync(sqlitePath, [prodDb], {
+  input: `.mode tabs\nSELECT id, ar_word, COALESCE(strongs_id,''), COALESCE(morph_pos,'') FROM word_mappings WHERE verified_source IN ('oshb_wlc','morphgnt_sblgnt') AND (strongs_id IN ('H5769','H4022') OR ar_word = 'الأَبَدِيَّةِ');\n`,
+  encoding: 'utf8'
+}).replace(/\r/g, '').trim().split('\n').filter(Boolean).map(l => {
+  const [id, arWord, strongsId, morphPos] = l.split('\t');
+  return { id, arWord, strongsId: strongsId || null, morphPos: morphPos || null };
+});
+const realCorpusStatus = new Map(realCorpusSampleRaw.map(r => [r.id, { overall: true }]));
+const realDeutWitnessIdx = buildCleanCorpusWitnessIndex(realCorpusSampleRaw, realCorpusStatus);
+const deut33_15_res = evaluateVerseAtomicClosedPairSwaps(
+  { book: 5, ch: 33, vs: 15, lang: 'hebrew', name: 'Deut 33:15 (real corpus witness)' },
+  deut33_15_rows, sources, strongsLexicon,
+  { protectedVerseKeys, witnessIdx: realDeutWitnessIdx, minCleanWitness: 2 }
+);
+assert(
+  realCorpusSampleRaw.length > 10 &&
+  (realDeutWitnessIdx.diacTotalCount.get('الأَبَدِيَّةِ') || 0) >= 5 &&
+  noAccept(deut33_15_res) &&
+  deut33_15_res.pairDecisions.some(p => p.decision === 'DEFERRED_VIABLE_RIVAL_CLAIMANT'),
+  'Gate 99 (v1.11.2 Negative Rival-Claimant with Real Corpus Witness): Deut 33:15 (#4 القديمة <-> #6 نفائس, rival #8 الأبدية H5769) strictly DEFERRED atomically',
+  JSON.stringify({
+    corpusRows: realCorpusSampleRaw.length,
+    abadiyaCleanTot: realDeutWitnessIdx.diacTotalCount.get('الأَبَدِيَّةِ') || 0,
+    decisions: deut33_15_res.pairDecisions.map(p => p.decision)
   })
 );
 
@@ -1551,12 +1581,12 @@ try {
   for (const f of [isoDb, tmpR1, tmpR2, tmpR3]) { try { fs.unlinkSync(f); } catch (_) {} }
 }
 
-// Applied-Output Gate 15 (v1.11.1 Real Atomic Swap DB Application):
-// Actually applies v1.11.1 Hebrew (Gen 22:1), Aramaic (Dan 5:24), and Greek (2Cor 11:2) atomic pairs
+// Applied-Output Gate 15 (v1.11.2 Real Atomic Swap DB Application):
+// Actually applies v1.11.2 Hebrew (Gen 22:1, Num 27:13) and Greek (2Cor 11:2) atomic pairs
 // to a fresh isolated DB copy and verifies SQLite persistence, 0 multiple primaries, protected 92 verses, and automated_database_audit = 0 failures.
 const isoV111Db = path.join(repoRoot, 'scratch/test_engine_v1_11_applied_ci.db');
 try {
-  const v111PairsToApply = [g22_1_pair, d5_24_pair, c2_11_2_pair].filter(Boolean);
+  const v111PairsToApply = [g22_1_pair, n27_13_pair, c2_11_2_pair].filter(Boolean);
   applyAtomicSwapsToIsolatedDb(prodDb, isoV111Db, v111PairsToApply, repoRoot);
 
   const v111PostProtFp = computeProtectedRegistryFingerprint(isoV111Db, protectedVerseKeys);
@@ -1566,15 +1596,15 @@ try {
   }).trim(), 10);
 
   const checkSwapRows = execFileSync(sqlitePath, [isoV111Db], {
-    input: `.mode tabs\nSELECT vr.book_id||':'||vr.chapter_num||':'||vr.verse_num, wm.ar_word_position, wm.strongs_id, wm.orig_word_position, wm.verified_locator, wm.verified_source, wms.orig_word_position FROM word_mappings wm JOIN verses vr ON wm.verse_id=vr.id JOIN word_mapping_strongs wms ON wms.mapping_id=wm.id AND wms.link_role='primary' WHERE (vr.book_id=1 AND vr.chapter_num=22 AND vr.verse_num=1 AND wm.ar_word_position IN (3,4)) OR (vr.book_id=27 AND vr.chapter_num=5 AND vr.verse_num=24 AND wm.ar_word_position IN (8,9)) OR (vr.book_id=47 AND vr.chapter_num=11 AND vr.verse_num=2 AND wm.ar_word_position IN (4,5)) ORDER BY vr.book_id, wm.ar_word_position;\n`,
+    input: `.mode tabs\nSELECT vr.book_id||':'||vr.chapter_num||':'||vr.verse_num, wm.ar_word_position, wm.strongs_id, wm.orig_word_position, wm.verified_locator, wm.verified_source, wms.orig_word_position FROM word_mappings wm JOIN verses vr ON wm.verse_id=vr.id JOIN word_mapping_strongs wms ON wms.mapping_id=wm.id AND wms.link_role='primary' WHERE (vr.book_id=1 AND vr.chapter_num=22 AND vr.verse_num=1 AND wm.ar_word_position IN (3,4)) OR (vr.book_id=4 AND vr.chapter_num=27 AND vr.verse_num=13 AND wm.ar_word_position IN (6,7)) OR (vr.book_id=47 AND vr.chapter_num=11 AND vr.verse_num=2 AND wm.ar_word_position IN (4,5)) ORDER BY vr.book_id, wm.ar_word_position;\n`,
     encoding: 'utf8'
   }).replace(/\r/g, '').trim().split('\n').map(l => l.split('\t'));
 
   const expectedRows = [
     ['1:22:1', '3', 'H428', '4', 'OSHB:B1.C22.V1.w4', 'oshb_wlc', '4'],
     ['1:22:1', '4', 'H1697', '3', 'OSHB:B1.C22.V1.w3', 'oshb_wlc', '3'],
-    ['27:5:24', '8', 'H1836', '9', 'OSHB:B27.C5.V24.w9', 'oshb_wlc', '9'],
-    ['27:5:24', '9', 'H3792', '8', 'OSHB:B27.C5.V24.w8', 'oshb_wlc', '8'],
+    ['4:27:13', '6', 'H859', '7', 'OSHB:B4.C27.V13.w7', 'oshb_wlc', '7'],
+    ['4:27:13', '7', 'H1571', '6', 'OSHB:B4.C27.V13.w6', 'oshb_wlc', '6'],
     ['47:11:2', '4', 'G2205', '5', 'SBLGNT:B47.C11.V2.w5', 'morphgnt_sblgnt', '5'],
     ['47:11:2', '5', 'G2316', '4', 'SBLGNT:B47.C11.V2.w4', 'morphgnt_sblgnt', '4']
   ];
@@ -1595,7 +1625,7 @@ try {
     v111PostProtFp.wordMappingsSha256 === preProtFp.wordMappingsSha256 &&
     v111PostProtFp.wordMappingStrongsSha256 === preProtFp.wordMappingStrongsSha256 &&
     v111AuditOk,
-    'Applied-Output Gate 15 (v1.11.1 Real Atomic Swap DB): Gen 22:1, Dan 5:24, and 2Cor 11:2 persisted in word_mappings+WMS with 0 multiple primaries, 92 protected verses identical, and automated_database_audit = 0 failures',
+    'Applied-Output Gate 15 (v1.11.2 Real Atomic Swap DB): Gen 22:1, Num 27:13, and 2Cor 11:2 persisted in word_mappings+WMS with 0 multiple primaries, 92 protected verses identical, and automated_database_audit = 0 failures',
     JSON.stringify({ appliedPairs: v111PairsToApply.length, rowsMatch, v111MultiPrim, v111AuditOk, checkSwapRows })
   );
 } finally {

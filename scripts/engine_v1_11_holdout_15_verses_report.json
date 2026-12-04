@@ -9,8 +9,16 @@
   "summary": {
     "totalSampleVerses": 15,
     "totalSampleModifiedRecords": 30,
-    "hebrewVerses": { "total": 11, "pass": 11, "fail": 0 },
-    "greekVerses": { "total": 4, "pass": 1, "fail": 3 },
+    "hebrewVerses": {
+      "total": 11,
+      "pass": 11,
+      "fail": 0
+    },
+    "greekVerses": {
+      "total": 4,
+      "pass": 1,
+      "fail": 3
+    },
     "overallPassVerses": 12,
     "overallFailVerses": 3
   },
@@ -53,5 +61,11 @@
     "16:5:12 (Neh 5:12)",
     "16:7:8 (Neh 7:8)",
     "11:13:33 (1Kgs 13:33)"
-  ]
+  ],
+  "documentationCorrection": {
+    "issue": "In the initial v1.11.0 holdout draw, engine_v1_10_holdout_exclusion_list.json stored {key, sources} objects rather than plain strings, causing 3,335 mixed entries (3,331 unique keys) and a 1-verse overlap on Jer 36:18 (24:36:18).",
+    "effectiveUnseenVersesInV1_11_0Sample": 14,
+    "overlappingVerse": "24:36:18 (Jer 36:18)",
+    "resolution": "Normalized and deduplicated engine_v1_11_holdout_exclusion_list.json to canonical book:ch:vs strings with fail-fast regex validation."
+  }
 }

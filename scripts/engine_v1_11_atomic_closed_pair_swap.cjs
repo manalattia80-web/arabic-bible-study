@@ -472,21 +472,21 @@ function evaluateVerseAtomicClosedPairSwaps(verseMeta, dbRows, sources, strongsL
       }
     }
 
-    // Viable rival claimant check across all other rows in the verse
+    // Viable rival claimant check across all other rows in the verse (Engine v1.11.2):
+    // NEVER dismiss a rival claimant rC based on statistical clean-corpus witness or diacritized
+    // POS frequency (e.g. Deut 33:15 #8 'الأَبَدِيَّةِ' H5769 vs #4 'الْقَدِيمَةِ' H5769, where
+    // 'الأَبَدِيَّةِ' appears as Greek adjective αἰώνιος in clean corpus but legitimately translates
+    // Hebrew noun עוֹלָם). Pass witnessIdx=null so only hard grammatical contradictions are excluded.
     let rivalRej = false;
     for (const rC of dbRows) {
       if (rC.id === rA.id || rC.id === rB.id) continue;
       if (rC.strongsId === rA.strongsId) {
-        const rejC = checkFullContextualGuards(rC, tokForA, dA, isGreek, witnessIdx);
-        if (!rejC && getCleanWitnessCount(witnessIdx, rC.arWord, rA.strongsId) >= 1) {
-          rivalRej = true; break;
-        }
+        const rejC = checkFullContextualGuards(rC, tokForA, dA, isGreek, null);
+        if (!rejC) { rivalRej = true; break; }
       }
       if (rC.strongsId === rB.strongsId) {
-        const rejC = checkFullContextualGuards(rC, tokForB, dB, isGreek, witnessIdx);
-        if (!rejC && getCleanWitnessCount(witnessIdx, rC.arWord, rB.strongsId) >= 1) {
-          rivalRej = true; break;
-        }
+        const rejC = checkFullContextualGuards(rC, tokForB, dB, isGreek, null);
+        if (!rejC) { rivalRej = true; break; }
       }
     }
     if (rivalRej) { deferPair('DEFERRED_VIABLE_RIVAL_CLAIMANT'); continue; }
@@ -614,7 +614,7 @@ if (require.main === module) {
   const protectedVerseKeys = loadProtectedAdjudicatedVerses();
   const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 
-  console.log(`=== ENGINE v1.11.1 ATOMIC CLOSED-PAIR SWAP (ISOLATED ON v391) ===`);
+  console.log(`=== ENGINE v1.11.2 ATOMIC CLOSED-PAIR SWAP (ISOLATED ON v391) ===`);
   console.log(`Base DB (UNTOUCHED): ${baseSha}`);
 
   const sources = loadAllSources();
@@ -746,7 +746,7 @@ if (require.main === module) {
   ], { encoding: 'utf8' }).trim(), 10);
 
   const summary = {
-    engine: 'Engine v1.11.1 (Atomic Closed-Pair Swap)',
+    engine: 'Engine v1.11.2 (Atomic Closed-Pair Swap)',
     baseDbVersion: 'v391',
     baseDbSha256: baseSha,
     isolatedDbPath: 'scratch/isolated_full_66books_engine_v1_11.db',

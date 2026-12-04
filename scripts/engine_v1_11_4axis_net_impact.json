@@ -1,49 +1,49 @@
 {
-  "engine": "Engine v1.11.1",
+  "engine": "Engine v1.11.2",
   "totalRecords": 434351,
   "v391Clean": 184268,
-  "v1_11_1Clean": 184386,
-  "netGainRecords": 118,
+  "v1_11_2Clean": 184336,
+  "netGainRecords": 68,
   "v391CleanPct": 42.42,
-  "v1_11_1CleanPct": 42.45,
+  "v1_11_2CleanPct": 42.44,
   "v391CleanVerses": 2069,
-  "v1_11_1CleanVerses": 2069,
+  "v1_11_2CleanVerses": 2069,
   "netGainVerses": 0,
   "transitionMatrices": {
     "overall": {
-      "aa": 249965,
-      "ap": 118,
+      "aa": 250015,
+      "ap": 68,
       "pa": 0,
       "pp": 184268
     },
     "lexical": {
-      "aa": 236203,
-      "ap": 118,
+      "aa": 236253,
+      "ap": 68,
       "pa": 0,
       "pp": 198030
     },
     "lemmaSurface": {
-      "aa": 242712,
-      "ap": 118,
+      "aa": 242762,
+      "ap": 68,
       "pa": 0,
       "pp": 191521
     },
     "morphology": {
-      "aa": 238120,
-      "ap": 109,
+      "aa": 238164,
+      "ap": 65,
       "pa": 0,
       "pp": 196122
     },
     "sourceLocator": {
-      "aa": 47834,
-      "ap": 8,
+      "aa": 47836,
+      "ap": 6,
       "pa": 0,
       "pp": 386509
     }
   },
   "byLanguageDelta": {
-    "hebrew": 98,
-    "aramaic": 4,
-    "greek": 16
+    "hebrew": 62,
+    "aramaic": 0,
+    "greek": 6
   }
 }
