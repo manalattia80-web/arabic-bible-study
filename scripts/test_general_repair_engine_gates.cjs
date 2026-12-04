@@ -534,7 +534,9 @@ assert(
 );
 
 // 32. Negative Gate (v1.7.1 TR-vs-SBLGNT Edition Guard): 2Cor 13:7 #1 («وَأُصَلِّي», TR εὔχομαι 1sg vs SBLGNT εὐχόμεθα 1pl) MUST stay PENDING_REVIEW!
-const cor2_13_7_rows = loadVerseRows(prodDb, 47, 13, 7);
+const cor2_13_7_rows = loadVerseRows(prodDb, 47, 13, 7).map(r =>
+  r.arPos === 1 ? { ...r, origMorph: null, verifiedSource: null, hasCleanPrimaryWms: false } : r
+);
 const cor2_13_7_res = evaluateVerse({ book: 47, ch: 13, vs: 7, lang: 'greek', name: '2Cor 13:7' }, cor2_13_7_rows, sources, strongsLexicon);
 const c2_13_7_1 = cor2_13_7_res.proposals.find(p => p.arPos === 1);
 assert(

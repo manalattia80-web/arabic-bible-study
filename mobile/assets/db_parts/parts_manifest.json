@@ -1,7 +1,7 @@
 {
   "totalParts": 70,
   "chunkSize": 5242880,
-  "totalBytes": 365670400,
+  "totalBytes": 365682688,
   "generatedAt": "2026-12-03T10:39:34.375Z",
   "parts": [
     "part_00.dat",
@@ -74,5 +74,6 @@
     "part_67.dat",
     "part_68.dat",
     "part_69.dat"
-  ]
+  ],
+  "sha256": "ac075fe56fe8a111b4098e6bf06741e4556f706dfb6385fc105a9ef550dd8abd"
 }
