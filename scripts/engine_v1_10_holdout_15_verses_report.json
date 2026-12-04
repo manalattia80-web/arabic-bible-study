@@ -1,12 +1,12 @@
 {
-  "version": "engine_v1.10.4_independent_holdout_15_verses_remeasurement",
+  "version": "engine_v1.10.5_independent_holdout_15_verses_remeasurement",
   "comparedAgainstPreservedReport": "scripts/engine_v1_10_0_holdout_15_verses_report_10023b7.json",
   "seed": "v1.10-independent-holdout-15-verses:commit=658fe6ac74dc:diff=e32fad360330",
   "frozenFingerprints": {
-    "normalizerScriptSha256": "5bf7d4e212da6dc699aad87b1f3a4e23de82599388df87218822fe17e9349dc1",
+    "normalizerScriptSha256": "0f0836696cec9bc156150628bf4d3c57bb8664f9107eaa5bd59c2e5a14f410a3",
     "baselineV390DbSha256": "6d1dfe7691575af381664edb3c0ec38fc088c3f66e7814a6ac3cf2b542043b2e",
-    "isolatedV1104DbSha256": "df12292d315e14ae3456ddb3df38c4217e61627122c5cccb7c1dac7d13839f23",
-    "diffLogSha256": "3a3aa4ddbe32fb01fcbd24024e29ae60a121b2a60b9afde49ebc2285a1d9843e"
+    "isolatedV1105DbSha256": "9d42f9a99b7bb6cb666acb211a40b9231f116f56fd5d58ecb50900fa8f8cfe6a",
+    "diffLogSha256": "8c69616a47e53cf8ca6cc2cf6746359a71bae49f1b6c735f38b5e9c0db56f5ce"
   },
   "exclusionGuarantee": {
     "exclusionListFile": "scripts/engine_v1_10_holdout_exclusion_list.json",
@@ -155,7 +155,7 @@
   "summary": {
     "verseCount": 15,
     "totalUnits": 265,
-    "totalModifiedUnitsV1104": 1,
+    "totalModifiedUnitsV1105": 1,
     "totalModifiedUnitsV1100Preserved": 19,
     "versesFullyCleanBefore": 0,
     "versesFullyCleanAfter": 0,
@@ -205,7 +205,7 @@
       "totalUnits": 18,
       "cleanBefore": 7,
       "cleanAfter": 7,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -219,7 +219,7 @@
       "totalUnits": 21,
       "cleanBefore": 15,
       "cleanAfter": 15,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -233,7 +233,7 @@
       "totalUnits": 18,
       "cleanBefore": 0,
       "cleanAfter": 0,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -247,7 +247,7 @@
       "totalUnits": 17,
       "cleanBefore": 7,
       "cleanAfter": 7,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -261,7 +261,7 @@
       "totalUnits": 21,
       "cleanBefore": 17,
       "cleanAfter": 17,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -275,7 +275,7 @@
       "totalUnits": 7,
       "cleanBefore": 3,
       "cleanAfter": 3,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -289,7 +289,7 @@
       "totalUnits": 30,
       "cleanBefore": 4,
       "cleanAfter": 4,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -303,7 +303,7 @@
       "totalUnits": 17,
       "cleanBefore": 1,
       "cleanAfter": 1,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -317,7 +317,7 @@
       "totalUnits": 23,
       "cleanBefore": 4,
       "cleanAfter": 4,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -331,7 +331,7 @@
       "totalUnits": 17,
       "cleanBefore": 7,
       "cleanAfter": 7,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -345,7 +345,7 @@
       "totalUnits": 19,
       "cleanBefore": 7,
       "cleanAfter": 8,
-      "modifiedInV1104": 1,
+      "modifiedInV1105": 1,
       "modifications": [
         {
           "mappingId": "8b6f4aa1-778b-47f0-a5d1-ba55d2d4bcef",
@@ -390,7 +390,7 @@
       "totalUnits": 9,
       "cleanBefore": 7,
       "cleanAfter": 7,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -404,7 +404,7 @@
       "totalUnits": 15,
       "cleanBefore": 7,
       "cleanAfter": 7,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -418,7 +418,7 @@
       "totalUnits": 12,
       "cleanBefore": 11,
       "cleanAfter": 11,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     },
     {
@@ -432,7 +432,7 @@
       "totalUnits": 21,
       "cleanBefore": 6,
       "cleanAfter": 6,
-      "modifiedInV1104": 0,
+      "modifiedInV1105": 0,
       "modifications": []
     }
   ]

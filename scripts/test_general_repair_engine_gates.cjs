@@ -1256,6 +1256,24 @@ assert(
   JSON.stringify({ over: ezra10_18_over10 && ezra10_18_over10.decision, cit: ezra10_18_cit10 && ezra10_18_cit10.decision })
 );
 
+// Gate 81 (v1.10.5 Negative Unicode NFC Citation-Form Copy on Repeated Lemma):
+// Phil 4:11 #11 'أَكُونَ' has stored origSurface='εἰμί' (oxia U+1F77) vs origWord='εἰμί' (tonos U+03AF),
+// which differ by raw code points yet are canonically equivalent under NFC -> MUST be strictly DEFERRED
+const phil4_11_rows = loadVerseRows(prodDb, 50, 4, 11);
+const phil4_11_row11 = phil4_11_rows.find(r => r.arPos === 11);
+const phil4_11_res = evaluateVerseVerifiedLinkNormalization({ book: 50, ch: 4, vs: 11, lang: 'greek', name: 'Phil 4:11' }, phil4_11_rows, sources, strongsLexicon, { protectedVerseKeys });
+const phil4_11_11 = phil4_11_res.decisions.find(d => d.arPos === 11);
+assert(
+  Boolean(
+    phil4_11_row11 &&
+    phil4_11_row11.origSurface !== phil4_11_row11.origWord &&
+    String(phil4_11_row11.origSurface).trim().normalize('NFC') === String(phil4_11_row11.origWord).trim().normalize('NFC') &&
+    phil4_11_11 && phil4_11_11.decision === 'DEFERRED_CITATION_FORM_COPY_ON_REPEATED_LEMMA'
+  ),
+  'Gate 81 (v1.10.5 Negative Unicode NFC Citation Copy): Phil 4:11 #11 "أَكُونَ" (oxia εἰμί vs tonos εἰμί) is strictly DEFERRED',
+  JSON.stringify({ surf: phil4_11_row11 && phil4_11_row11.origSurface, word: phil4_11_row11 && phil4_11_row11.origWord, decision: phil4_11_11 && phil4_11_11.decision })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];

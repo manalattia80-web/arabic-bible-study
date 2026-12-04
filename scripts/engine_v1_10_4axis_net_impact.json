@@ -1,19 +1,19 @@
 {
   "engineVersion": "engine_v1.10_verified_link_deterministic_normalizer",
   "baselineDbSha256": "6d1dfe7691575af381664edb3c0ec38fc088c3f66e7814a6ac3cf2b542043b2e",
-  "isolatedDbSha256": "df12292d315e14ae3456ddb3df38c4217e61627122c5cccb7c1dac7d13839f23",
-  "frozenCandidateManifestSha256": "76d0300fa4f2a97fb2cc1b7f9df826dcc120f638ac3d383acc481f02ea216133",
-  "diffLogSha256": "3a3aa4ddbe32fb01fcbd24024e29ae60a121b2a60b9afde49ebc2285a1d9843e",
+  "isolatedDbSha256": "9d42f9a99b7bb6cb666acb211a40b9231f116f56fd5d58ecb50900fa8f8cfe6a",
+  "frozenCandidateManifestSha256": "00c2e0be80a18a16293a70c5c5bade79920bcb1219b8c48214277a0773a0cef0",
+  "diffLogSha256": "8c69616a47e53cf8ca6cc2cf6746359a71bae49f1b6c735f38b5e9c0db56f5ce",
   "totalCandidatesFrozen": 11417,
-  "modifiedRecords": 321,
+  "modifiedRecords": 317,
   "totalRecords": 434351,
   "totalVerses": 31102,
   "all4AxesClean": {
     "before": 184014,
     "beforePct": 42.37,
-    "after": 184335,
+    "after": 184331,
     "afterPct": 42.44,
-    "netAlertToPassGain": 321
+    "netAlertToPassGain": 317
   },
   "fullyCleanVerses": {
     "before": 2058,
@@ -23,9 +23,9 @@
   "perRecordTransitionMatrices_All434351": {
     "overall": {
       "pp": 184014,
-      "ap": 321,
+      "ap": 317,
       "pa": 0,
-      "aa": 250016
+      "aa": 250020
     },
     "lexical": {
       "pp": 198030,
@@ -41,9 +41,9 @@
     },
     "morphology": {
       "pp": 195878,
-      "ap": 308,
+      "ap": 304,
       "pa": 0,
-      "aa": 238165
+      "aa": 238169
     },
     "sourceLocator": {
       "pp": 386501,
@@ -62,8 +62,8 @@
   "byLanguage": {
     "hebrew": {
       "cleanBefore": 130003,
-      "cleanAfter": 130035,
-      "netCleanDelta": 32,
+      "cleanAfter": 130033,
+      "netCleanDelta": 30,
       "versesBefore": 1480,
       "versesAfter": 1480,
       "netVersesDelta": 0
@@ -78,8 +78,8 @@
     },
     "greek": {
       "cleanBefore": 52464,
-      "cleanAfter": 52751,
-      "netCleanDelta": 287,
+      "cleanAfter": 52749,
+      "netCleanDelta": 285,
       "versesBefore": 571,
       "versesAfter": 582,
       "netVersesDelta": 11

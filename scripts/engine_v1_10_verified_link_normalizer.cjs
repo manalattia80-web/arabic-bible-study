@@ -414,9 +414,11 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
       if (FUNCTION_WORD_POS.has(finalMorphPos)) {
         defer('DEFERRED_REPEATED_FUNCTION_WORD_UNVERIFIED_CONTEXT'); continue;
       }
-      // Engine v1.10.4 Guard 3C: On a repeated lemma in the verse, an uninflected citation-form copy
-      // (origSurface === origWord with origMorph=null and verifiedSource=null, e.g. בֵּן == בֵּן) is NOT an inflected surface witness.
-      if (!r.origMorph && !r.verifiedSource && r.origSurface && r.origWord && r.origSurface === r.origWord) {
+      // Engine v1.10.4/v1.10.5 Guard 3C: On a repeated lemma in the verse, an uninflected citation-form copy
+      // (origSurface === origWord under Unicode NFC normalization, e.g. Greek oxia εἰμί vs tonos εἰμί in Phil 4:11 #11,
+      // or Hebrew בֵּן == בֵּן with origMorph=null and verifiedSource=null) is NOT an inflected surface witness.
+      if (!r.origMorph && !r.verifiedSource && r.origSurface && r.origWord &&
+          String(r.origSurface).trim().normalize('NFC') === String(r.origWord).trim().normalize('NFC')) {
         defer('DEFERRED_CITATION_FORM_COPY_ON_REPEATED_LEMMA'); continue;
       }
       if (sameSurfaceCount > 1 || !storedSurfaceMatched) {
