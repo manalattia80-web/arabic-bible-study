@@ -38,6 +38,7 @@ const {
   computeProtectedRegistryFingerprint
 } = require('./protected_adjudicated_registry.cjs');
 const { evaluateVerseVerifiedLinkNormalization } = require('./engine_v1_10_verified_link_normalizer.cjs');
+const { evaluateVerseAtomicClosedPairSwaps, oshbHeadMatchesStrongs } = require('./engine_v1_11_atomic_closed_pair_swap.cjs');
 
 const repoRoot = path.resolve(__dirname, '..');
 const isWin = process.platform === 'win32';
@@ -1357,6 +1358,90 @@ assert(
   ),
   'Gate 89 (v1.10.7 Positive Bare Preposition Preserved): Luke 2:42 #8 "إِلَى" -> TR: εἰς @ w8 (PREP) is ACCEPTED',
   JSON.stringify(luke2_42_8 && { decision: luke2_42_8.decision, morph: luke2_42_8.after && luke2_42_8.after.origMorph })
+);
+
+// Gate 90 (v1.11 Positive Hebrew Atomic Closed-Pair Swap): Gen 22:1 #3 'هذِهِ' (H428 w3->w4) <-> #4 'الأُمُورِ' (H1697 w4->w3) ACCEPTED atomically
+const gen22_1_rows = loadVerseRows(prodDb, 1, 22, 1);
+const gen22_1_res = evaluateVerseAtomicClosedPairSwaps({ book: 1, ch: 22, vs: 1, lang: 'hebrew', name: 'Gen 22:1' }, gen22_1_rows, sources, strongsLexicon, { protectedVerseKeys });
+const g22_1_pair = gen22_1_res.pairDecisions.find(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP');
+assert(
+  Boolean(
+    g22_1_pair &&
+    g22_1_pair.A.arPos === 3 && g22_1_pair.A.after.origPos === 4 && g22_1_pair.A.after.strongsId === 'H428' &&
+    g22_1_pair.B.arPos === 4 && g22_1_pair.B.after.origPos === 3 && g22_1_pair.B.after.strongsId === 'H1697' &&
+    g22_1_pair.A.after.verifiedSource === 'oshb_wlc' && g22_1_pair.B.after.verifiedSource === 'oshb_wlc'
+  ),
+  'Gate 90 (v1.11 Positive Hebrew Atomic Swap): Gen 22:1 #3 "هذِهِ" (H428 w3->w4) <-> #4 "الأُمُورِ" (H1697 w4->w3) ACCEPTED atomically',
+  JSON.stringify(g22_1_pair && { decision: g22_1_pair.decision, A: g22_1_pair.A.after.verifiedLocator, B: g22_1_pair.B.after.verifiedLocator })
+);
+
+// Gate 91 (v1.11 Positive Aramaic Atomic Closed-Pair Swap): Dan 5:24 #8 'هذِهِ' (H1836 w8->w9) <-> #9 'الْكِتَابَةُ' (H3792 w9->w8) ACCEPTED atomically
+const dan5_24_rows = loadVerseRows(prodDb, 27, 5, 24);
+const dan5_24_witness = { pairCount: new Map([['H1836|هذه', 2], ['H3792|الكتابة', 4]]), diacPosCount: new Map(), diacTotalCount: new Map() };
+const dan5_24_res = evaluateVerseAtomicClosedPairSwaps({ book: 27, ch: 5, vs: 24, lang: 'aramaic', name: 'Dan 5:24' }, dan5_24_rows, sources, strongsLexicon, { protectedVerseKeys, witnessIdx: dan5_24_witness });
+const d5_24_pair = dan5_24_res.pairDecisions.find(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP');
+assert(
+  Boolean(
+    d5_24_pair &&
+    d5_24_pair.A.arPos === 8 && d5_24_pair.A.after.origPos === 9 && d5_24_pair.A.after.strongsId === 'H1836' &&
+    d5_24_pair.B.arPos === 9 && d5_24_pair.B.after.origPos === 8 && d5_24_pair.B.after.strongsId === 'H3792'
+  ),
+  'Gate 91 (v1.11 Positive Aramaic Atomic Swap): Dan 5:24 #8 "هذِهِ" (H1836 w8->w9) <-> #9 "الْكِتَابَةُ" (H3792 w9->w8) ACCEPTED atomically',
+  JSON.stringify(d5_24_pair && { decision: d5_24_pair.decision })
+);
+
+// Gate 92 (v1.11 Positive Greek Atomic Closed-Pair Swap): 2Cor 11:2 #4 'غَيْرَةَ' (G2205 w4->w5) <-> #5 'اللهِ' (G2316 w5->w4) ACCEPTED atomically
+const cor2_11_2_rows = loadVerseRows(prodDb, 47, 11, 2);
+const cor2_11_2_res = evaluateVerseAtomicClosedPairSwaps({ book: 47, ch: 11, vs: 2, lang: 'greek', name: '2Cor 11:2' }, cor2_11_2_rows, sources, strongsLexicon, { protectedVerseKeys });
+const c2_11_2_pair = cor2_11_2_res.pairDecisions.find(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP');
+assert(
+  Boolean(
+    c2_11_2_pair &&
+    c2_11_2_pair.A.arPos === 4 && c2_11_2_pair.A.after.origPos === 5 && c2_11_2_pair.A.after.strongsId === 'G2205' &&
+    c2_11_2_pair.B.arPos === 5 && c2_11_2_pair.B.after.origPos === 4 && c2_11_2_pair.B.after.strongsId === 'G2316' &&
+    c2_11_2_pair.A.after.verifiedSource === 'morphgnt_sblgnt'
+  ),
+  'Gate 92 (v1.11 Positive Greek Atomic Swap): 2Cor 11:2 #4 "غَيْرَةَ" (G2205 w4->w5) <-> #5 "اللهِ" (G2316 w5->w4) ACCEPTED atomically',
+  JSON.stringify(c2_11_2_pair && { decision: c2_11_2_pair.decision, A: c2_11_2_pair.A.after.verifiedLocator, B: c2_11_2_pair.B.after.verifiedLocator })
+);
+
+// Gate 93 (v1.11 Negative Atomicity): Grammar note on ONLY ONE side of Gen 22:1 pair MUST defer BOTH members
+const gen22_1_guarded = gen22_1_rows.map(r => r.arPos === 3 ? { ...r, grammarNotes: 'manual note' } : r);
+const gen22_1_guarded_res = evaluateVerseAtomicClosedPairSwaps({ book: 1, ch: 22, vs: 1, lang: 'hebrew', name: 'Gen 22:1 (guarded)' }, gen22_1_guarded, sources, strongsLexicon, { protectedVerseKeys });
+assert(
+  gen22_1_guarded_res.pairDecisions.every(p => p.decision !== 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP') &&
+  gen22_1_guarded_res.pairDecisions.some(p => p.decision === 'DEFERRED_EXPLICIT_GRAMMAR_NOTES'),
+  'Gate 93 (v1.11 Negative Atomicity): Grammar note on one side of Gen 22:1 pair defers BOTH members atomically',
+  JSON.stringify(gen22_1_guarded_res.pairDecisions.map(p => p.decision))
+);
+
+// Gate 94 (v1.11 Negative Contextual Guards): Exod 8:4 (clitic prep on noun), 1Sam 1:4 (temporal conj on noun), Josh 22:24 (demonstrative on noun), Lev 25:7 (quantifier kull on verb) ALL DEFERRED
+const exod8_4_res = evaluateVerseAtomicClosedPairSwaps({ book: 2, ch: 8, vs: 4, lang: 'hebrew', name: 'Exod 8:4' }, loadVerseRows(prodDb, 2, 8, 4), sources, strongsLexicon, { protectedVerseKeys });
+const sam1_1_4_res = evaluateVerseAtomicClosedPairSwaps({ book: 9, ch: 1, vs: 4, lang: 'hebrew', name: '1Sam 1:4' }, loadVerseRows(prodDb, 9, 1, 4), sources, strongsLexicon, { protectedVerseKeys });
+const josh22_24_res = evaluateVerseAtomicClosedPairSwaps({ book: 6, ch: 22, vs: 24, lang: 'hebrew', name: 'Josh 22:24' }, loadVerseRows(prodDb, 6, 22, 24), sources, strongsLexicon, { protectedVerseKeys });
+const lev25_7_res = evaluateVerseAtomicClosedPairSwaps({ book: 3, ch: 25, vs: 7, lang: 'hebrew', name: 'Lev 25:7' }, loadVerseRows(prodDb, 3, 25, 7), sources, strongsLexicon, { protectedVerseKeys });
+const noAccept = (r) => r.pairDecisions.every(p => p.decision !== 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP');
+assert(
+  noAccept(exod8_4_res) && noAccept(sam1_1_4_res) && noAccept(josh22_24_res) && noAccept(lev25_7_res),
+  'Gate 94 (v1.11 Negative Contextual Guards): Clitic prep (Exod 8:4), temporal conj (1Sam 1:4), demonstrative (Josh 22:24), and quantifier kull (Lev 25:7) all strictly DEFERRED',
+  JSON.stringify({
+    exod8_4: exod8_4_res.pairDecisions.map(p => p.decision),
+    sam1_1_4: sam1_1_4_res.pairDecisions.map(p => p.decision),
+    josh22_24: josh22_24_res.pairDecisions.map(p => p.decision),
+    lev25_7: lev25_7_res.pairDecisions.map(p => p.decision)
+  })
+);
+
+// Gate 95 (v1.11 Negative OSHB Prefix-Only & TR Edition Lock): H4480 prefix-only m/3027 returns false AND TR-tagged 2Cor 11:2 pair is strictly DEFERRED
+const cor2_11_2_tr = cor2_11_2_rows.map(r => r.arPos === 4 ? { ...r, verifiedLocator: 'TR:B47.C11.V2.w4', morphSource: 'TR' } : r);
+const cor2_11_2_tr_res = evaluateVerseAtomicClosedPairSwaps({ book: 47, ch: 11, vs: 2, lang: 'greek', name: '2Cor 11:2 (TR)' }, cor2_11_2_tr, sources, strongsLexicon, { protectedVerseKeys });
+assert(
+  oshbHeadMatchesStrongs('H4480', 'm/3027') === false &&
+  oshbHeadMatchesStrongs('H3027', 'm/3027') === true &&
+  cor2_11_2_tr_res.pairDecisions.some(p => p.decision === 'DEFERRED_TR_EDITION_LOCKED') &&
+  noAccept(cor2_11_2_tr_res),
+  'Gate 95 (v1.11 Negative Prefix-Only & TR Lock): OSHB prefix-only m/3027 rejected for H4480 and TR-tagged pair strictly DEFERRED',
+  JSON.stringify({ trDecisions: cor2_11_2_tr_res.pairDecisions.map(p => p.decision) })
 );
 
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)

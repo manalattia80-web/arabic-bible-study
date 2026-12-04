@@ -1,0 +1,162 @@
+{
+  "dbSha256": "ac075fe56fe8a111b4098e6bf06741e4556f706dfb6385fc105a9ef550dd8abd",
+  "elapsedSeconds": 19.1,
+  "byLang": {
+    "hebrew": {
+      "total": 320227,
+      "cleanAll4": 130028,
+      "cleanPct": 40.6,
+      "alertedAll4": 190199,
+      "alertedBreakdown": {
+        "verifiedLink_morphOrSurfaceOnly": 5648,
+        "verifiedLink_locatorFormatOnly": 3243,
+        "missingComponentGuard": 672,
+        "displacedOrLexicalMismatch": 180636
+      },
+      "topAlertedReasons": {
+        "CONFLICT_OCCUPIED_BY_PENDING_NEIGHBOR": 90992,
+        "PENDING_NO_UNAMBIGUOUS_MATCH": 40304,
+        "CONFLICT_SHARED_TARGET_TOKEN": 18309,
+        "CONFLICT_RESERVED_PRIMARY_TOKEN": 11574,
+        "REJECT_MULTIPLE_BOTH_MATCHES": 5714,
+        "SKIP_EXPLICIT_GRAMMAR_NOTES": 4233,
+        "REJECT_H2B_NON_CONTENT_POS": 3243,
+        "REJECT_H2B_NO_INDEPENDENT_ANCHOR_WITNESS": 3225,
+        "REJECT_G4_PARTIAL_GROUP_INVALIDATED": 2664,
+        "REJECT_STORED_LEMMA_CONFLICTS_WITH_LEXICON": 2465,
+        "REJECT_DUPLICATE_OCCURRENCE_IN_VERSE": 1386,
+        "REJECT_H2B_AMBIGUOUS_UNINFLECTED_CITATION_FORM": 1334
+      }
+    },
+    "aramaic": {
+      "total": 4981,
+      "cleanAll4": 1549,
+      "cleanPct": 31.1,
+      "alertedAll4": 3432,
+      "alertedBreakdown": {
+        "verifiedLink_morphOrSurfaceOnly": 126,
+        "verifiedLink_locatorFormatOnly": 30,
+        "missingComponentGuard": 9,
+        "displacedOrLexicalMismatch": 3267
+      },
+      "topAlertedReasons": {
+        "PENDING_NO_UNAMBIGUOUS_MATCH": 1344,
+        "CONFLICT_OCCUPIED_BY_PENDING_NEIGHBOR": 1185,
+        "CONFLICT_SHARED_TARGET_TOKEN": 221,
+        "REJECT_MULTIPLE_BOTH_MATCHES": 141,
+        "CONFLICT_RESERVED_PRIMARY_TOKEN": 125,
+        "SKIP_EXPLICIT_GRAMMAR_NOTES": 51,
+        "REJECT_H2B_NON_CONTENT_POS": 51,
+        "SKIP_PROTECTED_ADJUDICATED_VERSE": 48,
+        "REJECT_STORED_LEMMA_CONFLICTS_WITH_LEXICON": 47,
+        "REJECT_H2B_NO_INDEPENDENT_ANCHOR_WITNESS": 46,
+        "REJECT_H2B_AMBIGUOUS_UNINFLECTED_CITATION_FORM": 32,
+        "REJECT_G4_PARTIAL_GROUP_INVALIDATED": 31
+      }
+    },
+    "greek": {
+      "total": 109143,
+      "cleanAll4": 52691,
+      "cleanPct": 48.28,
+      "alertedAll4": 56452,
+      "alertedBreakdown": {
+        "verifiedLink_morphOrSurfaceOnly": 1868,
+        "verifiedLink_locatorFormatOnly": 233,
+        "missingComponentGuard": 596,
+        "displacedOrLexicalMismatch": 53755
+      },
+      "topAlertedReasons": {
+        "CONFLICT_OCCUPIED_BY_PENDING_NEIGHBOR": 20881,
+        "PENDING_NO_UNAMBIGUOUS_MATCH": 11979,
+        "CONFLICT_SHARED_TARGET_TOKEN": 5746,
+        "REJECT_MULTIPLE_BOTH_MATCHES": 3371,
+        "REJECT_GREEK_CONJ_DEFERRED_FOR_CONTEXTUAL_REVIEW": 2629,
+        "REJECT_G2B_NON_CONTENT_POS": 1880,
+        "SKIP_EXPLICIT_GRAMMAR_NOTES": 1359,
+        "CONFLICT_RESERVED_PRIMARY_TOKEN": 999,
+        "REJECT_G1C_TR_SBLGNT_VARIANT": 999,
+        "REJECT_G4_GREEK_PREP_EXCLUDED": 756,
+        "REJECT_G2B_NO_INDEPENDENT_ANCHOR_WITNESS": 700,
+        "NO_CHANGE_ALREADY_CANONICAL": 654
+      }
+    }
+  },
+  "pendingNeighborStudy": {
+    "totalBlockedRecords": 113144,
+    "byLang": {
+      "hebrew": 91073,
+      "aramaic": 1185,
+      "greek": 20886
+    },
+    "versesWithBlocked": 23882,
+    "blockerRuleCounts": {
+      "CONFLICT_OCCUPIED_BY_PENDING_NEIGHBOR": 55005,
+      "PENDING_NO_UNAMBIGUOUS_MATCH": 23833,
+      "CONFLICT_SHARED_TARGET_TOKEN": 10694,
+      "CONFLICT_RESERVED_PRIMARY_TOKEN": 6603,
+      "REJECT_MULTIPLE_BOTH_MATCHES": 3741,
+      "REJECT_H2B_NON_CONTENT_POS": 1698,
+      "REJECT_G4_PARTIAL_GROUP_INVALIDATED": 1517,
+      "REJECT_GREEK_CONJ_DEFERRED_FOR_CONTEXTUAL_REVIEW": 1251,
+      "REJECT_H2B_NO_INDEPENDENT_ANCHOR_WITNESS": 1197,
+      "REJECT_STORED_LEMMA_CONFLICTS_WITH_LEXICON": 971,
+      "REJECT_G2B_NON_CONTENT_POS": 750,
+      "REJECT_G4_PRONOUN_EXCLUDED": 610
+    },
+    "blockerLexicalPassAtCurPos": {
+      "pass": 2041,
+      "fail": 111103
+    },
+    "topology": {
+      "blockedByAnotherBlocked": 55005,
+      "closedCycleCount": 422,
+      "closedCycleRecords": 844,
+      "closedCycleBySize": {
+        "2": 422
+      },
+      "closedCycleSamples": [
+        "Gen 7:23 (hebrew): cycle(2) = [#8:الأَرْضِ -> #16:الأَرْضِ]",
+        "Gen 15:10 (hebrew): cycle(2) = [#3:كُلَّهَا -> #13:وَأَمَّا]",
+        "Gen 16:2 (hebrew): cycle(2) = [#8:عَنِ -> #15:مِنْهَا]",
+        "Gen 19:38 (hebrew): cycle(2) = [#8:عَمِّي -> #12:عَمُّونَ]",
+        "Gen 20:7 (hebrew): cycle(2) = [#10:وَإِنْ -> #15:أَنَّكَ]",
+        "Gen 26:16 (hebrew): cycle(2) = [#5:مِنْ -> #7:لأَنَّكَ]",
+        "Gen 30:37 (hebrew): cycle(2) = [#3:لِنَفْسِهِ -> #15:عَنِ]",
+        "Gen 32:19 (hebrew): cycle(2) = [#1:وَأَمَرَ -> #12:تُكَلِّمُونَ]",
+        "Gen 35:2 (hebrew): cycle(2) = [#4:وَلِكُلِّ -> #5:مَنْ]",
+        "Gen 37:14 (hebrew): cycle(2) = [#1:فَقَالَ -> #11:خَبَرًا]"
+      ],
+      "rootBlockerRuleCounts": {
+        "PENDING_NO_UNAMBIGUOUS_MATCH": 23833,
+        "CONFLICT_SHARED_TARGET_TOKEN": 10694,
+        "CONFLICT_RESERVED_PRIMARY_TOKEN": 6603,
+        "REJECT_MULTIPLE_BOTH_MATCHES": 3741,
+        "REJECT_H2B_NON_CONTENT_POS": 1698,
+        "REJECT_G4_PARTIAL_GROUP_INVALIDATED": 1517,
+        "REJECT_GREEK_CONJ_DEFERRED_FOR_CONTEXTUAL_REVIEW": 1251,
+        "REJECT_H2B_NO_INDEPENDENT_ANCHOR_WITNESS": 1197,
+        "REJECT_STORED_LEMMA_CONFLICTS_WITH_LEXICON": 971,
+        "REJECT_G2B_NON_CONTENT_POS": 750,
+        "REJECT_G4_PRONOUN_EXCLUDED": 610,
+        "REJECT_DUPLICATE_OCCURRENCE_IN_VERSE": 610
+      },
+      "singleMisplacedBlocker_lexicalFail": {
+        "hebrew": 41161,
+        "aramaic": 664,
+        "greek": 12048
+      },
+      "singleMisplacedBlocker_samples": [
+        "Gen 1:6 (hebrew): #7 \"الْمِيَاهِ\" wants w6 | blocked by #6 \"وَسَطِ\" (CONFLICT_RESERVED_PRIMARY_TOKEN, blockerLexPass=false)",
+        "Gen 1:7 (hebrew): #4 \"وَفَصَلَ\" wants w5 | blocked by #5 \"بَيْنَ\" (REJECT_H2B_NON_CONTENT_POS, blockerLexPass=false)",
+        "Gen 1:7 (hebrew): #6 \"الْمِيَاهِ\" wants w7 | blocked by #7 \"الَّتِي\" (REJECT_G4_PRONOUN_EXCLUDED, blockerLexPass=false)",
+        "Gen 1:7 (hebrew): #9 \"الْجَلَدِ\" wants w10 | blocked by #10 \"وَالْمِيَاهِ\" (REJECT_G4_PARTIAL_GROUP_INVALIDATED, blockerLexPass=false)",
+        "Gen 1:10 (hebrew): #13 \"حَسَنٌ\" wants w12 | blocked by #12 \"أَنَّهُ\" (CONFLICT_RESERVED_PRIMARY_TOKEN, blockerLexPass=false)",
+        "Gen 1:11 (hebrew): #12 \"يَعْمَلُ\" wants w11 | blocked by #11 \"ثَمَرٍ\" (CONFLICT_RESERVED_PRIMARY_TOKEN, blockerLexPass=false)",
+        "Gen 1:11 (hebrew): #14 \"كَجِنْسِهِ\" wants w13 | blocked by #13 \"ثَمَرًا\" (REJECT_G4_PARTIAL_GROUP_INVALIDATED, blockerLexPass=false)",
+        "Gen 1:12 (hebrew): #14 \"وَرَأَى\" wants w15 | blocked by #15 \"اللهُ\" (CONFLICT_RESERVED_PRIMARY_TOKEN, blockerLexPass=false)",
+        "Gen 1:14 (hebrew): #7 \"السَّمَاءِ\" wants w6 | blocked by #6 \"جَلَدِ\" (CONFLICT_RESERVED_PRIMARY_TOKEN, blockerLexPass=false)",
+        "Gen 1:14 (hebrew): #10 \"النَّهَارِ\" wants w9 | blocked by #9 \"بَيْنَ\" (REJECT_H2B_NON_CONTENT_POS, blockerLexPass=false)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "totalRecords": 434351,
+  "v391Clean": 184268,
+  "v1_11Clean": 184396,
+  "netGainRecords": 128,
+  "v391CleanPct": 42.42,
+  "v1_11CleanPct": 42.45,
+  "v391CleanVerses": 2069,
+  "v1_11CleanVerses": 2069,
+  "netGainVerses": 0,
+  "transitionMatrices": {
+    "overall": {
+      "aa": 249955,
+      "ap": 128,
+      "pa": 0,
+      "pp": 184268
+    },
+    "lexical": {
+      "aa": 236193,
+      "ap": 128,
+      "pa": 0,
+      "pp": 198030
+    },
+    "lemmaSurface": {
+      "aa": 242702,
+      "ap": 128,
+      "pa": 0,
+      "pp": 191521
+    },
+    "morphology": {
+      "aa": 238110,
+      "ap": 119,
+      "pa": 0,
+      "pp": 196122
+    },
+    "sourceLocator": {
+      "aa": 47834,
+      "ap": 8,
+      "pa": 0,
+      "pp": 386509
+    }
+  },
+  "byLanguageDelta": {
+    "hebrew": 98,
+    "aramaic": 4,
+    "greek": 26
+  }
+}
