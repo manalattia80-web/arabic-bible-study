@@ -1,0 +1,57 @@
+{
+  "engine": "Engine v1.11 (Atomic Closed-Pair Swap)",
+  "frozenCommit": "49959c0786711b626c4f95846c1dd185310bfe03",
+  "ciRunId": 47413493275,
+  "ciConclusion": "success",
+  "baseDbVersion": "v391",
+  "baseDbSha256": "ac075fe56fe8a111b4098e6bf06741e4556f706dfb6385fc105a9ef550dd8abd",
+  "promotionRecommendation": "HOLD_DO_NOT_PROMOTE_UNTIL_V1_11_1_FIXES_3_GREEK_FINDINGS",
+  "summary": {
+    "totalSampleVerses": 15,
+    "totalSampleModifiedRecords": 30,
+    "hebrewVerses": { "total": 11, "pass": 11, "fail": 0 },
+    "greekVerses": { "total": 4, "pass": 1, "fail": 3 },
+    "overallPassVerses": 12,
+    "overallFailVerses": 3
+  },
+  "findings": [
+    {
+      "vk": "40:19:16",
+      "ref": "Matt 19:16",
+      "lang": "greek",
+      "verdict": "FAIL_TR_VS_SBLGNT_VARIANT",
+      "pair": "#8 الصَّالِحُ (G18 w8->w9 ἀγαθὸν) <-> #9 أَيَّ (G5101 w9->w8 τί)",
+      "rootCause": "Van Dyke follows TR (Διδάσκαλε ἀγαθέ, τί ἀγαθὸν), whereas SBLGNT omits ἀγαθέ. #8 الصَّالِحُ was mapped onto SBLGNT ἀγαθὸν @ w9 which belongs to #10 صَلاَحٍ."
+    },
+    {
+      "vk": "42:8:47",
+      "ref": "Luke 8:47",
+      "lang": "greek",
+      "verdict": "FAIL_CROSS_CLAUSE_WRONG_PREP_STRONGS",
+      "pair": "#13 جَمِيعِ (G3956 w13->w20 παντὸς) <-> #20 فِي (G1223 w20->w13 δι’)",
+      "rootCause": "#20 فِي belongs to فِي الْحَالِ (παραχρῆμα @ w26), not δι’ @ w13 (لأَيِّ سَبَبٍ). Legacy wrong Strongs G1223 on #20 caused a cross-clause distance-7 swap."
+    },
+    {
+      "vk": "44:13:9",
+      "ref": "Acts 13:9",
+      "lang": "greek",
+      "verdict": "FAIL_SYNTACTIC_PREP_WRONG_STRONGS",
+      "pair": "#8 مِنَ (G1519 w8->w10 εἰς) <-> #10 الْقُدُسِ (G40 w10->w8 ἁγίου)",
+      "rootCause": "#8 مِنَ is Arabic syntactic for the Greek genitive (πλησθεὶς πνεύματος ἁγίου), not εἰς @ w10 (وَشَخَصَ إِلَيْهِ = ἀτενίσας εἰς αὐτὸν)."
+    }
+  ],
+  "passedVerses": [
+    "57:1:18 (Phlm 1:18)",
+    "13:28:7 (1Chr 28:7)",
+    "24:36:18 (Jer 36:18)",
+    "10:13:4 (2Sam 13:4)",
+    "28:3:1 (Hos 3:1)",
+    "19:44:17 (Ps 44:17)",
+    "19:44:8 (Ps 44:8)",
+    "12:17:34 (2Kgs 17:34)",
+    "26:22:26 (Ezek 22:26)",
+    "16:5:12 (Neh 5:12)",
+    "16:7:8 (Neh 7:8)",
+    "11:13:33 (1Kgs 13:33)"
+  ]
+}

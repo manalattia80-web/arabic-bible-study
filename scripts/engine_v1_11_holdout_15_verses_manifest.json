@@ -1,0 +1,594 @@
+{
+  "engine": "Engine v1.11",
+  "frozenCommit": "49959c0786711b626c4f95846c1dd185310bfe03",
+  "samplingSeed": "49959c0786711b626c4f95846c1dd185310bfe03",
+  "totalUnseenPool": 32,
+  "sampleSize": 15,
+  "verses": [
+    {
+      "vk": "57:1:18",
+      "book": 57,
+      "ch": 1,
+      "vs": 18,
+      "lang": "greek",
+      "A": {
+        "id": "dacc081b-aeef-4108-9cfb-f110bbe80880",
+        "arPos": 1,
+        "arWord": "ثُمَّ",
+        "strongsId": "G1161",
+        "wFrom": 1,
+        "wTo": 2,
+        "cleanWitnessCount": 33,
+        "sourceWitness": {
+          "edition": "morphgnt_sblgnt",
+          "locator": "SBLGNT:B57.C1.V18.w2",
+          "tokenSurface": "δέ",
+          "tokenLemma": "δέ",
+          "tokenMorph": "C- --------"
+        }
+      },
+      "B": {
+        "id": "69248162-779e-4427-b446-5d5cca484982",
+        "arPos": 2,
+        "arWord": "إِنْ",
+        "strongsId": "G1487",
+        "wFrom": 2,
+        "wTo": 1,
+        "cleanWitnessCount": 141,
+        "sourceWitness": {
+          "edition": "morphgnt_sblgnt",
+          "locator": "SBLGNT:B57.C1.V18.w1",
+          "tokenSurface": "εἰ",
+          "tokenLemma": "εἰ",
+          "tokenMorph": "C- --------"
+        }
+      }
+    },
+    {
+      "vk": "42:8:47",
+      "book": 42,
+      "ch": 8,
+      "vs": 47,
+      "lang": "greek",
+      "A": {
+        "id": "de36f824-972a-42f3-ae25-f464eb01543d",
+        "arPos": 13,
+        "arWord": "جَمِيعِ",
+        "strongsId": "G3956",
+        "wFrom": 13,
+        "wTo": 20,
+        "cleanWitnessCount": 150,
+        "sourceWitness": {
+          "edition": "morphgnt_sblgnt",
+          "locator": "SBLGNT:B42.C8.V47.w20",
+          "tokenSurface": "παντὸς",
+          "tokenLemma": "πᾶς",
+          "tokenMorph": "A- ----GSM-"
+        }
+      },
+      "B": {
+        "id": "31227597-5e5b-4f1f-8049-13ce9acf685d",
+        "arPos": 20,
+        "arWord": "فِي",
+        "strongsId": "G1223",
+        "wFrom": 20,
+        "wTo": 13,
+        "cleanWitnessCount": 18,
+        "sourceWitness": {
+          "edition": "morphgnt_sblgnt",
+          "locator": "SBLGNT:B42.C8.V47.w13",
+          "tokenSurface": "δι’",
+          "tokenLemma": "διά",
+          "tokenMorph": "P- --------"
+        }
+      }
+    },
+    {
+      "vk": "40:19:16",
+      "book": 40,
+      "ch": 19,
+      "vs": 16,
+      "lang": "greek",
+      "A": {
+        "id": "18a1f2c2-f165-4439-bd7b-36b49316dd16",
+        "arPos": 8,
+        "arWord": "الصَّالِحُ،",
+        "strongsId": "G18",
+        "wFrom": 8,
+        "wTo": 9,
+        "cleanWitnessCount": 11,
+        "sourceWitness": {
+          "edition": "morphgnt_sblgnt",
+          "locator": "SBLGNT:B40.C19.V16.w9",
+          "tokenSurface": "ἀγαθὸν",
+          "tokenLemma": "ἀγαθός",
+          "tokenMorph": "A- ----ASN-"
+        }
+      },
+      "B": {
+        "id": "09971649-471a-4b0b-a286-1a7368a4a86d",
+        "arPos": 9,
+        "arWord": "أَيَّ",
+        "strongsId": "G5101",
+        "wFrom": 9,
+        "wTo": 8,
+        "cleanWitnessCount": 12,
+        "sourceWitness": {
+          "edition": "morphgnt_sblgnt",
+          "locator": "SBLGNT:B40.C19.V16.w8",
+          "tokenSurface": "τί",
+          "tokenLemma": "τίς",
+          "tokenMorph": "RI ----ASN-"
+        }
+      }
+    },
+    {
+      "vk": "44:13:9",
+      "book": 44,
+      "ch": 13,
+      "vs": 9,
+      "lang": "greek",
+      "A": {
+        "id": "8fe2bf66-b207-4425-a26a-73dd88516070",
+        "arPos": 8,
+        "arWord": "مِنَ",
+        "strongsId": "G1519",
+        "wFrom": 8,
+        "wTo": 10,
+        "cleanWitnessCount": 10,
+        "sourceWitness": {
+          "edition": "morphgnt_sblgnt",
+          "locator": "SBLGNT:B44.C13.V9.w10",
+          "tokenSurface": "εἰς",
+          "tokenLemma": "εἰς",
+          "tokenMorph": "P- --------"
+        }
+      },
+      "B": {
+        "id": "6eba6ab9-bef3-4fbb-88c3-691b9daf5634",
+        "arPos": 10,
+        "arWord": "الْقُدُسِ",
+        "strongsId": "G40",
+        "wFrom": 10,
+        "wTo": 8,
+        "cleanWitnessCount": 62,
+        "sourceWitness": {
+          "edition": "morphgnt_sblgnt",
+          "locator": "SBLGNT:B44.C13.V9.w8",
+          "tokenSurface": "ἁγίου",
+          "tokenLemma": "ἅγιος",
+          "tokenMorph": "A- ----GSN-"
+        }
+      }
+    },
+    {
+      "vk": "13:28:7",
+      "book": 13,
+      "ch": 28,
+      "vs": 7,
+      "lang": "hebrew",
+      "A": {
+        "id": "3fa224e9-21aa-4a4d-be3f-512721a3bde0",
+        "arPos": 11,
+        "arWord": "كَهذَا",
+        "strongsId": "H2088",
+        "wFrom": 11,
+        "wTo": 12,
+        "cleanWitnessCount": 411,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B13.C28.V7.w12",
+          "tokenSurface": "הַזֶּֽה",
+          "tokenLemma": "d/2088",
+          "tokenMorph": "HTd/Pdxms"
+        }
+      },
+      "B": {
+        "id": "e2ecede6-0f6f-4c66-957b-6d9b3ab569be",
+        "arPos": 12,
+        "arWord": "الْيَوْمِ",
+        "strongsId": "H3117",
+        "wFrom": 12,
+        "wTo": 11,
+        "cleanWitnessCount": 222,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B13.C28.V7.w11",
+          "tokenSurface": "כַּיּ֥וֹם",
+          "tokenLemma": "k/3117",
+          "tokenMorph": "HRd/Ncmsa"
+        }
+      }
+    },
+    {
+      "vk": "24:36:18",
+      "book": 24,
+      "ch": 36,
+      "vs": 18,
+      "lang": "hebrew",
+      "A": {
+        "id": "595b13a5-3b75-4a12-99f2-4df75ecf7f16",
+        "arPos": 9,
+        "arWord": "هذَا",
+        "strongsId": "H428",
+        "wFrom": 9,
+        "wTo": 10,
+        "cleanWitnessCount": 50,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B24.C36.V18.w10",
+          "tokenSurface": "הָאֵ֑לֶּה",
+          "tokenLemma": "d/428",
+          "tokenMorph": "HTd/Pdxcp"
+        }
+      },
+      "B": {
+        "id": "0d53e7cf-19d8-4475-9680-7b4dcd0e2b61",
+        "arPos": 10,
+        "arWord": "الْكَلاَمِ",
+        "strongsId": "H1697",
+        "wFrom": 10,
+        "wTo": 9,
+        "cleanWitnessCount": 72,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B24.C36.V18.w9",
+          "tokenSurface": "הַדְּבָרִ֖ים",
+          "tokenLemma": "d/1697",
+          "tokenMorph": "HTd/Ncmpa"
+        }
+      }
+    },
+    {
+      "vk": "10:13:4",
+      "book": 10,
+      "ch": 13,
+      "vs": 4,
+      "lang": "hebrew",
+      "A": {
+        "id": "5db626f4-b627-4b4e-a85e-2a7b0c85a169",
+        "arPos": 19,
+        "arWord": "إِنِّي",
+        "strongsId": "H589",
+        "wFrom": 19,
+        "wTo": 22,
+        "cleanWitnessCount": 12,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B10.C13.V4.w22",
+          "tokenSurface": "אֲנִ֥י",
+          "tokenLemma": "589",
+          "tokenMorph": "HPp1cs"
+        }
+      },
+      "B": {
+        "id": "b3996064-e0fc-4ad5-99f3-4e62761684a6",
+        "arPos": 22,
+        "arWord": "أُخْتَ",
+        "strongsId": "H269",
+        "wFrom": 22,
+        "wTo": 19,
+        "cleanWitnessCount": 14,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B10.C13.V4.w19",
+          "tokenSurface": "אֲח֛וֹת",
+          "tokenLemma": "269",
+          "tokenMorph": "HNcfsc"
+        }
+      }
+    },
+    {
+      "vk": "28:3:1",
+      "book": 28,
+      "ch": 3,
+      "vs": 1,
+      "lang": "hebrew",
+      "A": {
+        "id": "d57f28fc-6e16-4fa5-a32b-5608c9a75e94",
+        "arPos": 4,
+        "arWord": "اذْهَبْ",
+        "strongsId": "H1980",
+        "wFrom": 4,
+        "wTo": 5,
+        "cleanWitnessCount": 17,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B28.C3.V1.w5",
+          "tokenSurface": "לֵ֣ךְ",
+          "tokenLemma": "3212",
+          "tokenMorph": "HVqv2ms"
+        }
+      },
+      "B": {
+        "id": "7a80c3b2-49e1-466a-81b4-19521b361a1c",
+        "arPos": 5,
+        "arWord": "أَيْضًا",
+        "strongsId": "H5750",
+        "wFrom": 5,
+        "wTo": 4,
+        "cleanWitnessCount": 44,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B28.C3.V1.w4",
+          "tokenSurface": "ע֚וֹד",
+          "tokenLemma": "5750",
+          "tokenMorph": "HD"
+        }
+      }
+    },
+    {
+      "vk": "19:44:17",
+      "book": 19,
+      "ch": 44,
+      "vs": 17,
+      "lang": "hebrew",
+      "A": {
+        "id": "1e8234aa-1e90-499f-a9f6-ce060f56d0b2",
+        "arPos": 1,
+        "arWord": "هذَا",
+        "strongsId": "H2063",
+        "wFrom": 1,
+        "wTo": 2,
+        "cleanWitnessCount": 76,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B19.C44.V18.w2",
+          "tokenSurface": "זֹ֣את",
+          "tokenLemma": "2063",
+          "tokenMorph": "HPdxfs"
+        }
+      },
+      "B": {
+        "id": "bc36fd82-58a5-4198-a60b-5e93beaadf0c",
+        "arPos": 2,
+        "arWord": "كُلُّهُ",
+        "strongsId": "H3605",
+        "wFrom": 2,
+        "wTo": 1,
+        "cleanWitnessCount": 31,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B19.C44.V18.w1",
+          "tokenSurface": "כָּל",
+          "tokenLemma": "3605",
+          "tokenMorph": "HNcmsc"
+        }
+      }
+    },
+    {
+      "vk": "19:44:8",
+      "book": 19,
+      "ch": 44,
+      "vs": 8,
+      "lang": "hebrew",
+      "A": {
+        "id": "8c14af67-4202-4ff2-ac92-970edae9518c",
+        "arPos": 3,
+        "arWord": "الْيَوْمَ",
+        "strongsId": "H3117",
+        "wFrom": 3,
+        "wTo": 4,
+        "cleanWitnessCount": 222,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B19.C44.V9.w4",
+          "tokenSurface": "הַיּ֑וֹם",
+          "tokenLemma": "d/3117",
+          "tokenMorph": "HTd/Ncmsa"
+        }
+      },
+      "B": {
+        "id": "32b21efb-469f-4bb5-a5cf-92bb18c5ee5e",
+        "arPos": 4,
+        "arWord": "كُلَّهُ",
+        "strongsId": "H3605",
+        "wFrom": 4,
+        "wTo": 3,
+        "cleanWitnessCount": 31,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B19.C44.V9.w3",
+          "tokenSurface": "כָל",
+          "tokenLemma": "3605",
+          "tokenMorph": "HNcmsc"
+        }
+      }
+    },
+    {
+      "vk": "12:17:34",
+      "book": 12,
+      "ch": 17,
+      "vs": 34,
+      "lang": "hebrew",
+      "A": {
+        "id": "22ca172a-5d0e-458c-9653-7329d79bfe92",
+        "arPos": 2,
+        "arWord": "هذَا",
+        "strongsId": "H2088",
+        "wFrom": 2,
+        "wTo": 3,
+        "cleanWitnessCount": 411,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B12.C17.V34.w3",
+          "tokenSurface": "הַזֶּה֙",
+          "tokenLemma": "d/2088",
+          "tokenMorph": "HTd/Pdxms"
+        }
+      },
+      "B": {
+        "id": "204b35ce-6c7a-4111-bc5a-20058071e85a",
+        "arPos": 3,
+        "arWord": "الْيَوْمِ",
+        "strongsId": "H3117",
+        "wFrom": 3,
+        "wTo": 2,
+        "cleanWitnessCount": 222,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B12.C17.V34.w2",
+          "tokenSurface": "הַיּ֤וֹם",
+          "tokenLemma": "d/3117",
+          "tokenMorph": "HTd/Ncmsa"
+        }
+      }
+    },
+    {
+      "vk": "26:22:26",
+      "book": 26,
+      "ch": 22,
+      "vs": 26,
+      "lang": "hebrew",
+      "A": {
+        "id": "051718d9-1a63-439a-8208-5c164251b525",
+        "arPos": 12,
+        "arWord": "يَعْلَمُوا",
+        "strongsId": "H3045",
+        "wFrom": 12,
+        "wTo": 15,
+        "cleanWitnessCount": 7,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B26.C22.V26.w15",
+          "tokenSurface": "הוֹדִ֑יעוּ",
+          "tokenLemma": "3045",
+          "tokenMorph": "HVhp3cp"
+        }
+      },
+      "B": {
+        "id": "60862d1b-c85e-4b4b-8069-102c5ee4a75f",
+        "arPos": 15,
+        "arWord": "النَّجِسِ",
+        "strongsId": "H2931",
+        "wFrom": 15,
+        "wTo": 12,
+        "cleanWitnessCount": 6,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B26.C22.V26.w12",
+          "tokenSurface": "הַטָּמֵ֥א",
+          "tokenLemma": "d/2931",
+          "tokenMorph": "HTd/Aamsa"
+        }
+      }
+    },
+    {
+      "vk": "16:5:12",
+      "book": 16,
+      "ch": 5,
+      "vs": 12,
+      "lang": "hebrew",
+      "A": {
+        "id": "a4583e4d-15d9-4d20-b120-c86ad735d2e3",
+        "arPos": 16,
+        "arWord": "هذَا",
+        "strongsId": "H2088",
+        "wFrom": 16,
+        "wTo": 17,
+        "cleanWitnessCount": 411,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B16.C5.V12.w17",
+          "tokenSurface": "הַזֶּֽה",
+          "tokenLemma": "d/2088",
+          "tokenMorph": "HTd/Pdxms"
+        }
+      },
+      "B": {
+        "id": "68e555ab-a8a9-4bb5-897a-a527d99f1cc0",
+        "arPos": 17,
+        "arWord": "الْكَلاَمِ",
+        "strongsId": "H1697",
+        "wFrom": 17,
+        "wTo": 16,
+        "cleanWitnessCount": 72,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B16.C5.V12.w16",
+          "tokenSurface": "כַּדָּבָ֥ר",
+          "tokenLemma": "k/1697",
+          "tokenMorph": "HRd/Ncmsa"
+        }
+      }
+    },
+    {
+      "vk": "16:7:8",
+      "book": 16,
+      "ch": 7,
+      "vs": 8,
+      "lang": "hebrew",
+      "A": {
+        "id": "dd5623b3-c5e6-4ecd-94c7-054f79a29b8c",
+        "arPos": 5,
+        "arWord": "وَاثْنَانِ",
+        "strongsId": "H8147",
+        "wFrom": 5,
+        "wTo": 6,
+        "cleanWitnessCount": 29,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B16.C7.V8.w6",
+          "tokenSurface": "וּשְׁנָֽיִם",
+          "tokenLemma": "c/8147",
+          "tokenMorph": "HC/Acmda"
+        }
+      },
+      "B": {
+        "id": "0d2a9f80-e0d1-4517-afd9-1cd8e226e2df",
+        "arPos": 6,
+        "arWord": "وَسَبْعُونَ",
+        "strongsId": "H7657",
+        "wFrom": 6,
+        "wTo": 5,
+        "cleanWitnessCount": 15,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B16.C7.V8.w5",
+          "tokenSurface": "וְשִׁבְעִ֥ים",
+          "tokenLemma": "c/7657",
+          "tokenMorph": "HC/Acbpa"
+        }
+      }
+    },
+    {
+      "vk": "11:13:33",
+      "book": 11,
+      "ch": 13,
+      "vs": 33,
+      "lang": "hebrew",
+      "A": {
+        "id": "3b913d78-1b84-4c60-8f36-4bd399d0c30d",
+        "arPos": 2,
+        "arWord": "هذَا",
+        "strongsId": "H2088",
+        "wFrom": 2,
+        "wTo": 3,
+        "cleanWitnessCount": 411,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B11.C13.V33.w3",
+          "tokenSurface": "הַזֶּ֔ה",
+          "tokenLemma": "d/2088",
+          "tokenMorph": "HTd/Pdxms"
+        }
+      },
+      "B": {
+        "id": "1bc65c35-ce3a-4f0f-ac88-8ba79ea5a572",
+        "arPos": 3,
+        "arWord": "الأَمْرِ",
+        "strongsId": "H1697",
+        "wFrom": 3,
+        "wTo": 2,
+        "cleanWitnessCount": 57,
+        "sourceWitness": {
+          "edition": "oshb_wlc",
+          "locator": "OSHB:B11.C13.V33.w2",
+          "tokenSurface": "הַדָּבָ֣ר",
+          "tokenLemma": "d/1697",
+          "tokenMorph": "HTd/Ncmsa"
+        }
+      }
+    }
+  ]
+}
