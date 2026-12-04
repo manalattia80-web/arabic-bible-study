@@ -1188,6 +1188,36 @@ assert(
   JSON.stringify({ col1_27_6: col1_27_6 && { dec: col1_27_6.decision, morph: col1_27_6.after && col1_27_6.after.origMorph }, heb10_8_6: heb10_8_6 && { dec: heb10_8_6.decision, morph: heb10_8_6.after && heb10_8_6.after.origMorph } })
 );
 
+// Gate 75 (v1.10.3 Negative Adjacent Shared Strongs — Gen 39:20 #7 'السِّجْنِ' -> H1004 בֵּית @ w7 shared with adjacent #6 'بَيْتِ')
+const gen39_20_rows = loadVerseRows(prodDb, 1, 39, 20);
+const gen39_20_res = evaluateVerseVerifiedLinkNormalization({ book: 1, ch: 39, vs: 20, lang: 'hebrew', name: 'Gen 39:20' }, gen39_20_rows, sources, strongsLexicon, { protectedVerseKeys });
+const gen39_20_7 = gen39_20_res.decisions.find(d => d.arPos === 7);
+assert(
+  Boolean(gen39_20_7 && gen39_20_7.decision === 'DEFERRED_ADJACENT_SHARED_STRONGS_UNVERIFIED_UNIT'),
+  'Gate 75 (v1.10.3 Negative Adjacent Shared Strongs): Gen 39:20 #7 "السِّجْنِ" -> H1004 (shared with #6 "بَيْتِ") is strictly DEFERRED',
+  JSON.stringify(gen39_20_7 && { decision: gen39_20_7.decision })
+);
+
+// Gate 76 (v1.10.3 Negative Adjacent Shared Strongs — Prov 25:27 #8 'النَّاسِ' -> H3519 כָּבוֹד @ w8 shared with adjacent #9-#10)
+const prov25_27_rows = loadVerseRows(prodDb, 20, 25, 27);
+const prov25_27_res = evaluateVerseVerifiedLinkNormalization({ book: 20, ch: 25, vs: 27, lang: 'hebrew', name: 'Prov 25:27' }, prov25_27_rows, sources, strongsLexicon, { protectedVerseKeys });
+const prov25_27_8 = prov25_27_res.decisions.find(d => d.arPos === 8);
+assert(
+  Boolean(prov25_27_8 && prov25_27_8.decision === 'DEFERRED_ADJACENT_SHARED_STRONGS_UNVERIFIED_UNIT'),
+  'Gate 76 (v1.10.3 Negative Adjacent Shared Strongs): Prov 25:27 #8 "النَّاسِ" -> H3519 (shared with #9-#10) is strictly DEFERRED',
+  JSON.stringify(prov25_27_8 && { decision: prov25_27_8.decision })
+);
+
+// Gate 77 (v1.10.3 Negative Pure Arabic Conjunction on Standalone Verb — Ezek 46:12 #25 'ثُمَّ' -> H3318 וְיָצָא @ w25)
+const ezek46_12_rows = loadVerseRows(prodDb, 26, 46, 12);
+const ezek46_12_res = evaluateVerseVerifiedLinkNormalization({ book: 26, ch: 46, vs: 12, lang: 'hebrew', name: 'Ezek 46:12' }, ezek46_12_rows, sources, strongsLexicon, { protectedVerseKeys });
+const ezek46_12_25 = ezek46_12_res.decisions.find(d => d.arPos === 25);
+assert(
+  Boolean(ezek46_12_25 && ezek46_12_25.decision === 'DEFERRED_ARABIC_PURE_CONJ_ON_VERB'),
+  'Gate 77 (v1.10.3 Negative Pure Conj on Verb): Ezek 46:12 #25 "ثُمَّ" -> H3318 וְיָצָא (verb) is strictly DEFERRED',
+  JSON.stringify(ezek46_12_25 && { decision: ezek46_12_25.decision })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];

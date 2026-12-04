@@ -96,6 +96,11 @@ function oshbLemmaHasPlusForStrongs(strongsId, rawLemma) {
   return false;
 }
 
+// Engine v1.10.3: Standalone Arabic pure conjunctions that NEVER map to a standalone verb without compound documentation
+const AR_PURE_CONJ_NO_VERB = new Set([
+  'ثم', 'او', 'بل', 'لكن', 'ولكن', 'اما', 'واما', 'ايضا', 'وايضا'
+]);
+
 const sqlVal = v => (v === null || v === undefined || v === '') ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`;
 
 /**
@@ -120,9 +125,20 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
     return { verse: name, book, ch, vs, lang, decisions };
   }
 
-  // Pre-scan verse for split-prefix H900x tokens & duplicate primary positions
+  // Pre-scan verse for split-prefix H900x tokens, duplicate primary positions,
+  // and adjacent Arabic words sharing the same strongs_id without documented compound_phrase (Engine v1.10.3)
   const splitPrefixTokens = new Set();
   const primaryPosCount = new Map();
+  const adjacentSharedStrongsArPos = new Set();
+  const sortedByArPos = [...dbRows].sort((a, b) => a.arPos - b.arPos);
+  for (let i = 0; i < sortedByArPos.length - 1; i++) {
+    const a = sortedByArPos[i];
+    const b = sortedByArPos[i + 1];
+    if (a.strongsId && b.strongsId && a.strongsId === b.strongsId && (b.arPos - a.arPos) === 1) {
+      adjacentSharedStrongsArPos.add(a.arPos);
+      adjacentSharedStrongsArPos.add(b.arPos);
+    }
+  }
   for (const r of dbRows) {
     if (r.strongsId && /^H900\d$/.test(r.strongsId) && r.origPos !== null) {
       splitPrefixTokens.add(r.origPos);
@@ -321,6 +337,10 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
     if (isArabicPrepPronoun(arClean) && finalMorphPos === 'conjunction') {
       defer('DEFERRED_ARABIC_PREP_PRONOUN_ON_CONJUNCTION'); continue;
     }
+    // Engine v1.10.3 Guard 1C: Standalone Arabic pure conjunction (e.g. 'ثُمَّ' in Ezek 46:12 #25) NEVER maps to a standalone verb (וְיָצָא) without compound documentation.
+    if (AR_PURE_CONJ_NO_VERB.has(arClean) && finalMorphPos === 'verb') {
+      defer('DEFERRED_ARABIC_PURE_CONJ_ON_VERB'); continue;
+    }
 
     // Engine v1.10.1/v1.10.2 Guard 2: Repeated-occurrence, OSHB '+' compound-split, and alignment-witness guards.
     let sameLemmaCount = 1;
@@ -350,6 +370,12 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
       ).length;
       sameSurfaceCount = trTokens.filter(t => canonGreekLocal(t.surface) === targetGrk).length;
       storedSurfaceMatched = Boolean(r.origSurface && canonGreekLocal(r.origSurface) === targetGrk);
+    }
+    // Engine v1.10.3 Guard 3A: Adjacent Arabic words sharing the exact same strongs_id without documented compound_phrase
+    // (e.g. Gen 39:20 #6-#7 'بَيْتِ السِّجْنِ' both H1004; Prov 25:27 #8-#10 'النَّاسِ مَجْدَ أَنْفُسِهِمْ' all H3519;
+    // Ezek 46:12 #25-#26 'ثُمَّ يَخْرُجُ' both H3318) MUST be deferred rather than promoting a legacy smeared link to 4-axis PASS.
+    if (adjacentSharedStrongsArPos.has(r.arPos)) {
+      defer('DEFERRED_ADJACENT_SHARED_STRONGS_UNVERIFIED_UNIT'); continue;
     }
     if (sameLemmaCount > 1) {
       if (FUNCTION_WORD_POS.has(finalMorphPos)) {
