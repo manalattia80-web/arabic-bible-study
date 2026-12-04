@@ -1035,25 +1035,25 @@ assert(
   JSON.stringify(k15_21_5 && { decision: k15_21_5.decision })
 );
 
-// Gate 64 (v1.10 Positive BHS Versification Locator Normalization): Gen 32:27 #6 (V27->V28) & Exod 8:5 #1 (V5->V1) ACCEPTED with locked strongsId & origPos
+// Gate 64 (v1.10 Positive BHS Versification Locator Normalization): Gen 32:27 #6 (V27->V28) & Isa 9:6 #4 (V6->V5) ACCEPTED with locked strongsId & origPos
 const gen32_26_rows = loadVerseRows(prodDb, 1, 32, 26);
 const gen32_27_rows = loadVerseRows(prodDb, 1, 32, 27);
 const gen32_27_res = evaluateVerseVerifiedLinkNormalization({ book: 1, ch: 32, vs: 27, lang: 'hebrew', name: 'Gen 32:27' }, gen32_27_rows, sources, strongsLexicon, { protectedVerseKeys });
 const g32_27_6 = gen32_27_res.decisions.find(d => d.arPos === 6);
-const exod8_5_rows = loadVerseRows(prodDb, 2, 8, 5);
-const exod8_5_res = evaluateVerseVerifiedLinkNormalization({ book: 2, ch: 8, vs: 5, lang: 'hebrew', name: 'Exod 8:5' }, exod8_5_rows, sources, strongsLexicon, { protectedVerseKeys });
-const e8_5_1 = exod8_5_res.decisions.find(d => d.arPos === 1);
+const isa9_6_rows = loadVerseRows(prodDb, 23, 9, 6);
+const isa9_6_res = evaluateVerseVerifiedLinkNormalization({ book: 23, ch: 9, vs: 6, lang: 'hebrew', name: 'Isa 9:6' }, isa9_6_rows, sources, strongsLexicon, { protectedVerseKeys });
+const i9_6_4 = isa9_6_res.decisions.find(d => d.arPos === 4);
 assert(
   Boolean(
     g32_27_6 && g32_27_6.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
     g32_27_6.after.strongsId === g32_27_6.before.strongsId && g32_27_6.after.origPos === g32_27_6.before.origPos &&
     g32_27_6.after.verifiedLocator === 'OSHB:B1.C32.V28.w6' &&
-    e8_5_1 && e8_5_1.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
-    e8_5_1.after.strongsId === e8_5_1.before.strongsId && e8_5_1.after.origPos === e8_5_1.before.origPos &&
-    e8_5_1.after.verifiedLocator === 'OSHB:B2.C8.V1.w1'
+    i9_6_4 && i9_6_4.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
+    i9_6_4.after.strongsId === i9_6_4.before.strongsId && i9_6_4.after.origPos === i9_6_4.before.origPos &&
+    i9_6_4.after.verifiedLocator === 'OSHB:B23.C9.V5.w2'
   ),
-  'Gate 64 (v1.10 Positive BHS Versification): Gen 32:27 #6 (V27->V28) & Exod 8:5 #1 (V5->V1) ACCEPTED with link identity locked',
-  JSON.stringify({ g32_27_6: g32_27_6 && { decision: g32_27_6.decision, loc: g32_27_6.after && g32_27_6.after.verifiedLocator }, e8_5_1: e8_5_1 && { decision: e8_5_1.decision, loc: e8_5_1.after && e8_5_1.after.verifiedLocator } })
+  'Gate 64 (v1.10 Positive BHS Versification): Gen 32:27 #6 (V27->V28) & Isa 9:6 #4 (V6->V5) ACCEPTED with link identity locked',
+  JSON.stringify({ g32_27_6: g32_27_6 && { decision: g32_27_6.decision, loc: g32_27_6.after && g32_27_6.after.verifiedLocator }, i9_6_4: i9_6_4 && { decision: i9_6_4.decision, loc: i9_6_4.after && i9_6_4.after.verifiedLocator } })
 );
 
 // Gate 65 (v1.10 Positive Greek TR & SBLGNT Edition Lock): Matt 1:1 #6 (TR Δαβίδ N-PRI) & Luke 13:23 #5 (SBLGNT κύριε N- ----VSM-) ACCEPTED without switching edition
@@ -1272,6 +1272,46 @@ assert(
   ),
   'Gate 81 (v1.10.5 Negative Unicode NFC Citation Copy): Phil 4:11 #11 "أَكُونَ" (oxia εἰμί vs tonos εἰμί) is strictly DEFERRED',
   JSON.stringify({ surf: phil4_11_row11 && phil4_11_row11.origSurface, word: phil4_11_row11 && phil4_11_row11.origWord, decision: phil4_11_11 && phil4_11_11.decision })
+);
+
+// Gate 82 (v1.10.6 Negative Repeated Verb Without Contextual Anchor): Luke 8:30 #6 'فَقَالَ' -> TR: λέγων @ w6 (vs εἶπεν @ w13) MUST be strictly DEFERRED
+const luke8_30_rows = loadVerseRows(prodDb, 42, 8, 30);
+const luke8_30_res = evaluateVerseVerifiedLinkNormalization({ book: 42, ch: 8, vs: 30, lang: 'greek', name: 'Luke 8:30' }, luke8_30_rows, sources, strongsLexicon, { protectedVerseKeys });
+const luke8_30_6 = luke8_30_res.decisions.find(d => d.arPos === 6);
+assert(
+  Boolean(luke8_30_6 && luke8_30_6.decision === 'DEFERRED_REPEATED_VERB_NO_CONTEXTUAL_ANCHOR'),
+  'Gate 82 (v1.10.6 Negative Repeated Verb No Anchor): Luke 8:30 #6 "فَقَالَ" -> TR: λέγων @ w6 is strictly DEFERRED',
+  JSON.stringify(luke8_30_6 && { decision: luke8_30_6.decision })
+);
+
+// Gate 83 (v1.10.6 Negative Unverified Greek Conjunction): 1Cor 3:2 #12 'أَيْضًا' -> TR: καί @ w4 MUST be strictly DEFERRED
+const cor1_3_2_rows = loadVerseRows(prodDb, 46, 3, 2);
+const cor1_3_2_res = evaluateVerseVerifiedLinkNormalization({ book: 46, ch: 3, vs: 2, lang: 'greek', name: '1Cor 3:2' }, cor1_3_2_rows, sources, strongsLexicon, { protectedVerseKeys });
+const cor1_3_2_12 = cor1_3_2_res.decisions.find(d => d.arPos === 12);
+assert(
+  Boolean(cor1_3_2_12 && cor1_3_2_12.decision === 'DEFERRED_GREEK_CONJ_OR_COND_UNVERIFIED_CONTEXT'),
+  'Gate 83 (v1.10.6 Negative Unverified Greek Conjunction): 1Cor 3:2 #12 "أَيْضًا" -> TR: καί @ w4 is strictly DEFERRED',
+  JSON.stringify(cor1_3_2_12 && { decision: cor1_3_2_12.decision })
+);
+
+// Gate 84 (v1.10.6 Negative Unverified Greek Conditional): Matt 20:27 #3 'أَنْ' -> TR: ἐὰν @ w3 (COND) MUST be strictly DEFERRED
+const matt20_27_rows = loadVerseRows(prodDb, 40, 20, 27);
+const matt20_27_res = evaluateVerseVerifiedLinkNormalization({ book: 40, ch: 20, vs: 27, lang: 'greek', name: 'Matt 20:27' }, matt20_27_rows, sources, strongsLexicon, { protectedVerseKeys });
+const matt20_27_3 = matt20_27_res.decisions.find(d => d.arPos === 3);
+assert(
+  Boolean(matt20_27_3 && matt20_27_3.decision === 'DEFERRED_GREEK_CONJ_OR_COND_UNVERIFIED_CONTEXT'),
+  'Gate 84 (v1.10.6 Negative Unverified Greek Conditional): Matt 20:27 #3 "أَنْ" -> TR: ἐὰν @ w3 (COND) is strictly DEFERRED',
+  JSON.stringify(matt20_27_3 && { decision: matt20_27_3.decision })
+);
+
+// Gate 85 (v1.10.6 Negative Greek Prep+Pronoun Missing Pronoun Component): Luke 19:45 #10 'فِيهِ' -> TR: ἐν @ w10 (PREP) MUST be strictly DEFERRED
+const luke19_45_rows = loadVerseRows(prodDb, 42, 19, 45);
+const luke19_45_res = evaluateVerseVerifiedLinkNormalization({ book: 42, ch: 19, vs: 45, lang: 'greek', name: 'Luke 19:45' }, luke19_45_rows, sources, strongsLexicon, { protectedVerseKeys });
+const luke19_45_10 = luke19_45_res.decisions.find(d => d.arPos === 10);
+assert(
+  Boolean(luke19_45_10 && luke19_45_10.decision === 'DEFERRED_GREEK_PREP_PRONOUN_MISSING_PRONOUN_COMPONENT'),
+  'Gate 85 (v1.10.6 Negative Greek Prep+Pronoun Completeness): Luke 19:45 #10 "فِيهِ" -> bare TR: ἐν @ w10 is strictly DEFERRED',
+  JSON.stringify(luke19_45_10 && { decision: luke19_45_10.decision })
 );
 
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)

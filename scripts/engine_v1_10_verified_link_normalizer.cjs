@@ -369,6 +369,15 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
     if (isGreek && finalMorphPos === 'conjunction' && /^(و|ف)(قال|قالت|قالوا|انا|انت|هو|هي|نحن|هم)$/.test(arClean) && (r.existingWms || []).filter(w => w.role !== 'primary').length === 0) {
       defer('DEFERRED_COMPOUND_CONJ_MISSING_LEXICAL_HEAD'); continue;
     }
+    // Engine v1.10.6 Guard 1G: Unverified Greek conjunctions, conditionals, and particles (CONJ/COND/PRT/C-)
+    // without prior contextual verification (e.g. 1Cor 3:2 #12 'أَيْضًا' -> καί @ w4, Matt 20:27 #3 'أَنْ' -> ἐὰν COND) MUST be deferred.
+    if (isGreek && !r.verifiedSource && (finalMorphPos === 'conjunction' || finalMorphPos === 'particle' || /^(COND|CONJ|PRT|C-)/.test(targetOrigMorph))) {
+      defer('DEFERRED_GREEK_CONJ_OR_COND_UNVERIFIED_CONTEXT'); continue;
+    }
+    // Engine v1.10.6 Guard 1H: Arabic preposition+pronoun (e.g. Luke 19:45 #10 'فِيهِ') on a bare Greek preposition (ἐν PREP) without secondary pronominal component.
+    if (isGreek && finalMorphPos === 'preposition' && isArabicPrepPronoun(arClean) && (r.existingWms || []).filter(w => w.role !== 'primary').length === 0) {
+      defer('DEFERRED_GREEK_PREP_PRONOUN_MISSING_PRONOUN_COMPONENT'); continue;
+    }
 
     // Engine v1.10.1/v1.10.2 Guard 2: Repeated-occurrence, OSHB '+' compound-split, and alignment-witness guards.
     let sameLemmaCount = 1;
@@ -423,6 +432,23 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
       }
       if (sameSurfaceCount > 1 || !storedSurfaceMatched) {
         defer('DEFERRED_REPEATED_LEMMA_UNVERIFIED_CONTEXT'); continue;
+      }
+      // Engine v1.10.6 Guard 3D: Repeated verbs in the verse (e.g. Luke 8:30 #6 'فَقَالَ' -> λέγων @ w6 vs εἶπεν @ w13)
+      // require independent same-edition verified contextual anchors strictly bracketing r.origPos (prev.origPos < r.origPos < next.origPos).
+      if (finalMorphPos === 'verb') {
+        const hasPrevAnchor = dbRows.some(a =>
+          a.arPos < r.arPos && a.origPos !== null && a.origPos < r.origPos &&
+          a.verifiedSource && a.strongsId !== r.strongsId &&
+          getLocatorEdition(a.verifiedLocator, isGreek, a.morphSource) === ed
+        );
+        const hasNextAnchor = dbRows.some(a =>
+          a.arPos > r.arPos && a.origPos !== null && a.origPos > r.origPos &&
+          a.verifiedSource && a.strongsId !== r.strongsId &&
+          getLocatorEdition(a.verifiedLocator, isGreek, a.morphSource) === ed
+        );
+        if (!hasPrevAnchor || !hasNextAnchor) {
+          defer('DEFERRED_REPEATED_VERB_NO_CONTEXTUAL_ANCHOR'); continue;
+        }
       }
     }
     // Engine v1.10.2 Guard 2C: Require at least ONE independent alignment witness before normalizing
