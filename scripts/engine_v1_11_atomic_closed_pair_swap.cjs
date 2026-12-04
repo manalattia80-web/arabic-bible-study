@@ -26,6 +26,7 @@ const {
   loadAllSources,
   isBiblicalAramaicVerse,
   OT_BOOK_MAP,
+  TR_BOOK_OSIS_MAP,
   getBhsChapterVerse,
   verifyHebrewStrongsAgainstLemma,
   greekStrongsMatchesLemma,
@@ -328,9 +329,12 @@ function evaluateVerseAtomicClosedPairSwaps(verseMeta, dbRows, sources, strongsL
   }
 
   let tokens = null;
+  let trTokens = null;
   let bhsCh = ch, bhsVs = vs;
   if (isGreek) {
     tokens = sources.sblByBook[book] ? sources.sblByBook[book].get(`${ch}:${vs}`) : null;
+    const trOsis = TR_BOOK_OSIS_MAP[book];
+    trTokens = (trOsis && sources.trByOsis) ? (sources.trByOsis.get(`${trOsis}:${ch}:${vs}`) || null) : null;
   } else {
     [bhsCh, bhsVs] = getBhsChapterVerse(book, ch, vs);
     const osis = `${OT_BOOK_MAP[book]}.${bhsCh}.${bhsVs}`;
@@ -449,6 +453,25 @@ function evaluateVerseAtomicClosedPairSwaps(verseMeta, dbRows, sources, strongsL
       deferPair('DEFERRED_UNPARSEABLE_SOURCE_MORPH'); continue;
     }
 
+    // Engine v1.11.1 Guard 1 (TR vs SBLGNT Textual Variant Guard):
+    // For NT Greek pairs, both Strong's IDs must have the exact same occurrence count (1) in Scrivener TR
+    // as in SBLGNT, preventing TR-only readings (e.g. Matt 19:16 ἀγαθέ vs ἀγαθὸν) from swapping onto SBLGNT tokens.
+    if (isGreek) {
+      if (!trTokens) { deferPair('DEFERRED_NO_TR_WITNESS_FOR_VARIANT_CHECK'); continue; }
+      const trCntA = trTokens.filter(t => t.strongsId === rA.strongsId).length;
+      const trCntB = trTokens.filter(t => t.strongsId === rB.strongsId).length;
+      if (trCntA !== 1 || trCntB !== 1) {
+        deferPair(`DEFERRED_TR_SBLGNT_VARIANT_MISMATCH(trA=${trCntA},trB=${trCntB})`); continue;
+      }
+      // Engine v1.11.1 Guard 2 (Greek Preposition Swap Guard):
+      // Bare Greek prepositions (P-) govern case-marked noun phrases while Arabic frequently inserts
+      // syntactic prepositions (فِي/مِنَ/عَلَى) for Greek genitives/adverbials (e.g. Luke 8:47, Acts 13:9,
+      // Acts 20:29, Rev 7:16). Defer any Greek pair involving a preposition atomically.
+      if (dA.morphPos === 'preposition' || dB.morphPos === 'preposition') {
+        deferPair('DEFERRED_GREEK_PREPOSITION_SWAP_UNSAFE'); continue;
+      }
+    }
+
     // Viable rival claimant check across all other rows in the verse
     let rivalRej = false;
     for (const rC of dbRows) {
@@ -551,9 +574,33 @@ function buildUpdateSqlForRow(rec) {
   return stmts;
 }
 
+function getSqlitePath(repoRoot) {
+  const isWin = process.platform === 'win32';
+  const winSqlite = path.join(repoRoot, 'sqlite_dist/sqlite3.exe');
+  return (isWin && fs.existsSync(winSqlite)) ? winSqlite : 'sqlite3';
+}
+
+function applyAtomicSwapsToIsolatedDb(sourceDb, targetDb, acceptedPairs, repoRoot) {
+  const sqlitePath = getSqlitePath(repoRoot);
+  fs.copyFileSync(sourceDb, targetDb);
+  const tmpSqlPath = `${targetDb}.tmp_v1_11.sql`;
+  const sqlLines = ['BEGIN TRANSACTION;'];
+  for (const p of acceptedPairs) {
+    for (const s of buildUpdateSqlForRow(p.A)) sqlLines.push(s);
+    for (const s of buildUpdateSqlForRow(p.B)) sqlLines.push(s);
+  }
+  sqlLines.push('COMMIT;');
+  fs.writeFileSync(tmpSqlPath, sqlLines.join('\n') + '\n', 'utf8');
+  try {
+    execFileSync(sqlitePath, [targetDb], { input: `.read ${tmpSqlPath.replace(/\\/g, '/')}\n`, encoding: 'utf8' });
+  } finally {
+    try { fs.unlinkSync(tmpSqlPath); } catch (_) {}
+  }
+}
+
 if (require.main === module) {
   const repoRoot = path.resolve(__dirname, '..');
-  const sqlitePath = path.join(repoRoot, 'sqlite_dist/sqlite3.exe');
+  const sqlitePath = getSqlitePath(repoRoot);
   const prodDb = path.join(repoRoot, 'mobile/assets/bible_study.db');
   const outDb = path.join(repoRoot, 'scratch/isolated_full_66books_engine_v1_11.db');
   const frozenCandPath = path.join(repoRoot, 'scratch/engine_v1_11_candidate_manifest_frozen.jsonl');
@@ -567,7 +614,7 @@ if (require.main === module) {
   const protectedVerseKeys = loadProtectedAdjudicatedVerses();
   const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 
-  console.log(`=== ENGINE v1.11 ATOMIC CLOSED-PAIR SWAP (ISOLATED ON v391) ===`);
+  console.log(`=== ENGINE v1.11.1 ATOMIC CLOSED-PAIR SWAP (ISOLATED ON v391) ===`);
   console.log(`Base DB (UNTOUCHED): ${baseSha}`);
 
   const sources = loadAllSources();
@@ -699,7 +746,7 @@ if (require.main === module) {
   ], { encoding: 'utf8' }).trim(), 10);
 
   const summary = {
-    engine: 'Engine v1.11 (Atomic Closed-Pair Swap)',
+    engine: 'Engine v1.11.1 (Atomic Closed-Pair Swap)',
     baseDbVersion: 'v391',
     baseDbSha256: baseSha,
     isolatedDbPath: 'scratch/isolated_full_66books_engine_v1_11.db',
@@ -722,6 +769,8 @@ if (require.main === module) {
 
 module.exports = {
   evaluateVerseAtomicClosedPairSwaps,
+  applyAtomicSwapsToIsolatedDb,
+  getSqlitePath,
   oshbHeadMatchesStrongs,
   buildCleanCorpusWitnessIndex,
   checkFullContextualGuards,

@@ -38,7 +38,7 @@ const {
   computeProtectedRegistryFingerprint
 } = require('./protected_adjudicated_registry.cjs');
 const { evaluateVerseVerifiedLinkNormalization } = require('./engine_v1_10_verified_link_normalizer.cjs');
-const { evaluateVerseAtomicClosedPairSwaps, oshbHeadMatchesStrongs } = require('./engine_v1_11_atomic_closed_pair_swap.cjs');
+const { evaluateVerseAtomicClosedPairSwaps, applyAtomicSwapsToIsolatedDb, oshbHeadMatchesStrongs } = require('./engine_v1_11_atomic_closed_pair_swap.cjs');
 
 const repoRoot = path.resolve(__dirname, '..');
 const isWin = process.platform === 'win32';
@@ -1444,6 +1444,49 @@ assert(
   JSON.stringify({ trDecisions: cor2_11_2_tr_res.pairDecisions.map(p => p.decision) })
 );
 
+// Gate 96 (v1.11.1 Negative TR vs SBLGNT Textual Variant): Matt 19:16 #8 'الصَّالِحُ' (G18, trCnt=2) <-> #9 'أَيَّ' (G5101) strictly DEFERRED atomically
+const matt19_16_res = evaluateVerseAtomicClosedPairSwaps({ book: 40, ch: 19, vs: 16, lang: 'greek', name: 'Matt 19:16' }, loadVerseRows(prodDb, 40, 19, 16), sources, strongsLexicon, { protectedVerseKeys });
+assert(
+  noAccept(matt19_16_res) &&
+  matt19_16_res.pairDecisions.some(p => String(p.decision).startsWith('DEFERRED_TR_SBLGNT_VARIANT_MISMATCH')),
+  'Gate 96 (v1.11.1 Negative TR vs SBLGNT Variant): Matt 19:16 #8 "الصَّالِحُ" (G18 TR=2 vs SBLGNT=1) <-> #9 "أَيَّ" strictly DEFERRED atomically',
+  JSON.stringify(matt19_16_res.pairDecisions.map(p => p.decision))
+);
+
+// Gate 97 (v1.11.1 Negative Greek Preposition Swap Guard): Luke 8:47 (#20 فِي -> δι’), Acts 13:9 (#8 مِنَ -> εἰς), Acts 20:29 (#13 عَلَى -> εἰς), Rev 7:16 (#13 مِنَ -> ἐπ’) ALL DEFERRED atomically
+const luke8_47_res = evaluateVerseAtomicClosedPairSwaps({ book: 42, ch: 8, vs: 47, lang: 'greek', name: 'Luke 8:47' }, loadVerseRows(prodDb, 42, 8, 47), sources, strongsLexicon, { protectedVerseKeys });
+const acts13_9_res = evaluateVerseAtomicClosedPairSwaps({ book: 44, ch: 13, vs: 9, lang: 'greek', name: 'Acts 13:9' }, loadVerseRows(prodDb, 44, 13, 9), sources, strongsLexicon, { protectedVerseKeys });
+const acts20_29_res = evaluateVerseAtomicClosedPairSwaps({ book: 44, ch: 20, vs: 29, lang: 'greek', name: 'Acts 20:29' }, loadVerseRows(prodDb, 44, 20, 29), sources, strongsLexicon, { protectedVerseKeys });
+const rev7_16_res = evaluateVerseAtomicClosedPairSwaps({ book: 66, ch: 7, vs: 16, lang: 'greek', name: 'Rev 7:16' }, loadVerseRows(prodDb, 66, 7, 16), sources, strongsLexicon, { protectedVerseKeys });
+assert(
+  noAccept(luke8_47_res) && noAccept(acts13_9_res) && noAccept(acts20_29_res) && noAccept(rev7_16_res) &&
+  luke8_47_res.pairDecisions.some(p => p.decision === 'DEFERRED_GREEK_PREPOSITION_SWAP_UNSAFE') &&
+  acts13_9_res.pairDecisions.some(p => p.decision === 'DEFERRED_GREEK_PREPOSITION_SWAP_UNSAFE') &&
+  acts20_29_res.pairDecisions.some(p => p.decision === 'DEFERRED_GREEK_PREPOSITION_SWAP_UNSAFE') &&
+  rev7_16_res.pairDecisions.some(p => p.decision === 'DEFERRED_GREEK_PREPOSITION_SWAP_UNSAFE'),
+  'Gate 97 (v1.11.1 Negative Greek Preposition Swap): Luke 8:47, Acts 13:9, Acts 20:29, and Rev 7:16 all strictly DEFERRED atomically',
+  JSON.stringify({
+    luke8_47: luke8_47_res.pairDecisions.map(p => p.decision),
+    acts13_9: acts13_9_res.pairDecisions.map(p => p.decision),
+    acts20_29: acts20_29_res.pairDecisions.map(p => p.decision),
+    rev7_16: rev7_16_res.pairDecisions.map(p => p.decision)
+  })
+);
+
+// Gate 98 (v1.11.1 Positive Greek Postpositive/Content Swaps Preserved): Phlm 1:18 & Heb 9:28 remain ACCEPTED
+const phlm1_18_res = evaluateVerseAtomicClosedPairSwaps({ book: 57, ch: 1, vs: 18, lang: 'greek', name: 'Phlm 1:18' }, loadVerseRows(prodDb, 57, 1, 18), sources, strongsLexicon, { protectedVerseKeys });
+const heb9_28_witness = { pairCount: new Map([['G4374|قدم', 8], ['G530|مرة', 6]]), diacPosCount: new Map(), diacTotalCount: new Map() };
+const heb9_28_res = evaluateVerseAtomicClosedPairSwaps({ book: 58, ch: 9, vs: 28, lang: 'greek', name: 'Heb 9:28' }, loadVerseRows(prodDb, 58, 9, 28), sources, strongsLexicon, { protectedVerseKeys, witnessIdx: heb9_28_witness });
+assert(
+  phlm1_18_res.pairDecisions.some(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP') &&
+  heb9_28_res.pairDecisions.some(p => p.decision === 'ACCEPTED_V1_11_ATOMIC_CLOSED_PAIR_SWAP'),
+  'Gate 98 (v1.11.1 Positive Greek Swaps Preserved): Phlm 1:18 (εἰ δέ) and Heb 9:28 (ἅπαξ προσενεχθεὶς) remain ACCEPTED',
+  JSON.stringify({
+    phlm1_18: phlm1_18_res.pairDecisions.map(p => p.decision),
+    heb9_28: heb9_28_res.pairDecisions.map(p => p.decision)
+  })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];
@@ -1506,6 +1549,57 @@ try {
   );
 } finally {
   for (const f of [isoDb, tmpR1, tmpR2, tmpR3]) { try { fs.unlinkSync(f); } catch (_) {} }
+}
+
+// Applied-Output Gate 15 (v1.11.1 Real Atomic Swap DB Application):
+// Actually applies v1.11.1 Hebrew (Gen 22:1), Aramaic (Dan 5:24), and Greek (2Cor 11:2) atomic pairs
+// to a fresh isolated DB copy and verifies SQLite persistence, 0 multiple primaries, protected 92 verses, and automated_database_audit = 0 failures.
+const isoV111Db = path.join(repoRoot, 'scratch/test_engine_v1_11_applied_ci.db');
+try {
+  const v111PairsToApply = [g22_1_pair, d5_24_pair, c2_11_2_pair].filter(Boolean);
+  applyAtomicSwapsToIsolatedDb(prodDb, isoV111Db, v111PairsToApply, repoRoot);
+
+  const v111PostProtFp = computeProtectedRegistryFingerprint(isoV111Db, protectedVerseKeys);
+  const v111MultiPrim = parseInt(execFileSync(sqlitePath, [isoV111Db], {
+    input: "SELECT COUNT(*) FROM (SELECT mapping_id FROM word_mapping_strongs WHERE link_role='primary' GROUP BY mapping_id HAVING COUNT(*) > 1);",
+    encoding: 'utf8'
+  }).trim(), 10);
+
+  const checkSwapRows = execFileSync(sqlitePath, [isoV111Db], {
+    input: `.mode tabs\nSELECT vr.book_id||':'||vr.chapter_num||':'||vr.verse_num, wm.ar_word_position, wm.strongs_id, wm.orig_word_position, wm.verified_locator, wm.verified_source, wms.orig_word_position FROM word_mappings wm JOIN verses vr ON wm.verse_id=vr.id JOIN word_mapping_strongs wms ON wms.mapping_id=wm.id AND wms.link_role='primary' WHERE (vr.book_id=1 AND vr.chapter_num=22 AND vr.verse_num=1 AND wm.ar_word_position IN (3,4)) OR (vr.book_id=27 AND vr.chapter_num=5 AND vr.verse_num=24 AND wm.ar_word_position IN (8,9)) OR (vr.book_id=47 AND vr.chapter_num=11 AND vr.verse_num=2 AND wm.ar_word_position IN (4,5)) ORDER BY vr.book_id, wm.ar_word_position;\n`,
+    encoding: 'utf8'
+  }).replace(/\r/g, '').trim().split('\n').map(l => l.split('\t'));
+
+  const expectedRows = [
+    ['1:22:1', '3', 'H428', '4', 'OSHB:B1.C22.V1.w4', 'oshb_wlc', '4'],
+    ['1:22:1', '4', 'H1697', '3', 'OSHB:B1.C22.V1.w3', 'oshb_wlc', '3'],
+    ['27:5:24', '8', 'H1836', '9', 'OSHB:B27.C5.V24.w9', 'oshb_wlc', '9'],
+    ['27:5:24', '9', 'H3792', '8', 'OSHB:B27.C5.V24.w8', 'oshb_wlc', '8'],
+    ['47:11:2', '4', 'G2205', '5', 'SBLGNT:B47.C11.V2.w5', 'morphgnt_sblgnt', '5'],
+    ['47:11:2', '5', 'G2316', '4', 'SBLGNT:B47.C11.V2.w4', 'morphgnt_sblgnt', '4']
+  ];
+  const rowsMatch = checkSwapRows.length === 6 && expectedRows.every((exp, idx) =>
+    exp.every((val, col) => checkSwapRows[idx][col] === val)
+  );
+
+  let v111AuditOk = false;
+  try {
+    execFileSync(process.execPath, [path.join(repoRoot, 'scripts/automated_database_audit.cjs')], { cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: isoV111Db }, stdio: 'pipe' });
+    v111AuditOk = true;
+  } catch (_) {}
+
+  assert(
+    v111PairsToApply.length === 3 &&
+    rowsMatch &&
+    v111MultiPrim === 0 &&
+    v111PostProtFp.wordMappingsSha256 === preProtFp.wordMappingsSha256 &&
+    v111PostProtFp.wordMappingStrongsSha256 === preProtFp.wordMappingStrongsSha256 &&
+    v111AuditOk,
+    'Applied-Output Gate 15 (v1.11.1 Real Atomic Swap DB): Gen 22:1, Dan 5:24, and 2Cor 11:2 persisted in word_mappings+WMS with 0 multiple primaries, 92 protected verses identical, and automated_database_audit = 0 failures',
+    JSON.stringify({ appliedPairs: v111PairsToApply.length, rowsMatch, v111MultiPrim, v111AuditOk, checkSwapRows })
+  );
+} finally {
+  try { fs.unlinkSync(isoV111Db); } catch (_) {}
 }
 
 console.log('\n================================================================================');

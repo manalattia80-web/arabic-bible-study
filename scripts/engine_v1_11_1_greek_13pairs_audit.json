@@ -1,0 +1,25 @@
+{
+  "engine": "Engine v1.11.1 (Atomic Closed-Pair Swap)",
+  "baseDbVersion": "v391",
+  "baseDbSha256": "ac075fe56fe8a111b4098e6bf06741e4556f706dfb6385fc105a9ef550dd8abd",
+  "totalGreekPairsInV1_11": 13,
+  "acceptedInV1_11_1": 8,
+  "deferredInV1_11_1": 5,
+  "acceptedGreekPairs": [
+    { "vk": "42:11:30", "ref": "Luke 11:30", "pair": "#10 ابْنُ (G5207 w10->w12 υἱὸς) <-> #12 أَيْضًا (G2532 w12->w10 καὶ)", "verdict": "PASS" },
+    { "vk": "45:2:26",  "ref": "Rom 2:26",   "pair": "#1 إِذًا (G3767 w1->w2 οὖν) <-> #2 إِنْ (G1437 w2->w1 ἐὰν)", "verdict": "PASS" },
+    { "vk": "45:8:25",  "ref": "Rom 8:25",   "pair": "#1 وَلكِنْ (G1161 w1->w2 δὲ) <-> #2 إِنْ (G1487 w2->w1 εἰ)", "verdict": "PASS" },
+    { "vk": "47:2:5",   "ref": "2Cor 2:5",   "pair": "#1 وَلكِنْ (G1161 w1->w2 δέ) <-> #2 إِنْ (G1487 w2->w1 Εἰ)", "verdict": "PASS" },
+    { "vk": "47:11:2",  "ref": "2Cor 11:2",  "pair": "#4 غَيْرَةَ (G2205 w4->w5 ζήλῳ) <-> #5 اللهِ (G2316 w5->w4 θεοῦ)", "verdict": "PASS" },
+    { "vk": "57:1:18",  "ref": "Phlm 1:18",  "pair": "#1 ثُمَّ (G1161 w1->w2 δέ) <-> #2 إِنْ (G1487 w2->w1 εἰ)", "verdict": "PASS" },
+    { "vk": "58:9:28",  "ref": "Heb 9:28",   "pair": "#5 قُدِّمَ (G4374 w5->w6 προσενεχθεὶς) <-> #6 مَرَّةً (G530 w6->w5 ἅπαξ)", "verdict": "PASS" },
+    { "vk": "59:4:16",  "ref": "Jas 4:16",   "pair": "#1 وَأَمَّا (G1161 w1->w2 δὲ) <-> #2 الآنَ (G3568 w2->w1 νῦν)", "verdict": "PASS" }
+  ],
+  "deferredGreekPairs": [
+    { "vk": "40:19:16", "ref": "Matt 19:16", "pair": "#8 الصَّالِحُ (G18) <-> #9 أَيَّ (G5101)", "guard": "DEFERRED_TR_SBLGNT_VARIANT_MISMATCH(trA=2,trB=1)" },
+    { "vk": "42:8:47",  "ref": "Luke 8:47",  "pair": "#13 جَمِيعِ (G3956) <-> #20 فِي (G1223 δι’)", "guard": "DEFERRED_GREEK_PREPOSITION_SWAP_UNSAFE" },
+    { "vk": "44:13:9",  "ref": "Acts 13:9",  "pair": "#8 مِنَ (G1519 εἰς) <-> #10 الْقُدُسِ (G40)", "guard": "DEFERRED_GREEK_PREPOSITION_SWAP_UNSAFE" },
+    { "vk": "44:20:29", "ref": "Acts 20:29", "pair": "#11 لاَ (G3361) <-> #13 عَلَى (G1519 εἰς)", "guard": "DEFERRED_GREEK_PREPOSITION_SWAP_UNSAFE" },
+    { "vk": "66:7:16",  "ref": "Rev 7:16",   "pair": "#10 الشَّمْسُ (G2246) <-> #13 مِنَ (G1909 ἐπ’)", "guard": "DEFERRED_GREEK_PREPOSITION_SWAP_UNSAFE" }
+  ]
+}
