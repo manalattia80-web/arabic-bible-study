@@ -1314,6 +1314,49 @@ assert(
   JSON.stringify(luke19_45_10 && { decision: luke19_45_10.decision })
 );
 
+// Gate 86 (v1.10.7 Negative Compound Prep+Pronoun): Col 2:1 #8 'لأَجْلِكُمْ' -> bare TR: περὶ @ w8 (missing ὑμῶν) MUST be strictly DEFERRED
+const col2_1_rows = loadVerseRows(prodDb, 51, 2, 1);
+const col2_1_res = evaluateVerseVerifiedLinkNormalization({ book: 51, ch: 2, vs: 1, lang: 'greek', name: 'Col 2:1' }, col2_1_rows, sources, strongsLexicon, { protectedVerseKeys });
+const col2_1_8 = col2_1_res.decisions.find(d => d.arPos === 8);
+assert(
+  Boolean(col2_1_8 && col2_1_8.decision === 'DEFERRED_GREEK_PREP_PRONOUN_MISSING_PRONOUN_COMPONENT'),
+  'Gate 86 (v1.10.7 Negative Compound Prep+Pronoun): Col 2:1 #8 "لأَجْلِكُمْ" -> bare TR: περὶ @ w8 is strictly DEFERRED',
+  JSON.stringify(col2_1_8 && { decision: col2_1_8.decision })
+);
+
+// Gate 87 (v1.10.7 Negative Compound Prep+Pronoun): 1Thess 5:10 #3 'لأَجْلِنَا' -> bare TR: ὑπὲρ @ w3 (missing ἡμῶν) MUST be strictly DEFERRED
+const thess1_5_10_rows = loadVerseRows(prodDb, 52, 5, 10);
+const thess1_5_10_res = evaluateVerseVerifiedLinkNormalization({ book: 52, ch: 5, vs: 10, lang: 'greek', name: '1Thess 5:10' }, thess1_5_10_rows, sources, strongsLexicon, { protectedVerseKeys });
+const thess1_5_10_3 = thess1_5_10_res.decisions.find(d => d.arPos === 3);
+assert(
+  Boolean(thess1_5_10_3 && thess1_5_10_3.decision === 'DEFERRED_GREEK_PREP_PRONOUN_MISSING_PRONOUN_COMPONENT'),
+  'Gate 87 (v1.10.7 Negative Compound Prep+Pronoun): 1Thess 5:10 #3 "لأَجْلِنَا" -> bare TR: ὑπὲρ @ w3 is strictly DEFERRED',
+  JSON.stringify(thess1_5_10_3 && { decision: thess1_5_10_3.decision })
+);
+
+// Gate 88 (v1.10.7 Negative Original-Form 1sg Prep+Pronoun): Rev 21:9 #3 'إِلَيَّ' -> bare TR: πρός @ w3 (missing με) MUST be strictly DEFERRED
+const rev21_9_rows = loadVerseRows(prodDb, 66, 21, 9);
+const rev21_9_res = evaluateVerseVerifiedLinkNormalization({ book: 66, ch: 21, vs: 9, lang: 'greek', name: 'Rev 21:9' }, rev21_9_rows, sources, strongsLexicon, { protectedVerseKeys });
+const rev21_9_3 = rev21_9_res.decisions.find(d => d.arPos === 3);
+assert(
+  Boolean(rev21_9_3 && rev21_9_3.decision === 'DEFERRED_GREEK_PREP_PRONOUN_MISSING_PRONOUN_COMPONENT'),
+  'Gate 88 (v1.10.7 Negative Original-Form Prep+1sg): Rev 21:9 #3 "إِلَيَّ" -> bare TR: πρός @ w3 is strictly DEFERRED',
+  JSON.stringify(rev21_9_3 && { decision: rev21_9_3.decision })
+);
+
+// Gate 89 (v1.10.7 Positive Bare Preposition Preserved): Luke 2:42 #8 'إِلَى' -> TR: εἰς @ w8 (PREP) MUST remain ACCEPTED (distinguished from 'إِلَيَّ')
+const luke2_42_rows = loadVerseRows(prodDb, 42, 2, 42);
+const luke2_42_res = evaluateVerseVerifiedLinkNormalization({ book: 42, ch: 2, vs: 42, lang: 'greek', name: 'Luke 2:42' }, luke2_42_rows, sources, strongsLexicon, { protectedVerseKeys });
+const luke2_42_8 = luke2_42_res.decisions.find(d => d.arPos === 8);
+assert(
+  Boolean(
+    luke2_42_8 && luke2_42_8.decision === 'ACCEPTED_V1_10_VERIFIED_LINK_NORMALIZATION' &&
+    luke2_42_8.after.verifiedLocator === 'TR:B42.C2.V42.w8' && luke2_42_8.after.origMorph === 'PREP'
+  ),
+  'Gate 89 (v1.10.7 Positive Bare Preposition Preserved): Luke 2:42 #8 "إِلَى" -> TR: εἰς @ w8 (PREP) is ACCEPTED',
+  JSON.stringify(luke2_42_8 && { decision: luke2_42_8.decision, morph: luke2_42_8.after && luke2_42_8.after.origMorph })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];

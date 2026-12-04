@@ -71,10 +71,28 @@ const AR_PREP_PRONOUNS = new Set([
   'لدي', 'لديك', 'لديه', 'لديها', 'لدينا', 'لديكم', 'لديهم', 'لديهن'
 ]);
 
-function isArabicPrepPronoun(arClean) {
+const AR_COMPOUND_PREP_STEMS = [
+  'لاجل', 'اجل', 'عند', 'بين', 'تحت', 'فوق', 'امام', 'وراء',
+  'حول', 'بعد', 'قبل', 'دون', 'نحو', 'قدام', 'خلف', 'مثل', 'ضد', 'لدن'
+];
+const AR_COMPOUND_PREP_PRON_RE = new RegExp(
+  `^[وف]?(?:${AR_COMPOUND_PREP_STEMS.join('|')})(?:ي|ني|ك|كما|كم|كن|ه|ها|هما|هم|هن|نا)$`
+);
+
+function isArabicPrepPronoun(arClean, rawArWord = '') {
   if (!arClean) return false;
   if (AR_PREP_PRONOUNS.has(arClean)) return true;
-  if (/^[وف]/.test(arClean) && AR_PREP_PRONOUNS.has(arClean.slice(1))) return true;
+  const bare = /^[وف]/.test(arClean) ? arClean.slice(1) : arClean;
+  if (AR_PREP_PRONOUNS.has(bare)) return true;
+  if (AR_COMPOUND_PREP_PRON_RE.test(arClean)) return true;
+  // Engine v1.10.7: Distinguish bare prepositions 'إِلَى'/'عَلَى'/'فِي' from 1sg pronominal forms
+  // 'إِلَيَّ'/'عَلَيَّ'/'فِيَّ' using the ORIGINAL unstripped Arabic word (shadda U+0651 on final ي).
+  if ((bare === 'الي' || bare === 'علي' || bare === 'في') && rawArWord) {
+    const rawClean = String(rawArWord).replace(/[.,;:!?«»""''()\[\]—\-،؛؟]/g, '').trim();
+    if (/ي[\u064B-\u0650\u0652]*\u0651/.test(rawClean) || /\u0651[\u064B-\u0650\u0652]*ي$/.test(rawClean)) {
+      return true;
+    }
+  }
   return false;
 }
 
@@ -350,7 +368,7 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
       defer('DEFERRED_ARABIC_PREP_ON_NOUN_HEAD'); continue;
     }
     // Engine v1.10.2 Guard 1B: Arabic preposition+pronoun (e.g. 'لِي' in Ps 31:4 #6) NEVER maps to a bare conjunction (כִּי / δέ).
-    if (isArabicPrepPronoun(arClean) && finalMorphPos === 'conjunction') {
+    if (isArabicPrepPronoun(arClean, r.arWord) && finalMorphPos === 'conjunction') {
       defer('DEFERRED_ARABIC_PREP_PRONOUN_ON_CONJUNCTION'); continue;
     }
     // Engine v1.10.3 Guard 1C: Standalone Arabic pure conjunction (e.g. 'ثُمَّ' in Ezek 46:12 #25) NEVER maps to a standalone verb (וְיָצָא) without compound documentation.
@@ -374,8 +392,10 @@ function evaluateVerseVerifiedLinkNormalization(verseMeta, dbRows, sources, stro
     if (isGreek && !r.verifiedSource && (finalMorphPos === 'conjunction' || finalMorphPos === 'particle' || /^(COND|CONJ|PRT|C-)/.test(targetOrigMorph))) {
       defer('DEFERRED_GREEK_CONJ_OR_COND_UNVERIFIED_CONTEXT'); continue;
     }
-    // Engine v1.10.6 Guard 1H: Arabic preposition+pronoun (e.g. Luke 19:45 #10 'فِيهِ') on a bare Greek preposition (ἐν PREP) without secondary pronominal component.
-    if (isGreek && finalMorphPos === 'preposition' && isArabicPrepPronoun(arClean) && (r.existingWms || []).filter(w => w.role !== 'primary').length === 0) {
+    // Engine v1.10.6/v1.10.7 Guard 1H: Arabic preposition+pronoun (e.g. Luke 19:45 #10 'فِيهِ', Col 2:1 #8 'لأَجْلِكُمْ',
+    // 1Thess 5:10 #3 'لأَجْلِنَا', Rev 21:9 #3 'إِلَيَّ') on a bare Greek preposition without secondary pronominal component.
+    // Preserves bare prepositions such as Luke 2:42 #8 'إِلَى' (no shadda on ي).
+    if (isGreek && finalMorphPos === 'preposition' && isArabicPrepPronoun(arClean, r.arWord) && (r.existingWms || []).filter(w => w.role !== 'primary').length === 0) {
       defer('DEFERRED_GREEK_PREP_PRONOUN_MISSING_PRONOUN_COMPONENT'); continue;
     }
 
