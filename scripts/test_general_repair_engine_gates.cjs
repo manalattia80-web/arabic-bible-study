@@ -39,6 +39,7 @@ const {
 } = require('./protected_adjudicated_registry.cjs');
 const { evaluateVerseVerifiedLinkNormalization } = require('./engine_v1_10_verified_link_normalizer.cjs');
 const { evaluateVerseAtomicClosedPairSwaps, applyAtomicSwapsToIsolatedDb, buildCleanCorpusWitnessIndex, oshbHeadMatchesStrongs } = require('./engine_v1_11_atomic_closed_pair_swap.cjs');
+const { evaluateVerseShiftChainsAndFreeTargets, applyV112ToIsolatedDb } = require('./engine_v1_12_atomic_shift_chain_engine.cjs');
 
 const repoRoot = path.resolve(__dirname, '..');
 const isWin = process.platform === 'win32';
@@ -1541,6 +1542,49 @@ assert(
   })
 );
 
+// Load frozen pre-v393 (v392) fixtures for Engine v1.12 gates
+const v112Fixtures = JSON.parse(fs.readFileSync(path.join(repoRoot, 'scripts/engine_v1_12_v392_gate_fixtures.json'), 'utf8')).verses;
+
+// Gate 101 (v1.12 Positive Monotonic Open Shift Chain): Exod 6:6 #17..#20 (w16->w17->w18->w19->w20) ACCEPTED atomically as 4-word chain
+const exod6_6_rows = v112Fixtures['2:6:6'];
+const exod6_6_res = evaluateVerseShiftChainsAndFreeTargets({ book: 2, ch: 6, vs: 6, lang: 'hebrew', name: 'Exod 6:6' }, exod6_6_rows, sources, strongsLexicon, { protectedVerseKeys });
+const exod6_6_chain = exod6_6_res.decisions.find(d => d.decision === 'ACCEPTED_V1_12_ATOMIC_SHIFT_CHAIN' && d.size === 4);
+assert(
+  Boolean(
+    exod6_6_chain &&
+    exod6_6_chain.members.map(m => m.arPos).join(',') === '17,18,19,20' &&
+    exod6_6_chain.members.map(m => m.after.origPos).join(',') === '17,18,19,20'
+  ),
+  'Gate 101 (v1.12 Positive Monotonic Shift Chain): Exod 6:6 #17..#20 (w16->w17..w19->w20) ACCEPTED atomically as 4-word chain',
+  JSON.stringify(exod6_6_chain && { size: exod6_6_chain.size, arPos: exod6_6_chain.members.map(m => m.arPos), toPos: exod6_6_chain.members.map(m => m.after.origPos) })
+);
+
+// Gate 102 (v1.12 Positive Clean-Bracketed Free-Target Relocation): Exod 10:1 #12 'عَبِيدِهِ' (H5650 w12->w15) ACCEPTED
+const exod10_1_rows = v112Fixtures['2:10:1'];
+const exod10_1_res = evaluateVerseShiftChainsAndFreeTargets({ book: 2, ch: 10, vs: 1, lang: 'hebrew', name: 'Exod 10:1' }, exod10_1_rows, sources, strongsLexicon, { protectedVerseKeys });
+const exod10_1_free = exod10_1_res.decisions.find(d => d.decision === 'ACCEPTED_V1_12_BRACKETED_FREE_TARGET' && d.members[0].arPos === 12);
+assert(
+  Boolean(exod10_1_free && exod10_1_free.members[0].after.origPos === 15 && exod10_1_free.members[0].after.strongsId === 'H5650'),
+  'Gate 102 (v1.12 Positive Clean-Bracketed Free-Target): Exod 10:1 #12 "عَبِيدِهِ" (H5650 w12->w15) ACCEPTED',
+  JSON.stringify(exod10_1_free && { toPos: exod10_1_free.members[0].after.origPos, brackets: exod10_1_free.brackets })
+);
+
+// Gate 103 (v1.12 Negative Surface Witness & Clean-Anchor Non-Crossing):
+// (a) Corrupting origSurface on #18 in Exod 6:6 blocks #18 and prevents #17 from moving;
+// (b) Injecting a clean anchor at arPos=11, origPos=15 in Exod 10:1 strictly blocks #12 -> w15.
+const exod6_6_badSurf = exod6_6_rows.map(r => r.arPos === 18 ? { ...r, origSurface: 'בַּיִת' } : r);
+const exod6_6_badSurf_res = evaluateVerseShiftChainsAndFreeTargets({ book: 2, ch: 6, vs: 6, lang: 'hebrew', name: 'Exod 6:6 (bad surf)' }, exod6_6_badSurf, sources, strongsLexicon, { protectedVerseKeys });
+const exod10_1_cross = exod10_1_rows.map(r => r.arPos === 11 ? { ...r, origPos: 15, verifiedSource: 'oshb_wlc', origMorph: 'HNcmsa' } : r);
+const exod10_1_cross_res = evaluateVerseShiftChainsAndFreeTargets({ book: 2, ch: 10, vs: 1, lang: 'hebrew', name: 'Exod 10:1 (cross)' }, exod10_1_cross, sources, strongsLexicon, { protectedVerseKeys });
+assert(
+  exod6_6_badSurf_res.decisions.some(d => d.arPos === 18 && d.decision === 'DEFERRED_NO_STORED_INFLECTED_SURFACE_WITNESS') &&
+  !exod6_6_badSurf_res.decisions.some(d => d.members && d.members.some(m => m.arPos === 17 || m.arPos === 18)) &&
+  exod10_1_cross_res.decisions.some(d => d.arPos === 12 && d.decision === 'DEFERRED_CROSSES_PREV_CLEAN_ANCHOR') &&
+  !exod10_1_cross_res.decisions.some(d => d.decision === 'ACCEPTED_V1_12_BRACKETED_FREE_TARGET'),
+  'Gate 103 (v1.12 Negative Surface Witness & Clean-Anchor Non-Crossing): Corrupt surface breaks chain atomically and clean-anchor crossing strictly deferred',
+  JSON.stringify({ badSurf: exod6_6_badSurf_res.decisions.filter(d => d.arPos === 18).map(d => d.decision), cross: exod10_1_cross_res.decisions.filter(d => d.arPos === 12).map(d => d.decision) })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];
@@ -1654,6 +1698,55 @@ try {
   );
 } finally {
   try { fs.unlinkSync(isoV111Db); } catch (_) {}
+}
+
+// Applied-Output Gate 16 (v1.12 Real Shift-Chain + Free-Target + Gen 49:27 & Lev 9:6 DB Application):
+const isoV112Db = path.join(repoRoot, 'scratch/test_engine_v1_12_applied_ci.db');
+try {
+  const v112ToApply = [exod6_6_chain, exod10_1_free].filter(Boolean);
+  applyV112ToIsolatedDb(prodDb, isoV112Db, v112ToApply, repoRoot, true);
+
+  const v112PostProtFp = computeProtectedRegistryFingerprint(isoV112Db, protectedVerseKeys);
+  const v112MultiPrim = parseInt(execFileSync(sqlitePath, [isoV112Db], {
+    input: "SELECT COUNT(*) FROM (SELECT mapping_id FROM word_mapping_strongs WHERE link_role='primary' GROUP BY mapping_id HAVING COUNT(*) > 1);",
+    encoding: 'utf8'
+  }).trim(), 10);
+
+  const checkV112 = execFileSync(sqlitePath, [isoV112Db], {
+    input: `.mode tabs\nSELECT vr.book_id||':'||vr.chapter_num||':'||vr.verse_num, wm.ar_word_position, COALESCE(wm.strongs_id,'NULL'), wm.orig_word_position, wm.verified_locator FROM word_mappings wm JOIN verses vr ON wm.verse_id=vr.id WHERE (vr.book_id=1 AND vr.chapter_num=49 AND vr.verse_num=27 AND wm.ar_word_position IN (4,7,11)) OR (vr.book_id=3 AND vr.chapter_num=9 AND vr.verse_num=6 AND wm.ar_word_position IN (1,5,6)) OR (vr.book_id=2 AND vr.chapter_num=6 AND vr.verse_num=6 AND wm.ar_word_position IN (17,20)) ORDER BY vr.book_id, vr.chapter_num, wm.ar_word_position;\n`,
+    encoding: 'utf8'
+  }).replace(/\r/g, '').trim().split('\n').map(l => l.split('\t'));
+
+  const expV112 = [
+    ['1:49:27', '4', 'H9003', '4', 'OSHB:B1.C49.V27.w4'],
+    ['1:49:27', '7', 'H5706', '6', 'OSHB:B1.C49.V27.w6'],
+    ['1:49:27', '11', 'H7998', '9', 'OSHB:B1.C49.V27.w9'],
+    ['2:6:6', '17', 'H2220', '17', 'OSHB:B2.C6.V6.w17'],
+    ['2:6:6', '20', 'H1419', '20', 'OSHB:B2.C6.V6.w20'],
+    ['3:9:6', '1', 'H559', '1', 'OSHB:B3.C9.V6.w1'],
+    ['3:9:6', '5', 'H6680', '6', 'OSHB:B3.C9.V6.w6'],
+    ['3:9:6', '6', 'NULL', '0', 'AR_SYNTACTIC:B3.C9.V6.w6']
+  ];
+  const v112RowsMatch = checkV112.length === expV112.length && expV112.every((e, i) => e.every((v, c) => checkV112[i][c] === v));
+
+  let v112AuditOk = false;
+  try {
+    execFileSync(process.execPath, [path.join(repoRoot, 'scripts/automated_database_audit.cjs')], { cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: isoV112Db }, stdio: 'pipe' });
+    v112AuditOk = true;
+  } catch (_) {}
+
+  assert(
+    v112ToApply.length === 2 &&
+    v112RowsMatch &&
+    v112MultiPrim === 0 &&
+    v112PostProtFp.wordMappingsSha256 === preProtFp.wordMappingsSha256 &&
+    v112PostProtFp.wordMappingStrongsSha256 === preProtFp.wordMappingStrongsSha256 &&
+    v112AuditOk,
+    'Applied-Output Gate 16 (v1.12 Real Shift-Chain + Adjudicated 2 Verses DB): Exod 6:6, Exod 10:1, Gen 49:27, and Lev 9:6 persisted with 0 multiple primaries, 92 protected verses identical, and automated_database_audit = 0 failures',
+    JSON.stringify({ v112RowsMatch, v112MultiPrim, v112AuditOk, checkV112 })
+  );
+} finally {
+  try { fs.unlinkSync(isoV112Db); } catch (_) {}
 }
 
 console.log('\n================================================================================');

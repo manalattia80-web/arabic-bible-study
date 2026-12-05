@@ -1,0 +1,31 @@
+{
+  "engine": "Engine v1.12 (Atomic Shift-Chain + Bracketed Free-Target + Gen 49:27 & Lev 9:6 Adjudication)",
+  "baseDbVersion": "v392",
+  "baseDbSha256": "c97564e20386a3ed01a901a3cf715bae97b5b88a2e589d5cdc533414bbbcbf17",
+  "isolatedDbPath": "scratch/isolated_full_66books_engine_v1_12.db",
+  "isolatedDbSha256": "980c97d64d8bc0eb6455c67452e5ecdd58fd7968003af53b5a10f9966a7b45fa",
+  "frozenCandidateManifestSha256": "7ed13b3ccf58ff61684307a7456e6f450fc021aceae51a6bc92175312e09d3bd",
+  "diffLogSha256": "57293eae3db3823d40781eb5f235f8fbe371e10638d62f27fbbaf4c880312614",
+  "generalEngineRecords": 146,
+  "adjudicated2VersesRepairedRecords": 13,
+  "totalModifiedRecords": 159,
+  "touchedVerses": 96,
+  "generalByKind": {
+    "SHIFT_CHAIN": {
+      "groups": 34,
+      "records": 86
+    },
+    "BRACKETED_FREE_TARGET": {
+      "groups": 60,
+      "records": 60
+    }
+  },
+  "generalRecordsByLang": {
+    "hebrew": 68,
+    "aramaic": 0,
+    "greek": 78
+  },
+  "protectedRegistry92VersesIdentical": true,
+  "multiPrimaryWmsCount": 0,
+  "elapsedMs": 28469
+}
