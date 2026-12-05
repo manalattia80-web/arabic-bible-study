@@ -1,0 +1,38 @@
+{
+  "engine": "Engine v1.12 (Atomic Shift-Chain + Bracketed Free-Target + Gen 49:27 & Lev 9:6 Adjudication)",
+  "frozenCommit": "c9780a1439fbbda905cd248efe094d9ee1d9a9eb",
+  "ciRunId": 47503374810,
+  "ciConclusion": "success",
+  "baseDbVersion": "v392",
+  "baseDbSha256": "c9780a1439fbbda905cd248efe094d9ee1d9a9eb_base_c97564e20386a3ed01a901a3cf715bae97b5b88a2e589d5cdc533414bbbcbf17",
+  "baseDbSha256Exact": "c97564e20386a3ed01a901a3cf715bae97b5b88a2e589d5cdc533414bbbcbf17",
+  "exclusionListUniqueKeys": 3372,
+  "overlapWithExclusionList": 0,
+  "promotionRecommendation": "READY_FOR_USER_REVIEW_AND_V393_APPROVAL",
+  "summary": {
+    "totalSampleVerses": 15,
+    "totalSampleModifiedRecords": 25,
+    "hebrewVerses": { "total": 7, "pass": 7, "fail": 0, "records": 13 },
+    "greekVerses": { "total": 8, "pass": 8, "fail": 0, "records": 12 },
+    "overallPassVerses": 15,
+    "overallFailVerses": 0
+  },
+  "passedVerses": [
+    "17:4:12 (Esth 4:12) — #3 بِكَلاَمِ (H1697 w3->w4 דִּבְרֵי)",
+    "26:38:2 (Ezek 38:2) — 2-word shift chain #12 مَاشِكَ -> #14 وَتَنَبَّأْ",
+    "26:16:58 (Ezek 16:58) — #3 أَنْتِ (H859 w3->w5 אַתְּ)",
+    "12:18:26 (2Kgs 18:26) — #19 الَّذِينَ (H834 w19->w24 אֲשֶׁר)",
+    "4:11:34 (Num 11:34) — 2-word shift chain #7 لأَنَّهُمْ -> #8 هُنَاكَ",
+    "12:17:1 (2Kgs 17:1) — 5-word shift chain #6 مَلِكِ .. #10 بْنُ (w6..w10 -> w5..w9)",
+    "10:17:2 (2Sam 17:2) — #12 مَعَهُ (H854 w12->w13 אִתּוֹ)",
+    "45:4:13 (Rom 4:13) — #7 أَوْ (G2228 w7->w9 ἢ)",
+    "40:18:14 (Matt 18:14) — 2-word shift chain #8 السَّمَاوَاتِ -> #11 أَحَدُ",
+    "43:6:2 (John 6:2) — 2-word shift chain #2 جَمْعٌ -> #4 لأَنَّهُمْ",
+    "49:5:27 (Eph 5:27) — 2-word shift chain #16 بَلْ -> #17 تَكُونُ",
+    "46:13:8 (1Cor 13:8) — #5 وَأَمَّا (G1161 w5->w6 δὲ)",
+    "59:5:15 (Jas 5:15) — #8 كَانَ (G1510 w8->w16 ᾖ)",
+    "40:1:23 (Matt 1:23) — 2-word shift chain #5 ابْنًا -> #9 الَّذِي",
+    "43:7:31 (John 7:31) — #9 مَتَى (G3752 w9->w13 ὅταν)"
+  ],
+  "findings": []
+}

@@ -1,0 +1,660 @@
+{
+  "engine": "Engine v1.12",
+  "frozenCommit": "c9780a1439fbbda905cd248efe094d9ee1d9a9eb",
+  "samplingSeed": "c9780a1439fbbda905cd248efe094d9ee1d9a9eb",
+  "totalUniqueExcludedVerses": 3372,
+  "overlapWithExclusionList": 0,
+  "totalUnseenPool": 66,
+  "unseenByLang": {
+    "hebrew": 19,
+    "greek": 47
+  },
+  "sampleSize": 15,
+  "verses": [
+    {
+      "vk": "17:4:12",
+      "book": 17,
+      "ch": 4,
+      "vs": 12,
+      "lang": "hebrew",
+      "groups": [
+        {
+          "vk": "17:4:12",
+          "lang": "hebrew",
+          "kind": "BRACKETED_FREE_TARGET",
+          "decision": "ACCEPTED_V1_12_BRACKETED_FREE_TARGET",
+          "size": 1,
+          "members": [
+            {
+              "id": "a326d555-0a1d-484d-b0c7-8485c4f95fb0",
+              "arPos": 3,
+              "arWord": "بِكَلاَمِ",
+              "strongsId": "H1697",
+              "wFrom": 3,
+              "wTo": 4,
+              "cleanWitnessCount": 105,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B17.C4.V12.w4",
+                "tokenSurface": "דִּבְרֵ֥י",
+                "tokenMorph": "HNcmpc"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "26:38:2",
+      "book": 26,
+      "ch": 38,
+      "vs": 2,
+      "lang": "hebrew",
+      "groups": [
+        {
+          "vk": "26:38:2",
+          "lang": "hebrew",
+          "kind": "SHIFT_CHAIN",
+          "decision": "ACCEPTED_V1_12_ATOMIC_SHIFT_CHAIN",
+          "size": 2,
+          "members": [
+            {
+              "id": "bb1e67d2-b13b-424c-9238-14c1a52f0c79",
+              "arPos": 12,
+              "arWord": "مَاشِكَ",
+              "strongsId": "H4902",
+              "wFrom": 13,
+              "wTo": 11,
+              "cleanWitnessCount": 5,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B26.C38.V2.w11",
+                "tokenSurface": "מֶ֣שֶׁךְ",
+                "tokenMorph": "HNp"
+              }
+            },
+            {
+              "id": "2d1d2d4b-d178-4f9b-b44c-e8a022c773cf",
+              "arPos": 14,
+              "arWord": "وَتَنَبَّأْ",
+              "strongsId": "H5012",
+              "wFrom": 15,
+              "wTo": 13,
+              "cleanWitnessCount": 15,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B26.C38.V2.w13",
+                "tokenSurface": "וְהִנָּבֵ֖א",
+                "tokenMorph": "HC/VNv2ms"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "26:16:58",
+      "book": 26,
+      "ch": 16,
+      "vs": 58,
+      "lang": "hebrew",
+      "groups": [
+        {
+          "vk": "26:16:58",
+          "lang": "hebrew",
+          "kind": "BRACKETED_FREE_TARGET",
+          "decision": "ACCEPTED_V1_12_BRACKETED_FREE_TARGET",
+          "size": 1,
+          "members": [
+            {
+              "id": "5000b3ee-7b87-4196-a303-9ee000da3531",
+              "arPos": 3,
+              "arWord": "أَنْتِ",
+              "strongsId": "H859",
+              "wFrom": 3,
+              "wTo": 5,
+              "cleanWitnessCount": 307,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B26.C16.V58.w5",
+                "tokenSurface": "אַ֣תְּ",
+                "tokenMorph": "HPp2fs"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "12:18:26",
+      "book": 12,
+      "ch": 18,
+      "vs": 26,
+      "lang": "hebrew",
+      "groups": [
+        {
+          "vk": "12:18:26",
+          "lang": "hebrew",
+          "kind": "BRACKETED_FREE_TARGET",
+          "decision": "ACCEPTED_V1_12_BRACKETED_FREE_TARGET",
+          "size": 1,
+          "members": [
+            {
+              "id": "c7a17f2d-7c3c-4d33-b117-27e07254c568",
+              "arPos": 19,
+              "arWord": "الَّذِينَ",
+              "strongsId": "H834",
+              "wFrom": 19,
+              "wTo": 24,
+              "cleanWitnessCount": 217,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B12.C18.V26.w24",
+                "tokenSurface": "אֲשֶׁ֖ר",
+                "tokenMorph": "HTr"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "4:11:34",
+      "book": 4,
+      "ch": 11,
+      "vs": 34,
+      "lang": "hebrew",
+      "groups": [
+        {
+          "vk": "4:11:34",
+          "lang": "hebrew",
+          "kind": "SHIFT_CHAIN",
+          "decision": "ACCEPTED_V1_12_ATOMIC_SHIFT_CHAIN",
+          "size": 2,
+          "members": [
+            {
+              "id": "4701c1b3-6f09-4749-8774-c7f4cb5f9fe0",
+              "arPos": 7,
+              "arWord": "لأَنَّهُمْ",
+              "strongsId": "H3588",
+              "wFrom": 7,
+              "wTo": 8,
+              "cleanWitnessCount": 86,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B4.C11.V34.w8",
+                "tokenSurface": "כִּי",
+                "tokenMorph": "HC"
+              }
+            },
+            {
+              "id": "1b279680-b3c2-4c46-b46b-69e75371d38c",
+              "arPos": 8,
+              "arWord": "هُنَاكَ",
+              "strongsId": "H8033",
+              "wFrom": 8,
+              "wTo": 9,
+              "cleanWitnessCount": 231,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B4.C11.V34.w9",
+                "tokenSurface": "שָׁם֙",
+                "tokenMorph": "HD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "12:17:1",
+      "book": 12,
+      "ch": 17,
+      "vs": 1,
+      "lang": "hebrew",
+      "groups": [
+        {
+          "vk": "12:17:1",
+          "lang": "hebrew",
+          "kind": "SHIFT_CHAIN",
+          "decision": "ACCEPTED_V1_12_ATOMIC_SHIFT_CHAIN",
+          "size": 5,
+          "members": [
+            {
+              "id": "0c4a8acf-ed1d-4cf5-b210-a1bb20f4f50a",
+              "arPos": 6,
+              "arWord": "مَلِكِ",
+              "strongsId": "H4428",
+              "wFrom": 6,
+              "wTo": 5,
+              "cleanWitnessCount": 420,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B12.C17.V1.w5",
+                "tokenSurface": "מֶ֣לֶךְ",
+                "tokenMorph": "HNcmsc"
+              }
+            },
+            {
+              "id": "b32a41b7-4171-4086-8f1e-75357c19265c",
+              "arPos": 7,
+              "arWord": "يَهُوذَا",
+              "strongsId": "H3063",
+              "wFrom": 7,
+              "wTo": 6,
+              "cleanWitnessCount": 346,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B12.C17.V1.w6",
+                "tokenSurface": "יְהוּדָ֑ה",
+                "tokenMorph": "HNp"
+              }
+            },
+            {
+              "id": "cd1c5e72-6b99-4e73-a6fe-bfae9e3e11f8",
+              "arPos": 8,
+              "arWord": "مَلَكَ",
+              "strongsId": "H4427",
+              "wFrom": 8,
+              "wTo": 7,
+              "cleanWitnessCount": 79,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B12.C17.V1.w7",
+                "tokenSurface": "מָ֠לַךְ",
+                "tokenMorph": "HVqp3ms"
+              }
+            },
+            {
+              "id": "bc21a41a-6b60-4e7b-82bc-fbdf50fc8ba2",
+              "arPos": 9,
+              "arWord": "هُوشَعُ",
+              "strongsId": "H1954",
+              "wFrom": 9,
+              "wTo": 8,
+              "cleanWitnessCount": 8,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B12.C17.V1.w8",
+                "tokenSurface": "הוֹשֵׁ֨עַ",
+                "tokenMorph": "HNp"
+              }
+            },
+            {
+              "id": "4396457d-0db3-46da-a178-136420178f0e",
+              "arPos": 10,
+              "arWord": "بْنُ",
+              "strongsId": "H1121",
+              "wFrom": 10,
+              "wTo": 9,
+              "cleanWitnessCount": 573,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B12.C17.V1.w9",
+                "tokenSurface": "בֶּן",
+                "tokenMorph": "HNcmsc"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "10:17:2",
+      "book": 10,
+      "ch": 17,
+      "vs": 2,
+      "lang": "hebrew",
+      "groups": [
+        {
+          "vk": "10:17:2",
+          "lang": "hebrew",
+          "kind": "BRACKETED_FREE_TARGET",
+          "decision": "ACCEPTED_V1_12_BRACKETED_FREE_TARGET",
+          "size": 1,
+          "members": [
+            {
+              "id": "c55e9230-a6e2-4251-a89a-86b3314b420e",
+              "arPos": 12,
+              "arWord": "مَعَهُ",
+              "strongsId": "H854",
+              "wFrom": 12,
+              "wTo": 13,
+              "cleanWitnessCount": 35,
+              "sourceWitness": {
+                "edition": "oshb_wlc",
+                "locator": "OSHB:B10.C17.V2.w13",
+                "tokenSurface": "אִתּ֑וֹ",
+                "tokenMorph": "HR/Sp3ms"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "45:4:13",
+      "book": 45,
+      "ch": 4,
+      "vs": 13,
+      "lang": "greek",
+      "groups": [
+        {
+          "vk": "45:4:13",
+          "lang": "greek",
+          "kind": "BRACKETED_FREE_TARGET",
+          "decision": "ACCEPTED_V1_12_BRACKETED_FREE_TARGET",
+          "size": 1,
+          "members": [
+            {
+              "id": "694e08d4-a3b4-44d2-9d04-a39be425a5a8",
+              "arPos": 7,
+              "arWord": "أَوْ",
+              "strongsId": "G2228",
+              "wFrom": 7,
+              "wTo": 9,
+              "cleanWitnessCount": 79,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B45.C4.V13.w9",
+                "tokenSurface": "ἢ",
+                "tokenMorph": "C- --------"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "40:18:14",
+      "book": 40,
+      "ch": 18,
+      "vs": 14,
+      "lang": "greek",
+      "groups": [
+        {
+          "vk": "40:18:14",
+          "lang": "greek",
+          "kind": "SHIFT_CHAIN",
+          "decision": "ACCEPTED_V1_12_ATOMIC_SHIFT_CHAIN",
+          "size": 2,
+          "members": [
+            {
+              "id": "64c1cb88-10b0-48e1-a22d-d4e25c5f3084",
+              "arPos": 8,
+              "arWord": "السَّمَاوَاتِ",
+              "strongsId": "G3772",
+              "wFrom": 8,
+              "wTo": 11,
+              "cleanWitnessCount": 59,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B40.C18.V14.w11",
+                "tokenSurface": "οὐρανοῖς",
+                "tokenMorph": "N- ----DPM-"
+              }
+            },
+            {
+              "id": "75d04ae6-6bd6-467c-a0d6-436ae70f37b6",
+              "arPos": 11,
+              "arWord": "أَحَدُ",
+              "strongsId": "G1520",
+              "wFrom": 11,
+              "wTo": 14,
+              "cleanWitnessCount": 65,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B40.C18.V14.w14",
+                "tokenSurface": "ἓν",
+                "tokenMorph": "A- ----NSN-"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "43:6:2",
+      "book": 43,
+      "ch": 6,
+      "vs": 2,
+      "lang": "greek",
+      "groups": [
+        {
+          "vk": "43:6:2",
+          "lang": "greek",
+          "kind": "SHIFT_CHAIN",
+          "decision": "ACCEPTED_V1_12_ATOMIC_SHIFT_CHAIN",
+          "size": 2,
+          "members": [
+            {
+              "id": "abe93468-ee0e-4d89-b314-ffb683757505",
+              "arPos": 2,
+              "arWord": "جَمْعٌ",
+              "strongsId": "G3793",
+              "wFrom": 2,
+              "wTo": 4,
+              "cleanWitnessCount": 12,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B43.C6.V2.w4",
+                "tokenSurface": "ὄχλος",
+                "tokenMorph": "N- ----NSM-"
+              }
+            },
+            {
+              "id": "b5390a3f-91ac-4ff5-9b28-62994c691928",
+              "arPos": 4,
+              "arWord": "لأَنَّهُمْ",
+              "strongsId": "G3754",
+              "wFrom": 4,
+              "wTo": 6,
+              "cleanWitnessCount": 32,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B43.C6.V2.w6",
+                "tokenSurface": "ὅτι",
+                "tokenMorph": "C- --------"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "49:5:27",
+      "book": 49,
+      "ch": 5,
+      "vs": 27,
+      "lang": "greek",
+      "groups": [
+        {
+          "vk": "49:5:27",
+          "lang": "greek",
+          "kind": "SHIFT_CHAIN",
+          "decision": "ACCEPTED_V1_12_ATOMIC_SHIFT_CHAIN",
+          "size": 2,
+          "members": [
+            {
+              "id": "b8d89bd4-0d9e-465c-b893-db9e5b1bfcdd",
+              "arPos": 16,
+              "arWord": "بَلْ",
+              "strongsId": "G235",
+              "wFrom": 16,
+              "wTo": 17,
+              "cleanWitnessCount": 263,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B49.C5.V27.w17",
+                "tokenSurface": "ἀλλ’",
+                "tokenMorph": "C- --------"
+              }
+            },
+            {
+              "id": "17c7090c-96b8-4104-94ac-4640cad0dfd5",
+              "arPos": 17,
+              "arWord": "تَكُونُ",
+              "strongsId": "G1510",
+              "wFrom": 17,
+              "wTo": 19,
+              "cleanWitnessCount": 16,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B49.C5.V27.w19",
+                "tokenSurface": "ᾖ",
+                "tokenMorph": "V- 3PAS-S--"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "46:13:8",
+      "book": 46,
+      "ch": 13,
+      "vs": 8,
+      "lang": "greek",
+      "groups": [
+        {
+          "vk": "46:13:8",
+          "lang": "greek",
+          "kind": "BRACKETED_FREE_TARGET",
+          "decision": "ACCEPTED_V1_12_BRACKETED_FREE_TARGET",
+          "size": 1,
+          "members": [
+            {
+              "id": "6538441c-c93b-47e6-b009-8b69bf758799",
+              "arPos": 5,
+              "arWord": "وَأَمَّا",
+              "strongsId": "G1161",
+              "wFrom": 5,
+              "wTo": 6,
+              "cleanWitnessCount": 143,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B46.C13.V8.w6",
+                "tokenSurface": "δὲ",
+                "tokenMorph": "C- --------"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "59:5:15",
+      "book": 59,
+      "ch": 5,
+      "vs": 15,
+      "lang": "greek",
+      "groups": [
+        {
+          "vk": "59:5:15",
+          "lang": "greek",
+          "kind": "BRACKETED_FREE_TARGET",
+          "decision": "ACCEPTED_V1_12_BRACKETED_FREE_TARGET",
+          "size": 1,
+          "members": [
+            {
+              "id": "a6f57b85-4abd-45c1-bf14-df4783c6eaa8",
+              "arPos": 8,
+              "arWord": "كَانَ",
+              "strongsId": "G1510",
+              "wFrom": 8,
+              "wTo": 16,
+              "cleanWitnessCount": 136,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B59.C5.V15.w16",
+                "tokenSurface": "ᾖ",
+                "tokenMorph": "V- 3PAS-S--"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "40:1:23",
+      "book": 40,
+      "ch": 1,
+      "vs": 23,
+      "lang": "greek",
+      "groups": [
+        {
+          "vk": "40:1:23",
+          "lang": "greek",
+          "kind": "SHIFT_CHAIN",
+          "decision": "ACCEPTED_V1_12_ATOMIC_SHIFT_CHAIN",
+          "size": 2,
+          "members": [
+            {
+              "id": "d5c405d0-b3b7-4d0b-a15d-43a02d105dad",
+              "arPos": 5,
+              "arWord": "ابْنًا",
+              "strongsId": "G5207",
+              "wFrom": 5,
+              "wTo": 9,
+              "cleanWitnessCount": 15,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B40.C1.V23.w9",
+                "tokenSurface": "υἱόν",
+                "tokenMorph": "N- ----ASM-"
+              }
+            },
+            {
+              "id": "5014d5e9-fdbf-4f72-a77c-4d8f2b29133b",
+              "arPos": 9,
+              "arWord": "الَّذِي",
+              "strongsId": "G3739",
+              "wFrom": 9,
+              "wTo": 16,
+              "cleanWitnessCount": 212,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B40.C1.V23.w16",
+                "tokenSurface": "ὅ",
+                "tokenMorph": "RR ----NSN-"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vk": "43:7:31",
+      "book": 43,
+      "ch": 7,
+      "vs": 31,
+      "lang": "greek",
+      "groups": [
+        {
+          "vk": "43:7:31",
+          "lang": "greek",
+          "kind": "BRACKETED_FREE_TARGET",
+          "decision": "ACCEPTED_V1_12_BRACKETED_FREE_TARGET",
+          "size": 1,
+          "members": [
+            {
+              "id": "18785219-b528-405e-999c-ea8693a5e48e",
+              "arPos": 9,
+              "arWord": "مَتَى",
+              "strongsId": "G3752",
+              "wFrom": 9,
+              "wTo": 13,
+              "cleanWitnessCount": 51,
+              "sourceWitness": {
+                "edition": "morphgnt_sblgnt",
+                "locator": "SBLGNT:B43.C7.V31.w13",
+                "tokenSurface": "ὅταν",
+                "tokenMorph": "C- --------"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
