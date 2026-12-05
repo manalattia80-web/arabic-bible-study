@@ -81,7 +81,10 @@ const ADJUDICATED_2VERSES_SPEC = [
     morphPerson: null, morphNumber: null, morphGender: null, morphCase: null,
     verifiedLocator: 'OSHB:B1.C49.V27.w7', verifiedSource: 'oshb_wlc', morphSource: 'oshb_wlc',
     origWordLang: 'hebrew', relationType: 'compound_phrase', grammarNotes: 'سابقتا العطف والجر (וְלָـ) في وحدة «وَعِنْدَ الْمَسَاءِ» المقابلة للفظة וְלָעֶרֶב (w7).',
-    wms: [{ order: 1, role: 'primary', sid: 'H9005', comp: 'לָ', pos: 7, morph: 'Rd', msrc: 'oshb_wlc' }]
+    wms: [
+      { order: 1, role: 'primary', sid: 'H9005', comp: 'לָ', pos: 7, morph: 'Rd', msrc: 'oshb_wlc' },
+      { order: 2, role: 'secondary', sid: 'H9002', comp: 'וְ', pos: 7, morph: 'HC', msrc: 'oshb_wlc' }
+    ]
   },
   {
     vk: '1:49:27', book: 1, ch: 49, vs: 27, arPos: 9, arWord: 'الْمَسَاءِ',

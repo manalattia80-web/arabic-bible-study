@@ -12,8 +12,18 @@
   "summary": {
     "totalSampleVerses": 15,
     "totalSampleModifiedRecords": 25,
-    "hebrewVerses": { "total": 7, "pass": 7, "fail": 0, "records": 13 },
-    "greekVerses": { "total": 8, "pass": 8, "fail": 0, "records": 12 },
+    "hebrewVerses": {
+      "total": 7,
+      "pass": 7,
+      "fail": 0,
+      "records": 13
+    },
+    "greekVerses": {
+      "total": 8,
+      "pass": 8,
+      "fail": 0,
+      "records": 12
+    },
     "overallPassVerses": 15,
     "overallFailVerses": 0
   },
@@ -34,5 +44,13 @@
     "40:1:23 (Matt 1:23) — 2-word shift chain #5 ابْنًا -> #9 الَّذِي",
     "43:7:31 (John 7:31) — #9 مَتَى (G3752 w9->w13 ὅταν)"
   ],
-  "findings": []
+  "findings": [],
+  "wholeVerseCleanlinessClarification": {
+    "note": "The 15/15 (25/25 records) verdict measures linguistic accuracy of the MODIFIED records only. Whole-verse 4-axis cleanliness across all records of those 15 verses is reported separately below.",
+    "wholeVerseCleanRecords": 126,
+    "wholeVerseTotalRecords": 203,
+    "wholeVerseFullyCleanCount": 1,
+    "totalSampleVerses": 15,
+    "matt18_14_variantNoteAddedInV1_12_1": "Explicit TR (εἷς, masculine) vs SBLGNT (ἓν, neuter) note added to Matt 18:14 #11 grammar_notes."
+  }
 }

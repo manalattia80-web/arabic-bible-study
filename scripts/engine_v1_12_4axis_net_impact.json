@@ -1,36 +1,36 @@
 {
-  "engine": "Engine v1.12",
+  "engine": "Engine v1.12.1",
   "totalRecords": 434351,
   "v392Clean": 184332,
-  "v1_12Clean": 184491,
-  "netGainRecords": 159,
+  "v1_12_1Clean": 184488,
+  "netGainRecords": 156,
   "v392CleanPct": 42.44,
-  "v1_12CleanPct": 42.48,
+  "v1_12_1CleanPct": 42.47,
   "v392CleanVerses": 2069,
-  "v1_12CleanVerses": 2074,
+  "v1_12_1CleanVerses": 2074,
   "netGainVerses": 5,
   "transitionMatrices": {
     "overall": {
-      "aa": 249860,
-      "ap": 159,
+      "aa": 249863,
+      "ap": 156,
       "pa": 0,
       "pp": 184332
     },
     "lexical": {
-      "aa": 236099,
-      "ap": 158,
+      "aa": 236102,
+      "ap": 155,
       "pa": 0,
       "pp": 198094
     },
     "lemmaSurface": {
-      "aa": 242608,
-      "ap": 158,
+      "aa": 242611,
+      "ap": 155,
       "pa": 0,
       "pp": 191585
     },
     "morphology": {
-      "aa": 238016,
-      "ap": 151,
+      "aa": 238019,
+      "ap": 148,
       "pa": 0,
       "pp": 196184
     },
@@ -44,6 +44,6 @@
   "byLanguageDelta": {
     "hebrew": 81,
     "aramaic": 0,
-    "greek": 78
+    "greek": 75
   }
 }

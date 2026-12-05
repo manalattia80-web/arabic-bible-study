@@ -46,7 +46,9 @@ const isWin = process.platform === 'win32';
 const sqlitePath = isWin && fs.existsSync(path.join(repoRoot, 'sqlite_dist/sqlite3.exe'))
   ? path.join(repoRoot, 'sqlite_dist/sqlite3.exe')
   : 'sqlite3';
-const prodDb = path.join(repoRoot, 'mobile/assets/bible_study.db');
+const prodDb = process.env.GATES_DB_PATH
+  ? path.resolve(repoRoot, process.env.GATES_DB_PATH)
+  : path.join(repoRoot, 'mobile/assets/bible_study.db');
 
 let passed = 0;
 let failed = 0;
@@ -1521,12 +1523,13 @@ assert(
   })
 );
 
+// Load frozen pre-v393 (v392) fixtures for Engine v1.11.3 Gate 100 & Engine v1.12 gates
+const v112Fixtures = JSON.parse(fs.readFileSync(path.join(repoRoot, 'scripts/engine_v1_12_v392_gate_fixtures.json'), 'utf8')).verses;
+
 // Gate 100 (v1.11.3 Negative Cross-Clause Verb Boundary & Diacritized Verb 'أَمَرَ' on Noun + Positive Single-Clause Non-Adjacent Preserved):
-// Gen 49:27 (#7 غنيمة <-> #9 المساء, crosses verb יְחַלֵּק with clause-initial HC/) strictly DEFERRED,
-// Lev 9:6 (#4 ما <-> #5 أَمَرَ -> H1697 noun) strictly DEFERRED,
-// while single-clause 2Sam 15:8 (#2 عبدك <-> #4 نذرًا, no HC/, from frozen v391 fixture) remains ACCEPTED.
-const gen49_27_res = evaluateVerseAtomicClosedPairSwaps({ book: 1, ch: 49, vs: 27, lang: 'hebrew', name: 'Gen 49:27' }, loadVerseRows(prodDb, 1, 49, 27), sources, strongsLexicon, { protectedVerseKeys });
-const lev9_6_res = evaluateVerseAtomicClosedPairSwaps({ book: 3, ch: 9, vs: 6, lang: 'hebrew', name: 'Lev 9:6' }, loadVerseRows(prodDb, 3, 9, 6), sources, strongsLexicon, { protectedVerseKeys });
+// Uses frozen v392 fixtures for Gen 49:27 and Lev 9:6 so Gate 100 remains 100% reproducible even AFTER v1.12 repairs both verses!
+const gen49_27_res = evaluateVerseAtomicClosedPairSwaps({ book: 1, ch: 49, vs: 27, lang: 'hebrew', name: 'Gen 49:27' }, v112Fixtures['1:49:27'], sources, strongsLexicon, { protectedVerseKeys });
+const lev9_6_res = evaluateVerseAtomicClosedPairSwaps({ book: 3, ch: 9, vs: 6, lang: 'hebrew', name: 'Lev 9:6' }, v112Fixtures['3:9:6'], sources, strongsLexicon, { protectedVerseKeys });
 const sam2_15_8_res = evaluateVerseAtomicClosedPairSwaps({ book: 10, ch: 15, vs: 8, lang: 'hebrew', name: '2Sam 15:8' }, v111Fixtures['10:15:8'], sources, strongsLexicon, { protectedVerseKeys });
 assert(
   noAccept(gen49_27_res) &&
@@ -1541,9 +1544,6 @@ assert(
     sam2_15_8: sam2_15_8_res.pairDecisions.map(p => p.decision)
   })
 );
-
-// Load frozen pre-v393 (v392) fixtures for Engine v1.12 gates
-const v112Fixtures = JSON.parse(fs.readFileSync(path.join(repoRoot, 'scripts/engine_v1_12_v392_gate_fixtures.json'), 'utf8')).verses;
 
 // Gate 101 (v1.12 Positive Monotonic Open Shift Chain): Exod 6:6 #17..#20 (w16->w17->w18->w19->w20) ACCEPTED atomically as 4-word chain
 const exod6_6_rows = v112Fixtures['2:6:6'];
@@ -1583,6 +1583,28 @@ assert(
   !exod10_1_cross_res.decisions.some(d => d.decision === 'ACCEPTED_V1_12_BRACKETED_FREE_TARGET'),
   'Gate 103 (v1.12 Negative Surface Witness & Clean-Anchor Non-Crossing): Corrupt surface breaks chain atomically and clean-anchor crossing strictly deferred',
   JSON.stringify({ badSurf: exod6_6_badSurf_res.decisions.filter(d => d.arPos === 18).map(d => d.decision), cross: exod10_1_cross_res.decisions.filter(d => d.arPos === 12).map(d => d.decision) })
+);
+
+// Gate 104 (v1.12.1 Negative Verb-on-Conj & Cross-Clause Copula + Explicit TR/SBLGNT Gender Variant Note):
+// (a) John 1:41 #6 'فَقَالَ' -> bare καί @ w9 strictly DEFERRED (DEFERRED_ARABIC_VERB_ON_BARE_CONJUNCTION);
+// (b) Jas 4:11 #17 'كُنْتَ' -> negated οὐκ εἶ @ w23 strictly DEFERRED (DEFERRED_AFFIRMATIVE_COPULA_ON_NEGATED_GREEK_TARGET);
+// (c) Matt 18:14 #11 'أَحَدُ' carries explicit TR (εἷς) vs SBLGNT (ἓν) gender variant note in grammarNotes.
+const john1_41_res = evaluateVerseShiftChainsAndFreeTargets({ book: 43, ch: 1, vs: 41, lang: 'greek', name: 'John 1:41' }, loadVerseRows(prodDb, 43, 1, 41), sources, strongsLexicon, { protectedVerseKeys });
+const jas4_11_res = evaluateVerseShiftChainsAndFreeTargets({ book: 59, ch: 4, vs: 11, lang: 'greek', name: 'Jas 4:11' }, loadVerseRows(prodDb, 59, 4, 11), sources, strongsLexicon, { protectedVerseKeys });
+const matt18_14_res = evaluateVerseShiftChainsAndFreeTargets({ book: 40, ch: 18, vs: 14, lang: 'greek', name: 'Matt 18:14' }, v112Fixtures['40:18:14'], sources, strongsLexicon, { protectedVerseKeys });
+const matt18_14_11 = matt18_14_res.decisions.flatMap(d => d.members || []).find(m => m.arPos === 11);
+assert(
+  john1_41_res.decisions.some(d => d.arPos === 6 && d.decision === 'DEFERRED_ARABIC_VERB_ON_BARE_CONJUNCTION') &&
+  !john1_41_res.decisions.some(d => d.members && d.members.some(m => m.arPos === 6)) &&
+  jas4_11_res.decisions.some(d => d.arPos === 17 && d.decision === 'DEFERRED_AFFIRMATIVE_COPULA_ON_NEGATED_GREEK_TARGET') &&
+  !jas4_11_res.decisions.some(d => d.members && d.members.some(m => m.arPos === 17)) &&
+  Boolean(matt18_14_11 && matt18_14_11.after.grammarNotes && matt18_14_11.after.grammarNotes.includes('ἓν') && matt18_14_11.after.grammarNotes.includes('εἷς')),
+  'Gate 104 (v1.12.1 Guards & TR/SBLGNT Variant Note): John 1:41 #6 and Jas 4:11 #17 strictly DEFERRED, and Matt 18:14 #11 explicitly documents ἓν vs εἷς',
+  JSON.stringify({
+    john1_41: john1_41_res.decisions.filter(d => d.arPos === 6).map(d => d.decision),
+    jas4_11: jas4_11_res.decisions.filter(d => d.arPos === 17).map(d => d.decision),
+    matt18_14_note: matt18_14_11 && matt18_14_11.after.grammarNotes
+  })
 );
 
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
@@ -1729,6 +1751,12 @@ try {
   ];
   const v112RowsMatch = checkV112.length === expV112.length && expV112.every((e, i) => e.every((v, c) => checkV112[i][c] === v));
 
+  const v112Gen49_8Wms = execFileSync(sqlitePath, [isoV112Db], {
+    input: `.mode tabs\nSELECT wms.link_role, wms.strongs_id, wms.orig_component, wms.orig_morphology, wms.orig_word_position FROM word_mapping_strongs wms JOIN word_mappings wm ON wms.mapping_id=wm.id JOIN verses vr ON wm.verse_id=vr.id WHERE vr.book_id=1 AND vr.chapter_num=49 AND vr.verse_num=27 AND wm.ar_word_position=8 ORDER BY wms.link_order;\n`,
+    encoding: 'utf8'
+  }).replace(/\r/g, '').trim().split('\n');
+  const hasGen49_8Both = v112Gen49_8Wms.some(l => l.includes('primary\tH9005')) && v112Gen49_8Wms.some(l => l.includes('secondary\tH9002\tוְ\tHC\t7'));
+
   let v112AuditOk = false;
   try {
     execFileSync(process.execPath, [path.join(repoRoot, 'scripts/automated_database_audit.cjs')], { cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: isoV112Db }, stdio: 'pipe' });
@@ -1738,12 +1766,13 @@ try {
   assert(
     v112ToApply.length === 2 &&
     v112RowsMatch &&
+    hasGen49_8Both &&
     v112MultiPrim === 0 &&
     v112PostProtFp.wordMappingsSha256 === preProtFp.wordMappingsSha256 &&
     v112PostProtFp.wordMappingStrongsSha256 === preProtFp.wordMappingStrongsSha256 &&
     v112AuditOk,
-    'Applied-Output Gate 16 (v1.12 Real Shift-Chain + Adjudicated 2 Verses DB): Exod 6:6, Exod 10:1, Gen 49:27, and Lev 9:6 persisted with 0 multiple primaries, 92 protected verses identical, and automated_database_audit = 0 failures',
-    JSON.stringify({ v112RowsMatch, v112MultiPrim, v112AuditOk, checkV112 })
+    'Applied-Output Gate 16 (v1.12.1 Real Shift-Chain + Adjudicated 2 Verses DB): Exod 6:6, Exod 10:1, Gen 49:27 (incl. H9005+H9002@w7), and Lev 9:6 persisted with 0 multiple primaries, 92 protected verses identical, and automated_database_audit = 0 failures',
+    JSON.stringify({ v112RowsMatch, hasGen49_8Both, v112MultiPrim, v112AuditOk, v112Gen49_8Wms })
   );
 } finally {
   try { fs.unlinkSync(isoV112Db); } catch (_) {}

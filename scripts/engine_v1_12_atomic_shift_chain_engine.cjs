@@ -58,8 +58,46 @@ const {
 const { buildAdjudicated2VersesSql } = require('./engine_v1_12_adjudicated_2verses.cjs');
 
 const canonHeb = s => String(s || '').replace(/[\u0591-\u05C7\u05BE\u05C0\u05C3\u05C6\/\-]/g, '').trim();
-const canonGrk = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.,;·⸂⸃\[\]()—\-:'"«»]/g, '').toLowerCase().replace(/ς/g, 'σ').trim();
+const canonGrk = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.,;·⸂⸃\[\]()—\-:'"«»’᾽]/g, '').toLowerCase().replace(/ς/g, 'σ').trim();
 const sqlVal = v => (v === null || v === undefined || v === '') ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`;
+
+// Engine v1.12.1: Arabic content/narrative verbs (never map to a bare conjunction like καί)
+const AR_NARRATIVE_VERBS_NO_CONJ = new Set([
+  'قال', 'فقال', 'وقال', 'قالت', 'فقالت', 'وقالت', 'قالوا', 'فقالوا', 'وقالوا',
+  'يقول', 'فيقول', 'ويقول', 'اجاب', 'فاجاب', 'واجاب', 'اجابوا', 'فاجابوا',
+  'ذهب', 'فذهب', 'وذهب', 'خرج', 'فخرج', 'وخرج', 'جاء', 'فجاء', 'وجاء',
+  'راى', 'فراى', 'وراى', 'سمع', 'فسمع', 'وسمع', 'اخذ', 'فاخذ', 'واخذ',
+  'دخل', 'فدخل', 'ودخل', 'قام', 'فقام', 'وقام', 'ارسل', 'فارسل', 'وارسل'
+]);
+const AR_AFFIRMATIVE_COPULAS = new Set([
+  'كان', 'فكان', 'وكان', 'كانت', 'فكانت', 'وكانت', 'كنت', 'فكنت', 'وكنت',
+  'كنتم', 'فكنتم', 'وكنتم', 'كنا', 'فكنا', 'وكنا', 'كانوا', 'فكانوا', 'وكانوا',
+  'يكون', 'فيكون', 'ويكون', 'تكون', 'فتكون', 'وتكون', 'اكون', 'فاكون', 'واكون'
+]);
+const AR_NEGATED_APODOSIS = new Set([
+  'ليس', 'فليس', 'وليس', 'ليست', 'فليست', 'وليست', 'لست', 'فلست', 'ولست',
+  'لستم', 'فلستم', 'ولستم', 'لسنا', 'فلسنا', 'ولسنا', 'لا', 'فلا', 'ولا', 'لم', 'فلم', 'ولم', 'لن', 'فلن', 'ولن'
+]);
+const GRK_NEGATIONS = new Set(['ου', 'ουκ', 'ουχ', 'μη']);
+
+function extractTrGender(trMorph) {
+  const m = String(trMorph || '').match(/-(?:[123]?(?:[NGDAV])([SP])([MFN])|([NGDAV])([SP])([MFN]))/);
+  if (!m) return null;
+  const g = m[2] || m[5];
+  return g === 'M' ? 'masculine' : g === 'F' ? 'feminine' : g === 'N' ? 'neuter' : null;
+}
+
+function buildTrVariantNoteIfNeeded(isGreek, trTok, sblTok, derived) {
+  if (!isGreek || !trTok || !sblTok) return null;
+  if (canonGrk(trTok.surface) === canonGrk(sblTok.surfaceClean)) return null;
+  const trG = extractTrGender(trTok.grammar);
+  const sblG = derived && derived.morphGender;
+  if (trG && sblG && trG !== sblG) {
+    const arG = g => g === 'masculine' ? 'مذكر' : g === 'feminine' ? 'مؤنث' : 'محايد';
+    return `تنبيه اختلاف نصي بين الطبعتين: قراءة SBLGNT المعتمدة «${sblTok.surfaceClean}» (${arG(sblG)}) مقابل قراءة Textus Receptus «${trTok.surface}» (${arG(trG)}).`;
+  }
+  return null;
+}
 
 // Helper matching witnessArVariants from v1.11 (strip ONLY leading و/ف and optional ب/ل/ك, NEVER ال)
 const { canonArabicWord } = require('./whole_verse_general_repair_engine.cjs');
@@ -83,7 +121,7 @@ function getCleanWitnessCount(witnessIdx, arWord, strongsId) {
   return maxC;
 }
 
-function buildProposedRow(r, srcTok, derived, lang, isGreek, book, ch, vs, bhsCh, bhsVs, strongsLexicon) {
+function buildProposedRow(r, srcTok, derived, lang, isGreek, book, ch, vs, bhsCh, bhsVs, strongsLexicon, trVariantNote = null) {
   const targetVerifiedSource = isGreek ? 'morphgnt_sblgnt' : 'oshb_wlc';
   const targetMorphSource = isGreek ? 'morphgnt_sblgnt' : 'oshb_wlc';
   const targetOrigSurface = isGreek ? (srcTok.surfaceClean || srcTok.surface || '') : (srcTok.text || srcTok.surface || '');
@@ -117,7 +155,8 @@ function buildProposedRow(r, srcTok, derived, lang, isGreek, book, ch, vs, bhsCh
     verifiedLocator: targetLocator,
     verifiedSource: targetVerifiedSource,
     morphSource: targetMorphSource,
-    origWordLang: lang
+    origWordLang: lang,
+    grammarNotes: trVariantNote || null
   };
 }
 
@@ -222,11 +261,14 @@ function evaluateVerseShiftChainsAndFreeTargets(verseMeta, dbRows, sources, stro
     if (!d || !d.morphPos) { deferRow('DEFERRED_UNPARSEABLE_MORPH'); continue; }
 
     // Greek TR===SBLGNT===1 parity & prep/article exclusion
+    let matchedTrTok = null;
     if (isGreek) {
       if (!trTokens) { deferRow('DEFERRED_NO_TR_WITNESS'); continue; }
-      if (trTokens.filter(t => t.strongsId === r.strongsId).length !== 1) {
+      const trMatches = trTokens.filter(t => t.strongsId === r.strongsId);
+      if (trMatches.length !== 1) {
         deferRow('DEFERRED_TR_SBLGNT_VARIANT_MISMATCH'); continue;
       }
+      matchedTrTok = trMatches[0];
       if (d.morphPos === 'preposition' || d.morphPos === 'article') {
         deferRow('DEFERRED_GREEK_PREP_OR_ARTICLE'); continue;
       }
@@ -239,6 +281,11 @@ function evaluateVerseShiftChainsAndFreeTargets(verseMeta, dbRows, sources, stro
     if (!surfMatch) { deferRow('DEFERRED_NO_STORED_INFLECTED_SURFACE_WITNESS'); continue; }
 
     // Proof #3: Contextual + diacritized POS + semantic clean witness >= 2
+    const arClean = canonArabicWord(r.arWord);
+    // Engine v1.12.1 Guard A: Arabic narrative/content verb MUST NEVER map to a bare conjunction (e.g. John 1:41 #6 'فَقَالَ' -> καί)
+    if (d.morphPos === 'conjunction' && AR_NARRATIVE_VERBS_NO_CONJ.has(arClean)) {
+      deferRow('DEFERRED_ARABIC_VERB_ON_BARE_CONJUNCTION'); continue;
+    }
     const ctxRej = checkFullContextualGuards(r, tok, d, isGreek, witnessIdx);
     if (ctxRej) { deferRow(ctxRej); continue; }
     const wCnt = getCleanWitnessCount(witnessIdx, r.arWord, r.strongsId);
@@ -250,7 +297,23 @@ function evaluateVerseShiftChainsAndFreeTargets(verseMeta, dbRows, sources, stro
     if (prevClean && tok.index <= prevClean.origPos) { deferRow('DEFERRED_CROSSES_PREV_CLEAN_ANCHOR'); continue; }
     if (nextClean && tok.index >= nextClean.origPos) { deferRow('DEFERRED_CROSSES_NEXT_CLEAN_ANCHOR'); continue; }
 
-    candById.set(r.id, { r, tok, d, wCnt, prevClean, nextClean });
+    // Engine v1.12.1 Guard B: Affirmative Arabic copula (e.g. Jas 4:11 #17 'كُنْتَ') MUST NEVER jump across
+    // a clause boundary onto a negated Greek G1510 target (e.g. οὐκ εἶ @ w22-w23 belonging to #20 'فَلَسْتَ').
+    if (isGreek && r.strongsId === 'G1510' && AR_AFFIRMATIVE_COPULAS.has(arClean)) {
+      const prevSrcTok = tokens.find(t => t.index === tok.index - 1);
+      if (prevSrcTok && GRK_NEGATIONS.has(canonGrk(prevSrcTok.surfaceClean))) {
+        deferRow('DEFERRED_AFFIRMATIVE_COPULA_ON_NEGATED_GREEK_TARGET'); continue;
+      }
+      if (nextClean) {
+        const hasNegBetween = dbRows.some(x => x.arPos > r.arPos && x.arPos < nextClean.arPos && AR_NEGATED_APODOSIS.has(canonArabicWord(x.arWord)));
+        if (hasNegBetween) {
+          deferRow('DEFERRED_AFFIRMATIVE_COPULA_CROSSES_NEGATED_CLAUSE'); continue;
+        }
+      }
+    }
+
+    const trVariantNote = buildTrVariantNoteIfNeeded(isGreek, matchedTrTok, tok, d);
+    candById.set(r.id, { r, tok, d, wCnt, prevClean, nextClean, trVariantNote });
   }
 
   // Unique target claim check across ALL candidates
@@ -293,7 +356,7 @@ function evaluateVerseShiftChainsAndFreeTargets(verseMeta, dbRows, sources, stro
         continue;
       }
       const members = byAr.map(m => {
-        const after = buildProposedRow(m.r, m.tok, m.d, lang, isGreek, book, ch, vs, bhsCh, bhsVs, strongsLexicon);
+        const after = buildProposedRow(m.r, m.tok, m.d, lang, isGreek, book, ch, vs, bhsCh, bhsVs, strongsLexicon, m.trVariantNote);
         return {
           id: m.r.id, arPos: m.r.arPos, arWord: m.r.arWord, cleanWitnessCount: m.wCnt,
           before: snapshotRow(m.r), after, existingWms: m.r.existingWms || [],
@@ -312,7 +375,7 @@ function evaluateVerseShiftChainsAndFreeTargets(verseMeta, dbRows, sources, stro
     if ((byOrigPos.get(c.tok.index) || []).length !== 0) continue;
     if (!c.prevClean || !c.nextClean) continue; // MUST be bracketed on BOTH sides by CLEAN anchors!
 
-    const after = buildProposedRow(c.r, c.tok, c.d, lang, isGreek, book, ch, vs, bhsCh, bhsVs, strongsLexicon);
+    const after = buildProposedRow(c.r, c.tok, c.d, lang, isGreek, book, ch, vs, bhsCh, bhsVs, strongsLexicon, c.trVariantNote);
     usedIds.add(c.r.id);
     decisions.push({
       vk, lang, kind: 'BRACKETED_FREE_TARGET',
@@ -354,8 +417,9 @@ function buildUpdateSqlForMember(rec) {
     `verified_locator = ${sqlVal(a.verifiedLocator)}, ` +
     `verified_source = ${sqlVal(a.verifiedSource)}, ` +
     `morph_source = ${sqlVal(a.morphSource)}, ` +
-    `orig_word_lang = ${sqlVal(a.origWordLang)} ` +
-    `WHERE id = ${sqlVal(rec.id)};`
+    `orig_word_lang = ${sqlVal(a.origWordLang)}` +
+    (a.grammarNotes ? `, grammar_notes = ${sqlVal(a.grammarNotes)}` : '') +
+    ` WHERE id = ${sqlVal(rec.id)};`
   );
   for (const s of buildAtomicWmsSql(rec.id, a, rec.existingWms || [])) stmts.push(s);
   return stmts;
@@ -399,7 +463,7 @@ if (require.main === module) {
   const protectedVerseKeys = loadProtectedAdjudicatedVerses();
   const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 
-  console.log(`=== ENGINE v1.12 ATOMIC SHIFT-CHAIN + FREE-TARGET + 2 ADJUDICATED VERSES (ISOLATED ON v392) ===`);
+  console.log(`=== ENGINE v1.12.1 ATOMIC SHIFT-CHAIN + FREE-TARGET + 2 ADJUDICATED VERSES (ISOLATED ON v392) ===`);
   console.log(`Base DB (UNTOUCHED): ${baseSha}`);
 
   const sources = loadAllSources();
@@ -532,7 +596,7 @@ if (require.main === module) {
 
   const generalRecs = statsByKind.SHIFT_CHAIN.records + statsByKind.BRACKETED_FREE_TARGET.records;
   const summary = {
-    engine: 'Engine v1.12 (Atomic Shift-Chain + Bracketed Free-Target + Gen 49:27 & Lev 9:6 Adjudication)',
+    engine: 'Engine v1.12.1 (Atomic Shift-Chain + Bracketed Free-Target + Gen 49:27 & Lev 9:6 Adjudication)',
     baseDbVersion: 'v392',
     baseDbSha256: baseSha,
     isolatedDbPath: 'scratch/isolated_full_66books_engine_v1_12.db',
