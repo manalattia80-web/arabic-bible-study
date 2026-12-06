@@ -95,3 +95,50 @@ jobs:
       - name: Remove runner keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/direct-update-upload.jks"
+
+  emulator-runtime-clean-and-upgrade:
+    needs: build-verified-apk
+    runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER: ${{ inputs.build_number || '394' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-direct-apk-v${{ env.BUILD_NUMBER }}
+          path: artifacts
+
+      - name: Prepare APK path for v393-DB emulator verification script
+        run: |
+          cp "artifacts/arabic-bible-study-v${BUILD_NUMBER}.apk" artifacts/arabic-bible-study-v393.apk
+          ls -lh artifacts/
+
+      - name: Enable KVM for Android Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run Real Emulator Offline Clean-Install & Upgrade Verification
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 6G
+          ram-size: 4096M
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash scripts/run_emulator_clean_and_upgrade_test.sh
+
+      - name: Upload Emulator Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-runtime-evidence-direct-v${{ env.BUILD_NUMBER }}
+          if-no-files-found: warn
+          path: emulator_evidence/
