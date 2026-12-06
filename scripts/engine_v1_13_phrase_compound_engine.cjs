@@ -367,9 +367,21 @@ function evaluateVerseV13(verseMeta, dbRows, sources, strongsLexicon, opts = {})
         continue;
       }
 
-      // Clean-anchor monotonicity for rPrep (if moving from another position)
+      // Contextual repeated-occurrence guard (Engine v1.13.1):
+      // Passing 4-axis audit on rNoun does NOT prove rNoun points to the RIGHT occurrence when
+      // rNoun's Strong's head appears multiple times in the verse (e.g., Jer 32:44, Neh 8:16,
+      // Josh 8:22, Ps 114:7). Require strict uniqueness in BOTH OSHB and Arabic rows.
+      const oshbHeadOccCount = tokens.filter(t => oshbHeadMatchesStrongs(rNoun.strongsId, t.lemma)).length;
+      const arStrongsOccCount = dbRows.filter(x => x.strongsId === rNoun.strongsId).length;
+      if (oshbHeadOccCount !== 1 || arStrongsOccCount !== 1) {
+        result.deferred.push({ vk, rule: 'V13-A', arPos: rPrep.arPos, arWord: rPrep.arWord, reason: 'DEFERRED_REPEATED_NOUN_HEAD_IN_VERSE' });
+        continue;
+      }
+
+      // Clean-anchor monotonicity for BOTH sides of the compound unit
       const prevClean = [...cleanAnchors].reverse().find(a => a.arPos < rPrep.arPos);
-      if (prevClean && prevClean.origPos >= rNoun.origPos) {
+      const nextClean = cleanAnchors.find(a => a.arPos > rNoun.arPos);
+      if ((prevClean && prevClean.origPos >= rNoun.origPos) || (nextClean && nextClean.origPos <= rNoun.origPos)) {
         result.deferred.push({ vk, rule: 'V13-A', arPos: rPrep.arPos, arWord: rPrep.arWord, reason: 'DEFERRED_MONOTONICITY_CROSSING' });
         continue;
       }
@@ -812,8 +824,24 @@ function runFullIsolated() {
 
   const multiPrim = Number(execFileSync(sqlite, [ISO_DB, "SELECT COUNT(*) FROM (SELECT mapping_id FROM word_mapping_strongs WHERE link_role='primary' GROUP BY mapping_id HAVING COUNT(*) > 1);"], { encoding: 'utf8' }).trim());
 
+  const isHex64 = s => typeof s === 'string' && /^[0-9a-f]{64}$/.test(s);
+  const protectedIdentical =
+    isHex64(protBefore.wordMappingsSha256) &&
+    isHex64(protAfter.wordMappingsSha256) &&
+    isHex64(protBefore.wordMappingStrongsSha256) &&
+    isHex64(protAfter.wordMappingStrongsSha256) &&
+    protBefore.protectedVerseCount === 92 &&
+    protAfter.protectedVerseCount === 92 &&
+    protBefore.protectedRowCount === 1477 &&
+    protAfter.protectedRowCount === 1477 &&
+    protBefore.wordMappingsSha256 === protAfter.wordMappingsSha256 &&
+    protBefore.wordMappingStrongsSha256 === protAfter.wordMappingStrongsSha256;
+  if (!protectedIdentical) {
+    throw new Error(`FATAL: Protected 92-verse registry fingerprint mismatch! before=${JSON.stringify(protBefore)} after=${JSON.stringify(protAfter)}`);
+  }
+
   const summary = {
-    engineVersion: 'v1.13',
+    engineVersion: 'v1.13.1',
     baseDbSha256: baseSha,
     baseDbUntouched: baseSha === baseShaAfter,
     isolatedDbSha256: isoSha,
@@ -829,7 +857,10 @@ function runFullIsolated() {
       'V13-C': { groups: ruleStats['V13-C'].groups, records: ruleStats['V13-C'].records, verses: ruleStats['V13-C'].verses.size }
     },
     deferralReasons: deferralCounts,
-    protectedRegistry92VersesIdentical: protBefore.fingerprint === protAfter.fingerprint,
+    protectedRegistry92VersesIdentical: protectedIdentical,
+    protectedRegistryWordMappingsSha256: protAfter.wordMappingsSha256,
+    protectedRegistryWmsSha256: protAfter.wordMappingStrongsSha256,
+    protectedRegistryRowCount: protAfter.protectedRowCount,
     multiPrimaryWmsCount: multiPrim
   };
 

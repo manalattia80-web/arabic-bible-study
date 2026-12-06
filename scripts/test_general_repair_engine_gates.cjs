@@ -1665,6 +1665,33 @@ assert(
   JSON.stringify(v13_john1_43_plural.deferred)
 );
 
+// Gate 108 (v1.13.1 Negative Repeated-Occurrence Guard in V13-A):
+// Even when rNoun passes 4-axis audit (statusMap overall=true), all 4 repeated-noun-head verses
+// (Jer 32:44 #16-17, Neh 8:16 #16-17, Josh 8:22 #11-12, Ps 114:7 #4-5) MUST be strictly DEFERRED
+// with DEFERRED_REPEATED_NOUN_HEAD_IN_VERSE.
+const makeNounCleanStatus = (rows, nounArPos) => new Map(rows.map(r => [r.id, { overall: r.arPos === nounArPos }]));
+const v13_jer32_44 = evaluateVerseV13({ book: 24, ch: 32, vs: 44, lang: 'hebrew', name: 'Jer 32:44' }, v113Fixtures['24:32:44'], sources, strongsLexicon, { protectedVerseKeys, statusMap: makeNounCleanStatus(v113Fixtures['24:32:44'], 17) });
+const v13_neh8_16 = evaluateVerseV13({ book: 16, ch: 8, vs: 16, lang: 'hebrew', name: 'Neh 8:16' }, v113Fixtures['16:8:16'], sources, strongsLexicon, { protectedVerseKeys, statusMap: makeNounCleanStatus(v113Fixtures['16:8:16'], 17) });
+const v13_josh8_22 = evaluateVerseV13({ book: 6, ch: 8, vs: 22, lang: 'hebrew', name: 'Josh 8:22' }, v113Fixtures['6:8:22'], sources, strongsLexicon, { protectedVerseKeys, statusMap: makeNounCleanStatus(v113Fixtures['6:8:22'], 12) });
+const v13_ps114_7 = evaluateVerseV13({ book: 19, ch: 114, vs: 7, lang: 'hebrew', name: 'Ps 114:7' }, v113Fixtures['19:114:7'], sources, strongsLexicon, { protectedVerseKeys, statusMap: makeNounCleanStatus(v113Fixtures['19:114:7'], 5) });
+assert(
+  !v13_jer32_44.accepted.some(g => g.pairGroupId === '24:32:44#16+17') &&
+  v13_jer32_44.deferred.some(d => d.arPos === 16 && d.reason === 'DEFERRED_REPEATED_NOUN_HEAD_IN_VERSE') &&
+  !v13_neh8_16.accepted.some(g => g.pairGroupId === '16:8:16#16+17') &&
+  v13_neh8_16.deferred.some(d => d.arPos === 16 && d.reason === 'DEFERRED_REPEATED_NOUN_HEAD_IN_VERSE') &&
+  !v13_josh8_22.accepted.some(g => g.pairGroupId === '6:8:22#11+12') &&
+  v13_josh8_22.deferred.some(d => d.arPos === 11 && d.reason === 'DEFERRED_REPEATED_NOUN_HEAD_IN_VERSE') &&
+  !v13_ps114_7.accepted.some(g => g.pairGroupId === '19:114:7#4+5') &&
+  v13_ps114_7.deferred.some(d => d.arPos === 4 && d.reason === 'DEFERRED_REPEATED_NOUN_HEAD_IN_VERSE'),
+  'Gate 108 (v1.13.1 Negative Repeated-Occurrence Guard): Jer 32:44 #16-17, Neh 8:16 #16-17, Josh 8:22 #11-12, and Ps 114:7 #4-5 strictly DEFERRED',
+  JSON.stringify({
+    jer32_44: v13_jer32_44.deferred.filter(d => d.arPos === 16),
+    neh8_16: v13_neh8_16.deferred.filter(d => d.arPos === 16),
+    josh8_22: v13_josh8_22.deferred.filter(d => d.arPos === 11),
+    ps114_7: v13_ps114_7.deferred.filter(d => d.arPos === 4)
+  })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];
