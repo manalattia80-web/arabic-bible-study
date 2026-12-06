@@ -127,6 +127,8 @@ jobs:
 
       - name: Run Real Emulator Offline Clean-Install & Upgrade Verification
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '394' }}
         with:
           api-level: 34
           target: google_apis

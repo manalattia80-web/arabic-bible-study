@@ -137,7 +137,8 @@ adb logcat -c
 adb install -r /tmp/v393_resigned.apk
 VER_CODE=$(adb shell dumpsys package "$PKG" | grep "versionCode=" | head -n 1 | tr -d '\r')
 echo "Post-upgrade package: $VER_CODE"
-echo "$VER_CODE" | grep -q "versionCode=393"
+EXPECTED_VER_CODE="${EXPECTED_APP_VERSION_CODE:-393}"
+echo "$VER_CODE" | grep -q "versionCode=${EXPECTED_VER_CODE}"
 
 adb shell am start -n "$PKG/.MainActivity"
 
