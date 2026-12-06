@@ -1,11 +1,11 @@
 {
-  "engineVersion": "v1.14",
+  "engineVersion": "v1.14.1",
   "baselineDbSha256": "71daf8157cb54efcf90d636e8813ee574a3dd851fec70448dc1af575f485b098",
-  "isolatedDbSha256": "96bf3008483b018907d6033014830b5f026d62e5fe0ef779c5a47e6d09d35ff1",
+  "isolatedDbSha256": "274262449458ab9897af765a0f9998353ecc132af77187cd438f3540f1fc99db",
   "totalRecords": 434351,
   "baselineCleanRecords": 184971,
-  "isolatedCleanRecords": 185067,
-  "netCleanDelta": 96,
+  "isolatedCleanRecords": 185065,
+  "netCleanDelta": 94,
   "baselineCleanPct": 42.59,
   "isolatedCleanPct": 42.61,
   "baselineFullyCleanVerses": 2085,
@@ -15,8 +15,8 @@
     "overall": {
       "pp": 184971,
       "pa": 0,
-      "ap": 96,
-      "aa": 249284
+      "ap": 94,
+      "aa": 249286
     },
     "lexical": {
       "pp": 198730,
@@ -27,14 +27,14 @@
     "lemmaSurface": {
       "pp": 192221,
       "pa": 0,
-      "ap": 96,
-      "aa": 242034
+      "ap": 94,
+      "aa": 242036
     },
     "morphology": {
       "pp": 196810,
       "pa": 0,
-      "ap": 64,
-      "aa": 237477
+      "ap": 63,
+      "aa": 237478
     },
     "sourceLocator": {
       "pp": 386561,

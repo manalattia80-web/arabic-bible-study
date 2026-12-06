@@ -195,6 +195,14 @@ function evaluateVerseV14(verseMeta, dbRows, sources, strongsLexicon, opts = {})
         result.deferred.push({ vk, arPos: r.arPos, arWord: r.arWord, reason: 'DEFERRED_PREFIX_OR_MARKER_STRONGS' });
         continue;
       }
+      // Engine v1.14.1: OSHB multi-token split compound guard (e.g., 1Chr 11:26 6214+/6214 عسائيل,
+      // Josh 18:22 1008+/1008 بيت إيل). Defer any Strong's whose number carries '+' anywhere in the verse.
+      const hNum = r.strongsId.replace(/^H/, '').replace(/[a-z]$/i, '');
+      const splitPlusRe = new RegExp(`(?:^|/)${hNum}\\+`);
+      if (String(tok.lemma || '').includes('+') || tokens.some(t => splitPlusRe.test(String(t.lemma || '')))) {
+        result.deferred.push({ vk, arPos: r.arPos, arWord: r.arWord, reason: 'DEFERRED_OSHB_SPLIT_COMPOUND_NAME' });
+        continue;
+      }
       if (!oshbHeadMatchesStrongs(r.strongsId, tok.lemma)) {
         result.deferred.push({ vk, arPos: r.arPos, arWord: r.arWord, reason: 'DEFERRED_OSHB_NON_HEAD_MATCH' });
         continue;
@@ -498,7 +506,7 @@ function runFullIsolated() {
   const secondaryPreservedCount = acceptedAll.reduce((s, r) => s + r.wmsPlan.preservedSecondaryCount, 0);
 
   const summary = {
-    engineVersion: 'v1.14',
+    engineVersion: 'v1.14.1',
     pattern: 'V14-VERIFIED-UNIQUE-MORPH',
     baseDbSha256: baseSha,
     baseDbUntouched: baseSha === baseShaAfter,

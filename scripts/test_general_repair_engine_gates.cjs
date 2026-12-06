@@ -1715,6 +1715,20 @@ assert(
   JSON.stringify({ e3_16: Boolean(e3_16_1), g12_17: Boolean(g12_17_6), dup: v14_dup.deferred, tr: v14_tr.deferred })
 );
 
+// Gate 110 (v1.14.1 Negative OSHB Multi-Token '+' Split Compound Name Guard):
+// Both 1Chr 11:26 #4 'عَسَائِيلُ' (6214+/6214) and Josh 18:22 #5 'إِيلَ' (1008+/1008)
+// MUST be strictly DEFERRED with DEFERRED_OSHB_SPLIT_COMPOUND_NAME.
+const v14_1chr11_26 = evaluateVerseV14({ book: 13, ch: 11, vs: 26, lang: 'hebrew', name: '1Chr 11:26' }, v114Fixtures['13:11:26'], sources, strongsLexicon, { protectedVerseKeys, statusMap: new Map(v114Fixtures['13:11:26'].map(r => [r.id, { overall: r.arPos !== 4, lexical: true, sourceLocator: true }])) });
+const v14_josh18_22 = evaluateVerseV14({ book: 6, ch: 18, vs: 22, lang: 'hebrew', name: 'Josh 18:22' }, v114Fixtures['6:18:22'], sources, strongsLexicon, { protectedVerseKeys, statusMap: new Map(v114Fixtures['6:18:22'].map(r => [r.id, { overall: r.arPos !== 5, lexical: true, sourceLocator: true }])) });
+assert(
+  v14_1chr11_26.accepted.length === 0 &&
+  v14_1chr11_26.deferred.some(d => d.arPos === 4 && d.reason === 'DEFERRED_OSHB_SPLIT_COMPOUND_NAME') &&
+  v14_josh18_22.accepted.length === 0 &&
+  v14_josh18_22.deferred.some(d => d.arPos === 5 && d.reason === 'DEFERRED_OSHB_SPLIT_COMPOUND_NAME'),
+  'Gate 110 (v1.14.1 Negative OSHB Split-Compound Guard): 1Chr 11:26 #4 "عَسَائِيلُ" (6214+/6214) & Josh 18:22 #5 "إِيلَ" (1008+/1008) strictly DEFERRED',
+  JSON.stringify({ chr11_26: v14_1chr11_26.deferred, josh18_22: v14_josh18_22.deferred })
+);
+
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
 const preProtFp = computeProtectedRegistryFingerprint(prodDb, protectedVerseKeys);
 const testVerses = [];
