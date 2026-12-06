@@ -92,7 +92,19 @@ function buildExhaustiveExclusionSet() {
     addKey(m[1], 'test_gates_vk_literals');
   }
 
-  // 6. Explicit v1.11-v1.13.1 reviewed/adjudicated/negative-gate verses
+  // 6. Archived prior v1.13 (7281895) and v1.13.1 (668273e) two-sample reports (ALL Sample A + Sample B verses!)
+  for (const [rel, label] of [
+    ['scripts/engine_v1_13_0_two_sample_audit_report_7281895.json', 'v1_13_0_two_sample_7281895'],
+    ['scripts/engine_v1_13_1_two_sample_audit_report_668273e.json', 'v1_13_1_two_sample_668273e']
+  ]) {
+    const p = path.join(ROOT, rel);
+    if (!fs.existsSync(p)) throw new Error(`FAIL-FAST: Missing archived sample report ${rel}`);
+    const r = JSON.parse(fs.readFileSync(p, 'utf8'));
+    for (const item of (r.sampleA_modifiedBatchContextualAudit?.items || [])) addKey(item.vk, label + '_A');
+    for (const item of (r.sampleB_unbiasedEligiblePopulationAudit?.items || [])) addKey(item.vk, label + '_B');
+  }
+
+  // 7. Explicit v1.11-v1.13.1 reviewed/adjudicated/negative-gate verses
   const explicitRecent = [
     '1:22:1', '4:27:13', '47:11:2', '2:8:4', '9:1:4', '6:22:24', '3:25:7',
     '40:19:16', '42:8:47', '44:13:9', '44:20:29', '66:7:16', '57:1:18', '42:11:30',
@@ -103,10 +115,27 @@ function buildExhaustiveExclusionSet() {
   ];
   for (const vk of explicitRecent) addKey(vk, 'explicit_v1_11_to_v1_13_1');
 
-  if (excluded.size < 3380) {
-    throw new Error(`FAIL-FAST: Canonical exclusion list too small (${excluded.size} < 3380)!`);
+  if (excluded.size < 3450) {
+    throw new Error(`FAIL-FAST: Cumulative exclusion list too small (${excluded.size} < 3450)!`);
   }
-  return { excluded, sourceCounts };
+
+  const sortedKeys = [...excluded].sort((a, b) => {
+    const [ab, ac, av] = a.split(':').map(Number);
+    const [bb, bc, bv] = b.split(':').map(Number);
+    return ab - bb || ac - bc || av - bv;
+  });
+  const exclPayload = JSON.stringify({
+    version: 'engine_v1.13.1_cumulative_holdout_exclusion_list',
+    frozenEngineCommit: '668273e0698f24f372ded60f49252e051bde4997',
+    totalExcludedVerses: sortedKeys.length,
+    sourceCounts,
+    excludedKeys: sortedKeys
+  }, null, 2) + '\n';
+  const exclOutPath = path.join(ROOT, 'scripts/engine_v1_13_holdout_exclusion_list.json');
+  fs.writeFileSync(exclOutPath, exclPayload, 'utf8');
+  const exclusionListSha256 = crypto.createHash('sha256').update(exclPayload).digest('hex');
+
+  return { excluded, sourceCounts, exclusionListSha256 };
 }
 
 function loadVerseArabic(sqlite, dbPath, vk) {
@@ -138,7 +167,7 @@ function loadStatusByVerse(tsvPath) {
 function main() {
   const sources = loadAllSources();
   const sqlite = getSqlitePath(ROOT);
-  const { excluded, sourceCounts } = buildExhaustiveExclusionSet();
+  const { excluded, sourceCounts, exclusionListSha256 } = buildExhaustiveExclusionSet();
 
   const diffRows = fs.readFileSync(DIFF_PATH, 'utf8').trim().split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
   const groupsById = new Map();
@@ -148,9 +177,9 @@ function main() {
   }
 
   const v13aGroups = [...groupsById.values()].filter(g => g.rule === 'V13-A' && !excluded.has(g.vk))
-    .sort((a, b) => hashSort('V1_13_1_SAMPLE_A_HEB', a.pairGroupId).localeCompare(hashSort('V1_13_1_SAMPLE_A_HEB', b.pairGroupId)));
+    .sort((a, b) => hashSort('V1_13_1_CUMULATIVE_FRESH_A_HEB', a.pairGroupId).localeCompare(hashSort('V1_13_1_CUMULATIVE_FRESH_A_HEB', b.pairGroupId)));
   const v13bGroups = [...groupsById.values()].filter(g => g.rule === 'V13-B' && !excluded.has(g.vk))
-    .sort((a, b) => hashSort('V1_13_1_SAMPLE_A_GRK', a.pairGroupId).localeCompare(hashSort('V1_13_1_SAMPLE_A_GRK', b.pairGroupId)));
+    .sort((a, b) => hashSort('V1_13_1_CUMULATIVE_FRESH_A_GRK', a.pairGroupId).localeCompare(hashSort('V1_13_1_CUMULATIVE_FRESH_A_GRK', b.pairGroupId)));
 
   const sampleAGroups = [...v13aGroups.slice(0, 10), ...v13bGroups.slice(0, 10)];
   const sampleAVerses = new Set(sampleAGroups.map(g => g.vk));
@@ -158,7 +187,7 @@ function main() {
   const cand = JSON.parse(fs.readFileSync(CAND_PATH, 'utf8'));
   const modifiedVerseSet = new Set(cand.modifiedVerses);
   const eligiblePool = cand.eligibleVerses.filter(vk => !excluded.has(vk) && !sampleAVerses.has(vk))
-    .sort((a, b) => hashSort('V1_13_1_SAMPLE_B_UNBIASED', a).localeCompare(hashSort('V1_13_1_SAMPLE_B_UNBIASED', b)));
+    .sort((a, b) => hashSort('V1_13_1_CUMULATIVE_FRESH_B_UNBIASED', a).localeCompare(hashSort('V1_13_1_CUMULATIVE_FRESH_B_UNBIASED', b)));
   const sampleBVerses = eligiblePool.slice(0, 20);
 
   // Fail-fast overlap checks
@@ -219,13 +248,21 @@ function main() {
 
   const report = {
     engineVersion: 'v1.13.1',
+    frozenEngineCommit: '668273e0698f24f372ded60f49252e051bde4997',
+    frozenDiffSha256: crypto.createHash('sha256').update(fs.readFileSync(DIFF_PATH)).digest('hex'),
+    cumulativeExclusionListPath: 'scripts/engine_v1_13_holdout_exclusion_list.json',
+    cumulativeExclusionListSha256: exclusionListSha256,
     exclusionListUniqueKeys: excluded.size,
+    archivedPriorReports: [
+      'scripts/engine_v1_13_0_two_sample_audit_report_7281895.json',
+      'scripts/engine_v1_13_1_two_sample_audit_report_668273e.json'
+    ],
     exclusionSourceCounts: sourceCounts,
     overlapSampleAWithExclusions: overlapA,
     overlapSampleBWithExclusions: overlapB,
     overlapSampleAWithSampleB: overlapAB,
     sampleA_modifiedBatchContextualAudit: {
-      seed: 'V1_13_1_SAMPLE_A_HEB / V1_13_1_SAMPLE_A_GRK',
+      seed: 'V1_13_1_CUMULATIVE_FRESH_A_HEB / V1_13_1_CUMULATIVE_FRESH_A_GRK',
       count: sampleADetails.length,
       v13aCount: sampleADetails.filter(x => x.rule === 'V13-A').length,
       v13bCount: sampleADetails.filter(x => x.rule === 'V13-B').length,
@@ -235,7 +272,7 @@ function main() {
       items: sampleADetails
     },
     sampleB_unbiasedEligiblePopulationAudit: {
-      seed: 'V1_13_1_SAMPLE_B_UNBIASED',
+      seed: 'V1_13_1_CUMULATIVE_FRESH_B_UNBIASED',
       eligiblePopulationSize: cand.eligibleVerses.length,
       eligibleDisjointPoolSize: eligiblePool.length,
       count: sampleBDetails.length,
@@ -249,7 +286,7 @@ function main() {
   };
 
   fs.writeFileSync(OUT_PATH, JSON.stringify(report, null, 2) + '\n', 'utf8');
-  console.log(`Exclusion list: ${excluded.size} unique keys | overlapA=${overlapA} | overlapB=${overlapB} | overlapAB=${overlapAB}`);
+  console.log(`Cumulative exclusion list: ${excluded.size} unique keys (SHA-256: ${exclusionListSha256}) | overlapA=${overlapA} | overlapB=${overlapB} | overlapAB=${overlapAB}`);
   console.log('=== SAMPLE A (20 Disjoint Modified Groups: 10 V13-A + 10 V13-B) ===');
   for (const x of sampleADetails) {
     const c0 = x.changes[0];
