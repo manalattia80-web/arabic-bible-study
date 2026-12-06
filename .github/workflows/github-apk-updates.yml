@@ -2,24 +2,24 @@ name: Build GitHub APK with Verified Direct Updates
 
 on:
   push:
-    branches: ['feat/launch-auto-updates']
+    branches: ['feat/launch-auto-updates', 'feat/promote-v395-engine-v1-13-1']
     paths: ['mobile/**', '.github/workflows/github-apk-updates.yml']
   workflow_dispatch:
     inputs:
       build_number:
         description: 'New Android build number, greater than the installed version'
         required: true
-        default: '394'
+        default: '395'
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-verified-apk:
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '394' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '395' }}
       REQUIRE_RELEASE_SIGNING: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -53,10 +53,16 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Check database chunks without changing the database version
+      - name: Check database chunks (v395 SHA-256 71daf815...)
         run: |
           node scripts/assemble_db.cjs
           node scripts/verify_db_chunks_exact.cjs
+          DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
+          echo "Assembled DB SHA-256: $DB_SHA"
+          if [ "$DB_SHA" != "71daf8157cb54efcf90d636e8813ee574a3dd851fec70448dc1af575f485b098" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v395!"
+            exit 1
+          fi
       - name: Resolve and test both distribution policies
         working-directory: mobile
         run: |
@@ -103,7 +109,7 @@ jobs:
     needs: build-verified-apk
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '394' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '395' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -114,9 +120,11 @@ jobs:
           name: github-direct-apk-v${{ env.BUILD_NUMBER }}
           path: artifacts
 
-      - name: Prepare APK path for v393-DB emulator verification script
+      - name: Prepare APK path for v395-DB emulator verification script
         run: |
-          cp "artifacts/arabic-bible-study-v${BUILD_NUMBER}.apk" artifacts/arabic-bible-study-v393.apk
+          if [ "arabic-bible-study-v${BUILD_NUMBER}.apk" != "arabic-bible-study-v395.apk" ]; then
+            cp "artifacts/arabic-bible-study-v${BUILD_NUMBER}.apk" artifacts/arabic-bible-study-v395.apk
+          fi
           ls -lh artifacts/
 
       - name: Enable KVM for Android Emulator
@@ -128,7 +136,7 @@ jobs:
       - name: Run Real Emulator Offline Clean-Install & Upgrade Verification
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '394' }}
+          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '395' }}
         with:
           api-level: 34
           target: google_apis
@@ -147,3 +155,36 @@ jobs:
           name: emulator-runtime-evidence-direct-v${{ env.BUILD_NUMBER }}
           if-no-files-found: warn
           path: emulator_evidence/
+
+  publish-github-release:
+    needs: [build-verified-apk, emulator-runtime-clean-and-upgrade]
+    if: github.ref == 'refs/heads/feat/promote-v395-engine-v1-13-1'
+    runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER: ${{ inputs.build_number || '395' }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-direct-apk-v${{ env.BUILD_NUMBER }}
+          path: release_assets
+
+      - name: Publish Verified GitHub Release v1.0.395 (Normal Release, Same Tested APK, No Rebuild)
+        run: |
+          TAG="v1.0.${BUILD_NUMBER}"
+          APK="release_assets/arabic-bible-study-v${BUILD_NUMBER}.apk"
+          SHA_TXT="release_assets/apk_sha256.txt"
+          ls -lh "$APK" "$SHA_TXT"
+          cat "$SHA_TXT"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" "$SHA_TXT" --clobber
+          else
+            gh release create "$TAG" "$APK" "$SHA_TXT" \
+              --target "$GITHUB_SHA" \
+              --title "Arabic Bible Study ${TAG} (Engine v1.13.1 — Direct Update)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v395 بترحيل دفعة Engine v1.13.1 المجمّدة (+1,001 سجل / +483 سجلًا مستوفًى صافيًا / +11 آية مكتملة، صفر تراجع، 118/118 بوابة). بصمة القاعدة المضغوطة: 71daf8157cb54efcf90d636e8813ee574a3dd851fec70448dc1af575f485b098."
+          fi
