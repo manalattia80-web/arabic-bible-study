@@ -1,0 +1,50 @@
+{
+  "engineVersion": "v1.13",
+  "baseDbSha256": "074cd32fa309779d1ab28ed0b21b8b9ae515d1ed5ff6dfc1269f2ec84061d87b",
+  "baseDbUntouched": true,
+  "isolatedDbSha256": "b9e7798c3dd242e34bece4bcf2c5fa94a99d2cde1557efcb836a1cf2e212b985",
+  "diffLogPath": "scripts/engine_v1_13_frozen_diff.jsonl",
+  "diffLogSha256": "43ff394f2ee4098bd1e72cbee2ade92bbc8c2a94a654af1164ad6b3708b9b9d7",
+  "totalEligibleVerses": 2007,
+  "totalAcceptedGroups": 676,
+  "totalModifiedRecords": 1285,
+  "totalModifiedVerses": 657,
+  "byRule": {
+    "V13-A": {
+      "groups": 609,
+      "records": 1218,
+      "verses": 590
+    },
+    "V13-B": {
+      "groups": 67,
+      "records": 67,
+      "verses": 67
+    },
+    "V13-C": {
+      "groups": 0,
+      "records": 0,
+      "verses": 0
+    }
+  },
+  "deferralReasons": {
+    "V13-A:DEFERRED_NOUN_HEAD_NOT_CLEAN": 104,
+    "V13-A:ALREADY_CLEAN": 917,
+    "V13-A:DEFERRED_PREP_HAS_VALID_SEPARATE_TOKEN": 42,
+    "V13-A:DEFERRED_ARABIC_CONJ_WITHOUT_OSHB_VAV": 21,
+    "V13-A:DEFERRED_EXISTING_GRAMMAR_NOTE": 51,
+    "V13-A:DEFERRED_THIRD_CLAIMANT_ON_TARGET": 7,
+    "V13-A:DEFERRED_MONOTONICITY_CROSSING": 13,
+    "V13-A:DEFERRED_OSHB_VAV_WITHOUT_ARABIC_CONJ": 4,
+    "V13-B:DEFERRED_NO_ADJACENT_UNCLAIMED_CONJUNCTION": 126,
+    "V13-B:DEFERRED_NO_MATCHING_GREEK_VERB": 50,
+    "V13-B:DEFERRED_NO_FREE_BRACKETED_VERB": 101,
+    "V13-B:DEFERRED_TR_EDITION_LOCKED": 23,
+    "V13-B:DEFERRED_TR_SBLGNT_PARITY_MISMATCH": 7,
+    "V13-B:DEFERRED_EXISTING_GRAMMAR_NOTE": 1,
+    "V13-C:DEFERRED_NO_MATCHING_GREEK_VERB": 1,
+    "V13-B:DEFERRED_MULTIPLE_CANDIDATE_VERBS": 2,
+    "V13-C:DEFERRED_EXISTING_GRAMMAR_NOTE": 1
+  },
+  "protectedRegistry92VersesIdentical": true,
+  "multiPrimaryWmsCount": 0
+}

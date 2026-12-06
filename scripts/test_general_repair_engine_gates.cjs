@@ -38,6 +38,8 @@ const {
   computeProtectedRegistryFingerprint
 } = require('./protected_adjudicated_registry.cjs');
 const { evaluateVerseVerifiedLinkNormalization } = require('./engine_v1_10_verified_link_normalizer.cjs');
+const { evaluateVerseV13 } = require('./engine_v1_13_phrase_compound_engine.cjs');
+const v113Fixtures = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v1_13_v393_gate_fixtures.json'), 'utf8'));
 const { evaluateVerseAtomicClosedPairSwaps, applyAtomicSwapsToIsolatedDb, buildCleanCorpusWitnessIndex, oshbHeadMatchesStrongs } = require('./engine_v1_11_atomic_closed_pair_swap.cjs');
 const { evaluateVerseShiftChainsAndFreeTargets, applyV112ToIsolatedDb } = require('./engine_v1_12_atomic_shift_chain_engine.cjs');
 
@@ -1589,7 +1591,7 @@ assert(
 // (a) John 1:41 #6 'فَقَالَ' -> bare καί @ w9 strictly DEFERRED (DEFERRED_ARABIC_VERB_ON_BARE_CONJUNCTION);
 // (b) Jas 4:11 #17 'كُنْتَ' -> negated οὐκ εἶ @ w23 strictly DEFERRED (DEFERRED_AFFIRMATIVE_COPULA_ON_NEGATED_GREEK_TARGET);
 // (c) Matt 18:14 #11 'أَحَدُ' carries explicit TR (εἷς) vs SBLGNT (ἓν) gender variant note in grammarNotes.
-const john1_41_res = evaluateVerseShiftChainsAndFreeTargets({ book: 43, ch: 1, vs: 41, lang: 'greek', name: 'John 1:41' }, loadVerseRows(prodDb, 43, 1, 41), sources, strongsLexicon, { protectedVerseKeys });
+const john1_41_res = evaluateVerseShiftChainsAndFreeTargets({ book: 43, ch: 1, vs: 41, lang: 'greek', name: 'John 1:41' }, v113Fixtures['43:1:41'], sources, strongsLexicon, { protectedVerseKeys });
 const jas4_11_res = evaluateVerseShiftChainsAndFreeTargets({ book: 59, ch: 4, vs: 11, lang: 'greek', name: 'Jas 4:11' }, loadVerseRows(prodDb, 59, 4, 11), sources, strongsLexicon, { protectedVerseKeys });
 const matt18_14_res = evaluateVerseShiftChainsAndFreeTargets({ book: 40, ch: 18, vs: 14, lang: 'greek', name: 'Matt 18:14' }, v112Fixtures['40:18:14'], sources, strongsLexicon, { protectedVerseKeys });
 const matt18_14_11 = matt18_14_res.decisions.flatMap(d => d.members || []).find(m => m.arPos === 11);
@@ -1605,6 +1607,62 @@ assert(
     jas4_11: jas4_11_res.decisions.filter(d => d.arPos === 17).map(d => d.decision),
     matt18_14_note: matt18_14_11 && matt18_14_11.after.grammarNotes
   })
+);
+
+// Gate 105 (v1.13 V13-A Positive Compound Hebrew Token & Negative Vav Parity):
+// (a) Gen 2:3 #9 'مِنْ' + #10 'جَمِيعِ' -> H4480@w11 (מִכָּל, HR) + compound_phrase on both halves;
+// (b) Jer 23:8 #14 'وَمِنْ' + #15 'جَمِيعِ' -> H4480@w15 + secondary H9002@w15 (וּ, HC);
+// (c) Vav parity violations (Arabic 'وَمِنْ' against non-Vav מִכָּל, or 'مِنْ' against Vav וּמִכֹּל) strictly DEFERRED.
+const v13_gen2_3 = evaluateVerseV13({ book: 1, ch: 2, vs: 3, lang: 'hebrew', name: 'Gen 2:3' }, v113Fixtures['1:2:3'], sources, strongsLexicon, { protectedVerseKeys });
+const v13_jer23_8 = evaluateVerseV13({ book: 24, ch: 23, vs: 8, lang: 'hebrew', name: 'Jer 23:8' }, v113Fixtures['24:23:8'], sources, strongsLexicon, { protectedVerseKeys });
+const v13_gen2_3_badVav = evaluateVerseV13({ book: 1, ch: 2, vs: 3, lang: 'hebrew', name: 'Gen 2:3 (bad vav)' }, v113Fixtures['1:2:3'].map(r => r.arPos === 9 ? { ...r, arWord: 'وَمِنْ' } : r), sources, strongsLexicon, { protectedVerseKeys });
+const v13_jer23_8_noVav = evaluateVerseV13({ book: 24, ch: 23, vs: 8, lang: 'hebrew', name: 'Jer 23:8 (no vav)' }, v113Fixtures['24:23:8'].map(r => r.arPos === 14 ? { ...r, arWord: 'مِنْ' } : r), sources, strongsLexicon, { protectedVerseKeys });
+const g2_3_acc = v13_gen2_3.accepted.find(g => g.pairGroupId === '1:2:3#9+10');
+const j23_8_acc = v13_jer23_8.accepted.find(g => g.pairGroupId === '24:23:8#14+15');
+assert(
+  Boolean(
+    g2_3_acc && g2_3_acc.members.length === 2 &&
+    g2_3_acc.members[0].after.strongsId === 'H4480' && g2_3_acc.members[0].after.origPos === 11 && g2_3_acc.members[0].after.relationType === 'compound_phrase' &&
+    g2_3_acc.members[1].after.relationType === 'compound_phrase' &&
+    j23_8_acc && j23_8_acc.members[0].wmsComponents.some(c => c.strongsId === 'H4480' && c.role === 'primary') &&
+    j23_8_acc.members[0].wmsComponents.some(c => c.strongsId === 'H9002' && c.role === 'secondary' && c.morph === 'HC') &&
+    v13_gen2_3_badVav.deferred.some(d => d.arPos === 9 && d.reason === 'DEFERRED_ARABIC_CONJ_WITHOUT_OSHB_VAV') &&
+    v13_jer23_8_noVav.deferred.some(d => d.arPos === 14 && d.reason === 'DEFERRED_OSHB_VAV_WITHOUT_ARABIC_CONJ')
+  ),
+  'Gate 105 (v1.13 V13-A Compound Hebrew + Vav Parity): Gen 2:3 and Jer 23:8 (with H9002) ACCEPTED atomically; Vav parity mismatches strictly DEFERRED',
+  JSON.stringify({ g2_3: Boolean(g2_3_acc), j23_8: Boolean(j23_8_acc), badVav: v13_gen2_3_badVav.deferred.filter(d => d.arPos === 9), noVav: v13_jer23_8_noVav.deferred.filter(d => d.arPos === 14) })
+);
+
+// Gate 106 (v1.13 V13-B Positive Adjacent Greek Conj+Verb & Negative Non-Adjacent Conjunction):
+// (a) John 1:43 #11 'فَقَالَ' (καὶ λέγει @ w11-w12) ACCEPTED with primary G3004@w12 + secondary G2532@w11;
+// (b) Luke 12:22 #1 'وَقَالَ' (Εἶπεν δὲ @ w1-w2) ACCEPTED with primary G3004@w1 + secondary G1161@w2;
+// (c) Matt 12:39 #2 'وَقَالَ' (ὁ δὲ ἀποκριθεὶς εἶπεν, non-adjacent δὲ@w2 vs εἶπεν@w4) strictly DEFERRED.
+const v13_john1_43 = evaluateVerseV13({ book: 43, ch: 1, vs: 43, lang: 'greek', name: 'John 1:43' }, v113Fixtures['43:1:43'], sources, strongsLexicon, { protectedVerseKeys });
+const v13_luke12_22 = evaluateVerseV13({ book: 42, ch: 12, vs: 22, lang: 'greek', name: 'Luke 12:22' }, v113Fixtures['42:12:22'], sources, strongsLexicon, { protectedVerseKeys });
+const v13_matt12_39 = evaluateVerseV13({ book: 40, ch: 12, vs: 39, lang: 'greek', name: 'Matt 12:39' }, v113Fixtures['40:12:39'], sources, strongsLexicon, { protectedVerseKeys });
+const j1_43_m = v13_john1_43.accepted.flatMap(g => g.members).find(m => m.arPos === 11);
+const l12_22_m = v13_luke12_22.accepted.flatMap(g => g.members).find(m => m.arPos === 1);
+assert(
+  Boolean(
+    j1_43_m && j1_43_m.after.strongsId === 'G3004' && j1_43_m.after.origPos === 12 &&
+    j1_43_m.wmsComponents.some(c => c.strongsId === 'G2532' && c.role === 'secondary' && c.pos === 11) &&
+    l12_22_m && l12_22_m.after.strongsId === 'G3004' && l12_22_m.after.origPos === 1 &&
+    l12_22_m.wmsComponents.some(c => c.strongsId === 'G1161' && c.role === 'secondary' && c.pos === 2) &&
+    v13_matt12_39.accepted.length === 0 &&
+    v13_matt12_39.deferred.some(d => d.arPos === 2 && d.reason === 'DEFERRED_NO_ADJACENT_UNCLAIMED_CONJUNCTION')
+  ),
+  'Gate 106 (v1.13 V13-B Greek Conj+Verb & Strict Adjacency): John 1:43 (καὶ λέγει) & Luke 12:22 (Εἶπεν δὲ) ACCEPTED; non-adjacent Matt 12:39 strictly DEFERRED',
+  JSON.stringify({ j1_43: Boolean(j1_43_m), l12_22: Boolean(l12_22_m), m12_39: v13_matt12_39.deferred })
+);
+
+// Gate 107 (v1.13 Negative Arabic-Greek Person/Number Agreement):
+// Plural Arabic 'فَقَالُوا' against singular Greek 'λέγει' (3PAI-S--) in John 1:43 is strictly DEFERRED.
+const v13_john1_43_plural = evaluateVerseV13({ book: 43, ch: 1, vs: 43, lang: 'greek', name: 'John 1:43 (plural)' }, v113Fixtures['43:1:43'].map(r => r.arPos === 11 ? { ...r, arWord: 'فَقَالُوا' } : r), sources, strongsLexicon, { protectedVerseKeys });
+assert(
+  v13_john1_43_plural.accepted.length === 0 &&
+  v13_john1_43_plural.deferred.some(d => d.arPos === 11 && d.reason === 'DEFERRED_NO_MATCHING_GREEK_VERB'),
+  'Gate 107 (v1.13 Negative Person/Number Agreement): Plural Arabic "فَقَالُوا" against singular Greek "λέγει" strictly DEFERRED',
+  JSON.stringify(v13_john1_43_plural.deferred)
 );
 
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
