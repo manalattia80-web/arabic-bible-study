@@ -1,0 +1,271 @@
+{
+  "reportType": "REMEASUREMENT_OF_EXISTING_15_VERSE_SAMPLE_UNDER_V1_14_1",
+  "note": "Preserves scripts/engine_v1_14_holdout_15_verses_report.json (96-record v1.14.0) unchanged; re-measures the exact same 15 verses under frozen 94-record v1.14.1 (9cd5c0f1...), where Josh 18:22 (6:18:22) is deferred by DEFERRED_OSHB_SPLIT_COMPOUND_NAME.",
+  "engineVersion": "v1.14.1",
+  "frozenCommit": "0cf7bac3f5f118eeaf7c0867d101fd06e60b0e6b",
+  "frozenDiffSha256": "9cd5c0f12bc36804aec52cfa967fedcccbb71fcb1a72a66d68da9b38e71d4629",
+  "archivedPriorReport": "scripts/engine_v1_14_holdout_15_verses_report.json",
+  "sampleVerseCount": 15,
+  "modifiedInV141Count": 14,
+  "deferredInV141Count": 1,
+  "wholeVerseCleanBefore": 68,
+  "wholeVerseCleanAfterV141": 82,
+  "wholeVerseTotalRecords": 256,
+  "items": [
+    {
+      "vk": "11:17:15",
+      "arPos": 1,
+      "arWord": "فَذَهَبَتْ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 4,
+        "total": 10
+      },
+      "wholeVerseAfterV141": {
+        "clean": 5,
+        "total": 10
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "20:6:6",
+      "arPos": 1,
+      "arWord": "اِذْهَبْ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 3,
+        "total": 9
+      },
+      "wholeVerseAfterV141": {
+        "clean": 4,
+        "total": 9
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "20:9:10",
+      "arPos": 6,
+      "arWord": "الْقُدُّوسِ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 5,
+        "total": 7
+      },
+      "wholeVerseAfterV141": {
+        "clean": 6,
+        "total": 7
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "6:18:22",
+      "arPos": 5,
+      "arWord": "إِيلَ",
+      "includedInV140": true,
+      "includedInV141": false,
+      "statusInV141": "DEFERRED_OSHB_SPLIT_COMPOUND_NAME",
+      "wholeVerseBefore": {
+        "clean": 0,
+        "total": 5
+      },
+      "wholeVerseAfterV141": {
+        "clean": 0,
+        "total": 5
+      },
+      "cleanDeltaV141": 0
+    },
+    {
+      "vk": "19:139:7",
+      "arPos": 2,
+      "arWord": "أَذْهَبُ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 0,
+        "total": 8
+      },
+      "wholeVerseAfterV141": {
+        "clean": 1,
+        "total": 8
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "7:9:6",
+      "arPos": 8,
+      "arWord": "وَذَهَبُوا",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 5,
+        "total": 17
+      },
+      "wholeVerseAfterV141": {
+        "clean": 6,
+        "total": 17
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "12:4:5",
+      "arPos": 1,
+      "arWord": "فَذَهَبَتْ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 1,
+        "total": 16
+      },
+      "wholeVerseAfterV141": {
+        "clean": 2,
+        "total": 16
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "11:14:4",
+      "arPos": 6,
+      "arWord": "وَذَهَبَتْ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 10,
+        "total": 23
+      },
+      "wholeVerseAfterV141": {
+        "clean": 11,
+        "total": 23
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "16:8:9",
+      "arPos": 15,
+      "arWord": "مُقَدَّسٌ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 3,
+        "total": 29
+      },
+      "wholeVerseAfterV141": {
+        "clean": 4,
+        "total": 29
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "14:30:6",
+      "arPos": 1,
+      "arWord": "فَذَهَبَ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 2,
+        "total": 35
+      },
+      "wholeVerseAfterV141": {
+        "clean": 3,
+        "total": 35
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "11:17:9",
+      "arPos": 2,
+      "arWord": "اذْهَبْ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 3,
+        "total": 15
+      },
+      "wholeVerseAfterV141": {
+        "clean": 4,
+        "total": 15
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "6:8:9",
+      "arPos": 3,
+      "arWord": "فَسَارُوا",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 11,
+        "total": 19
+      },
+      "wholeVerseAfterV141": {
+        "clean": 12,
+        "total": 19
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "9:11:15",
+      "arPos": 1,
+      "arWord": "فَذَهَبَ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 6,
+        "total": 25
+      },
+      "wholeVerseAfterV141": {
+        "clean": 7,
+        "total": 25
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "2:3:3",
+      "arPos": 8,
+      "arWord": "الْعَظِيمَ",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 6,
+        "total": 12
+      },
+      "wholeVerseAfterV141": {
+        "clean": 7,
+        "total": 12
+      },
+      "cleanDeltaV141": 1
+    },
+    {
+      "vk": "7:9:49",
+      "arPos": 7,
+      "arWord": "وَسَارُوا",
+      "includedInV140": true,
+      "includedInV141": true,
+      "statusInV141": "MODIFIED_AND_CLEAN",
+      "wholeVerseBefore": {
+        "clean": 9,
+        "total": 26
+      },
+      "wholeVerseAfterV141": {
+        "clean": 10,
+        "total": 26
+      },
+      "cleanDeltaV141": 1
+    }
+  ]
+}
