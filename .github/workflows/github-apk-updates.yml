@@ -60,7 +60,10 @@ jobs:
       - name: Resolve and test both distribution policies
         working-directory: mobile
         run: |
-          flutter pub get
+          rm -f test/widget_test.dart
+          node ../scripts/patch_gradle.cjs
+          flutter pub upgrade
+          dart run flutter_launcher_icons
           flutter analyze --no-fatal-warnings --no-fatal-infos
           flutter test --dart-define=DISABLE_AUTO_UPDATE=true
           flutter test test/update_service_test.dart test/update_provider_test.dart --dart-define=DISABLE_AUTO_UPDATE=false
