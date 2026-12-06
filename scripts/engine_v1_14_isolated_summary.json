@@ -1,0 +1,36 @@
+{
+  "engineVersion": "v1.14",
+  "pattern": "V14-VERIFIED-UNIQUE-MORPH",
+  "baseDbSha256": "71daf8157cb54efcf90d636e8813ee574a3dd851fec70448dc1af575f485b098",
+  "baseDbUntouched": true,
+  "isolatedDbSha256": "96bf3008483b018907d6033014830b5f026d62e5fe0ef779c5a47e6d09d35ff1",
+  "diffLogPath": "scripts/engine_v1_14_frozen_diff.jsonl",
+  "diffLogSha256": "11c34990022037d5976368a9cb1fd5bb6c551d6fbc09c5ee243812dc3f164dcf",
+  "totalEligibleVerses": 6038,
+  "totalModifiedRecords": 96,
+  "totalModifiedVerses": 96,
+  "byLanguage": {
+    "hebrew": 96,
+    "aramaic": 0,
+    "greek": 0
+  },
+  "preservedSecondaryWmsComponentsOnModifiedRows": 0,
+  "deferralReasons": {
+    "DEFERRED_REPEATED_IN_VERSE": 4181,
+    "DEFERRED_INSUFFICIENT_SEMANTIC_WITNESS": 166,
+    "DEFERRED_EXISTING_GRAMMAR_NOTE": 80,
+    "DEFERRED_OSHB_NON_HEAD_MATCH": 1789,
+    "DEFERRED_PREFIX_OR_MARKER_STRONGS": 33,
+    "DEFERRED_MONOTONICITY_CROSSING": 2,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=بَيْتِ,targetPos=proper_noun,cleanTot=253)": 3,
+    "DEFERRED_SPECIAL_RELATION_TYPE": 32,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=الأَشْرَارِ,targetPos=verb,cleanTot=45)": 1,
+    "DEFERRED_TR_EDITION_LOCKED": 475,
+    "DEFERRED_EXCLUDED_GREEK_FUNCTION_WORD": 634
+  },
+  "protectedRegistry92VersesIdentical": true,
+  "protectedRegistryWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+  "protectedRegistryWmsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
+  "protectedRegistryRowCount": 1477,
+  "multiPrimaryWmsCount": 0
+}

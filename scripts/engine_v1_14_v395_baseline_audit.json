@@ -1,0 +1,1661 @@
+{
+  "totalVerses": 31102,
+  "fullyCleanVerses": 2085,
+  "totalRecords": 434351,
+  "cleanRecords": 184971,
+  "alertedRecords": 249380,
+  "axes": {
+    "lexical": {
+      "pass": 198730,
+      "fail": 211733,
+      "undecided": 23888
+    },
+    "lemmaSurface": {
+      "pass": 192221,
+      "fail": 218242,
+      "undecided": 23888
+    },
+    "morphology": {
+      "pass": 196810,
+      "fail": 219592,
+      "undecided": 17949
+    },
+    "sourceLocator": {
+      "pass": 386561,
+      "fail": 47790,
+      "undecided": 0
+    }
+  },
+  "byLanguage": {
+    "hebrew": {
+      "verses": 22877,
+      "cleanVerses": 1494,
+      "total": 320227,
+      "clean": 130634,
+      "alerts": 189593,
+      "catA": 8425,
+      "catB": 188090,
+      "axes": {
+        "lexical": 156034,
+        "lemmaSurface": 161328,
+        "morphology": 163101,
+        "sourceLocator": 41452
+      }
+    },
+    "aramaic": {
+      "verses": 268,
+      "cleanVerses": 7,
+      "total": 4981,
+      "clean": 1549,
+      "alerts": 3432,
+      "catA": 220,
+      "catB": 3394,
+      "axes": {
+        "lexical": 2994,
+        "lemmaSurface": 3081,
+        "morphology": 3255,
+        "sourceLocator": 1364
+      }
+    },
+    "greek": {
+      "verses": 7957,
+      "cleanVerses": 584,
+      "total": 109143,
+      "clean": 52788,
+      "alerts": 56355,
+      "catA": 2217,
+      "catB": 59118,
+      "axes": {
+        "lexical": 52705,
+        "lemmaSurface": 53833,
+        "morphology": 53236,
+        "sourceLocator": 4974
+      }
+    }
+  },
+  "categories": {
+    "alreadyClean": 172887,
+    "categoryA_deterministicRepairable": 10862,
+    "categoryB_contextualAlignmentRequired": 250602
+  },
+  "defectTaxonomy": {
+    "catA_derivedMorphMismatch": 6117,
+    "catA_missingOrWrongMorphCaseState": 2497,
+    "catA_rawMorphPrefixVariant": 1346,
+    "catA_surfaceOrLemmaNormalization": 8134,
+    "catA_wmsMandatoryFieldsOrSync": 226596,
+    "catA_locatorCanonicalFormatOrVersification": 18317,
+    "catA_syntacticMetadataConsistency": 2397,
+    "catA_aramaicLanguageBadgeMismatch": 49,
+    "catB_lexicalMismatchAtLocator": 211659,
+    "catB_locatorOutOfBoundsOrMissing": 23888,
+    "catB_duplicatePrimaryTokenCollision": 3463,
+    "catB_falseSyntacticMaskingSourceTokens": 13425,
+    "catB_secondaryComponentDisplacedOrInvalid": 235658
+  },
+  "samples": {
+    "catA_derivedMorphMismatch": [
+      {
+        "ref": "Gen 2:21 #10",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Ncbpc/Sp3ms",
+        "dErr": "gender '' vs 'b'"
+      },
+      {
+        "ref": "Gen 2:23 #6",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Ncfpc/Sp1cs",
+        "dErr": "gender '' vs 'f'"
+      },
+      {
+        "ref": "Gen 3:6 #8",
+        "arWord": "بَهِجَةٌ",
+        "strongsId": "H8378",
+        "origMorph": "HNcfsa",
+        "dErr": "gender '' vs 'f'"
+      },
+      {
+        "ref": "Gen 3:6 #15",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Ncmsc/Sp3ms",
+        "dErr": "gender '' vs 'm'"
+      },
+      {
+        "ref": "Gen 3:14 #13",
+        "arWord": "وَمِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HC/R/Ncmsc",
+        "dErr": "gender '' vs 'm'"
+      },
+      {
+        "ref": "Gen 3:15 #3",
+        "arWord": "بَيْنَكِ",
+        "strongsId": "H996",
+        "origMorph": "HR/Sp2ms",
+        "dErr": "person '' vs '2'"
+      },
+      {
+        "ref": "Gen 3:15 #4",
+        "arWord": "وَبَيْنَ",
+        "strongsId": "H996",
+        "origMorph": "HR/Sp2ms",
+        "dErr": "person '' vs '2'"
+      },
+      {
+        "ref": "Gen 3:15 #6",
+        "arWord": "وَبَيْنَ",
+        "strongsId": "H996",
+        "origMorph": "HR/Sp2ms",
+        "dErr": "person '' vs '2'"
+      },
+      {
+        "ref": "Gen 3:22 #18",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Sp1cp",
+        "dErr": "person '' vs '1'"
+      },
+      {
+        "ref": "Gen 3:23 #4",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Ncbsc",
+        "dErr": "gender '' vs 'b'"
+      },
+      {
+        "ref": "Gen 4:4 #7",
+        "arWord": "وَمِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HC/R/Ncmpc/Sp3fp",
+        "dErr": "gender '' vs 'm'"
+      },
+      {
+        "ref": "Gen 4:13 #7",
+        "arWord": "أَنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Vqc",
+        "dErr": "pos 'preposition' vs verb 'HR/Vqc'"
+      },
+      {
+        "ref": "Gen 4:14 #8",
+        "arWord": "وَمِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HC/R/Ncbpc/Sp2ms",
+        "dErr": "gender '' vs 'b'"
+      },
+      {
+        "ref": "Gen 4:16 #3",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/R/Ncbpc",
+        "dErr": "gender '' vs 'b'"
+      },
+      {
+        "ref": "Gen 6:14 #13",
+        "arWord": "وَمِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HC/R/Ncmsa",
+        "dErr": "gender '' vs 'm'"
+      }
+    ],
+    "catA_missingOrWrongMorphCaseState": [
+      {
+        "ref": "Gen 2:21 #10",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Ncbpc/Sp3ms",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 2:23 #6",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Ncfpc/Sp1cs",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 3:6 #8",
+        "arWord": "بَهِجَةٌ",
+        "strongsId": "H8378",
+        "origMorph": "HNcfsa",
+        "morphCase": null,
+        "expectedCase": "absolute"
+      },
+      {
+        "ref": "Gen 3:6 #15",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Ncmsc/Sp3ms",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 3:14 #13",
+        "arWord": "وَمِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HC/R/Ncmsc",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 3:23 #4",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Ncbsc",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 4:4 #7",
+        "arWord": "وَمِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HC/R/Ncmpc/Sp3fp",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 4:14 #8",
+        "arWord": "وَمِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HC/R/Ncbpc/Sp2ms",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 4:16 #3",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/R/Ncbpc",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 6:14 #13",
+        "arWord": "وَمِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HC/R/Ncmsa",
+        "morphCase": null,
+        "expectedCase": "absolute"
+      },
+      {
+        "ref": "Gen 6:17 #18",
+        "arWord": "مَا",
+        "strongsId": "H3605",
+        "origMorph": "HNcmsa",
+        "morphCase": null,
+        "expectedCase": "absolute"
+      },
+      {
+        "ref": "Gen 6:19 #1",
+        "arWord": "وَمِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HC/R/Ncmsc",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 6:21 #4",
+        "arWord": "مِنْ",
+        "strongsId": "H4480",
+        "origMorph": "HR/Ncmsc",
+        "morphCase": null,
+        "expectedCase": "construct"
+      },
+      {
+        "ref": "Gen 7:4 #2",
+        "arWord": "بَعْدَ",
+        "strongsId": "H3117",
+        "origMorph": "HR/Ncmpa",
+        "morphCase": null,
+        "expectedCase": "absolute"
+      },
+      {
+        "ref": "Gen 7:4 #10",
+        "arWord": "يَوْمًا",
+        "strongsId": "H3117",
+        "origMorph": "HNcmsa",
+        "morphCase": null,
+        "expectedCase": "absolute"
+      }
+    ],
+    "catA_surfaceOrLemmaNormalization": [
+      {
+        "ref": "Gen 1:1 #2",
+        "arWord": "الْبَدْءِ",
+        "strongsId": "H7225",
+        "origWord": "בְּרֵאשִׁית",
+        "expectedLex": "רֵאשִׁית"
+      },
+      {
+        "ref": "Gen 1:1 #5",
+        "arWord": "السَّمَاوَاتِ",
+        "strongsId": "H8064",
+        "origWord": "הַשָּׁמַיִם",
+        "expectedLex": "שָׁמַיִם"
+      },
+      {
+        "ref": "Gen 1:1 #6",
+        "arWord": "وَالأَرْضَ",
+        "strongsId": "H776",
+        "origWord": "הָאָרֶץ",
+        "expectedLex": "אֶרֶץ"
+      },
+      {
+        "ref": "Gen 1:2 #1",
+        "arWord": "وَكَانَتِ",
+        "strongsId": "H1961",
+        "origWord": "הָיְתָה",
+        "expectedLex": "הָיָה"
+      },
+      {
+        "ref": "Gen 1:2 #2",
+        "arWord": "الأَرْضُ",
+        "strongsId": "H776",
+        "origWord": "וְהָאָרֶץ",
+        "expectedLex": "אֶרֶץ"
+      },
+      {
+        "ref": "Gen 1:2 #4",
+        "arWord": "وَخَالِيَةً",
+        "strongsId": "H922",
+        "origWord": "וָבֹהוּ",
+        "expectedLex": "בֹּהוּ"
+      },
+      {
+        "ref": "Gen 1:2 #6",
+        "arWord": "وَجْهِ",
+        "strongsId": "H6440",
+        "origWord": "פְּנֵי",
+        "expectedLex": "פָּנִים"
+      },
+      {
+        "ref": "Gen 1:2 #8",
+        "arWord": "ظُلْمَةٌ",
+        "strongsId": "H2822",
+        "origWord": "וְחֹשֶׁךְ",
+        "expectedLex": "חֹשֶׁךְ"
+      },
+      {
+        "ref": "Gen 1:2 #9",
+        "arWord": "وَرُوحُ",
+        "strongsId": "H7307",
+        "origWord": "וְרוּחַ",
+        "expectedLex": "רוּחַ"
+      },
+      {
+        "ref": "Gen 1:2 #11",
+        "arWord": "يَرِفُّ",
+        "strongsId": "H7363",
+        "origWord": "מְרַחֶפֶת",
+        "expectedLex": "רָחַף"
+      },
+      {
+        "ref": "Gen 1:2 #13",
+        "arWord": "وَجْهِ",
+        "strongsId": "H6440",
+        "origWord": "פְּנֵי",
+        "expectedLex": "פָּנִים"
+      },
+      {
+        "ref": "Gen 1:2 #14",
+        "arWord": "الْمِيَاهِ",
+        "strongsId": "H4325",
+        "origWord": "הַמָּיִם",
+        "expectedLex": "מַיִם"
+      },
+      {
+        "ref": "Gen 1:3 #1",
+        "arWord": "وَقَالَ",
+        "strongsId": "H559",
+        "origWord": "וַיֹּאמֶר",
+        "expectedLex": "אָמַר"
+      },
+      {
+        "ref": "Gen 1:3 #3",
+        "arWord": "لِيَكُنْ",
+        "strongsId": "H1961",
+        "origWord": "יְהִי",
+        "expectedLex": "הָיָה"
+      },
+      {
+        "ref": "Gen 1:3 #5",
+        "arWord": "فَكَانَ",
+        "strongsId": "H1961",
+        "origWord": "וַיְהִי",
+        "expectedLex": "הָיָה"
+      }
+    ],
+    "catA_wmsMandatoryFieldsOrSync": [],
+    "catA_locatorCanonicalFormatOrVersification": [],
+    "catA_aramaicLanguageBadgeMismatch": [],
+    "catB_lexicalMismatchAtLocator": [
+      {
+        "ref": "Gen 1:6 #6",
+        "arWord": "وَسَطِ",
+        "dbStrongs": "H8432",
+        "oshbLemma": "d/4325",
+        "oshbText": "הַמָּ֑יִם",
+        "locIdx": 6
+      },
+      {
+        "ref": "Gen 1:6 #7",
+        "arWord": "الْمِيَاهِ",
+        "dbStrongs": "H4325",
+        "oshbLemma": "c/1961",
+        "oshbText": "וִיהִ֣י",
+        "locIdx": 7
+      },
+      {
+        "ref": "Gen 1:6 #8",
+        "arWord": "وَلْيَكُنْ",
+        "dbStrongs": "H1961",
+        "oshbLemma": "914",
+        "oshbText": "מַבְדִּ֔יל",
+        "locIdx": 8
+      },
+      {
+        "ref": "Gen 1:6 #9",
+        "arWord": "فَاصِلاً",
+        "dbStrongs": "H914",
+        "oshbLemma": "996",
+        "oshbText": "בֵּ֥ין",
+        "locIdx": 9
+      },
+      {
+        "ref": "Gen 1:6 #10",
+        "arWord": "بَيْنَ",
+        "dbStrongs": "H996",
+        "oshbLemma": "4325",
+        "oshbText": "מַ֖יִם",
+        "locIdx": 10
+      },
+      {
+        "ref": "Gen 1:7 #3",
+        "arWord": "الْجَلَدَ",
+        "dbStrongs": "H7549",
+        "oshbLemma": "853",
+        "oshbText": "אֶת",
+        "locIdx": 3
+      },
+      {
+        "ref": "Gen 1:7 #4",
+        "arWord": "وَفَصَلَ",
+        "dbStrongs": "H914",
+        "oshbLemma": "d/7549",
+        "oshbText": "הָרָקִיעַ֒",
+        "locIdx": 4
+      },
+      {
+        "ref": "Gen 1:7 #5",
+        "arWord": "بَيْنَ",
+        "dbStrongs": "H996",
+        "oshbLemma": "c/914",
+        "oshbText": "וַיַּבְדֵּ֗ל",
+        "locIdx": 5
+      },
+      {
+        "ref": "Gen 1:7 #6",
+        "arWord": "الْمِيَاهِ",
+        "dbStrongs": "H4325",
+        "oshbLemma": "996",
+        "oshbText": "בֵּ֤ין",
+        "locIdx": 6
+      },
+      {
+        "ref": "Gen 1:7 #7",
+        "arWord": "الَّتِي",
+        "dbStrongs": "H834",
+        "oshbLemma": "d/4325",
+        "oshbText": "הַמַּ֨יִם֙",
+        "locIdx": 7
+      },
+      {
+        "ref": "Gen 1:7 #8",
+        "arWord": "تَحْتَ",
+        "dbStrongs": "H8478",
+        "oshbLemma": "834 a",
+        "oshbText": "אֲשֶׁר֙",
+        "locIdx": 8
+      },
+      {
+        "ref": "Gen 1:7 #9",
+        "arWord": "الْجَلَدِ",
+        "dbStrongs": "H7549",
+        "oshbLemma": "m/8478",
+        "oshbText": "מִתַּ֣חַת",
+        "locIdx": 9
+      },
+      {
+        "ref": "Gen 1:7 #10",
+        "arWord": "وَالْمِيَاهِ",
+        "dbStrongs": "H4325",
+        "oshbLemma": "l/7549",
+        "oshbText": "לָרָקִ֔יעַ",
+        "locIdx": 10
+      },
+      {
+        "ref": "Gen 1:7 #11",
+        "arWord": "الَّتِي",
+        "dbStrongs": "H834",
+        "oshbLemma": "c/996",
+        "oshbText": "וּבֵ֣ין",
+        "locIdx": 11
+      },
+      {
+        "ref": "Gen 1:7 #13",
+        "arWord": "الْجَلَدِ",
+        "dbStrongs": "H7549",
+        "oshbLemma": "834 a",
+        "oshbText": "אֲשֶׁ֖ר",
+        "locIdx": 13
+      }
+    ],
+    "catB_locatorOutOfBoundsOrMissing": [
+      {
+        "ref": "Gen 1:6 #12",
+        "arWord": "وَمِيَاهٍ",
+        "strongsId": "H4325",
+        "locator": "OSHB:B1.C1.V6.w12",
+        "origPos": 12,
+        "tokCount": 11
+      },
+      {
+        "ref": "Gen 1:10 #13",
+        "arWord": "حَسَنٌ",
+        "strongsId": "H2896",
+        "locator": "OSHB:B1.C1.V10.w13",
+        "origPos": 13,
+        "tokCount": 12
+      },
+      {
+        "ref": "Gen 1:15 #10",
+        "arWord": "كَذلِكَ",
+        "strongsId": "H3651",
+        "locator": "OSHB:B1.C1.V15.w10",
+        "origPos": 10,
+        "tokCount": 9
+      },
+      {
+        "ref": "Gen 1:18 #13",
+        "arWord": "حَسَنٌ",
+        "strongsId": "H2896",
+        "locator": "OSHB:B1.C1.V18.w13",
+        "origPos": 13,
+        "tokCount": 12
+      },
+      {
+        "ref": "Gen 1:20 #16",
+        "arWord": "السَّمَاءِ",
+        "strongsId": "H8064",
+        "locator": "OSHB:B1.C1.V20.w16",
+        "origPos": 16,
+        "tokCount": 15
+      },
+      {
+        "ref": "Gen 1:21 #24",
+        "arWord": "حَسَنٌ",
+        "strongsId": "H2896",
+        "locator": "OSHB:B1.C1.V21.w24",
+        "origPos": 24,
+        "tokCount": 23
+      },
+      {
+        "ref": "Gen 1:24 #15",
+        "arWord": "كَذلِكَ",
+        "strongsId": "H3651",
+        "locator": "OSHB:B1.C1.V24.w15",
+        "origPos": 15,
+        "tokCount": 14
+      },
+      {
+        "ref": "Gen 1:26 #21",
+        "arWord": "جَمِيعِ",
+        "strongsId": "H3605",
+        "locator": "OSHB:B1.C1.V26.w21",
+        "origPos": 21,
+        "tokCount": 19
+      },
+      {
+        "ref": "Gen 1:26 #22",
+        "arWord": "الدَّبَّابَاتِ",
+        "strongsId": "H7431",
+        "locator": "OSHB:B1.C1.V26.w22",
+        "origPos": 22,
+        "tokCount": 19
+      },
+      {
+        "ref": "Gen 1:26 #24",
+        "arWord": "تَدِبُّ",
+        "strongsId": "H7430",
+        "locator": "OSHB:B1.C1.V26.w24",
+        "origPos": 24,
+        "tokCount": 19
+      },
+      {
+        "ref": "Gen 1:26 #25",
+        "arWord": "عَلَى",
+        "strongsId": "H5921",
+        "locator": "OSHB:B1.C1.V26.w25",
+        "origPos": 25,
+        "tokCount": 19
+      },
+      {
+        "ref": "Gen 1:26 #26",
+        "arWord": "الأَرْضِ",
+        "strongsId": "H776",
+        "locator": "OSHB:B1.C1.V26.w26",
+        "origPos": 26,
+        "tokCount": 19
+      },
+      {
+        "ref": "Gen 2:2 #15",
+        "arWord": "جَمِيعِ",
+        "strongsId": "H3605",
+        "locator": "OSHB:B1.C2.V2.w15",
+        "origPos": 15,
+        "tokCount": 14
+      },
+      {
+        "ref": "Gen 2:2 #16",
+        "arWord": "عَمَلِهِ",
+        "strongsId": "H4399",
+        "locator": "OSHB:B1.C2.V2.w16",
+        "origPos": 16,
+        "tokCount": 14
+      },
+      {
+        "ref": "Gen 2:2 #17",
+        "arWord": "الَّذِي",
+        "strongsId": "H834",
+        "locator": "OSHB:B1.C2.V2.w17",
+        "origPos": 17,
+        "tokCount": 14
+      }
+    ],
+    "catB_duplicatePrimaryTokenCollision": [
+      {
+        "ref": "Gen 2:10 #5",
+        "arWord": "عَدْنٍ",
+        "strongsId": "H5731",
+        "edKey": "OSHB:w3",
+        "prevArPos": 4
+      },
+      {
+        "ref": "Gen 2:10 #9",
+        "arWord": "هُنَاكَ",
+        "strongsId": "H8033",
+        "edKey": "OSHB:w7",
+        "prevArPos": 8
+      },
+      {
+        "ref": "Gen 7:3 #2",
+        "arWord": "طُيُورِ",
+        "strongsId": "H5775",
+        "edKey": "OSHB:w2",
+        "prevArPos": 1
+      },
+      {
+        "ref": "Gen 7:11 #14",
+        "arWord": "عَشَرَ",
+        "strongsId": "H6235",
+        "edKey": "OSHB:w10",
+        "prevArPos": 10
+      },
+      {
+        "ref": "Gen 8:4 #9",
+        "arWord": "عَشَرَ",
+        "strongsId": "H6235",
+        "edKey": "OSHB:w5",
+        "prevArPos": 5
+      },
+      {
+        "ref": "Gen 14:4 #8",
+        "arWord": "عَشَرَةَ",
+        "strongsId": "H6235",
+        "edKey": "OSHB:w2",
+        "prevArPos": 2
+      },
+      {
+        "ref": "Gen 14:5 #4",
+        "arWord": "عَشَرْةَ",
+        "strongsId": "H6235",
+        "edKey": "OSHB:w2",
+        "prevArPos": 2
+      },
+      {
+        "ref": "Gen 22:16 #7",
+        "arWord": "مِنْ",
+        "strongsId": "",
+        "edKey": "OSHB:w6",
+        "prevArPos": 6
+      },
+      {
+        "ref": "Gen 49:28 #7",
+        "arWord": "عَشَرَ",
+        "strongsId": "H6235",
+        "edKey": "OSHB:w5",
+        "prevArPos": 5
+      },
+      {
+        "ref": "Exod 1:16 #13",
+        "arWord": "كَانَ",
+        "strongsId": "H1934",
+        "edKey": "OSHB:w9",
+        "prevArPos": 9
+      },
+      {
+        "ref": "Exod 2:1 #8",
+        "arWord": "لاَوِي،",
+        "strongsId": "H3878",
+        "edKey": "OSHB:w5",
+        "prevArPos": 5
+      },
+      {
+        "ref": "Exod 2:5 #12",
+        "arWord": "النَّهْرِ.",
+        "strongsId": "H2975",
+        "edKey": "OSHB:w5",
+        "prevArPos": 5
+      },
+      {
+        "ref": "Exod 2:11 #19",
+        "arWord": "رَجُلاً",
+        "strongsId": "H376",
+        "edKey": "OSHB:w15",
+        "prevArPos": 16
+      },
+      {
+        "ref": "Exod 2:11 #22",
+        "arWord": "إِخْوَتِهِ،",
+        "strongsId": "H251",
+        "edKey": "OSHB:w11",
+        "prevArPos": 11
+      },
+      {
+        "ref": "Exod 2:15 #10",
+        "arWord": "مُوسَى",
+        "strongsId": "H4872",
+        "edKey": "OSHB:w8",
+        "prevArPos": 8
+      }
+    ],
+    "catB_falseSyntacticMaskingSourceTokens": [
+      {
+        "ref": "Gen 1:1 #1",
+        "arWord": "فِي",
+        "unconsumedSourceCount": 2
+      },
+      {
+        "ref": "Gen 1:25 #14",
+        "arWord": "ذلِكَ",
+        "unconsumedSourceCount": 2
+      },
+      {
+        "ref": "Gen 1:27 #4",
+        "arWord": "عَلَى",
+        "unconsumedSourceCount": 1
+      },
+      {
+        "ref": "Gen 1:27 #6",
+        "arWord": "عَلَى",
+        "unconsumedSourceCount": 1
+      },
+      {
+        "ref": "Gen 1:29 #4",
+        "arWord": "قَدْ",
+        "unconsumedSourceCount": 4
+      },
+      {
+        "ref": "Gen 1:29 #16",
+        "arWord": "فِيهِ",
+        "unconsumedSourceCount": 4
+      },
+      {
+        "ref": "Gen 1:29 #21",
+        "arWord": "لَكُمْ",
+        "unconsumedSourceCount": 4
+      },
+      {
+        "ref": "Gen 1:30 #11",
+        "arWord": "فِيهَا",
+        "unconsumedSourceCount": 1
+      },
+      {
+        "ref": "Gen 1:30 #14",
+        "arWord": "أَعْطَيْتُ",
+        "unconsumedSourceCount": 1
+      },
+      {
+        "ref": "Gen 2:3 #7",
+        "arWord": "فِيهِ",
+        "unconsumedSourceCount": 2
+      },
+      {
+        "ref": "Gen 2:10 #1",
+        "arWord": "وَكَانَ",
+        "unconsumedSourceCount": 1
+      },
+      {
+        "ref": "Gen 2:19 #21",
+        "arWord": "بِهِ",
+        "unconsumedSourceCount": 1
+      },
+      {
+        "ref": "Gen 2:19 #23",
+        "arWord": "ذَاتَ",
+        "unconsumedSourceCount": 1
+      },
+      {
+        "ref": "Gen 3:7 #10",
+        "arWord": "لأَنْفُسِهِمَا",
+        "unconsumedSourceCount": 2
+      },
+      {
+        "ref": "Gen 3:10 #4",
+        "arWord": "فِي",
+        "unconsumedSourceCount": 1
+      }
+    ]
+  },
+  "byBook": [
+    {
+      "bookId": 1,
+      "bookName": "Gen",
+      "verses": 1533,
+      "cleanVerses": 125,
+      "totalRecords": 21248,
+      "cleanRecords": 9489,
+      "alertedRecords": 11759,
+      "cleanPct": 44.66,
+      "catA_deterministic": 543,
+      "catB_contextual": 11797
+    },
+    {
+      "bookId": 2,
+      "bookName": "Exod",
+      "verses": 1213,
+      "cleanVerses": 74,
+      "totalRecords": 17076,
+      "cleanRecords": 7287,
+      "alertedRecords": 9789,
+      "cleanPct": 42.67,
+      "catA_deterministic": 429,
+      "catB_contextual": 9784
+    },
+    {
+      "bookId": 3,
+      "bookName": "Lev",
+      "verses": 859,
+      "cleanVerses": 36,
+      "totalRecords": 12223,
+      "cleanRecords": 4734,
+      "alertedRecords": 7489,
+      "cleanPct": 38.73,
+      "catA_deterministic": 324,
+      "catB_contextual": 7399
+    },
+    {
+      "bookId": 4,
+      "bookName": "Num",
+      "verses": 1288,
+      "cleanVerses": 71,
+      "totalRecords": 17232,
+      "cleanRecords": 6770,
+      "alertedRecords": 10462,
+      "cleanPct": 39.29,
+      "catA_deterministic": 429,
+      "catB_contextual": 10414
+    },
+    {
+      "bookId": 5,
+      "bookName": "Deut",
+      "verses": 959,
+      "cleanVerses": 41,
+      "totalRecords": 14991,
+      "cleanRecords": 5542,
+      "alertedRecords": 9449,
+      "cleanPct": 36.97,
+      "catA_deterministic": 380,
+      "catB_contextual": 9264
+    },
+    {
+      "bookId": 6,
+      "bookName": "Josh",
+      "verses": 658,
+      "cleanVerses": 43,
+      "totalRecords": 10398,
+      "cleanRecords": 4040,
+      "alertedRecords": 6358,
+      "cleanPct": 38.85,
+      "catA_deterministic": 235,
+      "catB_contextual": 6327
+    },
+    {
+      "bookId": 7,
+      "bookName": "Judg",
+      "verses": 618,
+      "cleanVerses": 19,
+      "totalRecords": 10334,
+      "cleanRecords": 4116,
+      "alertedRecords": 6218,
+      "cleanPct": 39.83,
+      "catA_deterministic": 230,
+      "catB_contextual": 6210
+    },
+    {
+      "bookId": 8,
+      "bookName": "Ruth",
+      "verses": 85,
+      "cleanVerses": 4,
+      "totalRecords": 1381,
+      "cleanRecords": 567,
+      "alertedRecords": 814,
+      "cleanPct": 41.06,
+      "catA_deterministic": 55,
+      "catB_contextual": 797
+    },
+    {
+      "bookId": 9,
+      "bookName": "1Sam",
+      "verses": 810,
+      "cleanVerses": 66,
+      "totalRecords": 14059,
+      "cleanRecords": 7969,
+      "alertedRecords": 6090,
+      "cleanPct": 56.68,
+      "catA_deterministic": 554,
+      "catB_contextual": 6664
+    },
+    {
+      "bookId": 10,
+      "bookName": "2Sam",
+      "verses": 695,
+      "cleanVerses": 26,
+      "totalRecords": 11611,
+      "cleanRecords": 4226,
+      "alertedRecords": 7385,
+      "cleanPct": 36.4,
+      "catA_deterministic": 335,
+      "catB_contextual": 7250
+    },
+    {
+      "bookId": 11,
+      "bookName": "1Kgs",
+      "verses": 816,
+      "cleanVerses": 28,
+      "totalRecords": 13784,
+      "cleanRecords": 5300,
+      "alertedRecords": 8484,
+      "cleanPct": 38.45,
+      "catA_deterministic": 340,
+      "catB_contextual": 8323
+    },
+    {
+      "bookId": 12,
+      "bookName": "2Kgs",
+      "verses": 719,
+      "cleanVerses": 13,
+      "totalRecords": 12998,
+      "cleanRecords": 4774,
+      "alertedRecords": 8224,
+      "cleanPct": 36.73,
+      "catA_deterministic": 279,
+      "catB_contextual": 8189
+    },
+    {
+      "bookId": 13,
+      "bookName": "1Chr",
+      "verses": 942,
+      "cleanVerses": 85,
+      "totalRecords": 11169,
+      "cleanRecords": 4950,
+      "alertedRecords": 6219,
+      "cleanPct": 44.32,
+      "catA_deterministic": 320,
+      "catB_contextual": 6034
+    },
+    {
+      "bookId": 14,
+      "bookName": "2Chr",
+      "verses": 822,
+      "cleanVerses": 30,
+      "totalRecords": 14271,
+      "cleanRecords": 5110,
+      "alertedRecords": 9161,
+      "cleanPct": 35.81,
+      "catA_deterministic": 287,
+      "catB_contextual": 9083
+    },
+    {
+      "bookId": 15,
+      "bookName": "Ezra",
+      "verses": 280,
+      "cleanVerses": 32,
+      "totalRecords": 4129,
+      "cleanRecords": 1431,
+      "alertedRecords": 2698,
+      "cleanPct": 34.66,
+      "catA_deterministic": 118,
+      "catB_contextual": 2656
+    },
+    {
+      "bookId": 16,
+      "bookName": "Neh",
+      "verses": 406,
+      "cleanVerses": 45,
+      "totalRecords": 5663,
+      "cleanRecords": 2049,
+      "alertedRecords": 3614,
+      "cleanPct": 36.18,
+      "catA_deterministic": 120,
+      "catB_contextual": 3581
+    },
+    {
+      "bookId": 17,
+      "bookName": "Esth",
+      "verses": 167,
+      "cleanVerses": 5,
+      "totalRecords": 3304,
+      "cleanRecords": 1045,
+      "alertedRecords": 2259,
+      "cleanPct": 31.63,
+      "catA_deterministic": 64,
+      "catB_contextual": 2272
+    },
+    {
+      "bookId": 18,
+      "bookName": "Job",
+      "verses": 1070,
+      "cleanVerses": 80,
+      "totalRecords": 9406,
+      "cleanRecords": 4001,
+      "alertedRecords": 5405,
+      "cleanPct": 42.54,
+      "catA_deterministic": 234,
+      "catB_contextual": 5271
+    },
+    {
+      "bookId": 19,
+      "bookName": "Ps",
+      "verses": 2461,
+      "cleanVerses": 316,
+      "totalRecords": 21849,
+      "cleanRecords": 10550,
+      "alertedRecords": 11299,
+      "cleanPct": 48.29,
+      "catA_deterministic": 810,
+      "catB_contextual": 10971
+    },
+    {
+      "bookId": 20,
+      "bookName": "Prov",
+      "verses": 915,
+      "cleanVerses": 111,
+      "totalRecords": 7829,
+      "cleanRecords": 3779,
+      "alertedRecords": 4050,
+      "cleanPct": 48.27,
+      "catA_deterministic": 167,
+      "catB_contextual": 3921
+    },
+    {
+      "bookId": 21,
+      "bookName": "Eccl",
+      "verses": 222,
+      "cleanVerses": 14,
+      "totalRecords": 3247,
+      "cleanRecords": 1121,
+      "alertedRecords": 2126,
+      "cleanPct": 34.52,
+      "catA_deterministic": 86,
+      "catB_contextual": 2067
+    },
+    {
+      "bookId": 22,
+      "bookName": "Song",
+      "verses": 117,
+      "cleanVerses": 8,
+      "totalRecords": 1388,
+      "cleanRecords": 530,
+      "alertedRecords": 858,
+      "cleanPct": 38.18,
+      "catA_deterministic": 32,
+      "catB_contextual": 841
+    },
+    {
+      "bookId": 23,
+      "bookName": "Isa",
+      "verses": 1292,
+      "cleanVerses": 70,
+      "totalRecords": 18684,
+      "cleanRecords": 7678,
+      "alertedRecords": 11006,
+      "cleanPct": 41.09,
+      "catA_deterministic": 435,
+      "catB_contextual": 10934
+    },
+    {
+      "bookId": 24,
+      "bookName": "Jer",
+      "verses": 1364,
+      "cleanVerses": 51,
+      "totalRecords": 23076,
+      "cleanRecords": 9089,
+      "alertedRecords": 13987,
+      "cleanPct": 39.39,
+      "catA_deterministic": 561,
+      "catB_contextual": 13935
+    },
+    {
+      "bookId": 25,
+      "bookName": "Lam",
+      "verses": 154,
+      "cleanVerses": 10,
+      "totalRecords": 1802,
+      "cleanRecords": 701,
+      "alertedRecords": 1101,
+      "cleanPct": 38.9,
+      "catA_deterministic": 56,
+      "catB_contextual": 1085
+    },
+    {
+      "bookId": 26,
+      "bookName": "Ezek",
+      "verses": 1273,
+      "cleanVerses": 31,
+      "totalRecords": 20217,
+      "cleanRecords": 7412,
+      "alertedRecords": 12805,
+      "cleanPct": 36.66,
+      "catA_deterministic": 588,
+      "catB_contextual": 12814
+    },
+    {
+      "bookId": 27,
+      "bookName": "Dan",
+      "verses": 357,
+      "cleanVerses": 8,
+      "totalRecords": 6203,
+      "cleanRecords": 1939,
+      "alertedRecords": 4264,
+      "cleanPct": 31.26,
+      "catA_deterministic": 223,
+      "catB_contextual": 4190
+    },
+    {
+      "bookId": 28,
+      "bookName": "Hos",
+      "verses": 197,
+      "cleanVerses": 7,
+      "totalRecords": 2617,
+      "cleanRecords": 948,
+      "alertedRecords": 1669,
+      "cleanPct": 36.22,
+      "catA_deterministic": 85,
+      "catB_contextual": 1608
+    },
+    {
+      "bookId": 29,
+      "bookName": "Joel",
+      "verses": 73,
+      "cleanVerses": 5,
+      "totalRecords": 1044,
+      "cleanRecords": 419,
+      "alertedRecords": 625,
+      "cleanPct": 40.13,
+      "catA_deterministic": 32,
+      "catB_contextual": 596
+    },
+    {
+      "bookId": 30,
+      "bookName": "Amos",
+      "verses": 146,
+      "cleanVerses": 7,
+      "totalRecords": 2237,
+      "cleanRecords": 835,
+      "alertedRecords": 1402,
+      "cleanPct": 37.33,
+      "catA_deterministic": 34,
+      "catB_contextual": 1387
+    },
+    {
+      "bookId": 31,
+      "bookName": "Obad",
+      "verses": 21,
+      "cleanVerses": 0,
+      "totalRecords": 321,
+      "cleanRecords": 125,
+      "alertedRecords": 196,
+      "cleanPct": 38.94,
+      "catA_deterministic": 6,
+      "catB_contextual": 198
+    },
+    {
+      "bookId": 32,
+      "bookName": "Jonah",
+      "verses": 48,
+      "cleanVerses": 1,
+      "totalRecords": 746,
+      "cleanRecords": 295,
+      "alertedRecords": 451,
+      "cleanPct": 39.54,
+      "catA_deterministic": 32,
+      "catB_contextual": 428
+    },
+    {
+      "bookId": 33,
+      "bookName": "Mic",
+      "verses": 105,
+      "cleanVerses": 6,
+      "totalRecords": 1575,
+      "cleanRecords": 589,
+      "alertedRecords": 986,
+      "cleanPct": 37.4,
+      "catA_deterministic": 51,
+      "catB_contextual": 946
+    },
+    {
+      "bookId": 34,
+      "bookName": "Nah",
+      "verses": 47,
+      "cleanVerses": 3,
+      "totalRecords": 628,
+      "cleanRecords": 217,
+      "alertedRecords": 411,
+      "cleanPct": 34.55,
+      "catA_deterministic": 23,
+      "catB_contextual": 388
+    },
+    {
+      "bookId": 35,
+      "bookName": "Hab",
+      "verses": 56,
+      "cleanVerses": 5,
+      "totalRecords": 750,
+      "cleanRecords": 272,
+      "alertedRecords": 478,
+      "cleanPct": 36.27,
+      "catA_deterministic": 17,
+      "catB_contextual": 463
+    },
+    {
+      "bookId": 36,
+      "bookName": "Zeph",
+      "verses": 53,
+      "cleanVerses": 4,
+      "totalRecords": 822,
+      "cleanRecords": 371,
+      "alertedRecords": 451,
+      "cleanPct": 45.13,
+      "catA_deterministic": 10,
+      "catB_contextual": 447
+    },
+    {
+      "bookId": 37,
+      "bookName": "Hag",
+      "verses": 38,
+      "cleanVerses": 5,
+      "totalRecords": 638,
+      "cleanRecords": 274,
+      "alertedRecords": 364,
+      "cleanPct": 42.95,
+      "catA_deterministic": 9,
+      "catB_contextual": 363
+    },
+    {
+      "bookId": 38,
+      "bookName": "Zech",
+      "verses": 211,
+      "cleanVerses": 14,
+      "totalRecords": 3345,
+      "cleanRecords": 1294,
+      "alertedRecords": 2051,
+      "cleanPct": 38.68,
+      "catA_deterministic": 81,
+      "catB_contextual": 2041
+    },
+    {
+      "bookId": 39,
+      "bookName": "Mal",
+      "verses": 55,
+      "cleanVerses": 2,
+      "totalRecords": 913,
+      "cleanRecords": 345,
+      "alertedRecords": 568,
+      "cleanPct": 37.79,
+      "catA_deterministic": 31,
+      "catB_contextual": 546
+    },
+    {
+      "bookId": 40,
+      "bookName": "Matt",
+      "verses": 1071,
+      "cleanVerses": 110,
+      "totalRecords": 13819,
+      "cleanRecords": 7592,
+      "alertedRecords": 6227,
+      "cleanPct": 54.94,
+      "catA_deterministic": 268,
+      "catB_contextual": 6625
+    },
+    {
+      "bookId": 41,
+      "bookName": "Mark",
+      "verses": 678,
+      "cleanVerses": 51,
+      "totalRecords": 8624,
+      "cleanRecords": 4321,
+      "alertedRecords": 4303,
+      "cleanPct": 50.1,
+      "catA_deterministic": 154,
+      "catB_contextual": 4694
+    },
+    {
+      "bookId": 42,
+      "bookName": "Luke",
+      "verses": 1151,
+      "cleanVerses": 85,
+      "totalRecords": 14813,
+      "cleanRecords": 7604,
+      "alertedRecords": 7209,
+      "cleanPct": 51.33,
+      "catA_deterministic": 305,
+      "catB_contextual": 7816
+    },
+    {
+      "bookId": 43,
+      "bookName": "John",
+      "verses": 879,
+      "cleanVerses": 88,
+      "totalRecords": 12090,
+      "cleanRecords": 6243,
+      "alertedRecords": 5847,
+      "cleanPct": 51.64,
+      "catA_deterministic": 260,
+      "catB_contextual": 6328
+    },
+    {
+      "bookId": 44,
+      "bookName": "Acts",
+      "verses": 1007,
+      "cleanVerses": 39,
+      "totalRecords": 15003,
+      "cleanRecords": 6805,
+      "alertedRecords": 8198,
+      "cleanPct": 45.36,
+      "catA_deterministic": 238,
+      "catB_contextual": 8739
+    },
+    {
+      "bookId": 45,
+      "bookName": "Rom",
+      "verses": 433,
+      "cleanVerses": 31,
+      "totalRecords": 5872,
+      "cleanRecords": 2870,
+      "alertedRecords": 3002,
+      "cleanPct": 48.88,
+      "catA_deterministic": 111,
+      "catB_contextual": 3113
+    },
+    {
+      "bookId": 46,
+      "bookName": "1Cor",
+      "verses": 437,
+      "cleanVerses": 35,
+      "totalRecords": 5884,
+      "cleanRecords": 2548,
+      "alertedRecords": 3336,
+      "cleanPct": 43.3,
+      "catA_deterministic": 149,
+      "catB_contextual": 3337
+    },
+    {
+      "bookId": 47,
+      "bookName": "2Cor",
+      "verses": 257,
+      "cleanVerses": 7,
+      "totalRecords": 3837,
+      "cleanRecords": 1417,
+      "alertedRecords": 2420,
+      "cleanPct": 36.93,
+      "catA_deterministic": 85,
+      "catB_contextual": 2429
+    },
+    {
+      "bookId": 48,
+      "bookName": "Gal",
+      "verses": 149,
+      "cleanVerses": 14,
+      "totalRecords": 1949,
+      "cleanRecords": 840,
+      "alertedRecords": 1109,
+      "cleanPct": 43.1,
+      "catA_deterministic": 37,
+      "catB_contextual": 1117
+    },
+    {
+      "bookId": 49,
+      "bookName": "Eph",
+      "verses": 155,
+      "cleanVerses": 20,
+      "totalRecords": 1839,
+      "cleanRecords": 1003,
+      "alertedRecords": 836,
+      "cleanPct": 54.54,
+      "catA_deterministic": 42,
+      "catB_contextual": 834
+    },
+    {
+      "bookId": 50,
+      "bookName": "Phil",
+      "verses": 104,
+      "cleanVerses": 5,
+      "totalRecords": 1439,
+      "cleanRecords": 560,
+      "alertedRecords": 879,
+      "cleanPct": 38.92,
+      "catA_deterministic": 38,
+      "catB_contextual": 858
+    },
+    {
+      "bookId": 51,
+      "bookName": "Col",
+      "verses": 95,
+      "cleanVerses": 6,
+      "totalRecords": 1234,
+      "cleanRecords": 574,
+      "alertedRecords": 660,
+      "cleanPct": 46.52,
+      "catA_deterministic": 44,
+      "catB_contextual": 631
+    },
+    {
+      "bookId": 52,
+      "bookName": "1Thess",
+      "verses": 89,
+      "cleanVerses": 8,
+      "totalRecords": 1200,
+      "cleanRecords": 607,
+      "alertedRecords": 593,
+      "cleanPct": 50.58,
+      "catA_deterministic": 35,
+      "catB_contextual": 590
+    },
+    {
+      "bookId": 53,
+      "bookName": "2Thess",
+      "verses": 47,
+      "cleanVerses": 5,
+      "totalRecords": 630,
+      "cleanRecords": 319,
+      "alertedRecords": 311,
+      "cleanPct": 50.63,
+      "catA_deterministic": 9,
+      "catB_contextual": 313
+    },
+    {
+      "bookId": 54,
+      "bookName": "1Tim",
+      "verses": 113,
+      "cleanVerses": 10,
+      "totalRecords": 1519,
+      "cleanRecords": 656,
+      "alertedRecords": 863,
+      "cleanPct": 43.19,
+      "catA_deterministic": 24,
+      "catB_contextual": 896
+    },
+    {
+      "bookId": 55,
+      "bookName": "2Tim",
+      "verses": 83,
+      "cleanVerses": 6,
+      "totalRecords": 1049,
+      "cleanRecords": 531,
+      "alertedRecords": 518,
+      "cleanPct": 50.62,
+      "catA_deterministic": 11,
+      "catB_contextual": 535
+    },
+    {
+      "bookId": 56,
+      "bookName": "Titus",
+      "verses": 46,
+      "cleanVerses": 4,
+      "totalRecords": 616,
+      "cleanRecords": 293,
+      "alertedRecords": 323,
+      "cleanPct": 47.56,
+      "catA_deterministic": 10,
+      "catB_contextual": 325
+    },
+    {
+      "bookId": 57,
+      "bookName": "Phlm",
+      "verses": 25,
+      "cleanVerses": 2,
+      "totalRecords": 292,
+      "cleanRecords": 119,
+      "alertedRecords": 173,
+      "cleanPct": 40.75,
+      "catA_deterministic": 3,
+      "catB_contextual": 177
+    },
+    {
+      "bookId": 58,
+      "bookName": "Heb",
+      "verses": 303,
+      "cleanVerses": 21,
+      "totalRecords": 4238,
+      "cleanRecords": 1897,
+      "alertedRecords": 2341,
+      "cleanPct": 44.76,
+      "catA_deterministic": 92,
+      "catB_contextual": 2438
+    },
+    {
+      "bookId": 59,
+      "bookName": "Jas",
+      "verses": 108,
+      "cleanVerses": 6,
+      "totalRecords": 1421,
+      "cleanRecords": 654,
+      "alertedRecords": 767,
+      "cleanPct": 46.02,
+      "catA_deterministic": 33,
+      "catB_contextual": 785
+    },
+    {
+      "bookId": 60,
+      "bookName": "1Pet",
+      "verses": 105,
+      "cleanVerses": 10,
+      "totalRecords": 1552,
+      "cleanRecords": 692,
+      "alertedRecords": 860,
+      "cleanPct": 44.59,
+      "catA_deterministic": 25,
+      "catB_contextual": 883
+    },
+    {
+      "bookId": 61,
+      "bookName": "2Pet",
+      "verses": 61,
+      "cleanVerses": 3,
+      "totalRecords": 969,
+      "cleanRecords": 389,
+      "alertedRecords": 580,
+      "cleanPct": 40.14,
+      "catA_deterministic": 14,
+      "catB_contextual": 602
+    },
+    {
+      "bookId": 62,
+      "bookName": "1John",
+      "verses": 105,
+      "cleanVerses": 3,
+      "totalRecords": 1629,
+      "cleanRecords": 674,
+      "alertedRecords": 955,
+      "cleanPct": 41.38,
+      "catA_deterministic": 47,
+      "catB_contextual": 939
+    },
+    {
+      "bookId": 63,
+      "bookName": "2John",
+      "verses": 13,
+      "cleanVerses": 0,
+      "totalRecords": 204,
+      "cleanRecords": 78,
+      "alertedRecords": 126,
+      "cleanPct": 38.24,
+      "catA_deterministic": 7,
+      "catB_contextual": 121
+    },
+    {
+      "bookId": 64,
+      "bookName": "3John",
+      "verses": 14,
+      "cleanVerses": 1,
+      "totalRecords": 205,
+      "cleanRecords": 63,
+      "alertedRecords": 142,
+      "cleanPct": 30.73,
+      "catA_deterministic": 6,
+      "catB_contextual": 143
+    },
+    {
+      "bookId": 65,
+      "bookName": "Jude",
+      "verses": 25,
+      "cleanVerses": 2,
+      "totalRecords": 386,
+      "cleanRecords": 179,
+      "alertedRecords": 207,
+      "cleanPct": 46.37,
+      "catA_deterministic": 12,
+      "catB_contextual": 208
+    },
+    {
+      "bookId": 66,
+      "bookName": "Rev",
+      "verses": 404,
+      "cleanVerses": 12,
+      "totalRecords": 6830,
+      "cleanRecords": 3260,
+      "alertedRecords": 3570,
+      "cleanPct": 47.73,
+      "catA_deterministic": 158,
+      "catB_contextual": 3642
+    }
+  ],
+  "dbSha256": "71daf8157cb54efcf90d636e8813ee574a3dd851fec70448dc1af575f485b098",
+  "cleanPct": 42.59
+}

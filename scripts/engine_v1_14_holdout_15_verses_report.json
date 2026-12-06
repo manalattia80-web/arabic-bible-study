@@ -1,0 +1,449 @@
+{
+  "engineVersion": "v1.14",
+  "frozenDiffSha256": "11c34990022037d5976368a9cb1fd5bb6c551d6fbc09c5ee243812dc3f164dcf",
+  "cumulativeExclusionListPath": "scripts/engine_v1_14_holdout_exclusion_list.json",
+  "cumulativeExclusionListSha256": "bbabb7551be33acb0e323466b72a800b246afa56b18fff3135c8c1165013f416",
+  "exclusionListUniqueKeys": 3526,
+  "overlapWithExclusionList": 0,
+  "sampleCount": 15,
+  "wholeVerseCleanBefore": 68,
+  "wholeVerseCleanAfter": 83,
+  "wholeVerseTotalRecords": 256,
+  "items": [
+    {
+      "vk": "11:17:15",
+      "arPos": 1,
+      "arWord": "فَذَهَبَتْ",
+      "strongsId": "H1980",
+      "origPos": 1,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "וַתֵּ֥לֶךְ",
+        "origMorph": "HC/Vqw3fs",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:فَذَهَبَتْ(H1980@w1) #2:وَفَعَلَتْ(H6213@w2) #3:حَسَبَ(H1697@w3) #4:قَوْلِ(H1697@w4) #5:إِيلِيَّا(H452@w5) #6:وَأَكَلَتْ(H398@w6) #7:هِيَ(H1931@w7) #8:وَهُوَ(H1931@w8) #9:وَبَيْتُهَا(H1004@w10) #10:أَيَّامًا(H3117@w11)",
+      "sourceTokens": "w1:וַתֵּ֥לֶךְ(c/3212|HC/Vqw3fs) w2:וַתַּעֲשֶׂ֖ה(c/6213 a|HC/Vqw3fs) w3:כִּדְבַ֣ר(k/1697|HR/Ncmsc) w4:אֵלִיָּ֑הוּ(452|HNp) w5:וַתֹּ֧אכַל(c/398|HC/Vqw3fs) w6:הוא(1931|HPp3ms) w7:והיא(c/1931|HC/Pp3fs) w8:הִֽיא(1931|HPp3fs) w9:וָה֛וּא(c/1931|HC/Pp3ms) w10:וּבֵיתָ֖הּ(c/1004 b|HC/Ncmsc/Sp3fs) w11:יָמִֽים(3117|HNcmpa)",
+      "wholeVerseBefore": {
+        "clean": 4,
+        "total": 10
+      },
+      "wholeVerseAfter": {
+        "clean": 5,
+        "total": 10
+      }
+    },
+    {
+      "vk": "20:6:6",
+      "arPos": 1,
+      "arWord": "اِذْهَبْ",
+      "strongsId": "H1980",
+      "origPos": 1,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "לֵֽךְ",
+        "origMorph": "HVqv2ms",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:اِذْهَبْ(H1980@w1) #2:إِلَى(H413@w2) #3:النَّمْلَةِ(H5244@w3) #4:أَيُّهَا(@w4) #5:الْكَسْلاَنُ(H6102@w5) #6:تَأَمَّلْ(H7200@w6) #7:طُرُقَهَا(H1870@w7) #8:وَكُنْ(H1961@w8) #9:حَكِيمًا(H2449@w9)",
+      "sourceTokens": "w1:לֵֽךְ(3212|HVqv2ms) w2:אֶל(413|HR) w3:נְמָלָ֥ה(5244|HNcfsa) w4:עָצֵ֑ל(6102|HAamsa) w5:רְאֵ֖ה(7200|HVqv2ms) w6:דְרָכֶ֣יהָ(1870|HNcbpc/Sp3fs) w7:וַחֲכָֽם(c/2449|HC/Vqv2ms)",
+      "wholeVerseBefore": {
+        "clean": 3,
+        "total": 9
+      },
+      "wholeVerseAfter": {
+        "clean": 4,
+        "total": 9
+      }
+    },
+    {
+      "vk": "20:9:10",
+      "arPos": 6,
+      "arWord": "الْقُدُّوسِ",
+      "strongsId": "H6918",
+      "origPos": 6,
+      "before": {
+        "origWord": "קֹדֶשׁ",
+        "origSurface": "קְדֹשִׁ֣ים",
+        "origMorph": "HAampa"
+      },
+      "after": {
+        "origWord": "קָדוֹשׁ",
+        "origSurface": "קְדֹשִׁ֣ים",
+        "origMorph": "HAampa",
+        "morphPos": "adjective",
+        "morphCase": "absolute"
+      },
+      "arabicVerse": "#1:بَدْءُ(H7225@w1) #2:الْحِكْمَةِ(H2451@w2) #3:مَخَافَةُ(H3374@w3) #4:الرَّبِّ(H3068@w4) #5:وَمَعْرِفَةُ(H1847@w5) #6:الْقُدُّوسِ(H6918@w6) #7:فَهْمٌ(H998@w7)",
+      "sourceTokens": "w1:תְּחִלַּ֣ת(8462|HNcfsc) w2:חָ֭כְמָה(2451|HNcfsa) w3:יִרְאַ֣ת(3374|HNcfsc) w4:יְהוָ֑ה(3068|HNp) w5:וְדַ֖עַת(c/1847|HC/Ncfsc) w6:קְדֹשִׁ֣ים(6918|HAampa) w7:בִּינָֽה(998|HNcfsa)",
+      "wholeVerseBefore": {
+        "clean": 5,
+        "total": 7
+      },
+      "wholeVerseAfter": {
+        "clean": 6,
+        "total": 7
+      }
+    },
+    {
+      "vk": "6:18:22",
+      "arPos": 5,
+      "arWord": "إِيلَ",
+      "strongsId": "H1008",
+      "origPos": 5,
+      "before": {
+        "origWord": "בֵּית־אֵל",
+        "origSurface": "בֵּית־אֵל",
+        "origMorph": "HC/Np"
+      },
+      "after": {
+        "origWord": "בֵּית־אֵל",
+        "origSurface": "אֵֽל",
+        "origMorph": "HNp",
+        "morphPos": "proper_noun",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:وَبَيْتَ(H1004@w1) #2:الْعَرَبَةِ(H6160@w2) #3:وَصَمَارَايِمَ(H8110@w3) #4:وَبَيْتَ(H1004@w4) #5:إِيلَ(H1008@w5)",
+      "sourceTokens": "w1:וּבֵ֧ית(c/1026+|HC/Np) w2:הָֽעֲרָבָ֛ה(1026|HNp) w3:וּצְמָרַ֖יִם(c/6787|HC/Np) w4:וּבֵֽית(c/1008+|HC/Np) w5:אֵֽל(1008|HNp)",
+      "wholeVerseBefore": {
+        "clean": 0,
+        "total": 5
+      },
+      "wholeVerseAfter": {
+        "clean": 1,
+        "total": 5
+      }
+    },
+    {
+      "vk": "19:139:7",
+      "arPos": 2,
+      "arWord": "أَذْهَبُ",
+      "strongsId": "H1980",
+      "origPos": 2,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "אֵלֵ֣ךְ",
+        "origMorph": "HVqi1cs",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:أَيْنَ(H335@w1) #2:أَذْهَبُ(H1980@w2) #3:مِنْ(H4480@w3) #4:رُوحِكَ(H7307@w4) #5:وَمِنْ(H4480@w5) #6:وَجْهِكَ(H6440@w6) #7:أَيْنَ(H335@w7) #8:أَهْرُبُ(H4422@w8)",
+      "sourceTokens": "w1:אָ֭נָ֥ה(575|HD) w2:אֵלֵ֣ךְ(3212|HVqi1cs) w3:מֵרוּחֶ֑ךָ(m/7307|HR/Ncbsc/Sp2ms) w4:וְ֝אָ֗נָה(c/575|HC/Ti) w5:מִפָּנֶ֥יךָ(m/6440|HR/Ncbpc/Sp2ms) w6:אֶבְרָֽח(1272|HVqi1cs)",
+      "wholeVerseBefore": {
+        "clean": 0,
+        "total": 8
+      },
+      "wholeVerseAfter": {
+        "clean": 1,
+        "total": 8
+      }
+    },
+    {
+      "vk": "7:9:6",
+      "arPos": 8,
+      "arWord": "وَذَهَبُوا",
+      "strongsId": "H1980",
+      "origPos": 8,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "וַיֵּ֣לְכ֔וּ",
+        "origMorph": "HC/Vqw3mp",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:فَاجْتَمَعَ(H622@w1) #2:جَمِيعُ(H3605@w2) #3:أَهْلِ(H1121@w3) #4:شَكِيمَ(H7927@w4) #5:وَكُلُّ(H3605@w5) #6:سُكَّانِ(H3427@w6) #7:الْقَلْعَةِ(H1004@w7) #8:وَذَهَبُوا(H1980@w8) #9:وَجَعَلُوا(H5414@w9) #10:أَبِيمَالِكَ(H40@w10) #11:مَلِكًا(H4428@w11) #12:عِنْدَ(H4480@w12) #13:بَلُّوطَةِ(H433@w13) #14:النَّصَبِ(H4676@w14) #15:الَّذِي(H834@w15) #16:فِي(H853@w16) #17:شَكِيمَ(H7927@w17)",
+      "sourceTokens": "w1:וַיֵּאָ֨סְפ֜וּ(c/622|HC/VNw3mp) w2:כָּל(3605|HNcmsc) w3:בַּעֲלֵ֤י(1167|HNcmpc) w4:שְׁכֶם֙(7927|HNp) w5:וְכָל(c/3605|HC/Ncmsc) w6:בֵּ֣ית(1004 b|HNcmsc) w7:מִלּ֔וֹא(4407|HNp) w8:וַיֵּ֣לְכ֔וּ(c/3212|HC/Vqw3mp) w9:וַיַּמְלִ֥יכוּ(c/4427 a|HC/Vhw3mp) w10:אֶת(853|HTo) w11:אֲבִימֶ֖לֶךְ(40|HNp) w12:לְמֶ֑לֶךְ(l/4428|HR/Ncmsa) w13:עִם(5973 a|HR) w14:אֵל֥וֹן(436|HNcmsc) w15:מֻצָּ֖ב(5324|HVHsmsa) w16:אֲשֶׁ֥ר(834 a|HTr) w17:בִּשְׁכֶֽם(b/7927|HR/Np)",
+      "wholeVerseBefore": {
+        "clean": 5,
+        "total": 17
+      },
+      "wholeVerseAfter": {
+        "clean": 6,
+        "total": 17
+      }
+    },
+    {
+      "vk": "12:4:5",
+      "arPos": 1,
+      "arWord": "فَذَهَبَتْ",
+      "strongsId": "H1980",
+      "origPos": 1,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "וַתֵּ֨לֶךְ֙",
+        "origMorph": "HC/Vqw3fs",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:فَذَهَبَتْ(H1980@w1) #2:مِنْ(@w2) #3:عِنْدِهِ(H854@w3) #4:وَأَغْلَقَتِ(H5462@w4) #5:الْبَابَ(H1817@w5) #6:عَلَى(H413@w6) #7:نَفْسِهَا(H5315@w7) #8:وَعَلَى(H413@w8) #9:بَنِيهَا(H1121@w9) #10:فَكَانُوا(H1961@w10) #11:هُمْ(H1992@w11) #12:يُقَدِّمُونَ(H5066@w12) #13:لَهَا(H413@w13) #14:الأَوْعِيَةَ(H3627@w14) #15:وَهِيَ(H1931@w15) #16:تَصُبُّ(H3332@w16)",
+      "sourceTokens": "w1:וַתֵּ֨לֶךְ֙(c/3212|HC/Vqw3fs) w2:מֵֽאִתּ֔וֹ(m/854|HR/R/Sp3ms) w3:וַתִּסְגֹּ֣ר(c/5462|HC/Vqw3fs) w4:הַדֶּ֔לֶת(d/1817 c|HTd/Ncfsa) w5:בַּעֲדָ֖הּ(1157|HR/Sp3fs) w6:וּבְעַ֣ד(c/1157|HC/R) w7:בָּנֶ֑יהָ(1121 a|HNcmpc/Sp3fs) w8:הֵ֛ם(1992|HPp3mp) w9:מַגִּשִׁ֥ים(5066|HVhrmpa) w10:אֵלֶ֖יהָ(413|HR/Sp3fs) w11:וְהִ֥יא(c/1931|HC/Pp3fs) w12:מיצקת(3332|HVhrfsa) w13:מוֹצָֽקֶת(3332|HVhrfsa)",
+      "wholeVerseBefore": {
+        "clean": 1,
+        "total": 16
+      },
+      "wholeVerseAfter": {
+        "clean": 2,
+        "total": 16
+      }
+    },
+    {
+      "vk": "11:14:4",
+      "arPos": 6,
+      "arWord": "وَذَهَبَتْ",
+      "strongsId": "H1980",
+      "origPos": 6,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "וַתֵּ֣לֶךְ",
+        "origMorph": "HC/Vqw3fs",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:فَفَعَلَتِ(H6213@w1) #2:امْرَأَةُ(H802@w3) #3:يَرُبْعَامَ(H3379@w4) #4:هكَذَا(H3651@w2) #5:وَقَامَتْ(H6965@w5) #6:وَذَهَبَتْ(H1980@w6) #7:إِلَى(@w0) #8:شِيلُوهَ(H7887@w7) #9:وَدَخَلَتْ(H935@w8) #10:بَيْتَ(H1004@w9) #11:أَخِيَّا(H281@w11) #12:وَكَانَ(H3588@w12) #13:أَخِيَّا(H281@w13) #14:لاَ(H4480@w14) #15:يَقْدِرُ(H3201@w15) #16:أَنْ(H3588@w16) #17:يُبْصِرَ(H7200@w17) #18:لأَنَّهُ(H3588@w18) #19:قَدْ(@w19) #20:قَامَتْ(H6965@w20) #21:عَيْنَاهُ(H5869@w21) #22:بِسَبَبِ(H4480@w22) #23:شَيْخُوخَتِهِ(H7872@w23)",
+      "sourceTokens": "w1:וַתַּ֤עַשׂ(c/6213 a|HC/Vqw3fs) w2:כֵּן֙(3651 c|HTm) w3:אֵ֣שֶׁת(802|HNcfsc) w4:יָרָבְעָ֔ם(3379|HNp) w5:וַתָּ֨קָם֙(c/6965 b|HC/Vqw3fs) w6:וַתֵּ֣לֶךְ(c/3212|HC/Vqw3fs) w7:שִׁלֹ֔ה(7887|HNp) w8:וַתָּבֹ֖א(c/935|HC/Vqw3fs) w9:בֵּ֣ית(1004 b|HNcmsc) w10:אֲחִיָּ֑ה(281|HNp) w11:וַאֲחִיָּ֨הוּ֙(c/281|HC/Np) w12:לֹֽא(3808|HTn) w13:יָכֹ֣ל(3201|HVqp3ms) w14:לִרְא֔וֹת(l/7200|HR/Vqc) w15:כִּ֛י(3588 a|HC) w16:קָ֥מוּ(6965 b|HVqp3cp) w17:עֵינָ֖יו(5869 a|HNcbdc/Sp3ms) w18:מִשֵּׂיבֽוֹ(m/7869|HR/Ncmsc/Sp3ms)",
+      "wholeVerseBefore": {
+        "clean": 10,
+        "total": 23
+      },
+      "wholeVerseAfter": {
+        "clean": 11,
+        "total": 23
+      }
+    },
+    {
+      "vk": "16:8:9",
+      "arPos": 15,
+      "arWord": "مُقَدَّسٌ",
+      "strongsId": "H6918",
+      "origPos": 15,
+      "before": {
+        "origWord": "קֹדֶשׁ",
+        "origSurface": "קָדֹֽשׁ",
+        "origMorph": "HAamsa"
+      },
+      "after": {
+        "origWord": "קָדוֹשׁ",
+        "origSurface": "קָדֹֽשׁ",
+        "origMorph": "HAamsa",
+        "morphPos": "adjective",
+        "morphCase": "absolute"
+      },
+      "arabicVerse": "#1:وَنَحَمْيَا(H5166@w1) #2:أَيِ(H1931@w2) #3:التِّرْشَاثَا(H8660@w3) #4:وَعَزْرَا(H5830@w4) #5:الْكَاهِنُ(H3548@w5) #6:الْكَاتِبُ(H5608@w6) #7:وَاللاَّوِيُّونَ(H3881@w7) #8:الْمُفْهِمُونَ(H995@w8) #9:الشَّعْبَ(H5971@w9) #10:قَالُوا(H559@w10) #11:لِجَمِيعِ(H3605@w11) #12:الشَّعْبِ(H5971@w12) #13:هذَا(H428@w13) #14:الْيَوْمُ(H3117@w14) #15:مُقَدَّسٌ(H6918@w15) #16:لِلرَّبِّ(H3068@w16) #17:إِلهِكُمْ(H430@w17) #18:لاَ(H408@w18) #19:تَنُوحُوا(H56@w19) #20:وَلاَ(H408@w20) #21:تَبْكُوا(H1058@w21) #22:لأَنَّ(H3588@w22) #23:جَمِيعَ(H3605@w23) #24:الشَّعْبِ(H5971@w24) #25:بَكَوْا(H1058@w25) #26:حِينَ(H3117@w26) #27:سَمِعُوا(H8085@w27) #28:كَلاَمَ(H1697@w29) #29:الشَّرِيعَةِ(H8451@w30)",
+      "sourceTokens": "w1:וַיֹּ֣אמֶר(c/559|HC/Vqw3ms) w2:נְחֶמְיָ֣ה(5166|HNp) w3:ה֣וּא(1931|HPp3ms) w4:הַתִּרְשָׁ֡תָא(d/8660|HTd/Ncmsa) w5:וְעֶזְרָ֣א(c/5830|HC/Np) w6:הַכֹּהֵ֣ן(d/3548|HTd/Ncmsa) w7:הַסֹּפֵ֡ר(d/5608 b|HTd/Ncmsa) w8:וְהַלְוִיִּם֩(c/d/3881|HC/Td/Ngmpa) w9:הַמְּבִינִ֨ים(d/995|HTd/Vhrmpa) w10:אֶת(853|HTo) w11:הָעָ֜ם(d/5971 a|HTd/Ncmsa) w12:לְכָל(l/3605|HR/Ncmsc) w13:הָעָ֗ם(d/5971 a|HTd/Ncmsa) w14:הַיּ֤וֹם(d/3117|HTd/Ncmsa) w15:קָדֹֽשׁ(6918|HAamsa) w16:הוּא֙(1931|HPp3ms) w17:לַיהוָ֣ה(l/3068|HR/Np) w18:אֱלֹהֵיכֶ֔ם(430|HNcmpc/Sp2mp) w19:אַל(408|HTn) w20:תִּֽתְאַבְּל֖וּ(56|HVtj2mp) w21:וְאַל(c/408|HC/Tn) w22:תִּבְכּ֑וּ(1058|HVqj2mp) w23:כִּ֤י(3588 a|HC) w24:בוֹכִים֙(1058|HVqrmpa) w25:כָּל(3605|HNcmsc) w26:הָעָ֔ם(d/5971 a|HTd/Ncmsa) w27:כְּשָׁמְעָ֖ם(k/8085|HR/Vqc/Sp3mp) w28:אֶת(853|HTo) w29:דִּבְרֵ֥י(1697|HNcmpc) w30:הַתּוֹרָֽה(d/8451|HTd/Ncfsa)",
+      "wholeVerseBefore": {
+        "clean": 3,
+        "total": 29
+      },
+      "wholeVerseAfter": {
+        "clean": 4,
+        "total": 29
+      }
+    },
+    {
+      "vk": "14:30:6",
+      "arPos": 1,
+      "arWord": "فَذَهَبَ",
+      "strongsId": "H1980",
+      "origPos": 1,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "וַיֵּלְכוּ֩",
+        "origMorph": "HC/Vqw3mp",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:فَذَهَبَ(H1980@w1) #2:السُّعَاةُ(H7323@w2) #3:بِالرَّسَائِلِ(H561@w3) #4:مِنْ(H4480@w4) #5:يَدِ(H3027@w5) #6:الْمَلِكِ(H4428@w6) #7:وَرُؤَسَائِهِ(H8269@w7) #8:فِي(H1931@w8) #9:جَمِيعِ(H3605@w9) #10:إِسْرَائِيلَ(H3478@w10) #11:وَيَهُوذَا(H3063@w11) #12:وَحَسَبَ(H3027@w12) #13:وَصِيَّةِ(H4687@w13) #14:الْمَلِكِ(H4428@w14) #15:كَانُوا(H559@w15) #16:يَقُولُونَ(H559@w16) #17:يَا(@w17) #18:بَنِي(H1121@w18) #19:إِسْرَائِيلَ(H3478@w19) #20:ارْجِعُوا(H7725@w20) #21:إِلَى(H413@w21) #22:الرَّبِّ(H3068@w22) #23:إِلهِ(H430@w23) #24:إِبْرَاهِيمَ(H85@w24) #25:وَإِسْحَاقَ(H3327@w25) #26:وَإِسْرَائِيلَ(H3478@w26) #27:فَيَرْجعَ(H7725@w27) #28:إِلَى(H413@w28) #29:النَّاجِينَ(H6412@w29) #30:الْبَاقِينَ(H7604@w30) #31:لَكُمْ(H413@w31) #32:مِنْ(H4480@w32) #33:يَدِ(H3027@w33) #34:مُلُوكِ(H4428@w34) #35:أَشُّورَ(H804@w35)",
+      "sourceTokens": "w1:וַיֵּלְכוּ֩(c/3212|HC/Vqw3mp) w2:הָרָצִ֨ים(d/7323|HTd/Vqrmpa) w3:בָּֽאִגְּר֜וֹת(b/107|HRd/Ncfpa) w4:מִיַּ֧ד(m/3027|HR/Ncbsc) w5:הַמֶּ֣לֶךְ(d/4428|HTd/Ncmsa) w6:וְשָׂרָ֗יו(c/8269|HC/Ncmpc/Sp3ms) w7:בְּכָל(b/3605|HR/Ncmsc) w8:יִשְׂרָאֵל֙(3478|HNp) w9:וִֽיהוּדָ֔ה(c/3063|HC/Np) w10:וּכְמִצְוַ֥ת(c/k/4687|HC/R/Ncfsc) w11:הַמֶּ֖לֶךְ(d/4428|HTd/Ncmsa) w12:לֵאמֹ֑ר(l/559|HR/Vqc) w13:בְּנֵ֣י(1121 a|HNcmpc) w14:יִשְׂרָאֵ֗ל(3478|HNp) w15:שׁ֚וּבוּ(7725|HVqv2mp) w16:אֶל(413|HR) w17:יְהוָ֗ה(3068|HNp) w18:אֱלֹהֵי֙(430|HNcmpc) w19:אַבְרָהָם֙(85|HNp) w20:יִצְחָ֣ק(3327|HNp) w21:וְיִשְׂרָאֵ֔ל(c/3478|HC/Np) w22:וְיָשֹׁב֙(c/7725|HC/Vqj3ms) w23:אֶל(413|HR) w24:הַפְּלֵיטָ֔ה(d/6413|HTd/Ncfsa) w25:הַנִּשְׁאֶ֣רֶת(d/7604|HTd/VNrfsa) w26:לָכֶ֔ם(l|HR/Sp2mp) w27:מִכַּ֖ף(m/3709|HR/Ncfsc) w28:מַלְכֵ֥י(4428|HNcmpc) w29:אַשּֽׁוּר(804|HNp)",
+      "wholeVerseBefore": {
+        "clean": 2,
+        "total": 35
+      },
+      "wholeVerseAfter": {
+        "clean": 3,
+        "total": 35
+      }
+    },
+    {
+      "vk": "11:17:9",
+      "arPos": 2,
+      "arWord": "اذْهَبْ",
+      "strongsId": "H1980",
+      "origPos": 2,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "לֵ֤ךְ",
+        "origMorph": "HVqv2ms",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:«قُمِ(H6965@w1) #2:اذْهَبْ(H1980@w2) #3:إِلَى(H413@w3) #4:صِرْفَةَ(H6886@w4) #5:الَّتِي(H834@w5) #6:لِصِيدُونَ(H6721@w6) #7:وَأَقِمْ(H3427@w7) #8:هُنَاكَ.(H8033@w8) #9:هُوَذَا(H2009@w9) #10:قَدْ(@w10) #11:أَمَرْتُ(H6680@w11) #12:هُنَاكَ(H8033@w12) #13:أَرْمَلَةً(H490@w14) #14:أَنْ(H834@w15) #15:تَعُولَكَ».(H3557@w13)",
+      "sourceTokens": "w1:ק֣וּם(6965 b|HVqv2ms) w2:לֵ֤ךְ(3212|HVqv2ms) w3:צָרְפַ֨תָה֙(6886|HNp/Sd) w4:אֲשֶׁ֣ר(834 a|HTr) w5:לְצִיד֔וֹן(l/6721|HR/Np) w6:וְיָשַׁבְתָּ֖(c/3427|HC/Vqq2ms) w7:שָׁ֑ם(8033|HD) w8:הִנֵּ֨ה(2009|HTm) w9:צִוִּ֥יתִי(6680|HVpp1cs) w10:שָׁ֛ם(8033|HD) w11:אִשָּׁ֥ה(802|HNcfsa) w12:אַלְמָנָ֖ה(490|HNcfsa) w13:לְכַלְכְּלֶֽךָ(l/3557|HR/Vlc/Sp2ms)",
+      "wholeVerseBefore": {
+        "clean": 3,
+        "total": 15
+      },
+      "wholeVerseAfter": {
+        "clean": 4,
+        "total": 15
+      }
+    },
+    {
+      "vk": "6:8:9",
+      "arPos": 3,
+      "arWord": "فَسَارُوا",
+      "strongsId": "H1980",
+      "origPos": 3,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "וַיֵּֽלְכוּ֙",
+        "origMorph": "HC/Vqw3mp",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:فَأَرْسَلَهُمْ(H7971@w1) #2:يَشُوعُ(H3091@w2) #3:فَسَارُوا(H1980@w3) #4:إِلَى(H413@w4) #5:الْمَكْمَنِ(@w5) #6:وَلَبِثُوا(H3427@w6) #7:بَيْنَ(H996@w7) #8:بَيْتِ(H1008@w8) #9:إِيلَ(H1008@w9) #10:وَعَايٍ(H5857@w10) #11:غَرْبِيَّ(H3220@w11) #12:عَايٍ(H5857@w12) #13:وَبَاتَ(H3885@w13) #14:يَشُوعُ(H3091@w14) #15:تِلْكَ(H1931@w15) #16:اللَّيْلَةَ(H3915@w16) #17:فِي(@w17) #18:وَسَطِ(H8432@w18) #19:الشَّعْبِ(H5971@w19)",
+      "sourceTokens": "w1:וַיִּשְׁלָחֵ֣ם(c/7971|HC/Vqw3ms/Sp3mp) w2:יְהוֹשֻׁ֗עַ(3091|HNp) w3:וַיֵּֽלְכוּ֙(c/3212|HC/Vqw3mp) w4:אֶל(413|HR) w5:הַמַּאְרָ֔ב(d/3993|HTd/Ncmsa) w6:וַיֵּשְׁב֗וּ(c/3427|HC/Vqw3mp) w7:בֵּ֧ין(996|HR) w8:בֵּֽית(1008+|HNp) w9:אֵ֛ל(1008|HNp) w10:וּבֵ֥ין(c/996|HC/R) w11:הָעַ֖י(d/5857|HTd/Np) w12:מִיָּ֣ם(m/3220|HR/Ncmsa) w13:לָעָ֑י(l/5857|HRd/Np) w14:וַיָּ֧לֶן(c/3885 a|HC/Vqw3ms) w15:יְהוֹשֻׁ֛עַ(3091|HNp) w16:בַּלַּ֥יְלָה(b/3915|HRd/Ncmsa) w17:הַה֖וּא(d/1931|HTd/Pp3ms) w18:בְּת֥וֹךְ(b/8432|HR/Ncmsc) w19:הָעָֽם(d/5971 a|HTd/Ncmsa)",
+      "wholeVerseBefore": {
+        "clean": 11,
+        "total": 19
+      },
+      "wholeVerseAfter": {
+        "clean": 12,
+        "total": 19
+      }
+    },
+    {
+      "vk": "9:11:15",
+      "arPos": 1,
+      "arWord": "فَذَهَبَ",
+      "strongsId": "H1980",
+      "origPos": 1,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "וַיֵּלְכ֨וּ",
+        "origMorph": "HC/Vqw3mp",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:فَذَهَبَ(H1980@w1) #2:كُلُّ(H3605@w2) #3:الشَّعْبِ(H5971@w3) #4:إِلَى(H6440@w4) #5:الْجِلْجَالِ(H1537@w5) #6:وَمَلَّكُوا(H4427@w6) #7:هُنَاكَ(H8033@w7) #8:شَاوُلَ(H7586@w8) #9:أَمَامَ(H6440@w9) #10:الرَّبِّ(H3068@w10) #11:فِي(@w11) #12:الْجِلْجَالِ(H1537@w12) #13:وَذَبَحُوا(H2076@w13) #14:هُنَاكَ(H8033@w14) #15:ذَبَائِحَ(H2077@w15) #16:سَلاَمَةٍ(H8002@w16) #17:أَمَامَ(H6440@w17) #18:الرَّبِّ(H3068@w18) #19:وَفَرِحَ(H8055@w19) #20:هُنَاكَ(H8033@w20) #21:شَاوُلُ(H7586@w21) #22:وَجَمِيعُ(H3605@w22) #23:رِجَالِ(H376@w23) #24:إِسْرَائِيلَ(H3478@w24) #25:جِدًّا(H3966@w25)",
+      "sourceTokens": "w1:וַיֵּלְכ֨וּ(c/3212|HC/Vqw3mp) w2:כָל(3605|HNcmsc) w3:הָעָ֜ם(d/5971 a|HTd/Ncmsa) w4:הַגִּלְגָּ֗ל(d/1537|HTd/Np) w5:וַיַּמְלִכוּ֩(c/4427 a|HC/Vhw3mp) w6:שָׁ֨ם(8033|HD) w7:אֶת(853|HTo) w8:שָׁא֜וּל(7586|HNp) w9:לִפְנֵ֤י(l/6440|HR/Ncbpc) w10:יְהוָה֙(3068|HNp) w11:בַּגִּלְגָּ֔ל(b/1537|HRd/Np) w12:וַיִּזְבְּחוּ(c/2076|HC/Vqw3mp) w13:שָׁ֛ם(8033|HD) w14:זְבָחִ֥ים(2077|HNcmpa) w15:שְׁלָמִ֖ים(8002|HNcmpa) w16:לִפְנֵ֣י(l/6440|HR/Ncbpc) w17:יְהוָ֑ה(3068|HNp) w18:וַיִּשְׂמַ֨ח(c/8055|HC/Vqw3ms) w19:שָׁ֥ם(8033|HD) w20:שָׁא֛וּל(7586|HNp) w21:וְכָל(c/3605|HC/Ncmsc) w22:אַנְשֵׁ֥י(376|HNcmpc) w23:יִשְׂרָאֵ֖ל(3478|HNp) w24:עַד(5704|HR) w25:מְאֹֽד(3966|HD)",
+      "wholeVerseBefore": {
+        "clean": 6,
+        "total": 25
+      },
+      "wholeVerseAfter": {
+        "clean": 7,
+        "total": 25
+      }
+    },
+    {
+      "vk": "2:3:3",
+      "arPos": 8,
+      "arWord": "الْعَظِيمَ",
+      "strongsId": "H1419",
+      "origPos": 8,
+      "before": {
+        "origWord": "גָּדַל",
+        "origSurface": "הַגָּדֹ֖ל",
+        "origMorph": "HTd/Aamsa"
+      },
+      "after": {
+        "origWord": "גָּדוֹל",
+        "origSurface": "הַגָּדֹ֖ל",
+        "origMorph": "HTd/Aamsa",
+        "morphPos": "adjective",
+        "morphCase": "absolute"
+      },
+      "arabicVerse": "#1:فَقَالَ(H559@w1) #2:مُوسَى(H4872@w2) #3:أَمِيلُ(H5493@w3) #4:الآنَ(H2088@w4) #5:لأَنْظُرَ(H7200@w5) #6:هذَا(H2088@w6) #7:الْمَنْظَرَ(H4758@w7) #8:الْعَظِيمَ(H1419@w8) #9:لِمَاذَا(H4069@w9) #10:لاَ(H4480@w10) #11:تَحْتَرِقُ(H398@w11) #12:الْعُلَّيْقَةُ(H5572@w13)",
+      "sourceTokens": "w1:וַיֹּ֣אמֶר(c/559|HC/Vqw3ms) w2:מֹשֶׁ֔ה(4872|HNp) w3:אָסֻֽרָה(5493|HVqh1cs) w4:נָּ֣א(4994|HTj) w5:וְאֶרְאֶ֔ה(c/7200|HC/Vqh1cs) w6:אֶת(853|HTo) w7:הַמַּרְאֶ֥ה(d/4758|HTd/Ncmsa) w8:הַגָּדֹ֖ל(d/1419 a|HTd/Aamsa) w9:הַזֶּ֑ה(d/2088|HTd/Pdxms) w10:מַדּ֖וּעַ(4069|HTi) w11:לֹא(3808|HTn) w12:יִבְעַ֥ר(1197 a|HVqi3ms) w13:הַסְּנֶֽה(d/5572|HTd/Ncmsa)",
+      "wholeVerseBefore": {
+        "clean": 6,
+        "total": 12
+      },
+      "wholeVerseAfter": {
+        "clean": 7,
+        "total": 12
+      }
+    },
+    {
+      "vk": "7:9:49",
+      "arPos": 7,
+      "arWord": "وَسَارُوا",
+      "strongsId": "H1980",
+      "origPos": 7,
+      "before": {
+        "origWord": "הָלַךְ",
+        "origSurface": "הָלַךְ",
+        "origMorph": null
+      },
+      "after": {
+        "origWord": "הָלַךְ",
+        "origSurface": "וַיֵּ֨לְכ֜וּ",
+        "origMorph": "HC/Vqw3mp",
+        "morphPos": "verb",
+        "morphCase": null
+      },
+      "arabicVerse": "#1:فَقَطَعَ(H3772@w1) #2:الشَّعْبُ(H5971@w2) #3:أَيْضًا(H1571@w3) #4:كُلُّ(H376@w4) #5:وَاحِدٍ(H376@w5) #6:غُصْنًا(H7075@w6) #7:وَسَارُوا(H1980@w7) #8:وَرَاءَ(H310@w8) #9:أَبِيمَالِكَ(H40@w9) #10:وَوَضَعُوهَا(H7760@w10) #11:عَلَى(H5921@w11) #12:الصَّرْحِ(H6877@w12) #13:وَأَحْرَقُوا(H3341@w13) #14:عَلَيْهِمِ(H5921@w14) #15:الصَّرْحَ(H6877@w15) #16:بِالنَّارِ(H784@w16) #17:فَمَاتَ(H4480@w17) #18:أَيْضًا(H1571@w18) #19:جَمِيعُ(H3605@w19) #20:أَهْلِ(H376@w20) #21:بُرْجِ(H4026@w21) #22:شَكِيمَ(H7927@w22) #23:نَحْوُ(H7227@w23) #24:أَلْفِ(H505@w24) #25:رَجُل(H376@w25) #26:وَامْرَأَةٍ(H802@w26)",
+      "sourceTokens": "w1:וַיִּכְרְת֨וּ(c/3772|HC/Vqw3mp) w2:גַם(1571|HD) w3:כָּל(3605|HNcmsc) w4:הָעָ֜ם(d/5971 a|HTd/Ncmsa) w5:אִ֣ישׁ(376|HNcmsa) w6:שׂוֹכֹ֗ה(7754 a|HNcmsc/Sp3ms) w7:וַיֵּ֨לְכ֜וּ(c/3212|HC/Vqw3mp) w8:אַחֲרֵ֤י(310 a|HR) w9:אֲבִימֶ֨לֶךְ֙(40|HNp) w10:וַיָּשִׂ֣ימוּ(c/7760 a|HC/Vqw3mp) w11:עַֽל(5921 a|HR) w12:הַצְּרִ֔יחַ(d/6877|HTd/Ncmsa) w13:וַיַּצִּ֧יתוּ(c/3341|HC/Vhw3mp) w14:עֲלֵיהֶ֛ם(5921 a|HR/Sp3mp) w15:אֶֽת(853|HTo) w16:הַצְּרִ֖יחַ(d/6877|HTd/Ncmsa) w17:בָּאֵ֑שׁ(b/784|HRd/Ncbsa) w18:וַיָּמֻ֜תוּ(c/4191|HC/Vqw3mp) w19:גַּ֣ם(1571|HTa) w20:כָּל(3605|HNcmsc) w21:אַנְשֵׁ֧י(376|HNcmpc) w22:מִֽגְדַּל(4026|HNcbsc) w23:שְׁכֶ֛ם(7927|HNp) w24:כְּאֶ֖לֶף(k/505|HR/Acbsa) w25:אִ֥ישׁ(376|HNcmsa) w26:וְאִשָּֽׁה(c/802|HC/Ncfsa)",
+      "wholeVerseBefore": {
+        "clean": 9,
+        "total": 26
+      },
+      "wholeVerseAfter": {
+        "clean": 10,
+        "total": 26
+      }
+    }
+  ]
+}

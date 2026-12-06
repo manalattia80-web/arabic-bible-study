@@ -40,6 +40,8 @@ const {
 const { evaluateVerseVerifiedLinkNormalization } = require('./engine_v1_10_verified_link_normalizer.cjs');
 const { evaluateVerseV13 } = require('./engine_v1_13_phrase_compound_engine.cjs');
 const v113Fixtures = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v1_13_v393_gate_fixtures.json'), 'utf8'));
+const { evaluateVerseV14 } = require('./engine_v1_14_verified_unique_morph_engine.cjs');
+const v114Fixtures = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v1_14_v395_gate_fixtures.json'), 'utf8'));
 const { evaluateVerseAtomicClosedPairSwaps, applyAtomicSwapsToIsolatedDb, buildCleanCorpusWitnessIndex, oshbHeadMatchesStrongs } = require('./engine_v1_11_atomic_closed_pair_swap.cjs');
 const { evaluateVerseShiftChainsAndFreeTargets, applyV112ToIsolatedDb } = require('./engine_v1_12_atomic_shift_chain_engine.cjs');
 
@@ -1690,6 +1692,27 @@ assert(
     josh8_22: v13_josh8_22.deferred.filter(d => d.arPos === 11),
     ps114_7: v13_ps114_7.deferred.filter(d => d.arPos === 4)
   })
+);
+
+// Gate 109 (v1.14 Verified Unique-in-Verse Post-Link Morph & Surface Completion):
+// (a) Positive: Exod 3:16 #1 'اِذْهَبْ' (H1980 -> לֵ֣ךְ / HVqv2ms) & Gen 12:17 #6 'عَظِيمَةً' (H1419 -> גָּדוֹל / HAampa) ACCEPTED;
+// (b) Negative: Duplicate Strong's in verse strictly DEFERRED (DEFERRED_REPEATED_IN_VERSE);
+// (c) Negative: TR-tagged row strictly DEFERRED (DEFERRED_TR_EDITION_LOCKED).
+const v14_exod3_16 = evaluateVerseV14({ book: 2, ch: 3, vs: 16, lang: 'hebrew', name: 'Exod 3:16' }, v114Fixtures['2:3:16'], sources, strongsLexicon, { protectedVerseKeys, statusMap: new Map(v114Fixtures['2:3:16'].map(r => [r.id, { overall: r.arPos !== 1, lexical: true, sourceLocator: true }])) });
+const v14_gen12_17 = evaluateVerseV14({ book: 1, ch: 12, vs: 17, lang: 'hebrew', name: 'Gen 12:17' }, v114Fixtures['1:12:17'], sources, strongsLexicon, { protectedVerseKeys, statusMap: new Map(v114Fixtures['1:12:17'].map(r => [r.id, { overall: r.arPos !== 6, lexical: true, sourceLocator: true }])) });
+const v14_dup = evaluateVerseV14({ book: 2, ch: 3, vs: 16, lang: 'hebrew', name: 'Exod 3:16 (dup)' }, v114Fixtures['2:3:16'].map(r => r.arPos === 2 ? { ...r, strongsId: 'H1980' } : r), sources, strongsLexicon, { protectedVerseKeys, statusMap: new Map(v114Fixtures['2:3:16'].map(r => [r.id, { overall: r.arPos !== 1, lexical: true, sourceLocator: true }])) });
+const v14_tr = evaluateVerseV14({ book: 2, ch: 3, vs: 16, lang: 'hebrew', name: 'Exod 3:16 (TR lock)' }, v114Fixtures['2:3:16'].map(r => r.arPos === 1 ? { ...r, verifiedLocator: 'TR:B2.C3.V16.w1', morphSource: 'morphgnt_tr' } : r), sources, strongsLexicon, { protectedVerseKeys, statusMap: new Map(v114Fixtures['2:3:16'].map(r => [r.id, { overall: r.arPos !== 1, lexical: true, sourceLocator: true }])) });
+const e3_16_1 = v14_exod3_16.accepted.find(a => a.arPos === 1);
+const g12_17_6 = v14_gen12_17.accepted.find(a => a.arPos === 6);
+assert(
+  Boolean(
+    e3_16_1 && e3_16_1.after.origMorph === 'HVqv2ms' && e3_16_1.after.morphPos === 'verb' &&
+    g12_17_6 && g12_17_6.after.origWord === 'גָּדוֹל' && g12_17_6.after.origMorph === 'HAampa' &&
+    v14_dup.accepted.length === 0 && v14_dup.deferred.some(d => d.arPos === 1 && d.reason === 'DEFERRED_REPEATED_IN_VERSE') &&
+    v14_tr.accepted.length === 0 && v14_tr.deferred.some(d => d.arPos === 1 && d.reason === 'DEFERRED_TR_EDITION_LOCKED')
+  ),
+  'Gate 109 (v1.14 Verified Unique-in-Verse Morph): Exod 3:16 #1 & Gen 12:17 #6 ACCEPTED; repeated-in-verse and TR-locked strictly DEFERRED',
+  JSON.stringify({ e3_16: Boolean(e3_16_1), g12_17: Boolean(g12_17_6), dup: v14_dup.deferred, tr: v14_tr.deferred })
 );
 
 // 10-14. Applied-Output CI Verification on Isolated DB Copy (B20 + R1 + R2 + R3 + audit-guarded + unseen sample)
