@@ -12,6 +12,7 @@ dependencies:
 
   # Networking
   http: ^1.2.1
+  crypto: ^3.0.6
 
   # State management
   provider: ^6.1.2

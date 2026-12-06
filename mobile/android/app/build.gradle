@@ -18,12 +18,17 @@ def resolvedStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: keysto
 def resolvedKeyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: keystoreProperties.getProperty("keyAlias")
 def resolvedKeyPassword = System.getenv("ANDROID_KEY_PASSWORD") ?: keystoreProperties.getProperty("keyPassword")
 def hasReleaseSigning = resolvedStoreFile != null && resolvedStorePassword != null && resolvedKeyAlias != null && resolvedKeyPassword != null
+def directApkUpdates = System.getenv("ENABLE_DIRECT_APK_UPDATES") == "true"
+if (directApkUpdates && gradle.startParameter.taskNames.any { it.toLowerCase().contains("bundle") }) {
+    throw new GradleException("Direct APK self-updates cannot be included in an AAB. Build the Play channel without ENABLE_DIRECT_APK_UPDATES.")
+}
 
 if (System.getenv("REQUIRE_RELEASE_SIGNING") == "true" && !hasReleaseSigning) {
     throw new GradleException("REQUIRE_RELEASE_SIGNING=true but ANDROID_KEYSTORE_PATH / passwords / key.properties are not configured.")
 }
 
 android {
+    buildFeatures { buildConfig = true }
     namespace = "com.arabicbible.study"
     compileSdk = 36
     ndkVersion = "28.0.12433566"
@@ -38,11 +43,26 @@ android {
     }
 
     defaultConfig {
+        buildConfigField "boolean", "DIRECT_APK_UPDATES", directApkUpdates.toString()
+        manifestPlaceholders["directApkUpdates"] = directApkUpdates.toString()
         applicationId = "com.arabicbible.study"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    // Opt-in APK distribution only. The checked-in Play manifest keeps its
+    // tools:node=remove marker, and normal AAB builds receive no installer.
+    if (directApkUpdates) {
+        def marker = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />'
+        def sourceManifest = file("src/main/AndroidManifest.xml").getText("UTF-8")
+        if (!sourceManifest.contains(marker)) throw new GradleException("Installer permission guard marker missing")
+        def generatedManifest = layout.buildDirectory.file("generated/direct-updates/AndroidManifest.xml").get().asFile
+        generatedManifest.parentFile.mkdirs()
+        generatedManifest.setText(sourceManifest.replace(marker,
+            '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'), "UTF-8")
+        sourceSets.main.manifest.srcFile generatedManifest
     }
 
     signingConfigs {

@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/services/update_service.dart';
 
 class UpdateProvider extends ChangeNotifier {
+  final UpdateService _service;
   static const String _autoDownloadKey = 'pref_auto_download_updates';
 
   UpdateInfo? _updateInfo;
@@ -18,9 +19,13 @@ class UpdateProvider extends ChangeNotifier {
   bool _autoDownload = true;
   double _downloadProgress = 0.0;
   String? _downloadError;
+  late final Future<void> _preferencesReady;
+  DateTime? _lastCheck;
+  bool _disposed = false;
 
-  UpdateProvider() {
-    _loadPreferences();
+  UpdateProvider({UpdateService? service})
+      : _service = service ?? UpdateService.instance {
+    _preferencesReady = _loadPreferences();
   }
 
   UpdateInfo? get updateInfo => _isDismissed ? null : _updateInfo;
@@ -56,23 +61,40 @@ class UpdateProvider extends ChangeNotifier {
     if (UpdateService.disableAutoUpdate) {
       return;
     }
-    if (_isChecking) return;
+    await _preferencesReady;
+    if (_disposed || _isChecking || _isDownloading) return;
+    if (_isDownloaded && _service.awaitingInstallPermission) {
+      await _service.resumePendingInstall();
+      return;
+    }
+    if (_lastCheck != null &&
+        DateTime.now().difference(_lastCheck!) < const Duration(minutes: 1)) return;
+    _lastCheck = DateTime.now();
     _isChecking = true;
     notifyListeners();
 
     try {
-      _updateInfo = await UpdateService.instance.checkForUpdate();
+      final found = await _service.checkForUpdate();
+      if (_disposed) return;
+      if ((found != null || _service.lastCheckSucceeded) &&
+          found?.latestBuildNumber != _updateInfo?.latestBuildNumber) {
+        _isDownloaded = false;
+        _isDismissed = false;
+      }
+      if (found != null || _service.lastCheckSucceeded) _updateInfo = found;
     } catch (_) {}
 
     _isChecking = false;
     notifyListeners();
 
     // Automatically trigger background download if connected & update is available
-    if ((_updateInfo?.hasUpdate ?? false) && _autoDownload && !_isDownloading && !_isDownloaded) {
+    if ((_updateInfo?.hasUpdate ?? false) && _autoDownload &&
+        !_isDownloading && !_isDownloaded &&
+        await _service.canAutoDownload()) {
       if (onUpdateStarting != null && _updateInfo?.latestTag != null) {
         onUpdateStarting(_updateInfo!.latestTag);
       }
-      final ok = await startDirectUpdate();
+      final ok = await startDirectUpdate(installAfterDownload: false);
       if (ok && onUpdateReady != null) {
         onUpdateReady();
       }
@@ -84,16 +106,17 @@ class UpdateProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> startDirectUpdate() async {
+  Future<bool> startDirectUpdate({bool installAfterDownload = true}) async {
     if (UpdateService.disableAutoUpdate) return false;
-    if (_isDownloading) return false;
+    if (_disposed || _isDownloading || _updateInfo?.hasUpdate != true) return false;
     _isDownloading = true;
     _downloadProgress = 0.0;
     _downloadError = null;
     notifyListeners();
 
-    final success = await UpdateService.instance.downloadAndInstallApk(
+    final success = await _service.downloadAndInstallApk(
       url: _updateInfo?.downloadUrl,
+      installAfterDownload: installAfterDownload,
       onProgress: (p) {
         _downloadProgress = p;
         notifyListeners();
@@ -112,15 +135,27 @@ class UpdateProvider extends ChangeNotifier {
 
   Future<bool> installDownloadedApk() async {
     if (UpdateService.disableAutoUpdate) return false;
-    final success = await UpdateService.instance.openDownloadedApk(_updateInfo?.downloadUrl);
+    final success = await _service.openDownloadedApk(_updateInfo?.downloadUrl);
     if (!success) {
-      return await startDownload();
+      _downloadError = 'تعذر فتح شاشة التثبيت. يمكنك إعادة المحاولة دون حذف التطبيق.';
+      notifyListeners();
     }
-    return true;
+    return success;
   }
 
   Future<bool> startDownload() async {
     if (UpdateService.disableAutoUpdate) return false;
-    return await UpdateService.instance.launchDownloadUrl(_updateInfo?.downloadUrl);
+    return startDirectUpdate();
+  }
+
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

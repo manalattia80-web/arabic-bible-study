@@ -1,0 +1,97 @@
+name: Build GitHub APK with Verified Direct Updates
+
+on:
+  push:
+    branches: ['feat/launch-auto-updates']
+    paths: ['mobile/**', '.github/workflows/github-apk-updates.yml']
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: 'New Android build number, greater than the installed version'
+        required: true
+        default: '394'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-verified-apk:
+    runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER: ${{ inputs.build_number || '394' }}
+      REQUIRE_RELEASE_SIGNING: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate version
+        run: |
+          [[ "$BUILD_NUMBER" =~ ^[1-9][0-9]{2,8}$ ]] && [ "$BUILD_NUMBER" -gt 393 ]
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Install Android tools
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          (yes || true) | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.0.12433566'
+      - name: Configure existing private signing key (no temporary-key fallback)
+        env:
+          KEYSTORE_B64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_B64" && test -n "$STORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+          umask 077
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/direct-update-upload.jks"
+          {
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/direct-update-upload.jks"
+            echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASSWORD"
+            echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
+            echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+      - name: Check database chunks without changing the database version
+        run: |
+          node scripts/assemble_db.cjs
+          node scripts/verify_db_chunks_exact.cjs
+      - name: Resolve and test both distribution policies
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-warnings --no-fatal-infos
+          flutter test --dart-define=DISABLE_AUTO_UPDATE=true
+          flutter test test/update_service_test.dart test/update_provider_test.dart --dart-define=DISABLE_AUTO_UPDATE=false
+      - name: Build direct-update APK (never an AAB)
+        working-directory: mobile
+        env:
+          ENABLE_DIRECT_APK_UPDATES: 'true'
+        run: |
+          flutter build apk --release --no-tree-shake-icons \
+            --build-name="1.0.$BUILD_NUMBER" --build-number="$BUILD_NUMBER" \
+            --dart-define="APP_BUILD_NUMBER=$BUILD_NUMBER" \
+            --dart-define=DISABLE_AUTO_UPDATE=false
+          cp build/app/outputs/flutter-apk/app-release.apk "../arabic-bible-study-v$BUILD_NUMBER.apk"
+      - name: Verify private certificate, installer permission, alignment and database
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          BT="$SDK_ROOT/build-tools/36.0.0"
+          APK="arabic-bible-study-v$BUILD_NUMBER.apk"
+          "$BT/apksigner" verify --verbose --print-certs "$APK" > signing-report.txt
+          grep -i 'certificate SHA-256 digest: ba860e2c9726b1fb3e5980aadee58143eaaf5eb566eef8908d0575c41c70e600' signing-report.txt
+          "$BT/aapt2" dump permissions "$APK" | grep 'android.permission.REQUEST_INSTALL_PACKAGES'
+          "$BT/zipalign" -c -P 16 -v 4 "$APK"
+          node scripts/verify_apk_asset_integrity.cjs "$APK"
+          sha256sum "$APK" > apk_sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-direct-apk-v${{ env.BUILD_NUMBER }}
+          path: |
+            arabic-bible-study-v*.apk
+            apk_sha256.txt
+            signing-report.txt
+      - name: Remove runner keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/direct-update-upload.jks"

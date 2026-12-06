@@ -24,7 +24,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _logLoadedPreferences() async {
     try {
       final themeProvider = context.read<ThemeProvider>();
@@ -39,6 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _logLoadedPreferences();
       context.read<NavigationProvider>().loadTestaments();
@@ -106,6 +107,19 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       );
     });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      context.read<UpdateProvider>().checkForUpdates();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
   @override
@@ -547,6 +561,9 @@ class _UpdateBanner extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
+              if (update.downloadError != null)
+                Text(update.downloadError!,
+                    style: const TextStyle(color: Colors.amberAccent, fontSize: 13)),
               if (isDownloading) ...[
                 Text(
                   'جارٍ تنزيل التحديث في الخلفية ($progress%)...',
@@ -564,7 +581,7 @@ class _UpdateBanner extends StatelessWidget {
                 ),
               ] else if (isDownloaded) ...[
                 const Text(
-                  'اكتمل التنزيل! يمكنك الآن تثبيت التحديث مباشرة أو عبر المتصفح:',
+                  'تم التحقق من التحديث. اضغط تثبيت الآن ثم وافق على رسالة Android.',
                   style: TextStyle(color: Colors.white70, fontSize: 13),
                 ),
                 const SizedBox(height: 12),
@@ -592,7 +609,7 @@ class _UpdateBanner extends StatelessWidget {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
                       icon: const Icon(Icons.open_in_browser_rounded, size: 18),
-                      label: const Text('المتصفح'),
+                      label: const Text('إعادة المحاولة'),
                       onPressed: () => update.startDownload(),
                     ),
                   ],
@@ -627,7 +644,7 @@ class _UpdateBanner extends StatelessWidget {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
                       icon: const Icon(Icons.open_in_browser_rounded, size: 18),
-                      label: const Text('المتصفح'),
+                      label: const Text('إعادة المحاولة'),
                       onPressed: () => update.startDownload(),
                     ),
                   ],
