@@ -5,6 +5,10 @@ on:
     branches: [ "feat/**", "release/**", "main" ]
     paths:
       - 'scripts/**'
+      - 'mobile/lib/models/word_mapping.dart'
+      - 'mobile/lib/core/services/database_service.dart'
+      - 'mobile/lib/features/word_study/**'
+      - 'mobile/test/**'
       - '.github/workflows/engine-gates-ci.yml'
   workflow_dispatch:
 

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:arabic_bible_study/models/strongs_entry.dart';
 import 'package:arabic_bible_study/models/word_mapping.dart';
 import 'package:arabic_bible_study/providers/word_study_provider.dart';
+import 'package:arabic_bible_study/providers/theme_provider.dart';
 import 'package:arabic_bible_study/features/word_study/widgets/strongs_modal.dart';
 
 void main() {
@@ -53,15 +54,21 @@ void main() {
         language: 'hebrew',
         originalWord: 'עֲשָׂהאֵל',
         transliteration: 'Asahel',
+        definitionEn: 'Asahel ("God has made")',
         definitionAr: 'عسائيل (الله صنع)',
+        arIsVerified: true,
       );
 
       final provider = WordStudyProvider();
       provider.setTestStrongsEntry(entry);
+      final themeProvider = ThemeProvider();
 
       await tester.pumpWidget(
-        ChangeNotifierProvider<WordStudyProvider>.value(
-          value: provider,
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<WordStudyProvider>.value(value: provider),
+            ChangeNotifierProvider<ThemeProvider>.value(value: themeProvider),
+          ],
           child: MaterialApp(
             home: Scaffold(
               body: SizedBox(
