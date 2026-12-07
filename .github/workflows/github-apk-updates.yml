@@ -53,14 +53,14 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Check database chunks (v396 SHA-256 35c2646f...)
+      - name: Check database chunks (v397 SHA-256 bfe7c468...)
         run: |
           node scripts/assemble_db.cjs
           node scripts/verify_db_chunks_exact.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "35c2646fc0816a339db37b1c4b7f350f65cc86f706035ddc087b88106011d6db" ]; then
-            echo "FATAL: DB SHA-256 drifted from promoted v396!"
+          if [ "$DB_SHA" != "bfe7c468451245a96e80f06330988fcb44b59655dc365100a5692dd859fdcc9c" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v397!"
             exit 1
           fi
       - name: Resolve and test both distribution policies
