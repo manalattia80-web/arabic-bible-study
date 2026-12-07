@@ -1,7 +1,7 @@
 {
-  "version": "engine_v1_15_sampling_exclusion_registry",
+  "version": "engine_v1_15_1_sampling_exclusion_registry",
   "purpose": "SAMPLING_EXCLUSION_ONLY (separate from 92-verse data-modification protection registry)",
-  "totalExcludedVerses": 3541,
+  "totalExcludedVerses": 3545,
   "addedFromV14Holdout": 15,
   "sourceCounts": {
     "v1_13_1_cumulative_registry": 3484,
@@ -9,7 +9,8 @@
     "v1_13_1_latest_B": 20,
     "protected_92": 92,
     "v1_14_gate_fixtures": 2,
-    "engine_v1_14_holdout_15_verses": 15
+    "engine_v1_14_holdout_15_verses": 15,
+    "engine_v1_15_gates_111_to_113": 4
   },
   "excludedKeys": [
     "1:1:1",
@@ -1092,6 +1093,7 @@
     "9:14:23",
     "9:14:30",
     "9:14:34",
+    "9:14:49",
     "9:15:3",
     "9:15:12",
     "9:16:3",
@@ -1154,6 +1156,7 @@
     "9:31:12",
     "10:1:4",
     "10:1:26",
+    "10:2:15",
     "10:2:23",
     "10:3:28",
     "10:4:6",
@@ -1282,6 +1285,7 @@
     "11:1:53",
     "11:2:4",
     "11:2:8",
+    "11:2:18",
     "11:2:22",
     "11:2:25",
     "11:2:31",
@@ -1443,6 +1447,7 @@
     "13:11:5",
     "13:11:20",
     "13:11:21",
+    "13:11:26",
     "13:11:39",
     "13:12:17",
     "13:12:18",
@@ -3553,5 +3558,11 @@
     "66:21:21",
     "66:21:22",
     "66:22:10"
+  ],
+  "addedFromV15Gates": [
+    "13:11:26",
+    "11:2:18",
+    "9:14:49",
+    "10:2:15"
   ]
 }

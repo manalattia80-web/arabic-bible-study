@@ -374,16 +374,35 @@ for (let b = 1; b <= 66; b++) {
         // Must carry full compound surface (not partial first/last only)
         if (!matchesOshbCompoundFullSurface(pr.origSurface, span.parts)) continue;
         // Must document primary at wStart and compound_part/compound for every wStart+1..wEnd
+        // with EXACT count (no duplicate parts) and strictly ascending link_order -> orig_word_position!
         const primaryWms = pr.wmsList.filter(c => c.role === 'primary');
         if (primaryWms.length !== 1 || primaryWms[0].pos !== span.startIdx || primaryWms[0].strongsId !== span.strongsId) continue;
+        const spanWms = pr.wmsList
+          .filter(c => c.strongsId === span.strongsId && c.pos >= span.startIdx && c.pos <= span.endIdx)
+          .sort((a, b) => (a.order || 0) - (b.order || 0));
+        if (spanWms.length !== span.parts.length) continue;
+        // Also forbid any duplicate (strongsId, pos) across all wms rows of this mapping
+        const seenWmsKeys = new Set();
+        let hasDupWms = false;
+        for (const c of pr.wmsList) {
+          const wk = `${c.strongsId}@${c.pos}`;
+          if (seenWmsKeys.has(wk)) { hasDupWms = true; break; }
+          seenWmsKeys.add(wk);
+        }
+        if (hasDupWms) continue;
         let allPartsDoc = true;
-        for (const pTok of span.parts) {
-          const matchC = pr.wmsList.find(c => c.pos === pTok.index && c.strongsId === span.strongsId &&
-            (pTok.index === span.startIdx ? c.role === 'primary' : (c.role === 'compound_part' || c.role === 'compound')));
-          if (!matchC || !matchC.surface || !matchC.morph || matchC.source !== 'oshb_wlc') { allPartsDoc = false; break; }
+        for (let k = 0; k < span.parts.length; k++) {
+          const pTok = span.parts[k];
+          const matchC = spanWms[k];
+          const expectedRoleOk = k === 0
+            ? matchC.role === 'primary'
+            : (matchC.role === 'compound_part' || matchC.role === 'compound');
+          if (!matchC || matchC.pos !== pTok.index || !expectedRoleOk || !matchC.surface || !matchC.morph || matchC.source !== 'oshb_wlc') {
+            allPartsDoc = false; break;
+          }
           const cC = canonHebSurface(matchC.surface);
           const cParts = (pTok.rawParts || [pTok.text]).map(canonHebSurface);
-          const isFullPrimarySurf = pTok.index === span.startIdx && matchesOshbCompoundFullSurface(matchC.surface, span.parts);
+          const isFullPrimarySurf = k === 0 && matchesOshbCompoundFullSurface(matchC.surface, span.parts);
           if (cC !== canonHebSurface(pTok.text) && !cParts.includes(cC) && !isFullPrimarySurf) { allPartsDoc = false; break; }
           if (pTok.morph && !morphMatches(matchC.morph, pTok.morph)) { allPartsDoc = false; break; }
         }
@@ -412,10 +431,24 @@ for (let b = 1; b <= 66; b++) {
           pr.origPos <= span.endIdx
         );
         if (partners.length !== span.parts.length) continue;
-        const coveredPos = new Set(partners.map(p => p.origPos));
-        if (coveredPos.size !== span.parts.length) continue;
-        const arPositions = partners.map(p => p.arPos).sort((a, b) => a - b);
-        if (arPositions[arPositions.length - 1] - arPositions[0] !== span.parts.length - 1) continue;
+        // Strictly enforce monotonic part order: sorted by arPos ASC, origPos MUST be span.startIdx + k
+        // (rejects swapped links such as Josh 18:22 #4->w5 and #5->w4!)
+        partners.sort((a, b) => a.arPos - b.arPos);
+        let orderValid = true;
+        for (let k = 0; k < span.parts.length; k++) {
+          if (partners[k].arPos !== partners[0].arPos + k || partners[k].origPos !== span.startIdx + k) {
+            orderValid = false; break;
+          }
+          // Forbid duplicate (strongsId, pos) in partner's wms
+          const seenPW = new Set();
+          for (const c of partners[k].wmsList) {
+            const wk = `${c.strongsId}@${c.pos}`;
+            if (seenPW.has(wk)) { orderValid = false; break; }
+            seenPW.add(wk);
+          }
+          if (!orderValid) break;
+        }
+        if (!orderValid) continue;
         const partnerIds = new Set(partners.map(p => p.mId));
         let stolen = false;
         for (let p = span.startIdx; p <= span.endIdx; p++) {

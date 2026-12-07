@@ -146,14 +146,13 @@ const acceptedClass1Verses = [...new Set(summary.class1Items.map(x => x.vk))].fi
 const acceptedClass2Verses = [...new Set(summary.class2Items.map(x => x.vk))].filter(vk => !exclSet.has(vk)).sort();
 const acceptedAllSet = new Set([...acceptedClass1Verses, ...acceptedClass2Verses]);
 
-// Eligible deferred B/C/D verses not in exclSet and not in acceptedAllSet
-const deferredCandidateVerses = new Set();
-for (const pat of ['B_SINGLE_AR_FIRST_PART', 'C_SINGLE_AR_LAST_PART', 'D_TWO_OR_MORE_AR_SPLIT']) {
-  for (const u of (inv.sampleByPattern[pat] || [])) {
-    if (u.vk && !exclSet.has(u.vk) && !acceptedAllSet.has(u.vk)) deferredCandidateVerses.add(u.vk);
-  }
+// Eligible deferred B/C/D verses from the FULL eligible B/C/D population (never truncated sampleByPattern!)
+if (!Array.isArray(inv.allEligibleBCDVerses) || inv.allEligibleBCDVerses.length === 0) {
+  throw new Error('CRITICAL: Missing full allEligibleBCDVerses list in inventory report');
 }
-const deferredVersesList = [...deferredCandidateVerses].sort();
+const deferredVersesList = inv.allEligibleBCDVerses
+  .filter(vk => vk && !exclSet.has(vk) && !acceptedAllSet.has(vk))
+  .sort();
 
 // Deterministic selection: up to 4 Class 1 + 7 Class 2 + 4 Deferred = 15 fresh unseen verses
 const pickEvenly = (arr, k) => {

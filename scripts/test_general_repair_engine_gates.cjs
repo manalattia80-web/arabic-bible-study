@@ -2006,6 +2006,93 @@ try {
     'Gate 112 (v1.15 Negative Guards): Single-part span, wrong Strongs, repeated compound in verse, stolen neighbor position, half-word Arabic name, fused-name neighbor pairs (1Sam 14:49, 2Sam 2:15), and protected Dan 3:30 strictly REJECTED',
     JSON.stringify({ dup: dupRes.deferred, stolen: stolenRes.deferred, half: halfRes.deferred, prot: protRes.class1.length + protRes.class2.length, s14_49: sam1_14_49Res.class2.length, s2_15: sam2_2_15Res.class2.length })
   );
+
+  // Gate 113 (v1.15.1 Real Temp-DB Negative Auditor Gate: Inverted Class 2 Partner Order & Duplicate Class 1 Part):
+  // Runs the ACTUAL audit_full_66_books_readonly.cjs against a real temp SQLite DB containing 1Chr 11:26 & Josh 18:22:
+  //   (a) Valid v1.15 state -> 1Chr 11:26 #4, Josh 18:22 #4, Josh 18:22 #5 ALL PASS 4 axes;
+  //   (b) Injecting swapped Josh 18:22 (#4->w5, #5->w4 with valid swapped surface/morph/locator) AND
+  //       duplicate w4 component (link_order=3) on 1Chr 11:26 #4 -> ALL 3 target rows strictly ALERT in real auditor!
+  const tmpV15Db = path.join(repoRoot, 'scratch/test_v15_1_corrupt_audit_ci.db');
+  const tmpStatusOk = path.join(repoRoot, 'scratch/test_v15_1_status_ok.tsv');
+  const tmpStatusBad = path.join(repoRoot, 'scratch/test_v15_1_status_bad.tsv');
+  try {
+    try { fs.unlinkSync(tmpV15Db); } catch (_) {}
+    const createSql = `
+      ATTACH DATABASE '${prodDb.replace(/\\/g, '/')}' AS src;
+      CREATE TABLE verses AS SELECT * FROM src.verses WHERE (book_id=13 AND chapter_num=11 AND verse_num=26) OR (book_id=6 AND chapter_num=18 AND verse_num=22);
+      CREATE TABLE word_mappings AS SELECT wm.* FROM src.word_mappings wm JOIN verses v ON v.id=wm.verse_id;
+      CREATE TABLE word_mapping_strongs AS SELECT wms.* FROM src.word_mapping_strongs wms JOIN word_mappings wm ON wm.id=wms.mapping_id;
+      CREATE TABLE strongs_entries AS SELECT * FROM src.strongs_entries WHERE strongs_id IN (SELECT DISTINCT strongs_id FROM word_mappings WHERE strongs_id IS NOT NULL) OR strongs_id IN ('H6214','H1008');
+      DETACH DATABASE src;
+    `;
+    execFileSync(sqlitePath, [tmpV15Db], { input: createSql, encoding: 'utf8' });
+
+    // Apply valid v1.15 Class 1 (1Chr 11:26 #4) and Class 2 (Josh 18:22 #4-#5)
+    const sv = v => (v === null || v === undefined || v === '') ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`;
+    const applyValid = ['BEGIN TRANSACTION;'];
+    for (const u of [c1Asahel, ...c2Bethel.updates]) {
+      const a = u.after;
+      applyValid.push(`UPDATE word_mappings SET strongs_id=${sv(a.strongsId)}, orig_word_position=${a.origPos}, orig_word=${sv(a.origWord)}, orig_surface=${sv(a.origSurface)}, orig_morphology=${sv(a.origMorph)}, morph_pos=${sv(a.morphPos)}, morph_case=${sv(a.morphCase)}, verified_locator=${sv(a.verifiedLocator)}, verified_source='oshb_wlc', morph_source='oshb_wlc', orig_word_lang='hebrew', relation_type=${sv(a.relationType)}, grammar_notes=${sv(a.grammarNotes)} WHERE id=${sv(u.id)};`);
+      applyValid.push(`DELETE FROM word_mapping_strongs WHERE mapping_id=${sv(u.id)};`);
+      for (const w of a.wms) {
+        applyValid.push(`INSERT INTO word_mapping_strongs (mapping_id, strongs_id, link_order, link_role, orig_component, orig_word_position, orig_morphology, morph_source) VALUES (${sv(u.id)}, ${sv(w.strongsId)}, ${w.order}, ${sv(w.role)}, ${sv(w.comp)}, ${w.pos}, ${sv(w.morph)}, 'oshb_wlc');`);
+      }
+    }
+    applyValid.push('COMMIT;');
+    execFileSync(sqlitePath, [tmpV15Db], { input: applyValid.join('\n'), encoding: 'utf8' });
+
+    const parseStatusFile = p => {
+      const m = new Map();
+      for (const l of fs.readFileSync(p, 'utf8').split('\n')) {
+        if (!l.trim()) continue;
+        const [id, ref, arWord, overall, lex, surf, morph, loc] = l.split('\t');
+        m.set(ref, { id, arWord, overall: overall === '1', lex: lex === '1', surf: surf === '1', morph: morph === '1', loc: loc === '1' });
+      }
+      return m;
+    };
+
+    execFileSync(process.execPath, [path.join(repoRoot, 'scripts/audit_full_66_books_readonly.cjs'), '--dump-status', tmpStatusOk], {
+      cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: tmpV15Db }, stdio: 'pipe'
+    });
+    const okMap = parseStatusFile(tmpStatusOk);
+
+    // Inject BOTH corruptions:
+    // (a) Swap Josh 18:22 #4 (now w5, אֵֽל, HNp) and #5 (now w4, וּבֵֽית, HC/Np)
+    // (b) Duplicate w4 component (link_order=3) on 1Chr 11:26 #4 Asahel
+    const j4 = c2Bethel.updates[0];
+    const j5 = c2Bethel.updates[1];
+    const corruptSql = `
+      BEGIN TRANSACTION;
+      UPDATE word_mappings SET orig_word_position=5, orig_surface='אֵֽל', orig_morphology='HNp', verified_locator='OSHB:B6.C18.V22.w5' WHERE id=${sv(j4.id)};
+      UPDATE word_mapping_strongs SET orig_word_position=5, orig_component='אֵֽל', orig_morphology='HNp' WHERE mapping_id=${sv(j4.id)};
+      UPDATE word_mappings SET orig_word_position=4, orig_surface='וּבֵֽית', orig_morphology='HC/Np', verified_locator='OSHB:B6.C18.V22.w4' WHERE id=${sv(j5.id)};
+      UPDATE word_mapping_strongs SET orig_word_position=4, orig_component='וּבֵֽית', orig_morphology='HC/Np' WHERE mapping_id=${sv(j5.id)};
+      INSERT INTO word_mapping_strongs (mapping_id, strongs_id, link_order, link_role, orig_component, orig_word_position, orig_morphology, morph_source)
+        VALUES (${sv(c1Asahel.id)}, 'H6214', 3, 'compound_part', 'אֵל֙', 4, 'HNp', 'oshb_wlc');
+      COMMIT;
+    `;
+    execFileSync(sqlitePath, [tmpV15Db], { input: corruptSql, encoding: 'utf8' });
+
+    execFileSync(process.execPath, [path.join(repoRoot, 'scripts/audit_full_66_books_readonly.cjs'), '--dump-status', tmpStatusBad], {
+      cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: tmpV15Db }, stdio: 'pipe'
+    });
+    const badMap = parseStatusFile(tmpStatusBad);
+
+    const okAllPass = Boolean(okMap.get('13:11:26#4')?.overall && okMap.get('6:18:22#4')?.overall && okMap.get('6:18:22#5')?.overall);
+    const badAsahelFails = Boolean(badMap.get('13:11:26#4') && !badMap.get('13:11:26#4').overall && !badMap.get('13:11:26#4').lex && !badMap.get('13:11:26#4').loc);
+    const badJosh4Fails = Boolean(badMap.get('6:18:22#4') && !badMap.get('6:18:22#4').overall && !badMap.get('6:18:22#4').lex && !badMap.get('6:18:22#4').loc);
+    const badJosh5Fails = Boolean(badMap.get('6:18:22#5') && !badMap.get('6:18:22#5').overall && !badMap.get('6:18:22#5').lex && !badMap.get('6:18:22#5').loc);
+
+    assert(
+      okAllPass && badAsahelFails && badJosh4Fails && badJosh5Fails,
+      'Gate 113 (v1.15.1 Real Temp-DB Negative Auditor Gate): Real auditor passes valid 1Chr 11:26 #4 & Josh 18:22 #4-#5, and strictly alerts on swapped Josh 18:22 links & duplicate Asahel w4 component',
+      JSON.stringify({ ok: [okMap.get('13:11:26#4'), okMap.get('6:18:22#4'), okMap.get('6:18:22#5')], bad: [badMap.get('13:11:26#4'), badMap.get('6:18:22#4'), badMap.get('6:18:22#5')] })
+    );
+  } finally {
+    try { fs.unlinkSync(tmpV15Db); } catch (_) {}
+    try { fs.unlinkSync(tmpStatusOk); } catch (_) {}
+    try { fs.unlinkSync(tmpStatusBad); } catch (_) {}
+  }
 }
 
 console.log('\n================================================================================');

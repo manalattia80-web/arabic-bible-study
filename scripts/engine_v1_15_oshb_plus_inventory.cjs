@@ -24,7 +24,7 @@ const { loadProtectedAdjudicatedVerses } = require('./protected_adjudicated_regi
 const { getSqlitePath } = require('./engine_v1_11_atomic_closed_pair_swap.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
-const ISO_DB = path.join(ROOT, 'scratch/isolated_full_66books_engine_v1_15.db');
+const ISO_DB = path.join(ROOT, 'scratch/v396_approved_backup.db');
 const REPORT_PATH = path.join(ROOT, 'scripts/engine_v1_15_oshb_plus_inventory_report.json');
 const STATUS_DUMP = path.join(ROOT, 'scratch/v396_audit_status_v15_inv.tsv');
 const EXCL_V13_PATH = path.join(ROOT, 'scripts/engine_v1_13_holdout_exclusion_list.json');
@@ -510,6 +510,14 @@ const report = {
     asahel_1Chr_11_26: detailedUnits.find(u => u.vk === '13:11:26' && u.strongsId === 'H6214') || null,
     bethel_Josh_18_22: detailedUnits.find(u => u.vk === '6:18:22' && u.strongsId === 'H1008') || null
   },
+  allEligibleBCDVerses: [...new Set(
+    detailedUnits
+      .filter(u => ['B_SINGLE_AR_FIRST_PART', 'C_SINGLE_AR_LAST_PART', 'D_TWO_OR_MORE_AR_SPLIT'].includes(u.pattern))
+      .map(u => u.vk)
+  )].sort((a, b) => {
+    const pa = a.split(':').map(Number), pb = b.split(':').map(Number);
+    return (pa[0] - pb[0]) || (pa[1] - pb[1]) || (pa[2] - pb[2]);
+  }),
   allUnitsCount: detailedUnits.length
 };
 

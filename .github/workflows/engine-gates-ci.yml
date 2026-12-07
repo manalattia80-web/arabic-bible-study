@@ -41,7 +41,7 @@ jobs:
             exit 1
           fi
 
-      - name: Run 122 Engine Gates Directly from Clean Clone (Auto Gzip TR Fallback)
+      - name: Run 123 Engine Gates Directly from Clean Clone (Auto Gzip TR Fallback)
         run: |
           test ! -f scripts/data/gnt_scrivener.json
           test -f scripts/data/gnt_scrivener.json.gz
@@ -61,8 +61,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - name: Run Flutter Compound Badge & Component Unit Tests
+      - name: Run Flutter Compound Model & Widget Tests
         working-directory: mobile
         run: |
           flutter pub upgrade
-          flutter test test/word_mapping_compound_test.dart
+          flutter test test/word_mapping_compound_test.dart test/word_mapping_compound_widget_test.dart

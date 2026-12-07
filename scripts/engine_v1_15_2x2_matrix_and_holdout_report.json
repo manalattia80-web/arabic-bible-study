@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T11:18:17.700Z",
+  "generatedAt": "2026-12-07T12:58:19.177Z",
   "matrix2x2": {
     "cell1_oldAuditor_v396": {
       "label": "Cell 1: Old Auditor x v396 Fixed",
@@ -207,8 +207,8 @@
   },
   "independentHoldout": {
     "samplingExclusionListPath": "scripts/engine_v1_15_holdout_exclusion_list.json",
-    "samplingExclusionListSha256": "c1871932d789c76716495cc85a274e9ddf7a163abef148710056fe9a9b0602e9",
-    "samplingExclusionUniqueVerses": 3541,
+    "samplingExclusionListSha256": "a992c613c1f653b295b59d8172fd5441b98f487ec35d27be5d9203dded206f31",
+    "samplingExclusionUniqueVerses": 3545,
     "overlapWithExclusionList": 0,
     "sampleCount": 15,
     "strataCounts": {
@@ -216,9 +216,9 @@
       "ACCEPTED_CLASS2": 7,
       "DEFERRED_BCD": 4
     },
-    "wholeVerseCleanBefore": 110,
-    "wholeVerseCleanAfter": 128,
-    "wholeVerseTotalRecords": 247,
+    "wholeVerseCleanBefore": 116,
+    "wholeVerseCleanAfter": 134,
+    "wholeVerseTotalRecords": 262,
     "items": [
       {
         "vk": "10:3:14",
@@ -244,45 +244,45 @@
         ]
       },
       {
-        "vk": "11:2:18",
+        "vk": "11:20:5",
         "stratum": "ACCEPTED_CLASS1",
-        "totalRows": 8,
-        "cleanBeforeNewAuditor": 7,
-        "cleanAfterNewAuditor": 8,
+        "totalRows": 19,
+        "cleanBeforeNewAuditor": 6,
+        "cleanAfterNewAuditor": 7,
         "deltaClean": 1,
         "modifiedRows": [
           {
             "class": "CLASS1",
-            "arPos": 2,
-            "arWord": "بَثْشَبَعُ",
-            "strongsId": "H1339",
-            "beforeLocator": "OSHB:B11.C2.V18.w2",
-            "afterLocator": "OSHB:B11.C2.V18.w2-w3",
-            "beforeSurf": "בַּת־שֶׁבַע",
-            "afterSurf": "בַּת שֶׁ֖בַע",
-            "beforeMorph": null,
+            "arPos": 6,
+            "arWord": "بَنْهَدَدُ",
+            "strongsId": "H1130",
+            "beforeLocator": "OSHB:B11.C20.V5.w7",
+            "afterLocator": "OSHB:B11.C20.V5.w6-w7",
+            "beforeSurf": "בֶּן־הֲדַד",
+            "afterSurf": "בֶּן הֲדַ֖ד",
+            "beforeMorph": "HNp",
             "afterMorph": "HNp",
             "wmsCountAfter": 2
           }
         ]
       },
       {
-        "vk": "13:27:7",
+        "vk": "23:37:8",
         "stratum": "ACCEPTED_CLASS1",
-        "totalRows": 14,
-        "cleanBeforeNewAuditor": 13,
-        "cleanAfterNewAuditor": 14,
+        "totalRows": 13,
+        "cleanBeforeNewAuditor": 10,
+        "cleanAfterNewAuditor": 11,
         "deltaClean": 1,
         "modifiedRows": [
           {
             "class": "CLASS1",
-            "arPos": 4,
-            "arWord": "عَسَائِيلُ",
-            "strongsId": "H6214",
-            "beforeLocator": "OSHB:B13.C27.V7.w4",
-            "afterLocator": "OSHB:B13.C27.V7.w4-w5",
-            "beforeSurf": "עֲשָׂהאֵל",
-            "afterSurf": "עֲשָׂה אֵל֙",
+            "arPos": 2,
+            "arWord": "رَبْشَاقَى",
+            "strongsId": "H7262",
+            "beforeLocator": "OSHB:B23.C37.V8.w2",
+            "afterLocator": "OSHB:B23.C37.V8.w2-w3",
+            "beforeSurf": "רַבְשָׁקֵה",
+            "afterSurf": "רַב שָׁקֵ֔ה",
             "beforeMorph": "HNp",
             "afterMorph": "HNp",
             "wmsCountAfter": 2
@@ -565,36 +565,36 @@
         ]
       },
       {
-        "vk": "1:14:5",
+        "vk": "10:19:16",
         "stratum": "DEFERRED_BCD",
-        "totalRows": 21,
+        "totalRows": 15,
+        "cleanBeforeNewAuditor": 12,
+        "cleanAfterNewAuditor": 12,
+        "deltaClean": 0,
+        "modifiedRows": []
+      },
+      {
+        "vk": "11:20:9",
+        "stratum": "DEFERRED_BCD",
+        "totalRows": 27,
         "cleanBeforeNewAuditor": 6,
         "cleanAfterNewAuditor": 6,
         "deltaClean": 0,
         "modifiedRows": []
       },
       {
-        "vk": "1:31:18",
+        "vk": "14:16:2",
         "stratum": "DEFERRED_BCD",
-        "totalRows": 23,
-        "cleanBeforeNewAuditor": 3,
-        "cleanAfterNewAuditor": 3,
+        "totalRows": 19,
+        "cleanBeforeNewAuditor": 8,
+        "cleanAfterNewAuditor": 8,
         "deltaClean": 0,
         "modifiedRows": []
       },
       {
-        "vk": "1:46:15",
+        "vk": "30:7:13",
         "stratum": "DEFERRED_BCD",
-        "totalRows": 18,
-        "cleanBeforeNewAuditor": 7,
-        "cleanAfterNewAuditor": 7,
-        "deltaClean": 0,
-        "modifiedRows": []
-      },
-      {
-        "vk": "5:9:22",
-        "stratum": "DEFERRED_BCD",
-        "totalRows": 7,
+        "totalRows": 13,
         "cleanBeforeNewAuditor": 2,
         "cleanAfterNewAuditor": 2,
         "deltaClean": 0,

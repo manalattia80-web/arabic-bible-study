@@ -279,7 +279,7 @@ class _StrongsModalState extends State<StrongsModal> {
                 ),
               )
             else ...[
-              if (mapping != null && mapping!.strongsIds.length > 1)
+              if (mapping != null && mapping!.isCompound)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -301,7 +301,9 @@ class _StrongsModalState extends State<StrongsModal> {
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Text(
-                                    'تركيب متعدد المداخل المعجمية للفظ العربي «${mapping!.arWord}»:',
+                                    mapping!.strongsIds.length > 1
+                                        ? 'تركيب متعدد المداخل المعجمية للفظ العربي «${mapping!.arWord}»:'
+                                        : 'اسم أو تركيب متعدد الأجزاء للفظ العربي «${mapping!.arWord}»:',
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.bold,
@@ -336,9 +338,7 @@ class _StrongsModalState extends State<StrongsModal> {
                                     ),
                                   ),
                                   label: Text(
-                                    mapping!.strongsIds.where((id) => id == sId).length > 1
-                                        ? 'المكوّن ${idx + 1}: $sId'
-                                        : sId,
+                                    sId,
                                     style: TextStyle(
                                       fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
                                       color: isSelected ? Colors.white : AppColors.textPrimary,
@@ -361,9 +361,99 @@ class _StrongsModalState extends State<StrongsModal> {
                                 );
                               }).toList(),
                             ),
+                            if (mapping!.components.length > 1) ...[
+                              const SizedBox(height: 10),
+                              Text(
+                                'أجزاء التركيب الأصلي (${mapping!.components.length}):',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              ...mapping!.components.map((comp) {
+                                final roleLabel = comp.linkRole == 'primary'
+                                    ? 'أساسي'
+                                    : (comp.linkRole == 'compound_part' || comp.linkRole == 'compound')
+                                        ? 'جزء مركّب'
+                                        : comp.linkRole;
+                                return Container(
+                                  key: Key('strongs_component_detail_${comp.linkOrder}'),
+                                  margin: const EdgeInsets.only(bottom: 5),
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.bgCard,
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(color: AppColors.borderLight),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Text(
+                                        'الجزء ${comp.linkOrder}',
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.primary,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      if (comp.origComponent != null && comp.origComponent!.trim().isNotEmpty)
+                                        Text(
+                                          comp.origComponent!,
+                                          style: (mapping!.isHebrew || mapping!.isAramaic)
+                                              ? AppTheme.hebrewText(size: 15)
+                                              : AppTheme.greekText(size: 14),
+                                        ),
+                                      const Spacer(),
+                                      if (comp.origWordPosition != null)
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                                          child: Text(
+                                            'w${comp.origWordPosition}',
+                                            style: TextStyle(
+                                              fontSize: 10,
+                                              fontFamily: 'monospace',
+                                              color: AppColors.textSecondary,
+                                            ),
+                                          ),
+                                        ),
+                                      if (comp.origMorphology != null && comp.origMorphology!.trim().isNotEmpty)
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                                          child: Text(
+                                            comp.origMorphology!,
+                                            style: TextStyle(
+                                              fontSize: 10,
+                                              fontFamily: 'monospace',
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.info,
+                                            ),
+                                          ),
+                                        ),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.primary.withOpacity(0.1),
+                                          borderRadius: BorderRadius.circular(4),
+                                        ),
+                                        child: Text(
+                                          roleLabel,
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.primary,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }),
+                            ],
                             const SizedBox(height: 6),
                             Text(
-                              'ملاحظة: تُمثل هذه الرموز المكونات المعجمية المرتبطة باللفظ العربي، وقد يختلف ترتيبها المعجمي عن التسلسل الحرفي في النص الأصلي.',
+                              'ملاحظة: تُمثل هذه الرموز المكونات المعجمية والأجزاء الأصلية المرتبطة باللفظ العربي.',
                               style: TextStyle(fontSize: 10, color: AppColors.textMuted),
                             ),
                           ],
