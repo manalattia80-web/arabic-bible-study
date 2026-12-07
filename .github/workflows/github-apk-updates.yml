@@ -2,7 +2,7 @@ name: Build GitHub APK with Verified Direct Updates
 
 on:
   push:
-    branches: ['feat/launch-auto-updates', 'feat/promote-v396-engine-v1-13-1']
+    branches: ['feat/launch-auto-updates', 'feat/engine-v1-14']
     paths: ['mobile/**', '.github/workflows/github-apk-updates.yml']
   workflow_dispatch:
     inputs:
@@ -158,7 +158,7 @@ jobs:
 
   publish-github-release:
     needs: [build-verified-apk, emulator-runtime-clean-and-upgrade]
-    if: github.ref == 'refs/heads/feat/promote-v396-engine-v1-13-1'
+    if: github.ref == 'refs/heads/feat/engine-v1-14'
     runs-on: ubuntu-latest
     env:
       BUILD_NUMBER: ${{ inputs.build_number || '396' }}
@@ -186,5 +186,5 @@ jobs:
             gh release create "$TAG" "$APK" "$SHA_TXT" \
               --target "$GITHUB_SHA" \
               --title "Arabic Bible Study ${TAG} (Engine v1.14.1 — Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v396 بترحيل دفعة Engine v1.14.1 المجمّدة (+94 سجلًا عبريًا / +94 سجلًا مستوفًى صافيًا / +5 آيات مكتملة، صفر تراجع، 120/120 بوابة). بصمة القاعدة المضغوطة: 35c2646fc0816a339db37b1c4b7f350f65cc86f706035ddc087b88106011d6db."
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v396 بترحيل دفعة Engine v1.14.1 المجمّدة (+94 سجلًا عبريًا / +94 سجلًا مستوفًى صافيًا / +5 آيات مكتملة، صفر تراجع، 120/120 بوابة). بصمة القاعدة المجمّعة بعد فك الضغط (365,924,352 بايت): 35c2646fc0816a339db37b1c4b7f350f65cc86f706035ddc087b88106011d6db."
           fi
