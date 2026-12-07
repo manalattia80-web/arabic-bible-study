@@ -1900,6 +1900,114 @@ try {
   try { fs.unlinkSync(isoV112Db); } catch (_) {}
 }
 
+// Gate 111 (v1.15 Positive Class 1 & Class 2 + Contextual Validator + Per-Part Morph Preservation):
+{
+  const { verifyOshbCompoundSpan, matchesOshbCompoundFullSurface, OT_BOOK_MAP, getBhsChapterVerse } = require('./full_66_books_audit_helpers.cjs');
+  const { evaluateVerseV15 } = require('./engine_v1_15_oshb_plus_compound_engine.cjs');
+
+  const chr11_26_toks = sources.oshbByBook[13].get('1Chr.11.26');
+  const josh18_22_toks = sources.oshbByBook[6].get('Josh.18.22');
+  const kgs2_8_toks = sources.oshbByBook[11].get('1Kgs.2.8');
+  const kgs2_18_toks = sources.oshbByBook[11].get('1Kgs.2.18');
+
+  const spanAsahel = verifyOshbCompoundSpan(chr11_26_toks, 3, 4, 'H6214');
+  const spanBethel = verifyOshbCompoundSpan(josh18_22_toks, 4, 5, 'H1008');
+  const fullSurfOk = Boolean(spanAsahel && matchesOshbCompoundFullSurface('עֲשָׂה אֵל֙', spanAsahel.parts));
+  const firstOnlyRejected = Boolean(spanAsahel && !matchesOshbCompoundFullSurface('עֲשָׂה', spanAsahel.parts));
+  const lastOnlyRejected = Boolean(spanAsahel && !matchesOshbCompoundFullSurface('אֵל֙', spanAsahel.parts));
+
+  const resChr11_26 = evaluateVerseV15(
+    { book: 13, ch: 11, vs: 26, bhsCh: 11, bhsVs: 26, lang: 'hebrew' },
+    loadVerseRows(prodDb, 13, 11, 26), chr11_26_toks, { protectedVerseKeys }
+  );
+  const resJosh18_22 = evaluateVerseV15(
+    { book: 6, ch: 18, vs: 22, bhsCh: 18, bhsVs: 22, lang: 'hebrew' },
+    loadVerseRows(prodDb, 6, 18, 22), josh18_22_toks, { protectedVerseKeys }
+  );
+  const resKgs2_8 = evaluateVerseV15(
+    { book: 11, ch: 2, vs: 8, bhsCh: 2, bhsVs: 8, lang: 'hebrew' },
+    loadVerseRows(prodDb, 11, 2, 8), kgs2_8_toks, { protectedVerseKeys }
+  );
+  const resKgs2_18 = evaluateVerseV15(
+    { book: 11, ch: 2, vs: 18, bhsCh: 2, bhsVs: 18, lang: 'hebrew' },
+    loadVerseRows(prodDb, 11, 2, 18), kgs2_18_toks, { protectedVerseKeys }
+  );
+
+  const c1Asahel = resChr11_26.class1.find(x => x.arPos === 4 && x.strongsId === 'H6214');
+  const c2Bethel = resJosh18_22.class2.find(x => x.strongsId === 'H1008');
+  const c1Benj = resKgs2_8.class1.find(x => x.strongsId === 'H1145');
+  const c1Bath = resKgs2_18.class1.find(x => x.strongsId === 'H1339');
+
+  assert(
+    Boolean(spanAsahel) && Boolean(spanBethel) && fullSurfOk && firstOnlyRejected && lastOnlyRejected &&
+    Boolean(c1Asahel && c1Asahel.after.verifiedLocator === 'OSHB:B13.C11.V26.w3-w4' && c1Asahel.after.origSurface === 'עֲשָׂה אֵל֙' &&
+      c1Asahel.after.wms.length === 2 && c1Asahel.after.wms[0].role === 'primary' && c1Asahel.after.wms[1].role === 'compound_part') &&
+    Boolean(c2Bethel && c2Bethel.updates.length === 2 &&
+      c2Bethel.updates[0].after.verifiedLocator === 'OSHB:B6.C18.V22.w4' && c2Bethel.updates[0].after.relationType === 'compound_phrase' &&
+      c2Bethel.updates[1].after.verifiedLocator === 'OSHB:B6.C18.V22.w5' && c2Bethel.updates[1].after.relationType === 'compound_phrase') &&
+    Boolean(c1Benj && c1Benj.after.morphPos === 'noun' && c1Benj.after.wms[0].morph === 'HNcmsc' && c1Benj.after.wms[1].morph === 'HTd/Ngmsa') &&
+    Boolean(c1Bath && c1Bath.after.wms[0].morph === 'HNp' && c1Bath.after.wms[1].morph === 'HAcfsa'),
+    'Gate 111 (v1.15 Positive Class 1 & Class 2 + Contextual Validator): 1Chr 11:26 Asahel (w3-w4), Josh 18:22 Bethel (w4+w5 compound_phrase), and per-part morph preservation (HNcmsc/HAcfsa) ACCEPTED; partial surfaces rejected',
+    JSON.stringify({ fullSurfOk, firstOnlyRejected, lastOnlyRejected, asahel: c1Asahel?.after?.verifiedLocator, bethel: c2Bethel?.updates?.length, benjPos: c1Benj?.after?.morphPos, bathWms: c1Bath?.after?.wms?.map(w => w.morph) })
+  );
+
+  // Gate 112 (v1.15 Negative Guards: Incomplete Span, Repeated-in-Verse, Stolen Span Position, Half-Word Class 1, Protected Verse):
+  const badSpanSingle = verifyOshbCompoundSpan(chr11_26_toks, 3, 3, 'H6214');
+  const badSpanWrongStrongs = verifyOshbCompoundSpan(chr11_26_toks, 3, 4, 'H1004');
+  // Synthetic repeated compound in same verse
+  const dupToks = [
+    { index: 1, text: 'עֲשָׂה', lemma: '6214+', morph: 'HNp', rawParts: ['עֲשָׂה'] },
+    { index: 2, text: 'אֵל', lemma: '6214', morph: 'HNp', rawParts: ['אֵל'] },
+    { index: 3, text: 'עֲשָׂה', lemma: '6214+', morph: 'HNp', rawParts: ['עֲשָׂה'] },
+    { index: 4, text: 'אֵל', lemma: '6214', morph: 'HNp', rawParts: ['אֵל'] }
+  ];
+  dupToks.byIndex = new Map(dupToks.map(t => [t.index, t]));
+  const dupRes = evaluateVerseV15(
+    { book: 13, ch: 11, vs: 26, bhsCh: 11, bhsVs: 26, lang: 'hebrew' },
+    [{ id: 'r1', arPos: 1, arWord: 'عَسَائِيلُ', strongsId: 'H6214', origPos: 2 }],
+    dupToks, { protectedVerseKeys }
+  );
+  // Stolen span position (another non-syntactic row claims w3)
+  const stolenRows = loadVerseRows(prodDb, 13, 11, 26).map(r => r.arPos === 3 ? { ...r, morphPos: 'noun', verifiedLocator: 'OSHB:B13.C11.V26.w3', origPos: 3, strongsId: 'H1004' } : r);
+  const stolenRes = evaluateVerseV15(
+    { book: 13, ch: 11, vs: 26, bhsCh: 11, bhsVs: 26, lang: 'hebrew' },
+    stolenRows, chr11_26_toks, { protectedVerseKeys }
+  );
+  // Half-name Arabic word in Class 1
+  const halfRows = loadVerseRows(prodDb, 13, 11, 26).map(r => r.arPos === 4 ? { ...r, arWord: 'إِيلُ' } : r);
+  const halfRes = evaluateVerseV15(
+    { book: 13, ch: 11, vs: 26, bhsCh: 11, bhsVs: 26, lang: 'hebrew' },
+    halfRows, chr11_26_toks, { protectedVerseKeys }
+  );
+  // Protected verse Dan 3:30 (27:3:30)
+  const protRes = evaluateVerseV15(
+    { book: 27, ch: 3, vs: 30, bhsCh: 3, bhsVs: 30, lang: 'aramaic' },
+    loadVerseRows(prodDb, 27, 3, 30), sources.oshbByBook[27].get('Dan.3.30'), { protectedVerseKeys }
+  );
+  // Real-verse Class 2 fused-name neighbor guard: 1Sam 14:49 (وَمَلْكِيشُوعَ + وَاسْمَا) & 2Sam 2:15 (بَنْيَامِينَ + وَإِيشْبُوشَثَ)
+  const sam1_14_49Res = evaluateVerseV15(
+    { book: 9, ch: 14, vs: 49, bhsCh: 14, bhsVs: 49, lang: 'hebrew' },
+    loadVerseRows(prodDb, 9, 14, 49), sources.oshbByBook[9].get('1Sam.14.49'), { protectedVerseKeys }
+  );
+  const sam2_2_15Res = evaluateVerseV15(
+    { book: 10, ch: 2, vs: 15, bhsCh: 2, bhsVs: 15, lang: 'hebrew' },
+    loadVerseRows(prodDb, 10, 2, 15), sources.oshbByBook[10].get('2Sam.2.15'), { protectedVerseKeys }
+  );
+
+  assert(
+    badSpanSingle === null &&
+    badSpanWrongStrongs === null &&
+    dupRes.class1.length === 0 && dupRes.deferred.some(d => d.reason === 'REPEATED_COMPOUND_IN_VERSE') &&
+    stolenRes.class1.length === 0 && stolenRes.deferred.some(d => d.reason === 'CLASS1_SPAN_POSITION_CLAIMED_BY_NEIGHBOR') &&
+    halfRes.class1.length === 0 && halfRes.deferred.some(d => d.reason === 'CLASS1_ARABIC_NOT_FULL_COMPOUND_WORD') &&
+    protRes.class1.length === 0 && protRes.class2.length === 0 &&
+    sam1_14_49Res.class2.length === 0 &&
+    sam2_2_15Res.class2.length === 0,
+    'Gate 112 (v1.15 Negative Guards): Single-part span, wrong Strongs, repeated compound in verse, stolen neighbor position, half-word Arabic name, fused-name neighbor pairs (1Sam 14:49, 2Sam 2:15), and protected Dan 3:30 strictly REJECTED',
+    JSON.stringify({ dup: dupRes.deferred, stolen: stolenRes.deferred, half: halfRes.deferred, prot: protRes.class1.length + protRes.class2.length, s14_49: sam1_14_49Res.class2.length, s2_15: sam2_2_15Res.class2.length })
+  );
+}
+
 console.log('\n================================================================================');
 console.log(`  GENERAL REPAIR ENGINE v1.2 GATES SUMMARY: ${passed} PASSED, ${failed} FAILED (TOTAL ${passed + failed})`);
 console.log('================================================================================');

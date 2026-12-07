@@ -240,7 +240,7 @@ class _MappingsStats extends StatelessWidget {
     final withStrongs = mappings.where((m) => m.hasStrongs).length;
     final verified = mappings.where((m) => m.isVerified).length;
     final withAudio = mappings.where((m) => m.hasAudio).length;
-    final compounds = mappings.where((m) => m.strongsIds.length > 1).toList();
+    final compounds = mappings.where((m) => m.isCompound).toList();
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
       child: Row(

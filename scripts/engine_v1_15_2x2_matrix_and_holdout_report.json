@@ -1,0 +1,605 @@
+{
+  "generatedAt": "2026-12-07T11:18:17.700Z",
+  "matrix2x2": {
+    "cell1_oldAuditor_v396": {
+      "label": "Cell 1: Old Auditor x v396 Fixed",
+      "cleanRecords": 185065,
+      "totalRecords": 434351,
+      "cleanPct": "42.61",
+      "cleanVerses": 2090,
+      "totalVerses": 31102,
+      "axes": {
+        "lexical": 198730,
+        "lemmaSurface": 192315,
+        "morphology": 196873,
+        "sourceLocator": 386561
+      }
+    },
+    "cell2_oldAuditor_v15": {
+      "label": "Cell 2: Old Auditor x v1.15 Isolated",
+      "cleanRecords": 185087,
+      "totalRecords": 434351,
+      "cleanPct": "42.61",
+      "cleanVerses": 2090,
+      "totalVerses": 31102,
+      "axes": {
+        "lexical": 198740,
+        "lemmaSurface": 192347,
+        "morphology": 196905,
+        "sourceLocator": 386565
+      }
+    },
+    "cell3_newAuditor_v396": {
+      "label": "Cell 3: New Auditor x v396 Fixed",
+      "cleanRecords": 185044,
+      "totalRecords": 434351,
+      "cleanPct": "42.6",
+      "cleanVerses": 2090,
+      "totalVerses": 31102,
+      "axes": {
+        "lexical": 198614,
+        "lemmaSurface": 192316,
+        "morphology": 196873,
+        "sourceLocator": 385360
+      }
+    },
+    "cell4_newAuditor_v15": {
+      "label": "Cell 4: New Auditor x v1.15 Isolated",
+      "cleanRecords": 185139,
+      "totalRecords": 434351,
+      "cleanPct": "42.62",
+      "cleanVerses": 2095,
+      "totalVerses": 31102,
+      "axes": {
+        "lexical": 198709,
+        "lemmaSurface": 192357,
+        "morphology": 196905,
+        "sourceLocator": 385455
+      }
+    }
+  },
+  "validatorUpgradeDeltaOnV396": {
+    "netCleanRecords": -21,
+    "totals": {
+      "overall": {
+        "ap": 1,
+        "pa": 22,
+        "net": -21
+      },
+      "lexical": {
+        "ap": 1,
+        "pa": 117,
+        "net": -116
+      },
+      "lemmaSurface": {
+        "ap": 1,
+        "pa": 0,
+        "net": 1
+      },
+      "morphology": {
+        "ap": 0,
+        "pa": 0,
+        "net": 0
+      },
+      "sourceLocator": {
+        "ap": 0,
+        "pa": 1201,
+        "net": -1201
+      }
+    }
+  },
+  "dataImpactUnderNewAuditor": {
+    "paZeroAllAxes": true,
+    "netCleanRecords": 95,
+    "netCleanVerses": 5,
+    "totals": {
+      "overall": {
+        "ap": 95,
+        "pa": 0,
+        "net": 95
+      },
+      "lexical": {
+        "ap": 95,
+        "pa": 0,
+        "net": 95
+      },
+      "lemmaSurface": {
+        "ap": 41,
+        "pa": 0,
+        "net": 41
+      },
+      "morphology": {
+        "ap": 32,
+        "pa": 0,
+        "net": 32
+      },
+      "sourceLocator": {
+        "ap": 95,
+        "pa": 0,
+        "net": 95
+      }
+    },
+    "byBucket": {
+      "CLASS1": {
+        "overall": {
+          "ap": 9,
+          "pa": 0,
+          "net": 9
+        },
+        "lexical": {
+          "ap": 9,
+          "pa": 0,
+          "net": 9
+        },
+        "lemmaSurface": {
+          "ap": 9,
+          "pa": 0,
+          "net": 9
+        },
+        "morphology": {
+          "ap": 2,
+          "pa": 0,
+          "net": 2
+        },
+        "sourceLocator": {
+          "ap": 9,
+          "pa": 0,
+          "net": 9
+        }
+      },
+      "CLASS2": {
+        "overall": {
+          "ap": 86,
+          "pa": 0,
+          "net": 86
+        },
+        "lexical": {
+          "ap": 86,
+          "pa": 0,
+          "net": 86
+        },
+        "lemmaSurface": {
+          "ap": 32,
+          "pa": 0,
+          "net": 32
+        },
+        "morphology": {
+          "ap": 30,
+          "pa": 0,
+          "net": 30
+        },
+        "sourceLocator": {
+          "ap": 86,
+          "pa": 0,
+          "net": 86
+        }
+      },
+      "NEIGHBOR_UNMODIFIED": {
+        "overall": {
+          "ap": 0,
+          "pa": 0,
+          "net": 0
+        },
+        "lexical": {
+          "ap": 0,
+          "pa": 0,
+          "net": 0
+        },
+        "lemmaSurface": {
+          "ap": 0,
+          "pa": 0,
+          "net": 0
+        },
+        "morphology": {
+          "ap": 0,
+          "pa": 0,
+          "net": 0
+        },
+        "sourceLocator": {
+          "ap": 0,
+          "pa": 0,
+          "net": 0
+        }
+      }
+    },
+    "neighborGains": [],
+    "regressions": []
+  },
+  "independentHoldout": {
+    "samplingExclusionListPath": "scripts/engine_v1_15_holdout_exclusion_list.json",
+    "samplingExclusionListSha256": "c1871932d789c76716495cc85a274e9ddf7a163abef148710056fe9a9b0602e9",
+    "samplingExclusionUniqueVerses": 3541,
+    "overlapWithExclusionList": 0,
+    "sampleCount": 15,
+    "strataCounts": {
+      "ACCEPTED_CLASS1": 4,
+      "ACCEPTED_CLASS2": 7,
+      "DEFERRED_BCD": 4
+    },
+    "wholeVerseCleanBefore": 110,
+    "wholeVerseCleanAfter": 128,
+    "wholeVerseTotalRecords": 247,
+    "items": [
+      {
+        "vk": "10:3:14",
+        "stratum": "ACCEPTED_CLASS1",
+        "totalRows": 18,
+        "cleanBeforeNewAuditor": 12,
+        "cleanAfterNewAuditor": 13,
+        "deltaClean": 1,
+        "modifiedRows": [
+          {
+            "class": "CLASS1",
+            "arPos": 5,
+            "arWord": "إِيشْبُوشَثَ",
+            "strongsId": "H378",
+            "beforeLocator": "OSHB:B10.C3.V14.w5",
+            "afterLocator": "OSHB:B10.C3.V14.w5-w6",
+            "beforeSurf": "אִישׁ־בֹּשֶׁת",
+            "afterSurf": "אִֽישׁ בֹּ֥שֶׁת",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 2
+          }
+        ]
+      },
+      {
+        "vk": "11:2:18",
+        "stratum": "ACCEPTED_CLASS1",
+        "totalRows": 8,
+        "cleanBeforeNewAuditor": 7,
+        "cleanAfterNewAuditor": 8,
+        "deltaClean": 1,
+        "modifiedRows": [
+          {
+            "class": "CLASS1",
+            "arPos": 2,
+            "arWord": "بَثْشَبَعُ",
+            "strongsId": "H1339",
+            "beforeLocator": "OSHB:B11.C2.V18.w2",
+            "afterLocator": "OSHB:B11.C2.V18.w2-w3",
+            "beforeSurf": "בַּת־שֶׁבַע",
+            "afterSurf": "בַּת שֶׁ֖בַע",
+            "beforeMorph": null,
+            "afterMorph": "HNp",
+            "wmsCountAfter": 2
+          }
+        ]
+      },
+      {
+        "vk": "13:27:7",
+        "stratum": "ACCEPTED_CLASS1",
+        "totalRows": 14,
+        "cleanBeforeNewAuditor": 13,
+        "cleanAfterNewAuditor": 14,
+        "deltaClean": 1,
+        "modifiedRows": [
+          {
+            "class": "CLASS1",
+            "arPos": 4,
+            "arWord": "عَسَائِيلُ",
+            "strongsId": "H6214",
+            "beforeLocator": "OSHB:B13.C27.V7.w4",
+            "afterLocator": "OSHB:B13.C27.V7.w4-w5",
+            "beforeSurf": "עֲשָׂהאֵל",
+            "afterSurf": "עֲשָׂה אֵל֙",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 2
+          }
+        ]
+      },
+      {
+        "vk": "9:17:58",
+        "stratum": "ACCEPTED_CLASS1",
+        "totalRows": 14,
+        "cleanBeforeNewAuditor": 13,
+        "cleanAfterNewAuditor": 14,
+        "deltaClean": 1,
+        "modifiedRows": [
+          {
+            "class": "CLASS1",
+            "arPos": 14,
+            "arWord": "الْبَيْتَلَحْمِيِّ",
+            "strongsId": "H1022",
+            "beforeLocator": "OSHB:B9.C17.V58.w14",
+            "afterLocator": "OSHB:B9.C17.V58.w13-w14",
+            "beforeSurf": "בֵּית הַלַּחְמִי",
+            "afterSurf": "בֵּ֥ית הַלַּחְמִֽי",
+            "beforeMorph": "HNgmsa",
+            "afterMorph": "HNgmsa",
+            "wmsCountAfter": 2
+          }
+        ]
+      },
+      {
+        "vk": "11:12:29",
+        "stratum": "ACCEPTED_CLASS2",
+        "totalRows": 9,
+        "cleanBeforeNewAuditor": 3,
+        "cleanAfterNewAuditor": 5,
+        "deltaClean": 2,
+        "modifiedRows": [
+          {
+            "class": "CLASS2",
+            "arPos": 4,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "beforeLocator": "OSHB:B11.C12.V29.w4",
+            "afterLocator": "OSHB:B11.C12.V29.w4",
+            "beforeSurf": "בְּבֵֽית",
+            "afterSurf": "בְּבֵֽית",
+            "beforeMorph": "HR/Np",
+            "afterMorph": "HR/Np",
+            "wmsCountAfter": 1
+          },
+          {
+            "class": "CLASS2",
+            "arPos": 5,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "beforeLocator": "OSHB:B11.C12.V29.w5",
+            "afterLocator": "OSHB:B11.C12.V29.w5",
+            "beforeSurf": "אֵ֑ל",
+            "afterSurf": "אֵ֑ל",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          }
+        ]
+      },
+      {
+        "vk": "12:23:17",
+        "stratum": "ACCEPTED_CLASS2",
+        "totalRows": 27,
+        "cleanBeforeNewAuditor": 10,
+        "cleanAfterNewAuditor": 12,
+        "deltaClean": 2,
+        "modifiedRows": [
+          {
+            "class": "CLASS2",
+            "arPos": 26,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "beforeLocator": "OSHB:B12.C23.V17.w26",
+            "afterLocator": "OSHB:B12.C23.V17.w26",
+            "beforeSurf": "בֵּֽית",
+            "afterSurf": "בֵּֽית",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          },
+          {
+            "class": "CLASS2",
+            "arPos": 27,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "beforeLocator": "OSHB:B12.C23.V17.w27",
+            "afterLocator": "OSHB:B12.C23.V17.w27",
+            "beforeSurf": "אֵֽל",
+            "afterSurf": "אֵֽל",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          }
+        ]
+      },
+      {
+        "vk": "14:28:20",
+        "stratum": "ACCEPTED_CLASS2",
+        "totalRows": 9,
+        "cleanBeforeNewAuditor": 6,
+        "cleanAfterNewAuditor": 8,
+        "deltaClean": 2,
+        "modifiedRows": [
+          {
+            "class": "CLASS2",
+            "arPos": 3,
+            "arWord": "تِلْغَثُ",
+            "strongsId": "H8407",
+            "beforeLocator": "OSHB:B14.C28.V20.w3",
+            "afterLocator": "OSHB:B14.C28.V20.w3",
+            "beforeSurf": "תִּלְּגַ֥ת",
+            "afterSurf": "תִּלְּגַ֥ת",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          },
+          {
+            "class": "CLASS2",
+            "arPos": 4,
+            "arWord": "فِلْنَاسِرُ",
+            "strongsId": "H8407",
+            "beforeLocator": "OSHB:B14.C28.V20.w4",
+            "afterLocator": "OSHB:B14.C28.V20.w4",
+            "beforeSurf": "פִּלְנְאֶ֖סֶר",
+            "afterSurf": "פִּלְנְאֶ֖סֶר",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          }
+        ]
+      },
+      {
+        "vk": "1:28:6",
+        "stratum": "ACCEPTED_CLASS2",
+        "totalRows": 26,
+        "cleanBeforeNewAuditor": 7,
+        "cleanAfterNewAuditor": 9,
+        "deltaClean": 2,
+        "modifiedRows": [
+          {
+            "class": "CLASS2",
+            "arPos": 10,
+            "arWord": "فَدَّانَِ",
+            "strongsId": "H6307",
+            "beforeLocator": "OSHB:B1.C28.V6.w10",
+            "afterLocator": "OSHB:B1.C28.V6.w10",
+            "beforeSurf": "פַּדָּן",
+            "afterSurf": "פַּדֶּ֣נָֽה",
+            "beforeMorph": null,
+            "afterMorph": "HNp/Sd",
+            "wmsCountAfter": 1
+          },
+          {
+            "class": "CLASS2",
+            "arPos": 11,
+            "arWord": "أَرَامَ",
+            "strongsId": "H6307",
+            "beforeLocator": "OSHB:B1.C28.V6.w11",
+            "afterLocator": "OSHB:B1.C28.V6.w11",
+            "beforeSurf": "אֲרָם",
+            "afterSurf": "אֲרָ֔ם",
+            "beforeMorph": null,
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          }
+        ]
+      },
+      {
+        "vk": "30:7:10",
+        "stratum": "ACCEPTED_CLASS2",
+        "totalRows": 25,
+        "cleanBeforeNewAuditor": 10,
+        "cleanAfterNewAuditor": 12,
+        "deltaClean": 2,
+        "modifiedRows": [
+          {
+            "class": "CLASS2",
+            "arPos": 4,
+            "arWord": "بَيْتَِ",
+            "strongsId": "H1008",
+            "beforeLocator": "OSHB:B30.C7.V10.w4",
+            "afterLocator": "OSHB:B30.C7.V10.w4",
+            "beforeSurf": "בֵּֽית",
+            "afterSurf": "בֵּֽית",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          },
+          {
+            "class": "CLASS2",
+            "arPos": 5,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "beforeLocator": "OSHB:B30.C7.V10.w5",
+            "afterLocator": "OSHB:B30.C7.V10.w5",
+            "beforeSurf": "אֵ֔ל",
+            "afterSurf": "אֵ֔ל",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          }
+        ]
+      },
+      {
+        "vk": "6:15:13",
+        "stratum": "ACCEPTED_CLASS2",
+        "totalRows": 19,
+        "cleanBeforeNewAuditor": 6,
+        "cleanAfterNewAuditor": 8,
+        "deltaClean": 2,
+        "modifiedRows": [
+          {
+            "class": "CLASS2",
+            "arPos": 14,
+            "arWord": "قَرْيَةَ",
+            "strongsId": "H7153",
+            "beforeLocator": "OSHB:B6.C15.V13.w14",
+            "afterLocator": "OSHB:B6.C15.V13.w14",
+            "beforeSurf": "קִרְיַת אַרְבַּע",
+            "afterSurf": "קִרְיַ֥ת",
+            "beforeMorph": null,
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          },
+          {
+            "class": "CLASS2",
+            "arPos": 15,
+            "arWord": "أَرْبَعَ",
+            "strongsId": "H7153",
+            "beforeLocator": "OSHB:B6.C15.V13.w15",
+            "afterLocator": "OSHB:B6.C15.V13.w15",
+            "beforeSurf": "אַרְבַּע",
+            "afterSurf": "אַרְבַּ֛ע",
+            "beforeMorph": null,
+            "afterMorph": "HAcfsa",
+            "wmsCountAfter": 1
+          }
+        ]
+      },
+      {
+        "vk": "7:1:22",
+        "stratum": "ACCEPTED_CLASS2",
+        "totalRows": 9,
+        "cleanBeforeNewAuditor": 5,
+        "cleanAfterNewAuditor": 7,
+        "deltaClean": 2,
+        "modifiedRows": [
+          {
+            "class": "CLASS2",
+            "arPos": 6,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "beforeLocator": "OSHB:B7.C1.V22.w6",
+            "afterLocator": "OSHB:B7.C1.V22.w6",
+            "beforeSurf": "בֵּית־אֵל",
+            "afterSurf": "בֵּֽית",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          },
+          {
+            "class": "CLASS2",
+            "arPos": 7,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "beforeLocator": "OSHB:B7.C1.V22.w7",
+            "afterLocator": "OSHB:B7.C1.V22.w7",
+            "beforeSurf": "בֵּית־אֵל",
+            "afterSurf": "אֵ֑ל",
+            "beforeMorph": "HNp",
+            "afterMorph": "HNp",
+            "wmsCountAfter": 1
+          }
+        ]
+      },
+      {
+        "vk": "1:14:5",
+        "stratum": "DEFERRED_BCD",
+        "totalRows": 21,
+        "cleanBeforeNewAuditor": 6,
+        "cleanAfterNewAuditor": 6,
+        "deltaClean": 0,
+        "modifiedRows": []
+      },
+      {
+        "vk": "1:31:18",
+        "stratum": "DEFERRED_BCD",
+        "totalRows": 23,
+        "cleanBeforeNewAuditor": 3,
+        "cleanAfterNewAuditor": 3,
+        "deltaClean": 0,
+        "modifiedRows": []
+      },
+      {
+        "vk": "1:46:15",
+        "stratum": "DEFERRED_BCD",
+        "totalRows": 18,
+        "cleanBeforeNewAuditor": 7,
+        "cleanAfterNewAuditor": 7,
+        "deltaClean": 0,
+        "modifiedRows": []
+      },
+      {
+        "vk": "5:9:22",
+        "stratum": "DEFERRED_BCD",
+        "totalRows": 7,
+        "cleanBeforeNewAuditor": 2,
+        "cleanAfterNewAuditor": 2,
+        "deltaClean": 0,
+        "modifiedRows": []
+      }
+    ]
+  }
+}

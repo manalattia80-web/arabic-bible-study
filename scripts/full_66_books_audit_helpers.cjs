@@ -452,6 +452,103 @@ function verifyHebrewStrongsAgainstLemma(strongsId, lemmaStr, dbMorph) {
   return false;
 }
 
+/**
+ * Contextual OSHB '+' split-compound helpers.
+ * Never strips '+' in isolation; always verifies the entire contiguous span
+ * wStart..wEnd within the verse's OSHB token list.
+ */
+function parseOshbPlusHead(lemmaStr) {
+  if (!lemmaStr) return { hasPlus: false, headNum: null, strongsId: null };
+  const parts = String(lemmaStr).split('/').map(s => s.trim()).filter(Boolean);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const m = parts[i].match(/^(\d+)(?:\s+[a-z]|[a-z])?(\+)?$/);
+    if (m) {
+      return { hasPlus: m[2] === '+', headNum: m[1], strongsId: `H${m[1]}` };
+    }
+  }
+  return { hasPlus: false, headNum: null, strongsId: null };
+}
+
+function findOshbCompoundSpanAt(tokens, idx) {
+  if (!tokens || !tokens.byIndex || !idx) return null;
+  const tok = tokens.byIndex.get(idx);
+  if (!tok) return null;
+  const cur = parseOshbPlusHead(tok.lemma);
+  if (!cur.headNum) return null;
+
+  let startIdx = idx;
+  while (startIdx > 1) {
+    const prev = tokens.byIndex.get(startIdx - 1);
+    if (!prev) break;
+    const pp = parseOshbPlusHead(prev.lemma);
+    if (pp.hasPlus && pp.headNum === cur.headNum) {
+      startIdx--;
+    } else {
+      break;
+    }
+  }
+
+  const startTok = tokens.byIndex.get(startIdx);
+  const sp = parseOshbPlusHead(startTok.lemma);
+  if (!sp.hasPlus) return null;
+
+  const spanParts = [startTok];
+  let endIdx = startIdx;
+  let closed = false;
+  let cursor = startIdx + 1;
+  while (cursor <= tokens.length) {
+    const nextTok = tokens.byIndex.get(cursor);
+    if (!nextTok) break;
+    const np = parseOshbPlusHead(nextTok.lemma);
+    if (np.headNum === cur.headNum) {
+      spanParts.push(nextTok);
+      endIdx = cursor;
+      if (np.hasPlus) {
+        cursor++;
+        continue;
+      } else {
+        closed = true;
+        break;
+      }
+    } else {
+      break;
+    }
+  }
+
+  if (!closed || endIdx <= startIdx || idx < startIdx || idx > endIdx) return null;
+  return {
+    startIdx,
+    endIdx,
+    headNum: cur.headNum,
+    strongsId: cur.strongsId,
+    parts: spanParts
+  };
+}
+
+function verifyOshbCompoundSpan(tokens, startIdx, endIdx, strongsId) {
+  if (!tokens || !startIdx || !endIdx || endIdx <= startIdx || !strongsId) return null;
+  const span = findOshbCompoundSpanAt(tokens, startIdx);
+  if (!span) return null;
+  if (span.startIdx !== startIdx || span.endIdx !== endIdx) return null;
+  if (span.strongsId !== strongsId) return null;
+  return span;
+}
+
+function matchesOshbCompoundFullSurface(dbSurface, spanParts) {
+  if (!dbSurface || !spanParts || spanParts.length < 2) return false;
+  const dbC = canonHebSurface(dbSurface);
+  const joinedSpace = canonHebSurface(spanParts.map(t => t.text).join(' '));
+  const joinedMaqqef = canonHebSurface(spanParts.map(t => t.text).join('־'));
+  const joinedDirect = canonHebSurface(spanParts.map(t => t.text).join(''));
+  if (dbC === joinedSpace || dbC === joinedMaqqef || dbC === joinedDirect) return true;
+  const firstRaw = spanParts[0].rawParts || [spanParts[0].text];
+  if (firstRaw.length > 1) {
+    const restParts = [firstRaw.slice(1).join(''), ...spanParts.slice(1).map(t => t.text)];
+    if (dbC === canonHebSurface(restParts.join(' ')) || dbC === canonHebSurface(restParts.join('־'))) return true;
+  }
+  return false;
+}
+
 function greekStrongsMatchesLemma(strongsId, tokLemma) {
   if (!strongsId || !tokLemma) return false;
   const entryWord = strongsGreekMap.get(strongsId);
@@ -803,6 +900,10 @@ module.exports = {
   AUTHORIZED_HEBREW_LEMMA_VARIANTS,
   morphMatches,
   verifyHebrewStrongsAgainstLemma,
+  parseOshbPlusHead,
+  findOshbCompoundSpanAt,
+  verifyOshbCompoundSpan,
+  matchesOshbCompoundFullSurface,
   greekStrongsMatchesLemma,
   deriveCanonicalMorphFields
 };

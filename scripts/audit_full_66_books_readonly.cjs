@@ -53,6 +53,9 @@ const {
   AUTHORIZED_HEBREW_LEMMA_VARIANTS,
   morphMatches,
   verifyHebrewStrongsAgainstLemma,
+  findOshbCompoundSpanAt,
+  verifyOshbCompoundSpan,
+  matchesOshbCompoundFullSurface,
   greekStrongsMatchesLemma,
   deriveCanonicalMorphFields
 } = require('./full_66_books_audit_helpers.cjs');
@@ -316,22 +319,134 @@ for (let b = 1; b <= 66; b++) {
       trTokens = trByOsis.get(`${TR_BOOK_OSIS_MAP[b]}:${ch}:${vs}`) || null;
     }
 
-    // First pass over verse rows: identify which source tokens are consumed by lexically valid links
-    const consumedSourcePositions = new Set();
+    // Pre-pass: detect verified OSHB '+' compound spans (Class 1 range & Class 2 compound_phrase partners)
+    // and compute consumedSourcePositions (compound positions are marked consumed ONLY after full verification).
+    const verifiedClass1ByRowId = new Map();
+    const verifiedClass2ByRowId = new Map();
+    const verifiedCompoundPositions = new Set();
+
+    if (lang !== 'greek' && oshbTokens && oshbTokens.length > 0) {
+      const posClaimers = new Map(); // pos -> Set<mId>
+      const addClaim = (pos, mId) => {
+        if (!pos || pos <= 0) return;
+        if (!posClaimers.has(pos)) posClaimers.set(pos, new Set());
+        posClaimers.get(pos).add(mId);
+      };
+
+      const parsedRows = [];
+      for (const parts of vRows) {
+        const mId = parts[2];
+        const arPos = parseInt(parts[3], 10);
+        const strongsId = parts[5];
+        const origSurface = parts[7];
+        const morphPos = parts[9];
+        const origMorph = parts[10];
+        const origPos = parts[16] ? parseInt(parts[16], 10) : null;
+        const locator = parts[17];
+        const morphSource = parts[21];
+        const relationType = parts[22];
+        const isSyntactic = morphPos === 'syntactic_ar' || (locator && locator.startsWith('AR_SYNTACTIC'));
+        const wmsList = wmsByMappingId.get(mId) || [];
+        if (!isSyntactic) {
+          if (origPos && origPos > 0) addClaim(origPos, mId);
+          for (const c of wmsList) {
+            if (c.pos && c.pos > 0) addClaim(c.pos, mId);
+          }
+        }
+        const lr = validateCanonicalLocator({
+          locator, isSyntactic, lang, book: b, ch, vs, oshbOsis, arPos, origPos, morphSource, tokenCount: oshbTokens.length
+        });
+        parsedRows.push({ mId, arPos, strongsId, origSurface, origMorph, origPos, locator, relationType, isSyntactic, wmsList, lr });
+      }
+
+      // 1) Check Class 1: single Arabic row with range locator wStart-wEnd covering an OSHB '+' compound
+      for (const pr of parsedRows) {
+        if (pr.isSyntactic || !pr.lr.ok || !pr.lr.locWEnd || pr.lr.locWEnd <= pr.lr.locW) continue;
+        const span = verifyOshbCompoundSpan(oshbTokens, pr.lr.locW, pr.lr.locWEnd, pr.strongsId);
+        if (!span) continue;
+        // Must not steal any span position claimed by another row
+        let stolen = false;
+        for (let p = span.startIdx; p <= span.endIdx; p++) {
+          const claimers = posClaimers.get(p);
+          if (claimers && [...claimers].some(id => id !== pr.mId)) { stolen = true; break; }
+        }
+        if (stolen) continue;
+        // Must carry full compound surface (not partial first/last only)
+        if (!matchesOshbCompoundFullSurface(pr.origSurface, span.parts)) continue;
+        // Must document primary at wStart and compound_part/compound for every wStart+1..wEnd
+        const primaryWms = pr.wmsList.filter(c => c.role === 'primary');
+        if (primaryWms.length !== 1 || primaryWms[0].pos !== span.startIdx || primaryWms[0].strongsId !== span.strongsId) continue;
+        let allPartsDoc = true;
+        for (const pTok of span.parts) {
+          const matchC = pr.wmsList.find(c => c.pos === pTok.index && c.strongsId === span.strongsId &&
+            (pTok.index === span.startIdx ? c.role === 'primary' : (c.role === 'compound_part' || c.role === 'compound')));
+          if (!matchC || !matchC.surface || !matchC.morph || matchC.source !== 'oshb_wlc') { allPartsDoc = false; break; }
+          const cC = canonHebSurface(matchC.surface);
+          const cParts = (pTok.rawParts || [pTok.text]).map(canonHebSurface);
+          const isFullPrimarySurf = pTok.index === span.startIdx && matchesOshbCompoundFullSurface(matchC.surface, span.parts);
+          if (cC !== canonHebSurface(pTok.text) && !cParts.includes(cC) && !isFullPrimarySurf) { allPartsDoc = false; break; }
+          if (pTok.morph && !morphMatches(matchC.morph, pTok.morph)) { allPartsDoc = false; break; }
+        }
+        if (!allPartsDoc) continue;
+        verifiedClass1ByRowId.set(pr.mId, span);
+        for (let p = span.startIdx; p <= span.endIdx; p++) verifiedCompoundPositions.add(p);
+      }
+
+      // 2) Check Class 2: adjacent Arabic rows with relation_type='compound_phrase' covering all parts of an OSHB '+' span
+      const seenSpans = new Set();
+      for (const t of oshbTokens) {
+        const span = findOshbCompoundSpanAt(oshbTokens, t.index);
+        if (!span) continue;
+        const sk = `${span.startIdx}-${span.endIdx}`;
+        if (seenSpans.has(sk)) continue;
+        seenSpans.add(sk);
+        if (verifiedCompoundPositions.has(span.startIdx)) continue;
+
+        const partners = parsedRows.filter(pr =>
+          !pr.isSyntactic &&
+          pr.lr.ok &&
+          pr.lr.locWEnd === null &&
+          pr.relationType === 'compound_phrase' &&
+          pr.strongsId === span.strongsId &&
+          pr.origPos >= span.startIdx &&
+          pr.origPos <= span.endIdx
+        );
+        if (partners.length !== span.parts.length) continue;
+        const coveredPos = new Set(partners.map(p => p.origPos));
+        if (coveredPos.size !== span.parts.length) continue;
+        const arPositions = partners.map(p => p.arPos).sort((a, b) => a - b);
+        if (arPositions[arPositions.length - 1] - arPositions[0] !== span.parts.length - 1) continue;
+        const partnerIds = new Set(partners.map(p => p.mId));
+        let stolen = false;
+        for (let p = span.startIdx; p <= span.endIdx; p++) {
+          const claimers = posClaimers.get(p);
+          if (claimers && [...claimers].some(id => !partnerIds.has(id))) { stolen = true; break; }
+        }
+        if (stolen) continue;
+
+        for (const pr of partners) {
+          verifiedClass2ByRowId.set(pr.mId, span);
+        }
+        for (let p = span.startIdx; p <= span.endIdx; p++) verifiedCompoundPositions.add(p);
+      }
+    }
+
+    // First pass over verse rows: identify which source tokens are consumed
+    // Note: OSHB '+' compound token positions are counted as consumed ONLY after full compound verification!
+    const consumedSourcePositions = new Set(verifiedCompoundPositions);
     for (const parts of vRows) {
       const mId = parts[2];
-      const strongsId = parts[5];
-      const origMorph = parts[10];
       const origPos = parts[16] ? parseInt(parts[16], 10) : null;
-      const locator = parts[17];
-      const morphSource = parts[21];
-      const isTr = lang === 'greek' && ((locator && locator.startsWith('TR:')) || morphSource === 'morphgnt_tr' || !sblTokens);
       if (origPos && origPos > 0) {
-        consumedSourcePositions.add(origPos);
+        const inCompound = (lang !== 'greek' && oshbTokens) ? Boolean(findOshbCompoundSpanAt(oshbTokens, origPos)) : false;
+        if (!inCompound) consumedSourcePositions.add(origPos);
       }
       const wmsList = wmsByMappingId.get(mId) || [];
       for (const c of wmsList) {
-        if (c.pos && c.pos > 0) consumedSourcePositions.add(c.pos);
+        if (c.pos && c.pos > 0) {
+          const inCompound = (lang !== 'greek' && oshbTokens) ? Boolean(findOshbCompoundSpanAt(oshbTokens, c.pos)) : false;
+          if (!inCompound) consumedSourcePositions.add(c.pos);
+        }
       }
     }
 
@@ -661,30 +776,51 @@ for (let b = 1; b <= 66; b++) {
             hasCategoryBBlocker = true;
             recordDefects.add('catB_locatorOutOfBoundsOrMissing');
           } else {
-            const lexOk = Boolean(strongsId && tok.lemma && verifyHebrewStrongsAgainstLemma(strongsId, tok.lemma, origMorph || tok.morph));
-            if (!lexOk) {
-              failAxis('lexical', `Strongs '${strongsId}' != OSHB lemma '${tok.lemma}' @ w${locIdx}`);
+            const oshbSpan = findOshbCompoundSpanAt(oshbTokens, locIdx);
+            const verifiedClass1Span = verifiedClass1ByRowId.get(mId) || null;
+            const verifiedClass2Span = verifiedClass2ByRowId.get(mId) || null;
+
+            let lexOk = false;
+            if (verifiedClass1Span || verifiedClass2Span) {
+              lexOk = true;
+              primaryLinkVerified = true;
+            } else if (oshbSpan) {
+              failAxis('lexical', `incomplete OSHB '+' compound ${oshbSpan.strongsId} (w${oshbSpan.startIdx}-w${oshbSpan.endIdx}) at w${locIdx} without full span or verified compound_phrase partner`);
+              failAxis('sourceLocator', `incomplete OSHB '+' compound locator '${locator || ''}' for w${oshbSpan.startIdx}-w${oshbSpan.endIdx}`);
               hasCategoryBBlocker = true;
               recordDefects.add('catB_lexicalMismatchAtLocator');
               addSample('catB_lexicalMismatchAtLocator', {
                 ref: `${bkName} ${ch}:${vs} #${arPos}`, arWord, dbStrongs: strongsId, oshbLemma: tok.lemma, oshbText: tok.text, locIdx
               });
             } else {
-              primaryLinkVerified = true;
+              lexOk = Boolean(strongsId && tok.lemma && verifyHebrewStrongsAgainstLemma(strongsId, tok.lemma, origMorph || tok.morph));
+              if (!lexOk) {
+                failAxis('lexical', `Strongs '${strongsId}' != OSHB lemma '${tok.lemma}' @ w${locIdx}`);
+                hasCategoryBBlocker = true;
+                recordDefects.add('catB_lexicalMismatchAtLocator');
+                addSample('catB_lexicalMismatchAtLocator', {
+                  ref: `${bkName} ${ch}:${vs} #${arPos}`, arWord, dbStrongs: strongsId, oshbLemma: tok.lemma, oshbText: tok.text, locIdx
+                });
+              } else {
+                primaryLinkVerified = true;
+              }
             }
 
             const dbC = canonHebSurface(origSurface);
             const rawParts = tok.rawParts || [tok.text];
-            const surfOk = origSurface && (
-              dbC === canonHebSurface(tok.text) ||
-              rawParts.map(canonHebSurface).includes(dbC) ||
-              canonHebSurface(rawParts.slice(1).join('')) === dbC
-            );
+            const surfOk = verifiedClass1Span
+              ? matchesOshbCompoundFullSurface(origSurface, verifiedClass1Span.parts)
+              : (origSurface && (
+                  dbC === canonHebSurface(tok.text) ||
+                  rawParts.map(canonHebSurface).includes(dbC) ||
+                  canonHebSurface(rawParts.slice(1).join('')) === dbC
+                ));
             if (!surfOk) {
-              failAxis('lemmaSurface', `surface '${origSurface}' != OSHB '${tok.text}' @ w${locIdx}`);
+              const expSurf = verifiedClass1Span ? verifiedClass1Span.parts.map(p => p.text).join(' ') : tok.text;
+              failAxis('lemmaSurface', `surface '${origSurface}' != OSHB '${expSurf}' @ w${locIdx}`);
               if (primaryLinkVerified) {
                 recordDefects.add('catA_surfaceOrLemmaNormalization');
-                addSample('catA_surfaceOrLemmaNormalization', { ref: `${bkName} ${ch}:${vs} #${arPos}`, arWord, strongsId, origSurface, expected: tok.text });
+                addSample('catA_surfaceOrLemmaNormalization', { ref: `${bkName} ${ch}:${vs} #${arPos}`, arWord, strongsId, origSurface, expected: expSurf });
               }
             }
             if (origWord) {
@@ -776,7 +912,9 @@ for (let b = 1; b <= 66; b++) {
                 hasCategoryBBlocker = true;
                 recordDefects.add('catB_secondaryComponentDisplacedOrInvalid');
               } else {
-                if (!verifyHebrewStrongsAgainstLemma(cS, cTok.lemma, cMorph || origMorph || cTok.morph)) {
+                const vSpan = verifiedClass1ByRowId.get(mId) || verifiedClass2ByRowId.get(mId) || null;
+                const isVerifiedCompoundComp = Boolean(vSpan && cP >= vSpan.startIdx && cP <= vSpan.endIdx && cS === vSpan.strongsId);
+                if (!isVerifiedCompoundComp && !verifyHebrewStrongsAgainstLemma(cS, cTok.lemma, cMorph || origMorph || cTok.morph)) {
                   failAxis('lexical', `wms ${cS}@w${cP} fails OSHB lemma '${cTok.lemma}'`);
                   hasCategoryBBlocker = true;
                   recordDefects.add('catB_secondaryComponentDisplacedOrInvalid');
@@ -784,7 +922,8 @@ for (let b = 1; b <= 66; b++) {
                 if (cSurf) {
                   const cC = canonHebSurface(cSurf);
                   const cParts = (cTok.rawParts || [cTok.text]).map(canonHebSurface);
-                  if (cC !== canonHebSurface(cTok.text) && !cParts.includes(cC)) {
+                  const isFullClass1PrimarySurf = Boolean(verifiedClass1ByRowId.get(mId) && cRole === 'primary' && matchesOshbCompoundFullSurface(cSurf, verifiedClass1ByRowId.get(mId).parts));
+                  if (cC !== canonHebSurface(cTok.text) && !cParts.includes(cC) && !isFullClass1PrimarySurf) {
                     failAxis('lemmaSurface', `wms ${cS}@w${cP} surface '${cSurf}' != OSHB '${cTok.text}'`);
                     recordDefects.add('catA_wmsMandatoryFieldsOrSync');
                   }

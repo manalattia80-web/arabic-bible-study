@@ -464,7 +464,35 @@ class DatabaseService {
         [verseId],
       );
       if (rows.isNotEmpty) {
-        return rows.map((r) => WordMapping.fromJson(Map<String, dynamic>.from(r))).toList();
+        final mappingIds = rows
+            .map((r) => r['id']?.toString() ?? '')
+            .where((id) => id.isNotEmpty)
+            .toList();
+        final Map<String, List<Map<String, dynamic>>> compByMapping = {};
+        if (mappingIds.isNotEmpty) {
+          final placeholders = List.filled(mappingIds.length, '?').join(',');
+          final compRows = await db.rawQuery(
+            '''SELECT mapping_id, strongs_id, link_order, link_role, orig_component,
+                      orig_word_position, orig_morphology, morph_source
+               FROM word_mapping_strongs
+               WHERE mapping_id IN ($placeholders)
+               ORDER BY link_order ASC''',
+            mappingIds,
+          );
+          for (final cr in compRows) {
+            final mId = cr['mapping_id']?.toString() ?? '';
+            if (mId.isEmpty) continue;
+            compByMapping.putIfAbsent(mId, () => <Map<String, dynamic>>[]).add(Map<String, dynamic>.from(cr));
+          }
+        }
+        return rows.map((r) {
+          final copy = Map<String, dynamic>.from(r);
+          final mId = copy['id']?.toString() ?? '';
+          if (compByMapping.containsKey(mId)) {
+            copy['components'] = compByMapping[mId];
+          }
+          return WordMapping.fromJson(copy);
+        }).toList();
       }
     } catch (e) {
       debugPrint('Error querying local word_mappings: $e');

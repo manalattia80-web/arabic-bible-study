@@ -1,0 +1,710 @@
+{
+  "engineVersion": "v1.15",
+  "generatedAt": "2026-12-07T11:16:20.541Z",
+  "baseV396Sha256": "35c2646fc0816a339db37b1c4b7f350f65cc86f706035ddc087b88106011d6db",
+  "isolatedDbSha256": "f38f5c8ac6807d9e57b233fd7f7417869fb573e9d6dc9fbf141f5f17c189327b",
+  "frozenDiffSha256": "a42c5e215fb543a5a5f82b5931dd8519bfe7e5a483dd89e794e1ba5dab5318fa",
+  "class1Count": 9,
+  "class2GroupCount": 43,
+  "class2RowCount": 86,
+  "totalModifiedRows": 95,
+  "totalDistinctVersesModified": 52,
+  "deferredCount": 241,
+  "deferredByReason": {
+    "REPEATED_COMPOUND_IN_VERSE": 66,
+    "CLASS1_ARABIC_NOT_FULL_COMPOUND_WORD": 18,
+    "CLASS2_ARABIC_PART_MISMATCH": 76,
+    "CLASS1_SPAN_POSITION_CLAIMED_BY_NEIGHBOR": 78,
+    "CLASS2_MONOTONICITY_FAIL": 1,
+    "CLASS1_MONOTONICITY_FAIL": 1,
+    "MISSING_LEXICON_ENTRY": 1
+  },
+  "protectedRegistryUnchanged": true,
+  "protectedFingerprint": {
+    "protectedVerseCount": 92,
+    "protectedRowCount": 1477,
+    "protectedComponentCount": 1622,
+    "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+    "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+  },
+  "class1Items": [
+    {
+      "vk": "9:17:58",
+      "arPos": 14,
+      "arWord": "الْبَيْتَلَحْمِيِّ",
+      "strongsId": "H1022",
+      "span": "w13-w14",
+      "oshbMorphs": [
+        "HNgmsa",
+        "HNgmsa"
+      ],
+      "beforeSurf": "בֵּית הַלַּחְמִי",
+      "afterSurf": "בֵּ֥ית הַלַּחְמִֽי"
+    },
+    {
+      "vk": "9:31:2",
+      "arPos": 10,
+      "arWord": "وَمَلْكِيشُوعَ",
+      "strongsId": "H4444",
+      "span": "w14-w15",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "beforeSurf": "מַלְכִּישׁוּעַ",
+      "afterSurf": "מַלְכִּי שׁ֖וּעַ"
+    },
+    {
+      "vk": "10:3:14",
+      "arPos": 5,
+      "arWord": "إِيشْبُوشَثَ",
+      "strongsId": "H378",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "beforeSurf": "אִישׁ־בֹּשֶׁת",
+      "afterSurf": "אִֽישׁ בֹּ֥שֶׁת"
+    },
+    {
+      "vk": "11:2:8",
+      "arPos": 6,
+      "arWord": "الْبَنْيَامِينِيُّ",
+      "strongsId": "H1145",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HNcmsc",
+        "HTd/Ngmsa"
+      ],
+      "beforeSurf": "בֶּן־יְמִינִי",
+      "afterSurf": "בֶן הַיְמִינִי֮"
+    },
+    {
+      "vk": "11:2:18",
+      "arPos": 2,
+      "arWord": "بَثْشَبَعُ",
+      "strongsId": "H1339",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HAcfsa"
+      ],
+      "beforeSurf": "בַּת־שֶׁבַע",
+      "afterSurf": "בַּת שֶׁ֖בַע"
+    },
+    {
+      "vk": "11:20:5",
+      "arPos": 6,
+      "arWord": "بَنْهَدَدُ",
+      "strongsId": "H1130",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "beforeSurf": "בֶּן־הֲדַד",
+      "afterSurf": "בֶּן הֲדַ֖ד"
+    },
+    {
+      "vk": "13:11:26",
+      "arPos": 4,
+      "arWord": "عَسَائِيلُ",
+      "strongsId": "H6214",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "beforeSurf": "עֲשָׂהאֵל",
+      "afterSurf": "עֲשָׂה אֵל֙"
+    },
+    {
+      "vk": "13:27:7",
+      "arPos": 4,
+      "arWord": "عَسَائِيلُ",
+      "strongsId": "H6214",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "beforeSurf": "עֲשָׂהאֵל",
+      "afterSurf": "עֲשָׂה אֵל֙"
+    },
+    {
+      "vk": "23:37:8",
+      "arPos": 2,
+      "arWord": "رَبْشَاقَى",
+      "strongsId": "H7262",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "beforeSurf": "רַבְשָׁקֵה",
+      "afterSurf": "רַב שָׁקֵ֔ה"
+    }
+  ],
+  "class2Items": [
+    {
+      "vk": "1:28:5",
+      "strongsId": "H6307",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HNp/Sd",
+        "HNp"
+      ],
+      "arPair": [
+        "#6 فَدَّانَِ (H6307->H6307)",
+        "#7 أَرَامَ (H758->H6307)"
+      ]
+    },
+    {
+      "vk": "1:28:6",
+      "strongsId": "H6307",
+      "span": "w10-w11",
+      "oshbMorphs": [
+        "HNp/Sd",
+        "HNp"
+      ],
+      "arPair": [
+        "#10 فَدَّانَِ (H6307->H6307)",
+        "#11 أَرَامَ (H758->H6307)"
+      ]
+    },
+    {
+      "vk": "1:28:7",
+      "strongsId": "H6307",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNp/Sd",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 فَدَّانَِ (H6307->H6307)",
+        "#9 أَرَامَ (H758->H6307)"
+      ]
+    },
+    {
+      "vk": "1:35:7",
+      "strongsId": "H1008",
+      "span": "w7-w8",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#7 بَيْتِ (H1008->H1008)",
+        "#8 إِيلَ (H410->H1008)"
+      ]
+    },
+    {
+      "vk": "2:14:2",
+      "strongsId": "H6367",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 فَمِ (H6310->H6367)",
+        "#9 الْحِيرُوثِ (H6367->H6367)"
+      ]
+    },
+    {
+      "vk": "6:8:9",
+      "strongsId": "H1008",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 بَيْتِ (H1008->H1008)",
+        "#9 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "6:8:12",
+      "strongsId": "H1008",
+      "span": "w9-w10",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#9 بَيْتِ (H1008->H1008)",
+        "#10 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "6:10:1",
+      "strongsId": "H139",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 أَدُونِي (H139->H139)",
+        "#4 صَادَقَ (H6666->H139)"
+      ]
+    },
+    {
+      "vk": "6:10:3",
+      "strongsId": "H139",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 أَدُونِي (H139->H139)",
+        "#3 صَادَقَ (H6666->H139)"
+      ]
+    },
+    {
+      "vk": "6:12:9",
+      "strongsId": "H1008",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 بَيْتِ (H1008->H1008)",
+        "#9 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "6:12:16",
+      "strongsId": "H1008",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 بَيْتِ (H1008->H1008)",
+        "#6 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "6:13:20",
+      "strongsId": "H1020",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 وَبَيْتَ (H1004->H1020)",
+        "#6 يَشِيمُوتَ (H1020->H1020)"
+      ]
+    },
+    {
+      "vk": "6:15:13",
+      "strongsId": "H7153",
+      "span": "w14-w15",
+      "oshbMorphs": [
+        "HNp",
+        "HAcfsa"
+      ],
+      "arPair": [
+        "#14 قَرْيَةَ (H7153->H7153)",
+        "#15 أَرْبَعَ (H702->H7153)"
+      ]
+    },
+    {
+      "vk": "6:15:59",
+      "strongsId": "H1042",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 وَبَيْتُ (H1004->H1042)",
+        "#3 عَنُوتَ (H1042->H1042)"
+      ]
+    },
+    {
+      "vk": "6:18:14",
+      "strongsId": "H1032",
+      "span": "w12-w13",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#12 بَيْتِ (H1008->H1032)",
+        "#13 حُورُونَ (H1032->H1032)"
+      ]
+    },
+    {
+      "vk": "6:18:22",
+      "strongsId": "H1008",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 وَبَيْتَ (H1004->H1008)",
+        "#5 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "6:20:7",
+      "strongsId": "H7153",
+      "span": "w12-w13",
+      "oshbMorphs": [
+        "HNp",
+        "HAcfsa"
+      ],
+      "arPair": [
+        "#12 وَقَرْيَةَ (H7153->H7153)",
+        "#13 أَرْبَعَ (H702->H7153)"
+      ]
+    },
+    {
+      "vk": "7:1:6",
+      "strongsId": "H137",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 أَدُونِي (H137->H137)",
+        "#3 بَازَقَ (H966->H137)"
+      ]
+    },
+    {
+      "vk": "7:1:7",
+      "strongsId": "H137",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 أَدُونِي (H137->H137)",
+        "#3 بَازَقَ (H937->H137)"
+      ]
+    },
+    {
+      "vk": "7:1:22",
+      "strongsId": "H1008",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#6 بَيْتِ (H1008->H1008)",
+        "#7 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "8:1:22",
+      "strongsId": "H1035",
+      "span": "w12-w13",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#13 بَيْتَ (H1035->H1035)",
+        "#14 لَحْمٍ (H1035->H1035)"
+      ]
+    },
+    {
+      "vk": "9:17:1",
+      "strongsId": "H658",
+      "span": "w15-w16",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#15 أَفَسِ (H658->H658)",
+        "#16 دَمِّيمَ (H658->H658)"
+      ]
+    },
+    {
+      "vk": "9:17:15",
+      "strongsId": "H1035",
+      "span": "w10-w11",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#13 بَيْتِ (H1035->H1035)",
+        "#14 لَحْمٍ (H1035->H1035)"
+      ]
+    },
+    {
+      "vk": "9:20:28",
+      "strongsId": "H1035",
+      "span": "w10-w11",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#11 بَيْتِ (H1035->H1035)",
+        "#12 لَحْمٍ (H3899->H1035)"
+      ]
+    },
+    {
+      "vk": "9:31:12",
+      "strongsId": "H1052",
+      "span": "w16-w17",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#15 بَيْتِ (H1004->H1052)",
+        "#16 شَانَ (H1052->H1052)"
+      ]
+    },
+    {
+      "vk": "11:12:29",
+      "strongsId": "H1008",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 بَيْتِ (H1008->H1008)",
+        "#5 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "11:13:4",
+      "strongsId": "H1008",
+      "span": "w12-w13",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#12 بَيْتِ (H1008->H1008)",
+        "#13 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "12:16:7",
+      "strongsId": "H8407",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 تَغْلَثَ (H8407->H8407)",
+        "#6 فَلاَسِرَ (H8407->H8407)"
+      ]
+    },
+    {
+      "vk": "12:16:10",
+      "strongsId": "H8407",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 تَغْلَثَ (H8407->H8407)",
+        "#6 فَلاَسِرَ (H8407->H8407)"
+      ]
+    },
+    {
+      "vk": "12:23:4",
+      "strongsId": "H1008",
+      "span": "w33-w34",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#33 بَيْتِ (H1008->H1008)",
+        "#34 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "12:23:8",
+      "strongsId": "H884",
+      "span": "w16-w17",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#16 بِئْرِ (H884->H884)",
+        "#17 سَبْعٍ (H7651->H884)"
+      ]
+    },
+    {
+      "vk": "12:23:15",
+      "strongsId": "H1008",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 بَيْتِ (H1008->H1008)",
+        "#6 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "12:23:17",
+      "strongsId": "H1008",
+      "span": "w26-w27",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#26 بَيْتِ (H1008->H1008)",
+        "#27 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "13:5:6",
+      "strongsId": "H8407",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 تَغْلَثُ (H8407->H8407)",
+        "#6 فَلْنَاسَرَ (H8407->H8407)"
+      ]
+    },
+    {
+      "vk": "13:7:28",
+      "strongsId": "H1008",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 بَيْتُ (H1008->H1008)",
+        "#4 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "14:28:20",
+      "strongsId": "H8407",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 تِلْغَثُ (H8407->H8407)",
+        "#4 فِلْنَاسِرُ (H8407->H8407)"
+      ]
+    },
+    {
+      "vk": "15:2:21",
+      "strongsId": "H1035",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 بَيْتِ (H1035->H1035)",
+        "#3 لَحْمٍ (H1035->H1035)"
+      ]
+    },
+    {
+      "vk": "15:2:25",
+      "strongsId": "H7157",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 قَرْيَةِ (H7151->H7157)",
+        "#3 عَارِيمَ (H7157->H7157)"
+      ]
+    },
+    {
+      "vk": "15:2:28",
+      "strongsId": "H1008",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 بَيْتِ (H1008->H1008)",
+        "#3 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "16:7:32",
+      "strongsId": "H1008",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 بَيْتِ (H1008->H1008)",
+        "#3 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "24:38:8",
+      "strongsId": "H5663",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 عَبْدَ (H5663->H5663)",
+        "#3 مَلِكُ (H4428->H5663)"
+      ]
+    },
+    {
+      "vk": "28:10:15",
+      "strongsId": "H1008",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 بَيْتُ (H1008->H1008)",
+        "#5 إِيلَ (H1008->H1008)"
+      ]
+    },
+    {
+      "vk": "30:7:10",
+      "strongsId": "H1008",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 بَيْتَِ (H1008->H1008)",
+        "#5 إِيلَ (H1008->H1008)"
+      ]
+    }
+  ]
+}

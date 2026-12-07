@@ -1,4 +1,40 @@
 // lib/models/word_mapping.dart
+class WordMappingComponent {
+  final String strongsId;
+  final int linkOrder;
+  final String linkRole;
+  final String? origComponent;
+  final int? origWordPosition;
+  final String? origMorphology;
+  final String? morphSource;
+
+  const WordMappingComponent({
+    required this.strongsId,
+    required this.linkOrder,
+    required this.linkRole,
+    this.origComponent,
+    this.origWordPosition,
+    this.origMorphology,
+    this.morphSource,
+  });
+
+  factory WordMappingComponent.fromJson(Map<String, dynamic> j) {
+    return WordMappingComponent(
+      strongsId: j['strongs_id']?.toString().trim() ?? '',
+      linkOrder: (j['link_order'] is int)
+          ? j['link_order'] as int
+          : (int.tryParse(j['link_order']?.toString() ?? '') ?? 1),
+      linkRole: j['link_role']?.toString().trim() ?? 'primary',
+      origComponent: j['orig_component']?.toString(),
+      origWordPosition: (j['orig_word_position'] is int)
+          ? j['orig_word_position'] as int
+          : int.tryParse(j['orig_word_position']?.toString() ?? ''),
+      origMorphology: j['orig_morphology']?.toString(),
+      morphSource: j['morph_source']?.toString(),
+    );
+  }
+}
+
 class WordMapping {
   final String  id;
   final String  verseId;
@@ -22,7 +58,12 @@ class WordMapping {
   final String? transliterationAr;
   final String? transliterationLat;
   final String? strongsId;
+  /// Deduplicated lexical Strong's IDs for rendering badges without repetition.
   final List<String> strongsIds;
+  /// Full ordered list of component Strong's IDs (preserving multi-part compounds sharing one Strong's ID).
+  final List<String> componentStrongsIds;
+  /// Detailed component rows from word_mapping_strongs in link_order.
+  final List<WordMappingComponent> components;
   final String? audioUrl;
   final int?    audioDurationMs;
   final bool    isVerified;
@@ -57,6 +98,8 @@ class WordMapping {
     this.transliterationLat,
     this.strongsId,
     this.strongsIds = const [],
+    this.componentStrongsIds = const [],
+    this.components = const [],
     this.audioUrl,
     this.audioDurationMs,
     required this.isVerified,
@@ -93,18 +136,47 @@ class WordMapping {
         vSource != null &&
         vSource.isNotEmpty;
 
-    final List<String> allStrongs = [];
-    final rawAllStrongs = j['all_strongs_ids']?.toString();
-    if (rawAllStrongs != null && rawAllStrongs.isNotEmpty) {
-      for (final part in rawAllStrongs.split(',')) {
-        final pt = part.trim();
-        if (pt.isNotEmpty && pt != '-' && pt != '---') {
-          allStrongs.add(pt);
+    final List<WordMappingComponent> parsedComponents = [];
+    final rawComponents = j['components'];
+    if (rawComponents is List) {
+      for (final item in rawComponents) {
+        if (item is Map<String, dynamic>) {
+          parsedComponents.add(WordMappingComponent.fromJson(item));
+        } else if (item is Map) {
+          parsedComponents.add(WordMappingComponent.fromJson(Map<String, dynamic>.from(item)));
         }
       }
     }
-    if (allStrongs.isEmpty && hasValidStrongs) {
-      allStrongs.add(sId);
+
+    final List<String> componentStrongs = [];
+    if (parsedComponents.isNotEmpty) {
+      for (final c in parsedComponents) {
+        if (c.strongsId.isNotEmpty && c.strongsId != '-' && c.strongsId != '---') {
+          componentStrongs.add(c.strongsId);
+        }
+      }
+    } else {
+      final rawAllStrongs = j['all_strongs_ids']?.toString();
+      if (rawAllStrongs != null && rawAllStrongs.isNotEmpty) {
+        for (final part in rawAllStrongs.split(',')) {
+          final pt = part.trim();
+          if (pt.isNotEmpty && pt != '-' && pt != '---') {
+            componentStrongs.add(pt);
+          }
+        }
+      }
+    }
+    if (componentStrongs.isEmpty && hasValidStrongs) {
+      componentStrongs.add(sId);
+    }
+
+    // Deduplicate lexical Strong's IDs in stable order for UI badges while preserving componentStrongs & components.
+    final List<String> uniqueStrongs = [];
+    final Set<String> seenStrongs = <String>{};
+    for (final id in componentStrongs) {
+      if (seenStrongs.add(id)) {
+        uniqueStrongs.add(id);
+      }
     }
 
     return WordMapping(
@@ -133,9 +205,11 @@ class WordMapping {
       morphCase:          j['morph_case']?.toString(),
       transliterationAr:  j['transliteration_ar']?.toString(),
       transliterationLat: j['transliteration_lat']?.toString(),
-      strongsId:          hasValidStrongs ? sId : null,
-      strongsIds:         allStrongs,
-      audioUrl:           audio,
+      strongsId:           hasValidStrongs ? sId : null,
+      strongsIds:          uniqueStrongs,
+      componentStrongsIds: componentStrongs,
+      components:          parsedComponents,
+      audioUrl:            audio,
       audioDurationMs:    (j['audio_duration_ms'] is int)
           ? j['audio_duration_ms'] as int
           : int.tryParse(j['audio_duration_ms']?.toString() ?? ''),
@@ -151,6 +225,7 @@ class WordMapping {
 
   bool get hasAudio    => audioUrl != null && audioUrl!.isNotEmpty;
   bool get hasStrongs  => strongsId != null && strongsId!.isNotEmpty && strongsId != '---' && strongsId != '-';
+  bool get isCompound  => components.length > 1 || componentStrongsIds.length > 1 || strongsIds.length > 1;
   bool get isHebrew    => origWordLang == 'hebrew';
   bool get isAramaic   => origWordLang.toLowerCase() == 'aramaic';
 }

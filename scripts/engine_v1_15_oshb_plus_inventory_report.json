@@ -1,0 +1,5045 @@
+{
+  "generatedAt": "2026-12-07T10:58:04.389Z",
+  "sourceDb": "scratch/isolated_full_66books_engine_v1_15.db (v396)",
+  "stats": {
+    "totalCompoundsInOshb": 784,
+    "totalPlusTokensInOshb": 801,
+    "distinctStrongsIds": 256,
+    "distinctVerses": 667,
+    "byLanguage": {
+      "hebrew": 766,
+      "aramaic": 18
+    },
+    "byPartCount": {
+      "2": 769,
+      "3": 13,
+      "4": 2
+    },
+    "closedCleanly": 784,
+    "unclosedOrNonAdjacent": 0,
+    "repeatedSameStrongsInVerse": 66,
+    "dataModificationProtection": {
+      "protectedVersesRegistryCount": 92,
+      "compoundsInProtectedVerses": 2,
+      "protectedCompoundRefs": [
+        "Dan 3:30 (H5665 w6-w7)",
+        "Amos 1:4 (H1130 w7-w8)"
+      ]
+    },
+    "samplingExclusionOverlap": {
+      "v13RegistryCount": 3484,
+      "v13Compounds": 63,
+      "v13DistinctVerses": 59,
+      "v15RegistryCount": 3541,
+      "v15Compounds": 66,
+      "v15DistinctVerses": 61
+    },
+    "morphPatternDistribution": {
+      "HNp + HNp": 414,
+      "HR/Np + HNp": 138,
+      "HR/Np + HNgmsa": 1,
+      "HC/Np + HNp": 72,
+      "HNp + HNp + HNp": 8,
+      "HR/Np + HAcfsa": 6,
+      "HNp + HAcfsa": 20,
+      "HNp/Sd + HNp": 7,
+      "HR/Ncmsc + HNp": 5,
+      "HNp + HNcmsc/Sp1cs": 1,
+      "HNcfpc + HNp": 3,
+      "HR/Np + HNp/Sd": 2,
+      "HC/R/Np + HNp": 11,
+      "HR/Np + HNp + HNp": 1,
+      "HC/Np + HNp + HNp": 3,
+      "HNp + HTd/Np": 1,
+      "HC/Np + HAcfsa": 3,
+      "HC/Ncfsc + HTd/Ncmsa": 1,
+      "HNgmsc + HTd/Ngmsa": 3,
+      "HNgmsa + HNgmsa": 7,
+      "HNcmpc + HNgmsa": 1,
+      "HTd/Np + HNp": 2,
+      "HTj + HNp": 1,
+      "HNcmsc + HNgmsa": 1,
+      "HNcmsc + HNp": 13,
+      "HNcmsc + HTd/Ncfsa": 1,
+      "HNcmsc + HTd/Ncmsa": 1,
+      "HC/Np + HC/Np + HNp": 1,
+      "HNgmsc + HNgmsa": 3,
+      "HVqrmsa + HNp": 1,
+      "HNcmsc + HTd/Ngmsa": 1,
+      "HRd/Np + HNp": 2,
+      "HNcmsc + HNcmsa": 5,
+      "HAamsa + HNp": 2,
+      "HNcmsc + HTd/Np": 1,
+      "HC/Ncmsc + HTd/Ngmsa": 1,
+      "AC/Np + ANp": 16,
+      "ANp + ANp": 2,
+      "HC/R/Np + HAcfsa": 1,
+      "HNcmsa + HNgmsa": 1,
+      "HTn + HTi": 1,
+      "HNcfsc + HNp": 1,
+      "HTn + HVhj2ms": 1,
+      "HTn + HVhi2ms": 3,
+      "HNcmsc + HNcfsa": 1,
+      "HNcmpa + HNcfsa": 1,
+      "HR/Np + HNp + HNp + HNp": 1,
+      "HNp + HNp + HNp + HNp": 1,
+      "HNcmsa + HNcmsa": 3,
+      "HNcmsa + HR/D": 1,
+      "HAafsa + HAafsa": 1,
+      "HR/Ncmsc + HNcmsc": 1,
+      "HNcmsc + HNcmsc/Sp3ms": 1,
+      "HTn + HNp": 3
+    },
+    "psalmSuperscriptions": [
+      {
+        "osis": "Ps.7.1",
+        "strongsId": "H1145",
+        "lexiconWord": "בֶּן־יְמִינִי",
+        "span": "w9-w10",
+        "surface": "בֶּן יְמִינִֽי",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.9.1",
+        "strongsId": "H4192",
+        "lexiconWord": "מוּת",
+        "span": "w2-w3",
+        "surface": "עַלְמ֥וּת לַבֵּ֗ן",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.51.2",
+        "strongsId": "H1339",
+        "lexiconWord": "בַּת־שֶׁבַע",
+        "span": "w8-w9",
+        "surface": "בַּת שָֽׁבַע",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.57.1",
+        "strongsId": "H516",
+        "lexiconWord": "אַל תַּשְׁחֵת",
+        "span": "w2-w3",
+        "surface": "אַל תַּ֭שְׁחֵת",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.58.1",
+        "strongsId": "H516",
+        "lexiconWord": "אַל תַּשְׁחֵת",
+        "span": "w2-w3",
+        "surface": "אַל תַּשְׁחֵ֗ת",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.59.1",
+        "strongsId": "H516",
+        "lexiconWord": "אַל תַּשְׁחֵת",
+        "span": "w2-w3",
+        "surface": "אַל תַּשְׁחֵת֮",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.60.1",
+        "strongsId": "H7802",
+        "lexiconWord": "שׁוּשַׁן עֵדוּת",
+        "span": "w3-w4",
+        "surface": "שׁוּשַׁ֣ן עֵד֑וּת",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.60.2",
+        "strongsId": "H763",
+        "lexiconWord": "אֲרַם נַהֲרַיִם",
+        "span": "w3-w4",
+        "surface": "אֲרַ֣ם נַהֲרַיִם֮",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.60.2",
+        "strongsId": "H760",
+        "lexiconWord": "אֲרַם צוֹבָה",
+        "span": "w6-w7",
+        "surface": "אֲרַ֪ם צ֫וֹבָ֥ה",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.75.1",
+        "strongsId": "H516",
+        "lexiconWord": "אַל תַּשְׁחֵת",
+        "span": "w2-w3",
+        "surface": "אַל תַּשְׁחֵ֑ת",
+        "isPsalmBook": true
+      },
+      {
+        "osis": "Ps.80.1",
+        "strongsId": "H7802",
+        "lexiconWord": "שׁוּשַׁן עֵדוּת",
+        "span": "w3-w4",
+        "surface": "שֹׁשַׁנִּ֑ים עֵד֖וּת",
+        "isPsalmBook": true
+      }
+    ],
+    "mappingPatterns": {
+      "A_SINGLE_AR_RANGE_LOCATOR": 2,
+      "B_SINGLE_AR_FIRST_PART": 67,
+      "C_SINGLE_AR_LAST_PART": 72,
+      "D_TWO_OR_MORE_AR_SPLIT": 27,
+      "E_DISPLACED_SAME_STRONGS": 111,
+      "F_UNMAPPED_OR_WRONG_STRONGS": 494,
+      "G_OSHB_PSALM_SUPERSCRIPTION": 11
+    },
+    "auditStatusOfCompoundRows": {
+      "allClean": 0,
+      "allCleanButPartialSurface": 0,
+      "alerted": 279,
+      "mixedOrNone": 494
+    },
+    "alertedByFailureAxis": {
+      "lexical": 251,
+      "lemmaSurface": 308,
+      "morphology": 196,
+      "sourceLocator": 43
+    },
+    "neighborImpact": {
+      "versesWithAlertedNeighbors": 762,
+      "totalAlertedNeighborRows": 8430,
+      "alertedNeighborsTouchingSpanPositions": 1104,
+      "alertedNeighborsSyntacticBlockedByUnconsumedHalf": 11,
+      "alertedNeighborsDuplicateCollisionOnSpan": 0
+    }
+  },
+  "topStrongs": [
+    {
+      "strongsId": "H1008",
+      "lexiconWord": "בֵּית־אֵל",
+      "lang": "hebrew",
+      "totalOccurrences": 72,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 11,
+        "B_SINGLE_AR_FIRST_PART": 6,
+        "E_DISPLACED_SAME_STRONGS": 26,
+        "D_TWO_OR_MORE_AR_SPLIT": 18,
+        "C_SINGLE_AR_LAST_PART": 11
+      },
+      "sampleArabic": [
+        "إِيلَ",
+        "بَيْتُ",
+        "بَيْتِ",
+        "عَنْ",
+        "إِيل",
+        "بَيْتَ"
+      ],
+      "sampleRefs": [
+        "Gen 12:8 (w5-w6) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Gen 12:8 (w9-w10) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Gen 13:3 (w5-w6) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Gen 13:3 (w16-w17) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "lang": "hebrew",
+      "totalOccurrences": 41,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 34,
+        "C_SINGLE_AR_LAST_PART": 2,
+        "D_TWO_OR_MORE_AR_SPLIT": 4,
+        "B_SINGLE_AR_FIRST_PART": 1
+      },
+      "sampleArabic": [
+        "بَيْتِ",
+        "بَيْتَ",
+        "لَحْمٍ"
+      ],
+      "sampleRefs": [
+        "Gen 35:19 (w7-w8) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Gen 48:7 (w20-w21) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 19:15 (w5-w6) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Judg 12:8 (w6-w7) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H884",
+      "lexiconWord": "בְּאֵר שֶׁבַע",
+      "lang": "hebrew",
+      "totalOccurrences": 34,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 30,
+        "C_SINGLE_AR_LAST_PART": 3,
+        "B_SINGLE_AR_FIRST_PART": 1
+      },
+      "sampleArabic": [
+        "بِئْرُ",
+        "بِئْرِ"
+      ],
+      "sampleRefs": [
+        "Gen 21:14 (w20-w21) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Gen 21:31 (w6-w7) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Gen 21:32 (w3-w4) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Gen 21:33 (w3-w4) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1130",
+      "lexiconWord": "בֶּן־הֲדַד",
+      "lang": "hebrew",
+      "totalOccurrences": 25,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 6,
+        "B_SINGLE_AR_FIRST_PART": 8,
+        "C_SINGLE_AR_LAST_PART": 9,
+        "F_UNMAPPED_OR_WRONG_STRONGS": 1,
+        "A_SINGLE_AR_RANGE_LOCATOR": 1
+      },
+      "sampleArabic": [
+        "بَنْهَدَدَ",
+        "بَنْهَدَدُ",
+        "وَبَنْهَدَدُ"
+      ],
+      "sampleRefs": [
+        "1Kgs 15:18 (w23-w24) [E_DISPLACED_SAME_STRONGS]",
+        "1Kgs 15:20 (w2-w3) [B_SINGLE_AR_FIRST_PART]",
+        "1Kgs 20:1 (w1-w2) [C_SINGLE_AR_LAST_PART]",
+        "1Kgs 20:3 (w5-w6) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1053",
+      "lexiconWord": "בֵּית שֶׁמֶשׁ",
+      "lang": "hebrew",
+      "totalOccurrences": 21,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 7,
+        "F_UNMAPPED_OR_WRONG_STRONGS": 10,
+        "C_SINGLE_AR_LAST_PART": 1,
+        "B_SINGLE_AR_FIRST_PART": 3
+      },
+      "sampleArabic": [
+        "بَيْتِ",
+        "وَبَيْتَ",
+        "بَيْتَشَمْسَ",
+        "وَبَيْتَشَمْسَ",
+        "شَمْسٍ"
+      ],
+      "sampleRefs": [
+        "Josh 15:10 (w17-w18) [E_DISPLACED_SAME_STRONGS]",
+        "Josh 19:22 (w6-w7) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 19:38 (w7-w8) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 21:16 (w10-w11) [E_DISPLACED_SAME_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H5654",
+      "lexiconWord": "עֹבֵד אֱדוֹם",
+      "lang": "hebrew",
+      "totalOccurrences": 20,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 1,
+        "C_SINGLE_AR_LAST_PART": 4,
+        "B_SINGLE_AR_FIRST_PART": 6,
+        "F_UNMAPPED_OR_WRONG_STRONGS": 9
+      },
+      "sampleArabic": [
+        "عُوبِيدَ",
+        "وَعُوبِيدَ",
+        "لِعُوبِيدَ"
+      ],
+      "sampleRefs": [
+        "2Sam 6:10 (w15-w16) [E_DISPLACED_SAME_STRONGS]",
+        "2Sam 6:11 (w5-w6) [C_SINGLE_AR_LAST_PART]",
+        "2Sam 6:11 (w13-w14) [B_SINGLE_AR_FIRST_PART]",
+        "2Sam 6:12 (w9-w10) [C_SINGLE_AR_LAST_PART]"
+      ]
+    },
+    {
+      "strongsId": "H7157",
+      "lexiconWord": "קִרְיַת יְעָרִים",
+      "lang": "hebrew",
+      "totalOccurrences": 19,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 17,
+        "C_SINGLE_AR_LAST_PART": 2
+      },
+      "sampleArabic": [
+        "قَرْيَةِ",
+        "عَارِيمَ"
+      ],
+      "sampleRefs": [
+        "Josh 9:17 (w13-w14) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 15:9 (w18-w19) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 15:60 (w4-w5) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 18:14 (w22-w23) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H7262",
+      "lexiconWord": "רַבְשָׁקֵה",
+      "lang": "hebrew",
+      "totalOccurrences": 16,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 8,
+        "B_SINGLE_AR_FIRST_PART": 6,
+        "C_SINGLE_AR_LAST_PART": 2
+      },
+      "sampleArabic": [
+        "وَرَبْشَاقَى",
+        "رَبْشَاقَى",
+        "لِرَبْشَاقَى",
+        "رَبْشَاقَى."
+      ],
+      "sampleRefs": [
+        "2Kgs 18:17 (w10-w11) [E_DISPLACED_SAME_STRONGS]",
+        "2Kgs 18:19 (w3-w4) [B_SINGLE_AR_FIRST_PART]",
+        "2Kgs 18:26 (w8-w9) [E_DISPLACED_SAME_STRONGS]",
+        "2Kgs 18:27 (w3-w4) [B_SINGLE_AR_FIRST_PART]"
+      ]
+    },
+    {
+      "strongsId": "H1032",
+      "lexiconWord": "בֵּית חוֹרוֹן",
+      "lang": "hebrew",
+      "totalOccurrences": 14,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 8,
+        "E_DISPLACED_SAME_STRONGS": 5,
+        "C_SINGLE_AR_LAST_PART": 1
+      },
+      "sampleArabic": [
+        "حُورُونَ"
+      ],
+      "sampleRefs": [
+        "Josh 10:10 (w12-w13) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 10:11 (w7-w8) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 16:3 (w8-w9) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 16:5 (w13-w14) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H5665",
+      "lexiconWord": "עֲבֵד נְגוֹא",
+      "lang": "aramaic",
+      "totalOccurrences": 14,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 13,
+        "A_SINGLE_AR_RANGE_LOCATOR": 1
+      },
+      "sampleArabic": [
+        "وَعَبْدَنَغُوَ"
+      ],
+      "sampleRefs": [
+        "Dan 2:49 (w13-w14) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Dan 3:12 (w13-w14) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Dan 3:13 (w9-w10) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Dan 3:14 (w8-w9) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H378",
+      "lexiconWord": "אִישׁ־בֹּשֶׁת",
+      "lang": "hebrew",
+      "totalOccurrences": 11,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 5,
+        "B_SINGLE_AR_FIRST_PART": 4,
+        "C_SINGLE_AR_LAST_PART": 2
+      },
+      "sampleArabic": [
+        "إِيشْبُوشَثَ",
+        "إِيشْبُوشَثُ",
+        "وَإِيشْبُوشَثَ"
+      ],
+      "sampleRefs": [
+        "2Sam 2:8 (w10-w11) [E_DISPLACED_SAME_STRONGS]",
+        "2Sam 2:10 (w4-w5) [E_DISPLACED_SAME_STRONGS]",
+        "2Sam 2:12 (w6-w7) [B_SINGLE_AR_FIRST_PART]",
+        "2Sam 2:15 (w7-w8) [C_SINGLE_AR_LAST_PART]"
+      ]
+    },
+    {
+      "strongsId": "H1339",
+      "lexiconWord": "בַּת־שֶׁבַע",
+      "lang": "hebrew",
+      "totalOccurrences": 11,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 3,
+        "B_SINGLE_AR_FIRST_PART": 6,
+        "C_SINGLE_AR_LAST_PART": 1
+      },
+      "sampleArabic": [
+        "بَثْشَبَعَ",
+        "بَثْشَبَعُ"
+      ],
+      "sampleRefs": [
+        "2Sam 11:3 (w8-w9) [E_DISPLACED_SAME_STRONGS]",
+        "2Sam 12:24 (w4-w5) [E_DISPLACED_SAME_STRONGS]",
+        "1Kgs 1:11 (w4-w5) [E_DISPLACED_SAME_STRONGS]",
+        "1Kgs 1:15 (w2-w3) [B_SINGLE_AR_FIRST_PART]"
+      ]
+    },
+    {
+      "strongsId": "H6307",
+      "lexiconWord": "פַּדָּן",
+      "lang": "hebrew",
+      "totalOccurrences": 10,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 2,
+        "C_SINGLE_AR_LAST_PART": 5,
+        "B_SINGLE_AR_FIRST_PART": 3
+      },
+      "sampleArabic": [
+        "فَدَّانَِ",
+        "فَدَّانِ",
+        "فَدَّانَ"
+      ],
+      "sampleRefs": [
+        "Gen 25:20 (w12-w13) [E_DISPLACED_SAME_STRONGS]",
+        "Gen 28:2 (w3-w4) [C_SINGLE_AR_LAST_PART]",
+        "Gen 28:5 (w6-w7) [B_SINGLE_AR_FIRST_PART]",
+        "Gen 28:6 (w10-w11) [B_SINGLE_AR_FIRST_PART]"
+      ]
+    },
+    {
+      "strongsId": "H6947",
+      "lexiconWord": "קָדֵשׁ בַּרְנֵעַ",
+      "lang": "hebrew",
+      "totalOccurrences": 10,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 10
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Num 32:8 (w6-w7) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Num 34:4 (w13-w14) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Deut 1:2 (w9-w10) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Deut 1:19 (w22-w23) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H7153",
+      "lexiconWord": "קִרְיַת אַרְבַּע",
+      "lang": "hebrew",
+      "totalOccurrences": 9,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 6,
+        "B_SINGLE_AR_FIRST_PART": 2,
+        "E_DISPLACED_SAME_STRONGS": 1
+      },
+      "sampleArabic": [
+        "قَرْيَةَ",
+        "وَقَرْيَةَ"
+      ],
+      "sampleRefs": [
+        "Gen 23:2 (w3-w4) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Gen 35:27 (w7-w8) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 14:15 (w4-w5) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 15:13 (w14-w15) [B_SINGLE_AR_FIRST_PART]"
+      ]
+    },
+    {
+      "strongsId": "H1052",
+      "lexiconWord": "בֵּית שְׁאָן",
+      "lang": "hebrew",
+      "totalOccurrences": 9,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 2,
+        "C_SINGLE_AR_LAST_PART": 3,
+        "F_UNMAPPED_OR_WRONG_STRONGS": 4
+      },
+      "sampleArabic": [
+        "بَيْتُ",
+        "شَانَ",
+        "بَيْتِ"
+      ],
+      "sampleRefs": [
+        "Josh 17:11 (w5-w6) [E_DISPLACED_SAME_STRONGS]",
+        "Josh 17:16 (w16-w17) [C_SINGLE_AR_LAST_PART]",
+        "Judg 1:27 (w5-w6) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Sam 31:10 (w10-w11) [C_SINGLE_AR_LAST_PART]"
+      ]
+    },
+    {
+      "strongsId": "H1145",
+      "lexiconWord": "בֶּן־יְמִינִי",
+      "lang": "hebrew",
+      "totalOccurrences": 8,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 2,
+        "C_SINGLE_AR_LAST_PART": 1,
+        "F_UNMAPPED_OR_WRONG_STRONGS": 2,
+        "B_SINGLE_AR_FIRST_PART": 2
+      },
+      "sampleArabic": [
+        "الْبَنْيَامِينِيَّ",
+        "بَنْيَامِينِيُّونَ",
+        "بَنْيَامِينِيٌّ",
+        "الْبَنْيَامِينِيُّ"
+      ],
+      "sampleRefs": [
+        "Judg 3:15 (w14-w15) [E_DISPLACED_SAME_STRONGS]",
+        "Judg 19:16 (w18-w19) [E_DISPLACED_SAME_STRONGS]",
+        "1Sam 9:21 (w5-w6) [C_SINGLE_AR_LAST_PART]",
+        "2Sam 16:11 (w19-w20) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H6100",
+      "lexiconWord": "עֶצְיוֹן גֶּבֶר",
+      "lang": "hebrew",
+      "totalOccurrences": 7,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 5,
+        "C_SINGLE_AR_LAST_PART": 2
+      },
+      "sampleArabic": [
+        "عِصْيُونَ",
+        "عِصْيُونَِ",
+        "جَابِرَ."
+      ],
+      "sampleRefs": [
+        "Num 33:35 (w4-w5) [E_DISPLACED_SAME_STRONGS]",
+        "Num 33:36 (w2-w3) [E_DISPLACED_SAME_STRONGS]",
+        "Deut 2:8 (w11-w12) [E_DISPLACED_SAME_STRONGS]",
+        "1Kgs 9:26 (w5-w6) [C_SINGLE_AR_LAST_PART]"
+      ]
+    },
+    {
+      "strongsId": "H1007",
+      "lexiconWord": "בֵּית אָוֶן",
+      "lang": "hebrew",
+      "totalOccurrences": 7,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 7
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Josh 7:2 (w8-w9) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 18:12 (w21-w22) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Sam 13:5 (w23-w24) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Sam 14:23 (w10-w11) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1187",
+      "lexiconWord": "בַּעַל פְּעוֹר",
+      "lang": "hebrew",
+      "totalOccurrences": 6,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 6
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Num 25:3 (w3-w4) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Num 25:5 (w10-w11) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Deut 4:3 (w7-w8) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Deut 4:3 (w15-w16) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H5872",
+      "lexiconWord": "עֵין גֶּדִי",
+      "lang": "hebrew",
+      "totalOccurrences": 6,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 5,
+        "B_SINGLE_AR_FIRST_PART": 1
+      },
+      "sampleArabic": [
+        "عَيْنِ"
+      ],
+      "sampleRefs": [
+        "Josh 15:62 (w4-w5) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Sam 23:29 (w6-w7) [B_SINGLE_AR_FIRST_PART]",
+        "1Sam 24:1 (w13-w14) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "2Chr 20:2 (w16-w17) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H8407",
+      "lexiconWord": "תִּגְלַת פִּלְאֶסֶר",
+      "lang": "hebrew",
+      "totalOccurrences": 6,
+      "patterns": {
+        "C_SINGLE_AR_LAST_PART": 1,
+        "D_TWO_OR_MORE_AR_SPLIT": 4,
+        "E_DISPLACED_SAME_STRONGS": 1
+      },
+      "sampleArabic": [
+        "تَغْلَثَ",
+        "فَلاَسِرَ",
+        "تَغْلَثُ",
+        "فَلْنَاسَرَ",
+        "تَغْلَث",
+        "تِلْغَثُ"
+      ],
+      "sampleRefs": [
+        "2Kgs 15:29 (w6-w7) [C_SINGLE_AR_LAST_PART]",
+        "2Kgs 16:7 (w5-w6) [D_TWO_OR_MORE_AR_SPLIT]",
+        "2Kgs 16:10 (w5-w6) [D_TWO_OR_MORE_AR_SPLIT]",
+        "1Chr 5:6 (w5-w6) [D_TWO_OR_MORE_AR_SPLIT]"
+      ]
+    },
+    {
+      "strongsId": "H6355",
+      "lexiconWord": "פַּחַת מוֹאָב",
+      "lang": "hebrew",
+      "totalOccurrences": 6,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 5,
+        "C_SINGLE_AR_LAST_PART": 1
+      },
+      "sampleArabic": [
+        "فَحَثَ"
+      ],
+      "sampleRefs": [
+        "Ezra 2:6 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Ezra 8:4 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Ezra 10:30 (w2-w3) [C_SINGLE_AR_LAST_PART]",
+        "Neh 3:11 (w9-w10) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H5663",
+      "lexiconWord": "עֶבֶד מֶלֶךְ",
+      "lang": "hebrew",
+      "totalOccurrences": 6,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 4,
+        "B_SINGLE_AR_FIRST_PART": 1,
+        "E_DISPLACED_SAME_STRONGS": 1
+      },
+      "sampleArabic": [
+        "عَبْدَ"
+      ],
+      "sampleRefs": [
+        "Jer 38:7 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Jer 38:8 (w2-w3) [B_SINGLE_AR_FIRST_PART]",
+        "Jer 38:10 (w4-w5) [E_DISPLACED_SAME_STRONGS]",
+        "Jer 38:11 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H763",
+      "lexiconWord": "אֲרַם נַהֲרַיִם",
+      "lang": "hebrew",
+      "totalOccurrences": 5,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 4
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Gen 24:10 (w15-w16) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Deut 23:4 (w20-w21) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Judg 3:8 (w10-w11) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Chr 19:6 (w18-w19) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1177",
+      "lexiconWord": "בַּעַל חָנָן",
+      "lang": "hebrew",
+      "totalOccurrences": 5,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 5
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Gen 36:38 (w5-w6) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Gen 36:39 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Chr 1:49 (w5-w6) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Chr 1:50 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H6914",
+      "lexiconWord": "קִבְרוֹת הַתַּאֲוָה",
+      "lang": "hebrew",
+      "totalOccurrences": 5,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 3,
+        "C_SINGLE_AR_LAST_PART": 2
+      },
+      "sampleArabic": [
+        "قَبَرُوتَ",
+        "وَقَبَرُوتَ"
+      ],
+      "sampleRefs": [
+        "Num 11:34 (w6-w7) [E_DISPLACED_SAME_STRONGS]",
+        "Num 11:35 (w1-w2) [C_SINGLE_AR_LAST_PART]",
+        "Num 33:16 (w5-w6) [E_DISPLACED_SAME_STRONGS]",
+        "Num 33:17 (w2-w3) [E_DISPLACED_SAME_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H7158",
+      "lexiconWord": "קִרְיַת סַנָּה",
+      "lang": "hebrew",
+      "totalOccurrences": 5,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 5
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Josh 15:15 (w9-w10) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 15:16 (w6-w7) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 15:49 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Judg 1:11 (w9-w10) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H4444",
+      "lexiconWord": "מַלְכִּישׁוּעַ",
+      "lang": "hebrew",
+      "totalOccurrences": 5,
+      "patterns": {
+        "B_SINGLE_AR_FIRST_PART": 2,
+        "E_DISPLACED_SAME_STRONGS": 2,
+        "F_UNMAPPED_OR_WRONG_STRONGS": 1
+      },
+      "sampleArabic": [
+        "وَمَلْكِيشُوعَ"
+      ],
+      "sampleRefs": [
+        "1Sam 14:49 (w6-w7) [B_SINGLE_AR_FIRST_PART]",
+        "1Sam 31:2 (w14-w15) [B_SINGLE_AR_FIRST_PART]",
+        "1Chr 8:33 (w14-w15) [E_DISPLACED_SAME_STRONGS]",
+        "1Chr 9:39 (w14-w15) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H6214",
+      "lexiconWord": "עֲשָׂהאֵל",
+      "lang": "hebrew",
+      "totalOccurrences": 5,
+      "patterns": {
+        "E_DISPLACED_SAME_STRONGS": 2,
+        "B_SINGLE_AR_FIRST_PART": 2,
+        "C_SINGLE_AR_LAST_PART": 1
+      },
+      "sampleArabic": [
+        "عَسَائِيلَ",
+        "وَعَسَائِيلُ",
+        "عَسَائِيلُ"
+      ],
+      "sampleRefs": [
+        "2Sam 3:27 (w17-w18) [E_DISPLACED_SAME_STRONGS]",
+        "2Sam 23:24 (w1-w2) [B_SINGLE_AR_FIRST_PART]",
+        "1Chr 2:16 (w9-w10) [E_DISPLACED_SAME_STRONGS]",
+        "1Chr 11:26 (w3-w4) [C_SINGLE_AR_LAST_PART]"
+      ]
+    },
+    {
+      "strongsId": "H7025",
+      "lexiconWord": "קִיר חֶרֶשׂ",
+      "lang": "hebrew",
+      "totalOccurrences": 5,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 4,
+        "E_DISPLACED_SAME_STRONGS": 1
+      },
+      "sampleArabic": [
+        "قِيرَ"
+      ],
+      "sampleRefs": [
+        "2Kgs 3:25 (w21-w22) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Isa 16:7 (w8-w9) [E_DISPLACED_SAME_STRONGS]",
+        "Isa 16:11 (w8-w9) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Jer 48:31 (w11-w12) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H6549",
+      "lexiconWord": "פַּרְעֹה נְכֹה",
+      "lang": "hebrew",
+      "totalOccurrences": 5,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 5
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "2Kgs 23:29 (w3-w4) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "2Kgs 23:33 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "2Kgs 23:34 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "2Kgs 23:35 (w27-w28) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1020",
+      "lexiconWord": "בֵּית הַיְשִׁימוֹת",
+      "lang": "hebrew",
+      "totalOccurrences": 4,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 2,
+        "C_SINGLE_AR_LAST_PART": 1,
+        "E_DISPLACED_SAME_STRONGS": 1
+      },
+      "sampleArabic": [
+        "يَشِيمُوتَ",
+        "بَشِيمُوتَ"
+      ],
+      "sampleRefs": [
+        "Num 33:49 (w4-w5) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 12:3 (w13-w14) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 13:20 (w5-w6) [C_SINGLE_AR_LAST_PART]",
+        "Ezek 25:9 (w12-w13) [E_DISPLACED_SAME_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1047",
+      "lexiconWord": "בֵּית פְּעוֹר",
+      "lang": "hebrew",
+      "totalOccurrences": 4,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 4
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Deut 3:29 (w4-w5) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Deut 4:46 (w5-w6) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Deut 34:6 (w7-w8) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 13:20 (w1-w2) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H5883",
+      "lexiconWord": "עֵין רֹגֵל",
+      "lang": "hebrew",
+      "totalOccurrences": 4,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 4
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Josh 15:7 (w26-w27) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 18:16 (w24-w25) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "2Sam 17:17 (w4-w5) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Kgs 1:9 (w11-w12) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H2705",
+      "lexiconWord": "חֲצַר שׁוּעָל",
+      "lang": "hebrew",
+      "totalOccurrences": 4,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 3,
+        "C_SINGLE_AR_LAST_PART": 1
+      },
+      "sampleArabic": [
+        "وَحَصَرِ"
+      ],
+      "sampleRefs": [
+        "Josh 15:28 (w1-w2) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 19:3 (w1-w2) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Chr 4:28 (w5-w6) [C_SINGLE_AR_LAST_PART]",
+        "Neh 11:27 (w1-w2) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1049",
+      "lexiconWord": "בֵּית צוּר",
+      "lang": "hebrew",
+      "totalOccurrences": 4,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 4
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Josh 15:58 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Chr 2:45 (w6-w7) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "2Chr 11:7 (w2-w3) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Neh 3:16 (w9-w10) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1667",
+      "lexiconWord": "גַּת־רִמּוֹן",
+      "lang": "hebrew",
+      "totalOccurrences": 4,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 4
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Josh 19:45 (w4-w5) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 21:24 (w6-w7) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Josh 21:25 (w9-w10) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "1Chr 6:69 (w6-w7) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H3573",
+      "lexiconWord": "כּוּשַׁן רִשְׁעָתַיִם",
+      "lang": "hebrew",
+      "totalOccurrences": 4,
+      "patterns": {
+        "F_UNMAPPED_OR_WRONG_STRONGS": 4
+      },
+      "sampleArabic": [],
+      "sampleRefs": [
+        "Judg 3:8 (w7-w8) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Judg 3:8 (w16-w17) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Judg 3:10 (w14-w15) [F_UNMAPPED_OR_WRONG_STRONGS]",
+        "Judg 3:10 (w21-w22) [F_UNMAPPED_OR_WRONG_STRONGS]"
+      ]
+    },
+    {
+      "strongsId": "H1022",
+      "lexiconWord": "בֵּית הַלַּחְמִי",
+      "lang": "hebrew",
+      "totalOccurrences": 4,
+      "patterns": {
+        "C_SINGLE_AR_LAST_PART": 3,
+        "E_DISPLACED_SAME_STRONGS": 1
+      },
+      "sampleArabic": [
+        "الْبَيْتَلَحْمِيِّ",
+        "الْبَيْتَلَحْمِيُّ"
+      ],
+      "sampleRefs": [
+        "1Sam 16:1 (w23-w24) [C_SINGLE_AR_LAST_PART]",
+        "1Sam 16:18 (w9-w10) [E_DISPLACED_SAME_STRONGS]",
+        "1Sam 17:58 (w13-w14) [C_SINGLE_AR_LAST_PART]",
+        "2Sam 21:19 (w12-w13) [C_SINGLE_AR_LAST_PART]"
+      ]
+    }
+  ],
+  "totalDistinctStrongs": 256,
+  "sampleByPattern": {
+    "A_SINGLE_AR_RANGE_LOCATOR": [
+      {
+        "ref": "Dan 3:30",
+        "vk": "27:3:30",
+        "osis": "Dan.3.30",
+        "lang": "aramaic",
+        "strongsId": "H5665",
+        "lexiconWord": "עֲבֵד נְגוֹא",
+        "span": "w6-w7",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": true,
+        "anyExcluded": true,
+        "pattern": "A_SINGLE_AR_RANGE_LOCATOR",
+        "oshbParts": [
+          {
+            "index": 6,
+            "text": "וַעֲבֵ֥ד",
+            "lemma": "c/5665+",
+            "morph": "AC/Np"
+          },
+          {
+            "index": 7,
+            "text": "נְג֖וֹ",
+            "lemma": "5665",
+            "morph": "ANp"
+          }
+        ],
+        "joinedSurfaceSpace": "וַעֲבֵ֥ד נְג֖וֹ",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "b841eb2c-0023-42cf-9e55-815d0ffb0755",
+            "arPos": 6,
+            "arWord": "وَعَبْدَنَغُوَ",
+            "strongsId": "H5665",
+            "origPos": 6,
+            "origWord": "עֲבֵד נְגוֹ",
+            "origSurface": "וַעֲבֵ֥ד נְגֹ֖ו",
+            "origMorph": "AC/Np",
+            "locator": "OSHB:B27.C3.V30.w6-w7",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H5665",
+                "role": "primary",
+                "order": 1,
+                "pos": 6,
+                "comp": "וַעֲבֵ֥ד נְגֹ֖ו",
+                "morph": "AC/Np"
+              },
+              {
+                "strongsId": "H5665",
+                "role": "compound",
+                "order": 2,
+                "pos": 7,
+                "comp": "נְגֹ֖ו",
+                "morph": "ANp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Amos 1:4",
+        "vk": "30:1:4",
+        "osis": "Amos.1.4",
+        "lang": "hebrew",
+        "strongsId": "H1130",
+        "lexiconWord": "בֶּן־הֲדַד",
+        "span": "w7-w8",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": true,
+        "anyExcluded": true,
+        "pattern": "A_SINGLE_AR_RANGE_LOCATOR",
+        "oshbParts": [
+          {
+            "index": 7,
+            "text": "בֶּן",
+            "lemma": "1130+",
+            "morph": "HNp"
+          },
+          {
+            "index": 8,
+            "text": "הֲדָֽד",
+            "lemma": "1130",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֶּן הֲדָֽד",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "a4211c67-ff7a-43d3-a6fa-5beec4aae91e",
+            "arPos": 8,
+            "arWord": "بَنْهَدَدَ",
+            "strongsId": "H1130",
+            "origPos": 7,
+            "origWord": "בֶּן־הֲדַד",
+            "origSurface": "בֶּן־הֲדָֽד",
+            "origMorph": "HNp",
+            "locator": "OSHB:B30.C1.V4.w7-w8",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1130",
+                "role": "primary",
+                "order": 1,
+                "pos": 7,
+                "comp": "בֶּן־הֲדָֽד",
+                "morph": "HNp"
+              },
+              {
+                "strongsId": "H1130",
+                "role": "compound",
+                "order": 2,
+                "pos": 8,
+                "comp": "הֲדָֽד׃",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      }
+    ],
+    "B_SINGLE_AR_FIRST_PART": [
+      {
+        "ref": "Gen 28:5",
+        "vk": "1:28:5",
+        "osis": "Gen.28.5",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w6-w7",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 6,
+            "text": "פַּדֶּ֣נָֽה",
+            "lemma": "6307+",
+            "morph": "HNp/Sd"
+          },
+          {
+            "index": 7,
+            "text": "אֲרָ֑ם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "פַּדֶּ֣נָֽה אֲרָ֑ם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "5614419b-c069-4058-afdb-046d292a5b40",
+            "arPos": 6,
+            "arWord": "فَدَّانَِ",
+            "strongsId": "H6307",
+            "origPos": 6,
+            "origWord": "פַּדָּן",
+            "origSurface": "פַּדָּן",
+            "origMorph": null,
+            "locator": "OSHB:B1.C28.V5.w6",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 6,
+                "comp": "פַּדָּן",
+                "morph": ""
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 7,
+            "arWord": "أَرَامَ",
+            "strongsId": "H758",
+            "origPos": 7,
+            "locator": "OSHB:B1.C28.V5.w7"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 28:6",
+        "vk": "1:28:6",
+        "osis": "Gen.28.6",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w10-w11",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 10,
+            "text": "פַּדֶּ֣נָֽה",
+            "lemma": "6307+",
+            "morph": "HNp/Sd"
+          },
+          {
+            "index": 11,
+            "text": "אֲרָ֔ם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "פַּדֶּ֣נָֽה אֲרָ֔ם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "4df75571-ab0a-447c-9f3d-21f7a4ec4079",
+            "arPos": 10,
+            "arWord": "فَدَّانَِ",
+            "strongsId": "H6307",
+            "origPos": 10,
+            "origWord": "פַּדָּן",
+            "origSurface": "פַּדָּן",
+            "origMorph": null,
+            "locator": "OSHB:B1.C28.V6.w10",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 10,
+                "comp": "פַּדָּן",
+                "morph": ""
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 11,
+            "arWord": "أَرَامَ",
+            "strongsId": "H758",
+            "origPos": 11,
+            "locator": "OSHB:B1.C28.V6.w11"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 28:7",
+        "vk": "1:28:7",
+        "osis": "Gen.28.7",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w8-w9",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 8,
+            "text": "פַּדֶּ֥נָֽה",
+            "lemma": "6307+",
+            "morph": "HNp/Sd"
+          },
+          {
+            "index": 9,
+            "text": "אֲרָֽם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "פַּדֶּ֥נָֽה אֲרָֽם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "316c4727-8a12-4f7c-bd18-99498a29a947",
+            "arPos": 8,
+            "arWord": "فَدَّانَِ",
+            "strongsId": "H6307",
+            "origPos": 8,
+            "origWord": "פַּדָּן",
+            "origSurface": "פַּדָּן",
+            "origMorph": null,
+            "locator": "OSHB:B1.C28.V7.w8",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 8,
+                "comp": "פַּדָּן",
+                "morph": ""
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 9,
+            "arWord": "أَرَامَ",
+            "strongsId": "H758",
+            "origPos": 9,
+            "locator": "OSHB:B1.C28.V7.w9"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 28:19",
+        "vk": "1:28:19",
+        "osis": "Gen.28.19",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w6-w7",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": true,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 6,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 7,
+            "text": "אֵ֑ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֑ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "8982f0f6-6bf3-440a-902d-ce86e2301e04",
+            "arPos": 6,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "origPos": 6,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "אֵ֑ל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B1.C28.V19.w6",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 6,
+                "comp": "אֵ֑ל",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 7,
+            "arWord": "وَلكِنِ",
+            "strongsId": "H1931",
+            "origPos": 7,
+            "locator": "OSHB:B1.C28.V19.w7"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 35:7",
+        "vk": "1:35:7",
+        "osis": "Gen.35.7",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w7-w8",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 7,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 8,
+            "text": "אֵ֑ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֑ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "da62f5b4-f979-48a1-aa7a-fd259b212881",
+            "arPos": 7,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "origPos": 7,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּית־אֵל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B1.C35.V7.w7",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 7,
+                "comp": "בֵּית־אֵל",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 8,
+            "arWord": "إِيلَ",
+            "strongsId": "H410",
+            "origPos": 8,
+            "locator": "OSHB:B1.C35.V7.w8"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 35:15",
+        "vk": "1:35:15",
+        "osis": "Gen.35.15",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w11-w12",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 11,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 12,
+            "text": "אֵֽל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵֽל",
+        "unconsumedSpanParts": [
+          12
+        ],
+        "targetRows": [
+          {
+            "id": "744889d3-7027-4839-b111-57168c409bbd",
+            "arPos": 11,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "origPos": 11,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "אֵֽל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B1.C35.V15.w11",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 11,
+                "comp": "אֵֽל",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Exod 14:9",
+        "vk": "2:14:9",
+        "osis": "Exod.14.9",
+        "lang": "hebrew",
+        "strongsId": "H6367",
+        "lexiconWord": "פִּי הַחִירֹת",
+        "span": "w16-w17",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 16,
+            "text": "פִּי֙",
+            "lemma": "6367+",
+            "morph": "HNp"
+          },
+          {
+            "index": 17,
+            "text": "הַֽחִירֹ֔ת",
+            "lemma": "6367",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "פִּי֙ הַֽחִירֹ֔ת",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "fe40cbc9-f98c-4cc8-a946-39ede4ee4133",
+            "arPos": 17,
+            "arWord": "الْحِيرُوثِ،",
+            "strongsId": "H6367",
+            "origPos": 16,
+            "origWord": "פִּי הַחִירֹת",
+            "origSurface": "פִּי הַחִירֹת",
+            "origMorph": "HNp",
+            "locator": "OSHB:B2.C14.V9.w16",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6367",
+                "role": "primary",
+                "order": 1,
+                "pos": 16,
+                "comp": "פִּי הַחִירֹת",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 18,
+            "arWord": "أَمَامَ",
+            "strongsId": "H6440",
+            "origPos": 17,
+            "locator": "OSHB:B2.C14.V9.w17"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Josh 10:1",
+        "vk": "6:10:1",
+        "osis": "Josh.10.1",
+        "lang": "hebrew",
+        "strongsId": "H139",
+        "lexiconWord": "אֲדֹנִי־צֶדֶק",
+        "span": "w3-w4",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 3,
+            "text": "אֲדֹֽנִי",
+            "lemma": "139+",
+            "morph": "HNp"
+          },
+          {
+            "index": 4,
+            "text": "צֶ֜דֶק",
+            "lemma": "139",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "אֲדֹֽנִי צֶ֜דֶק",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "2c2929b2-f15c-41e2-bcd6-39e1f83d6cc5",
+            "arPos": 3,
+            "arWord": "أَدُونِي",
+            "strongsId": "H139",
+            "origPos": 3,
+            "origWord": "אֲדֹנִי־צֶדֶק",
+            "origSurface": "אֲדֹנִי־צֶדֶק",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C10.V1.w3",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H139",
+                "role": "primary",
+                "order": 1,
+                "pos": 3,
+                "comp": "אֲדֹנִי־צֶדֶק",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 4,
+            "arWord": "صَادَقَ",
+            "strongsId": "H6666",
+            "origPos": 4,
+            "locator": "OSHB:B6.C10.V1.w4"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Josh 10:3",
+        "vk": "6:10:3",
+        "osis": "Josh.10.3",
+        "lang": "hebrew",
+        "strongsId": "H139",
+        "lexiconWord": "אֲדֹנִי־צֶדֶק",
+        "span": "w2-w3",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 2,
+            "text": "אֲדֹנִי",
+            "lemma": "139+",
+            "morph": "HNp"
+          },
+          {
+            "index": 3,
+            "text": "צֶ֜דֶק",
+            "lemma": "139",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "אֲדֹנִי צֶ֜דֶק",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "f921ce9d-1325-4474-8d63-f437674f4fb8",
+            "arPos": 2,
+            "arWord": "أَدُونِي",
+            "strongsId": "H139",
+            "origPos": 2,
+            "origWord": "אֲדֹנִי־צֶדֶק",
+            "origSurface": "אֲדֹנִי־צֶדֶק",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C10.V3.w2",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H139",
+                "role": "primary",
+                "order": 1,
+                "pos": 2,
+                "comp": "אֲדֹנִי־צֶדֶק",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 3,
+            "arWord": "صَادَقَ",
+            "strongsId": "H6666",
+            "origPos": 3,
+            "locator": "OSHB:B6.C10.V3.w3"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Josh 15:13",
+        "vk": "6:15:13",
+        "osis": "Josh.15.13",
+        "lang": "hebrew",
+        "strongsId": "H7153",
+        "lexiconWord": "קִרְיַת אַרְבַּע",
+        "span": "w14-w15",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "B_SINGLE_AR_FIRST_PART",
+        "oshbParts": [
+          {
+            "index": 14,
+            "text": "קִרְיַ֥ת",
+            "lemma": "7153+",
+            "morph": "HNp"
+          },
+          {
+            "index": 15,
+            "text": "אַרְבַּ֛ע",
+            "lemma": "7153",
+            "morph": "HAcfsa"
+          }
+        ],
+        "joinedSurfaceSpace": "קִרְיַ֥ת אַרְבַּ֛ע",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "bb4aec43-0e44-44f5-93e3-d2e356a65fe1",
+            "arPos": 14,
+            "arWord": "قَرْيَةَ",
+            "strongsId": "H7153",
+            "origPos": 14,
+            "origWord": "קִרְיַת אַרְבַּע",
+            "origSurface": "קִרְיַת אַרְבַּע",
+            "origMorph": null,
+            "locator": "OSHB:B6.C15.V13.w14",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": false
+            },
+            "wms": [
+              {
+                "strongsId": "H7153",
+                "role": "primary",
+                "order": 1,
+                "pos": 14,
+                "comp": "קִרְיַת אַרְבַּע",
+                "morph": ""
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 15,
+            "arWord": "أَرْبَعَ",
+            "strongsId": "H702",
+            "origPos": 15,
+            "locator": "OSHB:B6.C15.V13.w15"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      }
+    ],
+    "C_SINGLE_AR_LAST_PART": [
+      {
+        "ref": "Gen 14:5",
+        "vk": "1:14:5",
+        "osis": "Gen.14.5",
+        "lang": "hebrew",
+        "strongsId": "H6255",
+        "lexiconWord": "עַשְׁתְּרֹת קַרְנַיִם",
+        "span": "w12-w13",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 12,
+            "text": "בְּעַשְׁתְּרֹ֣ת",
+            "lemma": "b/6255+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 13,
+            "text": "קַרְנַ֔יִם",
+            "lemma": "6255",
+            "morph": "HNgmsa"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּעַשְׁתְּרֹ֣ת קַרְנַ֔יִם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "4d043d25-47ee-4329-9d4a-355d93bd3fbc",
+            "arPos": 13,
+            "arWord": "عَشْتَارُوثَ",
+            "strongsId": "H6255",
+            "origPos": 13,
+            "origWord": "עַשְׁתְּרֹת קַרְנַיִם",
+            "origSurface": "עַשְׁתְּרֹת קַרְנַיִם",
+            "origMorph": null,
+            "locator": "OSHB:B1.C14.V5.w13",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": false
+            },
+            "wms": [
+              {
+                "strongsId": "H6255",
+                "role": "primary",
+                "order": 1,
+                "pos": 13,
+                "comp": "עַשְׁתְּרֹת קַרְנַיִם",
+                "morph": ""
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 28:2",
+        "vk": "1:28:2",
+        "osis": "Gen.28.2",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w3-w4",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 3,
+            "text": "פַּדֶּ֣נָֽה",
+            "lemma": "6307+",
+            "morph": "HNp/Sd"
+          },
+          {
+            "index": 4,
+            "text": "אֲרָ֔ם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "פַּדֶּ֣נָֽה אֲרָ֔ם",
+        "unconsumedSpanParts": [
+          3
+        ],
+        "targetRows": [
+          {
+            "id": "bd2c87a9-f6d8-419f-9ef3-b97b3dfebec8",
+            "arPos": 4,
+            "arWord": "فَدَّانَِ",
+            "strongsId": "H6307",
+            "origPos": 4,
+            "origWord": "פַּדָּן",
+            "origSurface": "פַּדָּן",
+            "origMorph": null,
+            "locator": "OSHB:B1.C28.V2.w4",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 4,
+                "comp": "פַּדָּן",
+                "morph": ""
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 31:18",
+        "vk": "1:31:18",
+        "osis": "Gen.31.18",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w14-w15",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 14,
+            "text": "בְּפַדַּ֣ן",
+            "lemma": "b/6307+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 15,
+            "text": "אֲרָ֑ם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּפַדַּ֣ן אֲרָ֑ם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "55d39e58-3062-4be3-9dad-f5bd6f8a9e14",
+            "arPos": 15,
+            "arWord": "فَدَّانَِ",
+            "strongsId": "H6307",
+            "origPos": 15,
+            "origWord": "פַּדָּן",
+            "origSurface": "בְּפַדַּן",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B1.C31.V18.w15",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 15,
+                "comp": "בְּפַדַּן",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 35:9",
+        "vk": "1:35:9",
+        "osis": "Gen.35.9",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w7-w8",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 7,
+            "text": "מִפַּדַּ֣ן",
+            "lemma": "m/6307+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 8,
+            "text": "אֲרָ֑ם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "מִפַּדַּ֣ן אֲרָ֑ם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "2d503810-336c-41f4-a498-df124ff55195",
+            "arPos": 8,
+            "arWord": "فَدَّانَِ",
+            "strongsId": "H6307",
+            "origPos": 8,
+            "origWord": "פַּדָּן",
+            "origSurface": "מִפַּדַּן",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B1.C35.V9.w8",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 8,
+                "comp": "מִפַּדַּן",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 7,
+            "arWord": "مِنْ",
+            "strongsId": "H4480",
+            "origPos": 7,
+            "locator": "OSHB:B1.C35.V9.w7"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 35:26",
+        "vk": "1:35:26",
+        "osis": "Gen.35.26",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w13-w14",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": true,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 13,
+            "text": "בְּפַדַּ֥ן",
+            "lemma": "b/6307+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 14,
+            "text": "אֲרָֽם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּפַדַּ֥ן אֲרָֽם",
+        "unconsumedSpanParts": [
+          13
+        ],
+        "targetRows": [
+          {
+            "id": "9647aebf-0fcb-4816-9e65-612812cb6f4e",
+            "arPos": 14,
+            "arWord": "فَدَّانَِ",
+            "strongsId": "H6307",
+            "origPos": 14,
+            "origWord": "פַּדָּן",
+            "origSurface": "בְּפַדַּן",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B1.C35.V26.w14",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 14,
+                "comp": "בְּפַדַּן",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 1
+      },
+      {
+        "ref": "Gen 46:15",
+        "vk": "1:46:15",
+        "osis": "Gen.46.15",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w7-w8",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 7,
+            "text": "בְּפַדַּ֣ן",
+            "lemma": "b/6307+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 8,
+            "text": "אֲרָ֔ם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּפַדַּ֣ן אֲרָ֔ם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "ea790aaf-fb8a-4f05-9146-4728b10937dd",
+            "arPos": 8,
+            "arWord": "فَدَّانَ",
+            "strongsId": "H6307",
+            "origPos": 8,
+            "origWord": "פַּדָּן",
+            "origSurface": "בְּפַדַּן",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B1.C46.V15.w8",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 8,
+                "comp": "בְּפַדַּן",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 7,
+            "arWord": "فِي",
+            "strongsId": "H853",
+            "origPos": 7,
+            "locator": "OSHB:B1.C46.V15.w7"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Exod 14:2",
+        "vk": "2:14:2",
+        "osis": "Exod.14.2",
+        "lang": "hebrew",
+        "strongsId": "H6367",
+        "lexiconWord": "פִּי הַחִירֹת",
+        "span": "w8-w9",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 8,
+            "text": "פִּ֣י",
+            "lemma": "6367+",
+            "morph": "HNp"
+          },
+          {
+            "index": 9,
+            "text": "הַחִירֹ֔ת",
+            "lemma": "6367",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "פִּ֣י הַחִירֹ֔ת",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "f5f46974-a6ef-42da-92c8-514770164f1a",
+            "arPos": 9,
+            "arWord": "الْحِيرُوثِ",
+            "strongsId": "H6367",
+            "origPos": 9,
+            "origWord": "פִּי הַחִירֹת",
+            "origSurface": "פִּי הַחִירֹת",
+            "origMorph": "HNp",
+            "locator": "OSHB:B2.C14.V2.w9",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6367",
+                "role": "primary",
+                "order": 1,
+                "pos": 9,
+                "comp": "פִּי הַחִירֹת",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 8,
+            "arWord": "فَمِ",
+            "strongsId": "H6310",
+            "origPos": 8,
+            "locator": "OSHB:B2.C14.V2.w8"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Num 11:35",
+        "vk": "4:11:35",
+        "osis": "Num.11.35",
+        "lang": "hebrew",
+        "strongsId": "H6914",
+        "lexiconWord": "קִבְרוֹת הַתַּאֲוָה",
+        "span": "w1-w2",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 1,
+            "text": "מִקִּבְר֧וֹת",
+            "lemma": "m/6914+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 2,
+            "text": "הַֽתַּאֲוָ֛ה",
+            "lemma": "6914",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "מִקִּבְר֧וֹת הַֽתַּאֲוָ֛ה",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "efef0661-d7f3-4ef6-b2e8-0907b0c869b8",
+            "arPos": 2,
+            "arWord": "قَبَرُوتَ",
+            "strongsId": "H6914",
+            "origPos": 2,
+            "origWord": "קִבְרוֹת הַתַּאֲוָה",
+            "origSurface": "קִבְרוֹת הַתַּאֲוָה",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B4.C11.V35.w2",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6914",
+                "role": "primary",
+                "order": 1,
+                "pos": 2,
+                "comp": "קִבְרוֹת הַתַּאֲוָה",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 1,
+            "arWord": "وَمِنْ",
+            "strongsId": "H4480",
+            "origPos": 1,
+            "locator": "OSHB:B4.C11.V35.w1"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Deut 9:22",
+        "vk": "5:9:22",
+        "osis": "Deut.9.22",
+        "lang": "hebrew",
+        "strongsId": "H6914",
+        "lexiconWord": "קִבְרוֹת הַתַּאֲוָה",
+        "span": "w3-w4",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 3,
+            "text": "וּבְקִבְרֹ֖ת",
+            "lemma": "c/b/6914+",
+            "morph": "HC/R/Np"
+          },
+          {
+            "index": 4,
+            "text": "הַֽתַּאֲוָ֑ה",
+            "lemma": "6914",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "וּבְקִבְרֹ֖ת הַֽתַּאֲוָ֑ה",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "5a30b7e1-232c-4803-ba05-b31bf1b624ba",
+            "arPos": 4,
+            "arWord": "وَقَبَرُوتَ",
+            "strongsId": "H6914",
+            "origPos": 4,
+            "origWord": "קִבְרוֹת הַתַּאֲוָה",
+            "origSurface": "קִבְרוֹת הַתַּאֲוָה",
+            "origMorph": "HC/R/Np",
+            "locator": "OSHB:B5.C9.V22.w4",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6914",
+                "role": "primary",
+                "order": 1,
+                "pos": 4,
+                "comp": "קִבְרוֹת הַתַּאֲוָה",
+                "morph": "HC/R/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 3,
+            "arWord": "وَمَسَّةَ",
+            "strongsId": "H4532",
+            "origPos": 3,
+            "locator": "OSHB:B5.C9.V22.w3"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Josh 13:17",
+        "vk": "6:13:17",
+        "osis": "Josh.13.17",
+        "lang": "hebrew",
+        "strongsId": "H1120",
+        "lexiconWord": "בָּמוֹת",
+        "span": "w7-w8",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "C_SINGLE_AR_LAST_PART",
+        "oshbParts": [
+          {
+            "index": 7,
+            "text": "וּבָמ֣וֹת",
+            "lemma": "c/1120+",
+            "morph": "HC/Np"
+          },
+          {
+            "index": 8,
+            "text": "בַּ֔עַל",
+            "lemma": "1120",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "וּבָמ֣וֹת בַּ֔עַל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "1784696d-521f-4d64-ba5b-2d7c1cb4cda3",
+            "arPos": 8,
+            "arWord": "وَبَامُوتَ",
+            "strongsId": "H1120",
+            "origPos": 8,
+            "origWord": "בָּמוֹת",
+            "origSurface": "וּבָמֹות",
+            "origMorph": "HC/Np",
+            "locator": "OSHB:B6.C13.V17.w8",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1120",
+                "role": "primary",
+                "order": 1,
+                "pos": 8,
+                "comp": "וּבָמֹות",
+                "morph": "HC/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 7,
+            "arWord": "وَدِيبُونَ",
+            "strongsId": "H1769",
+            "origPos": 7,
+            "locator": "OSHB:B6.C13.V17.w7"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      }
+    ],
+    "D_TWO_OR_MORE_AR_SPLIT": [
+      {
+        "ref": "Josh 8:9",
+        "vk": "6:8:9",
+        "osis": "Josh.8.9",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w8-w9",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": true,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 8,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 9,
+            "text": "אֵ֛ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֛ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "a841103e-f172-49ca-8496-038f13c39bc9",
+            "arPos": 8,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "origPos": 8,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּֽית",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C8.V9.w8",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 8,
+                "comp": "בֵּֽית",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "b465b7be-6a2d-4539-926c-c83f311b1c92",
+            "arPos": 9,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "origPos": 9,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "אֵ֛ל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C8.V9.w9",
+            "relType": null,
+            "clean": true,
+            "axes": {
+              "overall": true,
+              "lexical": true,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 9,
+                "comp": "אֵ֛ל",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Josh 8:12",
+        "vk": "6:8:12",
+        "osis": "Josh.8.12",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w9-w10",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 9,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 10,
+            "text": "אֵ֛ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֛ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "101fbdc0-75e0-4e2f-9fcb-c193fa53f4ca",
+            "arPos": 9,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "origPos": 9,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּֽית",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C8.V12.w9",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 9,
+                "comp": "בֵּֽית",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "b2bbaec4-1165-4dc1-ae10-e1d374950696",
+            "arPos": 10,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "origPos": 10,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "אֵ֛ל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C8.V12.w10",
+            "relType": null,
+            "clean": true,
+            "axes": {
+              "overall": true,
+              "lexical": true,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 10,
+                "comp": "אֵ֛ל",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Josh 12:9",
+        "vk": "6:12:9",
+        "osis": "Josh.12.9",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w8-w9",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 8,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 9,
+            "text": "אֵ֖ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֖ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "741498bf-d52a-4627-b0e8-63248bcab767",
+            "arPos": 8,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "origPos": 8,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּֽית",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C12.V9.w8",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 8,
+                "comp": "בֵּֽית",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "02c60df7-f0ba-42d8-b7c2-d271f1170c57",
+            "arPos": 9,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "origPos": 9,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "אֵ֖ל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C12.V9.w9",
+            "relType": null,
+            "clean": true,
+            "axes": {
+              "overall": true,
+              "lexical": true,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 9,
+                "comp": "אֵ֖ל",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Josh 12:16",
+        "vk": "6:12:16",
+        "osis": "Josh.12.16",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w5-w6",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 5,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 6,
+            "text": "אֵ֖ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֖ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "20dc1aa5-1054-445b-97c2-5b9e06dbba35",
+            "arPos": 5,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "origPos": 5,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּֽית",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C12.V16.w5",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 5,
+                "comp": "בֵּֽית",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "9daa78ad-69f2-4f68-af88-1035cc3279dc",
+            "arPos": 6,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "origPos": 6,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "אֵ֖ל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B6.C12.V16.w6",
+            "relType": null,
+            "clean": true,
+            "axes": {
+              "overall": true,
+              "lexical": true,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 6,
+                "comp": "אֵ֖ל",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Judg 1:22",
+        "vk": "7:1:22",
+        "osis": "Judg.1.22",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w6-w7",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 6,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 7,
+            "text": "אֵ֑ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֑ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "01ad5321-3506-4d3b-b3eb-5c865430ead3",
+            "arPos": 6,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "origPos": 6,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּית־אֵל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B7.C1.V22.w6",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 6,
+                "comp": "בֵּית־אֵל",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "982d8a6d-b55b-4d74-8291-abdf59b702ae",
+            "arPos": 7,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "origPos": 7,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּית־אֵל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B7.C1.V22.w7",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 7,
+                "comp": "בֵּית־אֵל",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Judg 1:23",
+        "vk": "7:1:23",
+        "osis": "Judg.1.23",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w4-w5",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 4,
+            "text": "בְּבֵֽית",
+            "lemma": "b/1008+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 5,
+            "text": "אֵ֑ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּבֵֽית אֵ֑ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "4b6d586a-ad01-4069-b368-38c041cdb5f7",
+            "arPos": 4,
+            "arWord": "عَنْ",
+            "strongsId": "H1008",
+            "origPos": 4,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּית־אֵל",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B7.C1.V23.w4",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 4,
+                "comp": "בֵּית־אֵל",
+                "morph": "HR/Np"
+              }
+            ]
+          },
+          {
+            "id": "d7e354f1-6443-449c-bb0b-fa9bc8928c31",
+            "arPos": 5,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1008",
+            "origPos": 5,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּית־אֵל",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B7.C1.V23.w5",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 5,
+                "comp": "בֵּית־אֵל",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Ruth 1:22",
+        "vk": "8:1:22",
+        "osis": "Ruth.1.22",
+        "lang": "hebrew",
+        "strongsId": "H1035",
+        "lexiconWord": "בֵּית לֶחֶם",
+        "span": "w12-w13",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": true,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 12,
+            "text": "בֵּ֣ית",
+            "lemma": "1035+",
+            "morph": "HNp"
+          },
+          {
+            "index": 13,
+            "text": "לֶ֔חֶם",
+            "lemma": "1035",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּ֣ית לֶ֔חֶם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "e3494fcc-20b8-4961-9596-e42061ed3889",
+            "arPos": 13,
+            "arWord": "بَيْتَ",
+            "strongsId": "H1035",
+            "origPos": 12,
+            "origWord": "בֵּית לֶחֶם",
+            "origSurface": "בֵּית לֶחֶם",
+            "origMorph": null,
+            "locator": "Ruth.1.22#ar13->orig#12 (H1035)",
+            "relType": "compound_proper_noun",
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": false
+            },
+            "wms": [
+              {
+                "strongsId": "H1035",
+                "role": "primary",
+                "order": 1,
+                "pos": 12,
+                "comp": "בֵּית לֶחֶם",
+                "morph": ""
+              }
+            ]
+          },
+          {
+            "id": "1e1d0a57-a60b-4543-9750-47ea3ae80b36",
+            "arPos": 14,
+            "arWord": "لَحْمٍ",
+            "strongsId": "H1035",
+            "origPos": 13,
+            "origWord": "בֵּית לֶחֶם",
+            "origSurface": "בֵּית לֶחֶם",
+            "origMorph": null,
+            "locator": "Ruth.1.22#ar14->orig#13 (H1035)",
+            "relType": "compound_proper_noun",
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": false
+            },
+            "wms": [
+              {
+                "strongsId": "H1035",
+                "role": "primary",
+                "order": 1,
+                "pos": 13,
+                "comp": "בֵּית לֶחֶם",
+                "morph": ""
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "1Sam 17:1",
+        "vk": "9:17:1",
+        "osis": "1Sam.17.1",
+        "lang": "hebrew",
+        "strongsId": "H658",
+        "lexiconWord": "אֶפֶס דַּמִּים",
+        "span": "w15-w16",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 15,
+            "text": "בְּאֶ֥פֶס",
+            "lemma": "b/658+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 16,
+            "text": "דַּמִּֽים",
+            "lemma": "658",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּאֶ֥פֶס דַּמִּֽים",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "31cf9fd6-b860-4846-8609-cc56b77db5a4",
+            "arPos": 15,
+            "arWord": "أَفَسِ",
+            "strongsId": "H658",
+            "origPos": 15,
+            "origWord": "אֶפֶס דַּמִּים",
+            "origSurface": "בְּאֶ֥פֶס",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B9.C17.V1.w15",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H658",
+                "role": "primary",
+                "order": 1,
+                "pos": 15,
+                "comp": "בְּאֶ֥פֶס",
+                "morph": "HR/Np"
+              }
+            ]
+          },
+          {
+            "id": "d7310507-1010-47f8-997e-e6830562fb95",
+            "arPos": 16,
+            "arWord": "دَمِّيمَ",
+            "strongsId": "H658",
+            "origPos": 16,
+            "origWord": "אֶפֶס דַּמִּים",
+            "origSurface": "דַּמִּֽים",
+            "origMorph": "HNp",
+            "locator": "OSHB:B9.C17.V1.w16",
+            "relType": null,
+            "clean": true,
+            "axes": {
+              "overall": true,
+              "lexical": true,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H658",
+                "role": "primary",
+                "order": 1,
+                "pos": 16,
+                "comp": "דַּמִּֽים",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "1Sam 17:15",
+        "vk": "9:17:15",
+        "osis": "1Sam.17.15",
+        "lang": "hebrew",
+        "strongsId": "H1035",
+        "lexiconWord": "בֵּית לֶחֶם",
+        "span": "w10-w11",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 10,
+            "text": "בֵּֽית",
+            "lemma": "1035+",
+            "morph": "HNp"
+          },
+          {
+            "index": 11,
+            "text": "לָֽחֶם",
+            "lemma": "1035",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית לָֽחֶם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "c8efe741-38c9-4bdf-8c68-d087fb2df551",
+            "arPos": 13,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1035",
+            "origPos": 10,
+            "origWord": "בֵּית לֶחֶם",
+            "origSurface": "בֵּֽית",
+            "origMorph": "HNp",
+            "locator": "OSHB:B9.C17.V15.w10",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1035",
+                "role": "primary",
+                "order": 1,
+                "pos": 10,
+                "comp": "בֵּֽית",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "98253627-4d34-4f8f-adf4-83e05051f06f",
+            "arPos": 14,
+            "arWord": "لَحْمٍ",
+            "strongsId": "H1035",
+            "origPos": 11,
+            "origWord": "בֵּית לֶחֶם",
+            "origSurface": "לָֽחֶם",
+            "origMorph": "HNp",
+            "locator": "OSHB:B9.C17.V15.w11",
+            "relType": null,
+            "clean": true,
+            "axes": {
+              "overall": true,
+              "lexical": true,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1035",
+                "role": "primary",
+                "order": 1,
+                "pos": 11,
+                "comp": "לָֽחֶם",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "1Sam 20:6",
+        "vk": "9:20:6",
+        "osis": "1Sam.20.6",
+        "lang": "hebrew",
+        "strongsId": "H1035",
+        "lexiconWord": "בֵּית לֶחֶם",
+        "span": "w11-w12",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": true,
+        "pattern": "D_TWO_OR_MORE_AR_SPLIT",
+        "oshbParts": [
+          {
+            "index": 11,
+            "text": "בֵּֽית",
+            "lemma": "1035+",
+            "morph": "HNp"
+          },
+          {
+            "index": 12,
+            "text": "לֶ֣חֶם",
+            "lemma": "1035",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית לֶ֣חֶם",
+        "unconsumedSpanParts": [
+          11
+        ],
+        "targetRows": [
+          {
+            "id": "15ba76af-afbb-46a5-9bb5-b2db367459de",
+            "arPos": 13,
+            "arWord": "بَيْتِ",
+            "strongsId": "H1035",
+            "origPos": 12,
+            "origWord": "בֵּית לֶחֶם",
+            "origSurface": "בֵּֽית",
+            "origMorph": "HNp",
+            "locator": "OSHB:B9.C20.V6.w12",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": false,
+              "morphology": true,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1035",
+                "role": "primary",
+                "order": 1,
+                "pos": 12,
+                "comp": "בֵּֽית",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "5215a0a8-a84e-4001-be7a-8f7381fa6693",
+            "arPos": 14,
+            "arWord": "لَحْمٍ",
+            "strongsId": "H1035",
+            "origPos": 12,
+            "origWord": "בֵּית לֶחֶם",
+            "origSurface": "לֶ֣חֶם",
+            "origMorph": "HNp",
+            "locator": "OSHB:B9.C20.V6.w12",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": true,
+              "lemmaSurface": true,
+              "morphology": true,
+              "sourceLocator": false
+            },
+            "wms": [
+              {
+                "strongsId": "H1035",
+                "role": "primary",
+                "order": 1,
+                "pos": 12,
+                "comp": "לֶ֣חֶם",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      }
+    ],
+    "E_DISPLACED_SAME_STRONGS": [
+      {
+        "ref": "Gen 4:22",
+        "vk": "1:4:22",
+        "osis": "Gen.4.22",
+        "lang": "hebrew",
+        "strongsId": "H8423",
+        "lexiconWord": "תּוּבַל קַיִן",
+        "span": "w6-w7",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": true,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 6,
+            "text": "תּ֣וּבַל",
+            "lemma": "8423+",
+            "morph": "HNp"
+          },
+          {
+            "index": 7,
+            "text": "קַ֔יִן",
+            "lemma": "8423",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "תּ֣וּבַל קַ֔יִן",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "86576526-99cb-4eda-a1c2-b6b1c374fd98",
+            "arPos": 4,
+            "arWord": "تُوبَالَ",
+            "strongsId": "H8423",
+            "origPos": 4,
+            "origWord": "תּוּבַל קַיִן",
+            "origSurface": "תּוּבַל קַיִן",
+            "origMorph": "HNp",
+            "locator": "OSHB:B1.C4.V22.w4",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H8423",
+                "role": "primary",
+                "order": 1,
+                "pos": 4,
+                "comp": "תּוּבַל קַיִן",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "8a02000a-b6fa-49ce-ae35-d5640e317558",
+            "arPos": 13,
+            "arWord": "تُوبَالَ",
+            "strongsId": "H8423",
+            "origPos": 13,
+            "origWord": "תּוּבַל קַיִן",
+            "origSurface": "תּוּבַל קַיִן",
+            "origMorph": "HNp",
+            "locator": "OSHB:B1.C4.V22.w13",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H8423",
+                "role": "primary",
+                "order": 1,
+                "pos": 13,
+                "comp": "תּוּבַל קַיִן",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 6,
+            "arWord": "الضَّارِبَ",
+            "strongsId": "H3933",
+            "origPos": 6,
+            "locator": "OSHB:B1.C4.V22.w6"
+          },
+          {
+            "arPos": 7,
+            "arWord": "كُلَّ",
+            "strongsId": "H3605",
+            "origPos": 7,
+            "locator": "OSHB:B1.C4.V22.w7"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 4:22",
+        "vk": "1:4:22",
+        "osis": "Gen.4.22",
+        "lang": "hebrew",
+        "strongsId": "H8423",
+        "lexiconWord": "תּוּבַל קַיִן",
+        "span": "w14-w15",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": true,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 14,
+            "text": "תּֽוּבַל",
+            "lemma": "8423+",
+            "morph": "HNp"
+          },
+          {
+            "index": 15,
+            "text": "קַ֖יִן",
+            "lemma": "8423",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "תּֽוּבַל קַ֖יִן",
+        "unconsumedSpanParts": [
+          15
+        ],
+        "targetRows": [
+          {
+            "id": "86576526-99cb-4eda-a1c2-b6b1c374fd98",
+            "arPos": 4,
+            "arWord": "تُوبَالَ",
+            "strongsId": "H8423",
+            "origPos": 4,
+            "origWord": "תּוּבַל קַיִן",
+            "origSurface": "תּוּבַל קַיִן",
+            "origMorph": "HNp",
+            "locator": "OSHB:B1.C4.V22.w4",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H8423",
+                "role": "primary",
+                "order": 1,
+                "pos": 4,
+                "comp": "תּוּבַל קַיִן",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "8a02000a-b6fa-49ce-ae35-d5640e317558",
+            "arPos": 13,
+            "arWord": "تُوبَالَ",
+            "strongsId": "H8423",
+            "origPos": 13,
+            "origWord": "תּוּבַל קַיִן",
+            "origSurface": "תּוּבַל קַיִן",
+            "origMorph": "HNp",
+            "locator": "OSHB:B1.C4.V22.w13",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H8423",
+                "role": "primary",
+                "order": 1,
+                "pos": 13,
+                "comp": "תּוּבַל קַיִן",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 14,
+            "arWord": "قَايِينَ",
+            "strongsId": "H7014",
+            "origPos": 14,
+            "locator": "OSHB:B1.C4.V22.w14"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 25:20",
+        "vk": "1:25:20",
+        "osis": "Gen.25.20",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w12-w13",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 12,
+            "text": "מִפַּדַּ֖ן",
+            "lemma": "m/6307+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 13,
+            "text": "אֲרָ֑ם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "מִפַּדַּ֖ן אֲרָ֑ם",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "20d0f81a-798c-4772-b0c7-6716e58c7f5a",
+            "arPos": 18,
+            "arWord": "فَدَّانَِ",
+            "strongsId": "H6307",
+            "origPos": 18,
+            "origWord": "פַּדָּן",
+            "origSurface": "מִפַּדַּן",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B1.C25.V20.w18",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 18,
+                "comp": "מִפַּדַּן",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 12,
+            "arWord": "بَتُوئِيلَ",
+            "strongsId": "H1328",
+            "origPos": 12,
+            "locator": "OSHB:B1.C25.V20.w12"
+          },
+          {
+            "arPos": 13,
+            "arWord": "الأَرَامِيِّ",
+            "strongsId": "H761",
+            "origPos": 13,
+            "locator": "OSHB:B1.C25.V20.w13"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 33:18",
+        "vk": "1:33:18",
+        "osis": "Gen.33.18",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexiconWord": "פַּדָּן",
+        "span": "w10-w11",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 10,
+            "text": "מִפַּדַּ֣ן",
+            "lemma": "m/6307+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 11,
+            "text": "אֲרָ֑ם",
+            "lemma": "6307",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "מִפַּדַּ֣ן אֲרָ֑ם",
+        "unconsumedSpanParts": [
+          10,
+          11
+        ],
+        "targetRows": [
+          {
+            "id": "9a61ef88-6c8a-4c8e-b827-3faefd8e93da",
+            "arPos": 15,
+            "arWord": "فَدَّانِ",
+            "strongsId": "H6307",
+            "origPos": 15,
+            "origWord": "פַּדָּן",
+            "origSurface": "מִפַּדַּן",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B1.C33.V18.w15",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6307",
+                "role": "primary",
+                "order": 1,
+                "pos": 15,
+                "comp": "מִפַּדַּן",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 35:6",
+        "vk": "1:35:6",
+        "osis": "Gen.35.6",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w8-w9",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 8,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 9,
+            "text": "אֵ֑ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֑ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "144e24dc-5b3f-4471-b967-dcd477c68b89",
+            "arPos": 10,
+            "arWord": "بَيْتُ",
+            "strongsId": "H1008",
+            "origPos": 10,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "בֵּֽית",
+            "origMorph": "HNp",
+            "locator": "OSHB:B1.C35.V6.w10",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 10,
+                "comp": "בֵּֽית",
+                "morph": "HNp"
+              }
+            ]
+          },
+          {
+            "id": "aa3ae8b9-df0c-4a73-932c-bd54a4f98fd8",
+            "arPos": 11,
+            "arWord": "إِيلَ",
+            "strongsId": "H1008",
+            "origPos": 11,
+            "origWord": "בֵּית־אֵל",
+            "origSurface": "אֵ֑ל",
+            "origMorph": "HNp",
+            "locator": "OSHB:B1.C35.V6.w11",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H1008",
+                "role": "primary",
+                "order": 1,
+                "pos": 11,
+                "comp": "אֵ֑ל",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 8,
+            "arWord": "كَنْعَانَ",
+            "strongsId": "H3667",
+            "origPos": 8,
+            "locator": "OSHB:B1.C35.V6.w8"
+          },
+          {
+            "arPos": 9,
+            "arWord": "وَهِيَ",
+            "strongsId": "H1931",
+            "origPos": 9,
+            "locator": "OSHB:B1.C35.V6.w9"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Num 11:34",
+        "vk": "4:11:34",
+        "osis": "Num.11.34",
+        "lang": "hebrew",
+        "strongsId": "H6914",
+        "lexiconWord": "קִבְרוֹת הַתַּאֲוָה",
+        "span": "w6-w7",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": true,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 6,
+            "text": "קִבְר֣וֹת",
+            "lemma": "6914+",
+            "morph": "HNp"
+          },
+          {
+            "index": 7,
+            "text": "הַֽתַּאֲוָ֑ה",
+            "lemma": "6914",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "קִבְר֣וֹת הַֽתַּאֲוָ֑ה",
+        "unconsumedSpanParts": [
+          7
+        ],
+        "targetRows": [
+          {
+            "id": "58db4183-b3a5-4821-947c-cda2bea5e603",
+            "arPos": 5,
+            "arWord": "قَبَرُوتَ",
+            "strongsId": "H6914",
+            "origPos": 5,
+            "origWord": "קִבְרוֹת הַתַּאֲוָה",
+            "origSurface": "קִבְרוֹת הַתַּאֲוָה",
+            "origMorph": "HNp",
+            "locator": "OSHB:B4.C11.V34.w5",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6914",
+                "role": "primary",
+                "order": 1,
+                "pos": 5,
+                "comp": "קִבְרוֹת הַתַּאֲוָה",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 6,
+            "arWord": "هَتَّأَوَةَ",
+            "strongsId": "H8378",
+            "origPos": 6,
+            "locator": "OSHB:B4.C11.V34.w6"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Num 33:7",
+        "vk": "4:33:7",
+        "osis": "Num.33.7",
+        "lang": "hebrew",
+        "strongsId": "H6367",
+        "lexiconWord": "פִּי הַחִירֹת",
+        "span": "w5-w6",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 5,
+            "text": "פִּ֣י",
+            "lemma": "6367+",
+            "morph": "HNp"
+          },
+          {
+            "index": 6,
+            "text": "הַחִירֹ֔ת",
+            "lemma": "6367",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "פִּ֣י הַחִירֹ֔ת",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "334df0f7-436d-44b1-9870-e98b1b59e276",
+            "arPos": 8,
+            "arWord": "الْحِيرُوثِ",
+            "strongsId": "H6367",
+            "origPos": 8,
+            "origWord": "פִּי הַחִירֹת",
+            "origSurface": "פִּי הַחִירֹת",
+            "origMorph": "HNp",
+            "locator": "OSHB:B4.C33.V7.w8",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6367",
+                "role": "primary",
+                "order": 1,
+                "pos": 8,
+                "comp": "פִּי הַחִירֹת",
+                "morph": "HNp"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 5,
+            "arWord": "وَرَجَعُوا",
+            "strongsId": "H7725",
+            "origPos": 5,
+            "locator": "OSHB:B4.C33.V7.w5"
+          },
+          {
+            "arPos": 6,
+            "arWord": "عَلَى",
+            "strongsId": "H5921",
+            "origPos": 6,
+            "locator": "OSHB:B4.C33.V7.w6"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Num 33:16",
+        "vk": "4:33:16",
+        "osis": "Num.33.16",
+        "lang": "hebrew",
+        "strongsId": "H6914",
+        "lexiconWord": "קִבְרוֹת הַתַּאֲוָה",
+        "span": "w5-w6",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 5,
+            "text": "בְּקִבְרֹ֥ת",
+            "lemma": "b/6914+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 6,
+            "text": "הַֽתַּאֲוָֽה",
+            "lemma": "6914",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּקִבְרֹ֥ת הַֽתַּאֲוָֽה",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "f400aea8-71b4-445d-bd09-09b97d10ca7a",
+            "arPos": 8,
+            "arWord": "قَبَرُوتَ",
+            "strongsId": "H6914",
+            "origPos": 8,
+            "origWord": "קִבְרוֹת הַתַּאֲוָה",
+            "origSurface": "קִבְרוֹת הַתַּאֲוָה",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B4.C33.V16.w8",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": false
+            },
+            "wms": [
+              {
+                "strongsId": "H6914",
+                "role": "primary",
+                "order": 1,
+                "pos": 8,
+                "comp": "קִבְרוֹת הַתַּאֲוָה",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 5,
+            "arWord": "سِينَاءَ",
+            "strongsId": "H5514",
+            "origPos": 5,
+            "locator": "OSHB:B4.C33.V16.w5"
+          },
+          {
+            "arPos": 6,
+            "arWord": "وَنَزَلُوا",
+            "strongsId": "H2583",
+            "origPos": 6,
+            "locator": "OSHB:B4.C33.V16.w6"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Num 33:17",
+        "vk": "4:33:17",
+        "osis": "Num.33.17",
+        "lang": "hebrew",
+        "strongsId": "H6914",
+        "lexiconWord": "קִבְרוֹת הַתַּאֲוָה",
+        "span": "w2-w3",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 2,
+            "text": "מִקִּבְרֹ֣ת",
+            "lemma": "m/6914+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 3,
+            "text": "הַֽתַּאֲוָ֑ה",
+            "lemma": "6914",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "מִקִּבְרֹ֣ת הַֽתַּאֲוָ֑ה",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "91b98931-fdaa-4863-86e8-34085030d42b",
+            "arPos": 4,
+            "arWord": "قَبَرُوتَ",
+            "strongsId": "H6914",
+            "origPos": 4,
+            "origWord": "קִבְרוֹת הַתַּאֲוָה",
+            "origSurface": "קִבְרוֹת הַתַּאֲוָה",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B4.C33.V17.w4",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": true
+            },
+            "wms": [
+              {
+                "strongsId": "H6914",
+                "role": "primary",
+                "order": 1,
+                "pos": 4,
+                "comp": "קִבְרוֹת הַתַּאֲוָה",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 2,
+            "arWord": "ارْتَحَلُوا",
+            "strongsId": "H5265",
+            "origPos": 2,
+            "locator": "OSHB:B4.C33.V17.w2"
+          },
+          {
+            "arPos": 3,
+            "arWord": "مِنْ",
+            "strongsId": "H4480",
+            "origPos": 3,
+            "locator": "OSHB:B4.C33.V17.w3"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Num 33:19",
+        "vk": "4:33:19",
+        "osis": "Num.33.19",
+        "lang": "hebrew",
+        "strongsId": "H7428",
+        "lexiconWord": "רִמֹּן פֶּרֶץ",
+        "span": "w4-w5",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "E_DISPLACED_SAME_STRONGS",
+        "oshbParts": [
+          {
+            "index": 4,
+            "text": "בְּרִמֹּ֥ן",
+            "lemma": "b/7428+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 5,
+            "text": "פָּֽרֶץ",
+            "lemma": "7428",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּרִמֹּ֥ן פָּֽרֶץ",
+        "unconsumedSpanParts": [],
+        "targetRows": [
+          {
+            "id": "51e046a5-0af7-441a-99a7-ed8df6ba46bd",
+            "arPos": 7,
+            "arWord": "رِمُّونَ",
+            "strongsId": "H7428",
+            "origPos": 7,
+            "origWord": "רִמֹּן פֶּרֶץ",
+            "origSurface": "רִמֹּן פֶּרֶץ",
+            "origMorph": "HR/Np",
+            "locator": "OSHB:B4.C33.V19.w7",
+            "relType": null,
+            "clean": false,
+            "axes": {
+              "overall": false,
+              "lexical": false,
+              "lemmaSurface": false,
+              "morphology": false,
+              "sourceLocator": false
+            },
+            "wms": [
+              {
+                "strongsId": "H7428",
+                "role": "primary",
+                "order": 1,
+                "pos": 7,
+                "comp": "רִמֹּן פֶּרֶץ",
+                "morph": "HR/Np"
+              }
+            ]
+          }
+        ],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 5,
+            "arWord": "وَنَزَلُوا",
+            "strongsId": "H2583",
+            "origPos": 5,
+            "locator": "OSHB:B4.C33.V19.w5"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      }
+    ],
+    "F_UNMAPPED_OR_WRONG_STRONGS": [
+      {
+        "ref": "Gen 12:8",
+        "vk": "1:12:8",
+        "osis": "Gen.12.8",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w5-w6",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": true,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 5,
+            "text": "לְבֵֽית",
+            "lemma": "l/1008+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 6,
+            "text": "אֵ֖ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "לְבֵֽית אֵ֖ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 5,
+            "arWord": "إِلَى",
+            "strongsId": "H413",
+            "origPos": 5,
+            "locator": "OSHB:B1.C12.V8.w5"
+          },
+          {
+            "arPos": 6,
+            "arWord": "الْجَبَلِ",
+            "strongsId": "H2022",
+            "origPos": 6,
+            "locator": "OSHB:B1.C12.V8.w6"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 12:8",
+        "vk": "1:12:8",
+        "osis": "Gen.12.8",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w9-w10",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": true,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 9,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 10,
+            "text": "אֵ֤ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֤ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 9,
+            "arWord": "إِيل",
+            "strongsId": "H410",
+            "origPos": 9,
+            "locator": "OSHB:B1.C12.V8.w9"
+          },
+          {
+            "arPos": 10,
+            "arWord": "وَنَصَبَ",
+            "strongsId": "H5186",
+            "origPos": 10,
+            "locator": "OSHB:B1.C12.V8.w10"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 13:3",
+        "vk": "1:13:3",
+        "osis": "Gen.13.3",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w5-w6",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": true,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 5,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 6,
+            "text": "אֵ֑ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֑ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 5,
+            "arWord": "الْجَنُوبِ",
+            "strongsId": "H5045",
+            "origPos": 5,
+            "locator": "OSHB:B1.C13.V3.w5"
+          },
+          {
+            "arPos": 6,
+            "arWord": "إِلَى",
+            "strongsId": "H413",
+            "origPos": 6,
+            "locator": "OSHB:B1.C13.V3.w6"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 13:3",
+        "vk": "1:13:3",
+        "osis": "Gen.13.3",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexiconWord": "בֵּית־אֵל",
+        "span": "w16-w17",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": true,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 16,
+            "text": "בֵּֽית",
+            "lemma": "1008+",
+            "morph": "HNp"
+          },
+          {
+            "index": 17,
+            "text": "אֵ֖ל",
+            "lemma": "1008",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֵּֽית אֵ֖ל",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 16,
+            "arWord": "الْبَدَاءَةِ",
+            "strongsId": "H8462",
+            "origPos": 16,
+            "locator": "OSHB:B1.C13.V3.w16"
+          },
+          {
+            "arPos": 17,
+            "arWord": "بَيْنَ",
+            "strongsId": "H996",
+            "origPos": 17,
+            "locator": "OSHB:B1.C13.V3.w17"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 14:6",
+        "vk": "1:14:6",
+        "osis": "Gen.14.6",
+        "lang": "hebrew",
+        "strongsId": "H364",
+        "lexiconWord": "אֵיל פָּארָן",
+        "span": "w6-w7",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 6,
+            "text": "אֵ֣יל",
+            "lemma": "364+",
+            "morph": "HNp"
+          },
+          {
+            "index": 7,
+            "text": "פָּארָ֔ן",
+            "lemma": "364",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "אֵ֣יל פָּארָ֔ן",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 6,
+            "arWord": "بُطْمَةِ",
+            "strongsId": "H352",
+            "origPos": 6,
+            "locator": "OSHB:B1.C14.V6.w6"
+          },
+          {
+            "arPos": 7,
+            "arWord": "فَارَانَ",
+            "strongsId": "H6290",
+            "origPos": 7,
+            "locator": "OSHB:B1.C14.V6.w7"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 14:7",
+        "vk": "1:14:7",
+        "osis": "Gen.14.7",
+        "lang": "hebrew",
+        "strongsId": "H5880",
+        "lexiconWord": "עֵין מִשְׁפָּט",
+        "span": "w4-w5",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 4,
+            "text": "עֵ֤ין",
+            "lemma": "5880+",
+            "morph": "HNp"
+          },
+          {
+            "index": 5,
+            "text": "מִשְׁפָּט֙",
+            "lemma": "5880",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "עֵ֤ין מִשְׁפָּט֙",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 4,
+            "arWord": "إِلَى",
+            "strongsId": "H413",
+            "origPos": 4,
+            "locator": "OSHB:B1.C14.V7.w4"
+          },
+          {
+            "arPos": 5,
+            "arWord": "عَيْنِ",
+            "strongsId": "H5871",
+            "origPos": 5,
+            "locator": "OSHB:B1.C14.V7.w5"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 14:7",
+        "vk": "1:14:7",
+        "osis": "Gen.14.7",
+        "lang": "hebrew",
+        "strongsId": "H2688",
+        "lexiconWord": "חַצְצוֹן תָּמָר",
+        "span": "w17-w18",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 17,
+            "text": "בְּחַֽצְצֹ֥ן",
+            "lemma": "b/2688+",
+            "morph": "HR/Np"
+          },
+          {
+            "index": 18,
+            "text": "תָּמָֽר",
+            "lemma": "2688",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּחַֽצְצֹ֥ן תָּמָֽר",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 18,
+            "arWord": "حَصُّونَ",
+            "strongsId": "H2675",
+            "origPos": 18,
+            "locator": "OSHB:B1.C14.V7.w18"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 14:18",
+        "vk": "1:14:18",
+        "osis": "Gen.14.18",
+        "lang": "hebrew",
+        "strongsId": "H4442",
+        "lexiconWord": "מַלְכִּי־צֶדֶק",
+        "span": "w1-w2",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 1,
+            "text": "וּמַלְכִּי",
+            "lemma": "c/4442+",
+            "morph": "HC/Np"
+          },
+          {
+            "index": 2,
+            "text": "צֶ֨דֶק֙",
+            "lemma": "4442",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "וּמַלְכִּי צֶ֨דֶק֙",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 1,
+            "arWord": "وَمَلْكِي",
+            "strongsId": "H4427",
+            "origPos": 1,
+            "locator": "OSHB:B1.C14.V18.w1"
+          },
+          {
+            "arPos": 2,
+            "arWord": "صَادِقُ",
+            "strongsId": "H6666",
+            "origPos": 2,
+            "locator": "OSHB:B1.C14.V18.w2"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 16:14",
+        "vk": "1:16:14",
+        "osis": "Gen.16.14",
+        "lang": "hebrew",
+        "strongsId": "H883",
+        "lexiconWord": "בְּאֵר לַחַי רֹאִי",
+        "span": "w5-w7",
+        "partCount": 3,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 5,
+            "text": "בְּאֵ֥ר",
+            "lemma": "883+",
+            "morph": "HNp"
+          },
+          {
+            "index": 6,
+            "text": "לַחַ֖י",
+            "lemma": "883+",
+            "morph": "HNp"
+          },
+          {
+            "index": 7,
+            "text": "רֹאִ֑י",
+            "lemma": "883",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בְּאֵ֥ר לַחַ֖י רֹאִ֑י",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 5,
+            "arWord": "لَحَيْ",
+            "strongsId": "H2416",
+            "origPos": 5,
+            "locator": "OSHB:B1.C16.V14.w5"
+          },
+          {
+            "arPos": 6,
+            "arWord": "رُئِي",
+            "strongsId": "H7203",
+            "origPos": 6,
+            "locator": "OSHB:B1.C16.V14.w6"
+          },
+          {
+            "arPos": 7,
+            "arWord": "هَا",
+            "strongsId": "H2009",
+            "origPos": 7,
+            "locator": "OSHB:B1.C16.V14.w7"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      },
+      {
+        "ref": "Gen 19:38",
+        "vk": "1:19:38",
+        "osis": "Gen.19.38",
+        "lang": "hebrew",
+        "strongsId": "H1151",
+        "lexiconWord": "בֶּן־עַמִּי",
+        "span": "w8-w9",
+        "partCount": 2,
+        "closedCleanly": true,
+        "isRepeatedInVerse": false,
+        "isProtected": false,
+        "anyExcluded": false,
+        "pattern": "F_UNMAPPED_OR_WRONG_STRONGS",
+        "oshbParts": [
+          {
+            "index": 8,
+            "text": "בֶּן",
+            "lemma": "1151+",
+            "morph": "HNp"
+          },
+          {
+            "index": 9,
+            "text": "עַמִּ֑י",
+            "lemma": "1151",
+            "morph": "HNp"
+          }
+        ],
+        "joinedSurfaceSpace": "בֶּן עַמִּ֑י",
+        "unconsumedSpanParts": [],
+        "targetRows": [],
+        "touchingSpanNeighbors": [
+          {
+            "arPos": 8,
+            "arWord": "عَمِّي",
+            "strongsId": "H5983",
+            "origPos": 8,
+            "locator": "OSHB:B1.C19.V38.w8"
+          },
+          {
+            "arPos": 9,
+            "arWord": "وَهُوَ",
+            "strongsId": "H1931",
+            "origPos": 9,
+            "locator": "OSHB:B1.C19.V38.w9"
+          }
+        ],
+        "syntacticBlockedCount": 0
+      }
+    ]
+  },
+  "keyExamples": {
+    "asahel_1Chr_11_26": {
+      "ref": "1Chr 11:26",
+      "vk": "13:11:26",
+      "osis": "1Chr.11.26",
+      "lang": "hebrew",
+      "strongsId": "H6214",
+      "lexiconWord": "עֲשָׂהאֵל",
+      "span": "w3-w4",
+      "partCount": 2,
+      "closedCleanly": true,
+      "isRepeatedInVerse": false,
+      "isProtected": false,
+      "anyExcluded": false,
+      "pattern": "C_SINGLE_AR_LAST_PART",
+      "oshbParts": [
+        {
+          "index": 3,
+          "text": "עֲשָׂה",
+          "lemma": "6214+",
+          "morph": "HNp"
+        },
+        {
+          "index": 4,
+          "text": "אֵל֙",
+          "lemma": "6214",
+          "morph": "HNp"
+        }
+      ],
+      "joinedSurfaceSpace": "עֲשָׂה אֵל֙",
+      "unconsumedSpanParts": [],
+      "targetRows": [
+        {
+          "id": "9fb8fb0f-9e5e-4dd7-ba8a-4aba37dfa0f1",
+          "arPos": 4,
+          "arWord": "عَسَائِيلُ",
+          "strongsId": "H6214",
+          "origPos": 4,
+          "origWord": "עֲשָׂהאֵל",
+          "origSurface": "עֲשָׂהאֵל",
+          "origMorph": "HNp",
+          "locator": "OSHB:B13.C11.V26.w4",
+          "relType": null,
+          "clean": false,
+          "axes": {
+            "overall": false,
+            "lexical": true,
+            "lemmaSurface": false,
+            "morphology": true,
+            "sourceLocator": true
+          },
+          "wms": [
+            {
+              "strongsId": "H6214",
+              "role": "primary",
+              "order": 1,
+              "pos": 4,
+              "comp": "עֲשָׂהאֵל",
+              "morph": "HNp"
+            }
+          ]
+        }
+      ],
+      "touchingSpanNeighbors": [],
+      "syntacticBlockedCount": 0
+    },
+    "bethel_Josh_18_22": {
+      "ref": "Josh 18:22",
+      "vk": "6:18:22",
+      "osis": "Josh.18.22",
+      "lang": "hebrew",
+      "strongsId": "H1008",
+      "lexiconWord": "בֵּית־אֵל",
+      "span": "w4-w5",
+      "partCount": 2,
+      "closedCleanly": true,
+      "isRepeatedInVerse": false,
+      "isProtected": false,
+      "anyExcluded": true,
+      "pattern": "C_SINGLE_AR_LAST_PART",
+      "oshbParts": [
+        {
+          "index": 4,
+          "text": "וּבֵֽית",
+          "lemma": "c/1008+",
+          "morph": "HC/Np"
+        },
+        {
+          "index": 5,
+          "text": "אֵֽל",
+          "lemma": "1008",
+          "morph": "HNp"
+        }
+      ],
+      "joinedSurfaceSpace": "וּבֵֽית אֵֽל",
+      "unconsumedSpanParts": [],
+      "targetRows": [
+        {
+          "id": "d860ae00-5954-4fd6-a30c-91e738652771",
+          "arPos": 5,
+          "arWord": "إِيلَ",
+          "strongsId": "H1008",
+          "origPos": 5,
+          "origWord": "בֵּית־אֵל",
+          "origSurface": "בֵּית־אֵל",
+          "origMorph": "HC/Np",
+          "locator": "OSHB:B6.C18.V22.w5",
+          "relType": null,
+          "clean": false,
+          "axes": {
+            "overall": false,
+            "lexical": true,
+            "lemmaSurface": false,
+            "morphology": false,
+            "sourceLocator": true
+          },
+          "wms": [
+            {
+              "strongsId": "H1008",
+              "role": "primary",
+              "order": 1,
+              "pos": 5,
+              "comp": "בֵּית־אֵל",
+              "morph": "HC/Np"
+            }
+          ]
+        }
+      ],
+      "touchingSpanNeighbors": [
+        {
+          "arPos": 4,
+          "arWord": "وَبَيْتَ",
+          "strongsId": "H1004",
+          "origPos": 4,
+          "locator": "OSHB:B6.C18.V22.w4"
+        }
+      ],
+      "syntacticBlockedCount": 0
+    }
+  },
+  "allUnitsCount": 773
+}
