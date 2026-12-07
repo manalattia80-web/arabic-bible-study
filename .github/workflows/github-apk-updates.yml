@@ -2,14 +2,14 @@ name: Build GitHub APK with Verified Direct Updates
 
 on:
   push:
-    branches: ['feat/launch-auto-updates', 'feat/engine-v1-14']
+    branches: ['feat/launch-auto-updates', 'feat/engine-v1-15']
     paths: ['mobile/**', '.github/workflows/github-apk-updates.yml']
   workflow_dispatch:
     inputs:
       build_number:
         description: 'New Android build number, greater than the installed version'
         required: true
-        default: '396'
+        default: '397'
         type: string
 
 permissions:
@@ -19,7 +19,7 @@ jobs:
   build-verified-apk:
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '396' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '397' }}
       REQUIRE_RELEASE_SIGNING: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -72,7 +72,7 @@ jobs:
           dart run flutter_launcher_icons
           flutter analyze --no-fatal-warnings --no-fatal-infos
           flutter test --dart-define=DISABLE_AUTO_UPDATE=true
-          flutter test test/update_service_test.dart test/update_provider_test.dart --dart-define=DISABLE_AUTO_UPDATE=false
+          flutter test test/update_service_test.dart test/update_provider_test.dart test/word_mapping_compound_test.dart test/word_mapping_compound_widget_test.dart --dart-define=DISABLE_AUTO_UPDATE=false
       - name: Build direct-update APK (never an AAB)
         working-directory: mobile
         env:
@@ -109,7 +109,7 @@ jobs:
     needs: build-verified-apk
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '396' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '397' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -136,7 +136,7 @@ jobs:
       - name: Run Real Emulator Offline Clean-Install & Upgrade Verification
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '396' }}
+          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '397' }}
         with:
           api-level: 34
           target: google_apis
@@ -158,10 +158,10 @@ jobs:
 
   publish-github-release:
     needs: [build-verified-apk, emulator-runtime-clean-and-upgrade]
-    if: github.ref == 'refs/heads/feat/engine-v1-14'
+    if: github.ref == 'refs/heads/feat/engine-v1-15'
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '396' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '397' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -173,7 +173,7 @@ jobs:
           name: github-direct-apk-v${{ env.BUILD_NUMBER }}
           path: release_assets
 
-      - name: Publish Verified GitHub Release v1.0.396 (Normal Release, Same Tested APK, No Rebuild)
+      - name: Publish Verified GitHub Release v1.0.397 (Normal Release, Same Tested APK, No Rebuild)
         run: |
           TAG="v1.0.${BUILD_NUMBER}"
           APK="release_assets/arabic-bible-study-v${BUILD_NUMBER}.apk"
@@ -185,6 +185,6 @@ jobs:
           else
             gh release create "$TAG" "$APK" "$SHA_TXT" \
               --target "$GITHUB_SHA" \
-              --title "Arabic Bible Study ${TAG} (Engine v1.14.1 — Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v396 بترحيل دفعة Engine v1.14.1 المجمّدة (+94 سجلًا عبريًا / +94 سجلًا مستوفًى صافيًا / +5 آيات مكتملة، صفر تراجع، 120/120 بوابة). بصمة القاعدة المجمّعة بعد فك الضغط (365,924,352 بايت): 35c2646fc0816a339db37b1c4b7f350f65cc86f706035ddc087b88106011d6db."
+              --title "Arabic Bible Study ${TAG} (Engine v1.15.1 — Direct Update)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v397 بترحيل دفعة Engine v1.15.1 المجمّدة لربط الأسماء العبرية المركّبة الموسومة بـ+ (+95 سجلًا: 9 فئة 1 و86 فئة 2 / +5 آيات مكتملة، صفر تراجع pa=0، 123/123 بوابة، مع عرض تفاصيل الأجزاء الأصلية وشارة سترونج موحّدة في الواجهة). بصمة القاعدة المجمّعة بعد فك الضغط (365,936,640 بايت): bfe7c468451245a96e80f06330988fcb44b59655dc365100a5692dd859fdcc9c."
           fi
