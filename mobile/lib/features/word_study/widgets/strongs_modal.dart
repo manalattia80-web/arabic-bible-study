@@ -301,7 +301,7 @@ class _StrongsModalState extends State<StrongsModal> {
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Text(
-                                    mapping!.strongsIds.length > 1
+                                    mapping!.uniqueStrongsIds.length > 1
                                         ? 'تركيب متعدد المداخل المعجمية للفظ العربي «${mapping!.arWord}»:'
                                         : 'اسم أو تركيب متعدد الأجزاء للفظ العربي «${mapping!.arWord}»:',
                                     style: TextStyle(
@@ -317,7 +317,7 @@ class _StrongsModalState extends State<StrongsModal> {
                             Wrap(
                               spacing: 8,
                               runSpacing: 6,
-                              children: mapping!.strongsIds.asMap().entries.map((item) {
+                              children: mapping!.uniqueStrongsIds.asMap().entries.map((item) {
                                 final idx = item.key;
                                 final sId = item.value;
                                 final isSelected = (idx == _selectedComponentIndex);

@@ -42,8 +42,9 @@ void main() {
         ],
       });
 
-      // Only 1 deduplicated lexical badge rendered for H6214
-      expect(mapping.strongsIds, equals(['H6214']));
+      // Only 1 deduplicated lexical badge rendered for H6214, while sequential strongsIds preserves both parts
+      expect(mapping.uniqueStrongsIds, equals(['H6214']));
+      expect(mapping.strongsIds, equals(['H6214', 'H6214']));
       // Still recognized as a multi-part compound
       expect(mapping.isCompound, isTrue);
       // Both component entries and their exact surface/position/morphology details are preserved
@@ -73,7 +74,8 @@ void main() {
         'verified_source': 'oshb_wlc',
       });
 
-      expect(mapping.strongsIds, equals(['H1130']));
+      expect(mapping.uniqueStrongsIds, equals(['H1130']));
+      expect(mapping.strongsIds, equals(['H1130', 'H1130']));
       expect(mapping.componentStrongsIds, equals(['H1130', 'H1130']));
       expect(mapping.isCompound, isTrue);
     });

@@ -58,9 +58,11 @@ class WordMapping {
   final String? transliterationAr;
   final String? transliterationLat;
   final String? strongsId;
-  /// Deduplicated lexical Strong's IDs for rendering badges without repetition.
+  /// Full ordered list of component Strong's IDs (preserving exact sequential order, e.g. Gen 22:16).
   final List<String> strongsIds;
-  /// Full ordered list of component Strong's IDs (preserving multi-part compounds sharing one Strong's ID).
+  /// Deduplicated lexical Strong's IDs in stable order for rendering UI badges without repetition.
+  final List<String> uniqueStrongsIds;
+  /// Full ordered list of component Strong's IDs (alias preserving multi-part compounds).
   final List<String> componentStrongsIds;
   /// Detailed component rows from word_mapping_strongs in link_order.
   final List<WordMappingComponent> components;
@@ -98,6 +100,7 @@ class WordMapping {
     this.transliterationLat,
     this.strongsId,
     this.strongsIds = const [],
+    this.uniqueStrongsIds = const [],
     this.componentStrongsIds = const [],
     this.components = const [],
     this.audioUrl,
@@ -206,7 +209,8 @@ class WordMapping {
       transliterationAr:  j['transliteration_ar']?.toString(),
       transliterationLat: j['transliteration_lat']?.toString(),
       strongsId:           hasValidStrongs ? sId : null,
-      strongsIds:          uniqueStrongs,
+      strongsIds:          componentStrongs,
+      uniqueStrongsIds:    uniqueStrongs,
       componentStrongsIds: componentStrongs,
       components:          parsedComponents,
       audioUrl:            audio,

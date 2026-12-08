@@ -548,7 +548,7 @@ class _WordRow extends StatelessWidget {
                             runSpacing: 4,
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
-                              ...mapping.strongsIds.asMap().entries.map((entry) => InkWell(
+                              ...mapping.uniqueStrongsIds.asMap().entries.map((entry) => InkWell(
                                 onTap: () => StrongsModal.show(
                                   context,
                                   entry.value,
