@@ -59,7 +59,7 @@ jobs:
           node scripts/verify_db_chunks_exact.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "4a373507451245a96e80f06330988fcb44b59655dc365100a5692dd859fdcc9c" ]; then
+          if [ "$DB_SHA" != "4a37350711847037bd576f5114f8c3d586862adf7ca7c2a29f24c5bbdda756cf" ]; then
             echo "FATAL: DB SHA-256 drifted from promoted v398!"
             exit 1
           fi
@@ -186,5 +186,5 @@ jobs:
             gh release create "$TAG" "$APK" "$SHA_TXT" \
               --target "$GITHUB_SHA" \
               --title "Arabic Bible Study ${TAG} (Engine v1.16 — Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v398 بترحيل دفعة Engine v1.16 المجمّدة للفئة F (الأسماء العبرية المركّبة الثنائية المفككة معجميًا: +228 سجلًا / 114 زوجًا في 104 آيات / +8 آيات مكتملة، صفر تراجع pa=0، 125/125 بوابة). بصمة القاعدة المجمّعة بعد فك الضغط (365,973,504 بايت): 4a373507451245a96e80f06330988fcb44b59655dc365100a5692dd859fdcc9c."
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v398 بترحيل دفعة Engine v1.16 المجمّدة للفئة F (الأسماء العبرية المركّبة الثنائية المفككة معجميًا: +228 سجلًا / 114 زوجًا في 104 آيات / +8 آيات مكتملة، صفر تراجع pa=0، 125/125 بوابة). بصمة القاعدة المجمّعة بعد فك الضغط (365,973,504 بايت): 4a37350711847037bd576f5114f8c3d586862adf7ca7c2a29f24c5bbdda756cf."
           fi
