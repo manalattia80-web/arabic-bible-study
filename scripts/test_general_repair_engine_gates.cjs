@@ -2095,6 +2095,137 @@ try {
   }
 }
 
+// Gate 114 & Gate 115 (Engine v1.16 Pattern F Positive & Negative Real Temp-DB Auditor Gates):
+{
+  const { evaluateVerseV16 } = require('./engine_v1_16_pattern_f_compound_engine.cjs');
+  const gen21_14_toks = sources.oshbByBook[1].get('Gen.21.14');
+  const chr2_54_toks = sources.oshbByBook[13].get('1Chr.2.54');
+
+  const resGen21_14 = evaluateVerseV16(
+    { book: 1, ch: 21, vs: 14, bhsCh: 21, bhsVs: 14, lang: 'hebrew' },
+    loadVerseRows(prodDb, 1, 21, 14), gen21_14_toks, { protectedVerseKeys }
+  );
+  const resChr2_54 = evaluateVerseV16(
+    { book: 13, ch: 2, vs: 54, bhsCh: 2, bhsVs: 54, lang: 'hebrew' },
+    loadVerseRows(prodDb, 13, 2, 54), chr2_54_toks, { protectedVerseKeys }
+  );
+
+  const gBeersheba = resGen21_14.accepted.find(g => g.strongsId === 'H884');
+  const gBethlehem = resChr2_54.accepted.find(g => g.strongsId === 'H1035');
+  const gHazi = resChr2_54.accepted.find(g => g.strongsId === 'H2680');
+
+  // Test real temp-DB application + real frozen auditor on Gen 21:14 & 1Chr 2:54
+  const tmpV16Db = path.join(repoRoot, 'scratch/test_v16_pattern_f_ci.db');
+  const tmpV16Ok = path.join(repoRoot, 'scratch/test_v16_status_ok.tsv');
+  const tmpV16Bad = path.join(repoRoot, 'scratch/test_v16_status_bad.tsv');
+  try {
+    try { fs.unlinkSync(tmpV16Db); } catch (_) {}
+    const createSql = `
+      ATTACH DATABASE '${prodDb.replace(/\\/g, '/')}' AS src;
+      CREATE TABLE verses AS SELECT * FROM src.verses WHERE (book_id=1 AND chapter_num=21 AND verse_num=14) OR (book_id=13 AND chapter_num=2 AND verse_num=54);
+      CREATE TABLE word_mappings AS SELECT wm.* FROM src.word_mappings wm JOIN verses v ON v.id=wm.verse_id;
+      CREATE TABLE word_mapping_strongs AS SELECT wms.* FROM src.word_mapping_strongs wms JOIN word_mappings wm ON wm.id=wms.mapping_id;
+      CREATE TABLE strongs_entries AS SELECT * FROM src.strongs_entries WHERE strongs_id IN (SELECT DISTINCT strongs_id FROM word_mappings WHERE strongs_id IS NOT NULL) OR strongs_id IN ('H884','H1035','H2680');
+      DETACH DATABASE src;
+    `;
+    execFileSync(sqlitePath, [tmpV16Db], { input: createSql, encoding: 'utf8' });
+
+    const sv = v => (v === null || v === undefined || v === '') ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`;
+    const applySql = ['BEGIN TRANSACTION;'];
+    for (const grp of [gBeersheba, gBethlehem, gHazi].filter(Boolean)) {
+      for (const u of grp.updates) {
+        const a = u.after;
+        applySql.push(`UPDATE word_mappings SET strongs_id=${sv(a.strongsId)}, orig_word_position=${a.origPos}, orig_word=${sv(a.origWord)}, orig_surface=${sv(a.origSurface)}, orig_morphology=${sv(a.origMorph)}, morph_pos=${sv(a.morphPos)}, morph_gender=${sv(a.morphGender)}, morph_number=${sv(a.morphNumber)}, morph_case=${sv(a.morphCase)}, verified_locator=${sv(a.verifiedLocator)}, verified_source='oshb_wlc', morph_source='oshb_wlc', orig_word_lang='hebrew', relation_type='compound_phrase', grammar_notes=${sv(a.grammarNotes)} WHERE id=${sv(u.id)};`);
+        applySql.push(`DELETE FROM word_mapping_strongs WHERE mapping_id=${sv(u.id)};`);
+        for (const w of a.wms) {
+          applySql.push(`INSERT INTO word_mapping_strongs (mapping_id, strongs_id, link_order, link_role, orig_component, orig_word_position, orig_morphology, morph_source) VALUES (${sv(u.id)}, ${sv(w.strongsId)}, ${w.order}, ${sv(w.role)}, ${sv(w.comp)}, ${w.pos}, ${sv(w.morph)}, 'oshb_wlc');`);
+        }
+      }
+    }
+    applySql.push('COMMIT;');
+    execFileSync(sqlitePath, [tmpV16Db], { input: applySql.join('\n'), encoding: 'utf8' });
+
+    const parseStatus = p => {
+      const m = new Map();
+      for (const l of fs.readFileSync(p, 'utf8').split('\n')) {
+        if (!l.trim()) continue;
+        const [id, ref, arWord, overall, lex, surf, morph, loc] = l.split('\t');
+        m.set(ref, { id, arWord, overall: overall === '1', lex: lex === '1', surf: surf === '1', morph: morph === '1', loc: loc === '1' });
+      }
+      return m;
+    };
+
+    execFileSync(process.execPath, [path.join(repoRoot, 'scripts/audit_full_66_books_readonly.cjs'), '--dump-status', tmpV16Ok], {
+      cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: tmpV16Db }, stdio: 'pipe'
+    });
+    const okM = parseStatus(tmpV16Ok);
+
+    const all6Pass = Boolean(
+      okM.get('1:21:14#20')?.overall && okM.get('1:21:14#21')?.overall &&
+      okM.get('13:2:54#3')?.overall && okM.get('13:2:54#4')?.overall &&
+      okM.get('13:2:54#9')?.overall && okM.get('13:2:54#10')?.overall
+    );
+    const haziMorphPreserved = Boolean(
+      gHazi && gHazi.updates[0].after.morphPos === 'noun' && gHazi.updates[0].after.morphCase === 'construct' &&
+      gHazi.updates[0].after.origMorph === 'HC/Ncmsc' && gHazi.updates[1].after.origMorph === 'HTd/Ngmsa'
+    );
+
+    assert(
+      Boolean(gBeersheba && gBethlehem && gHazi) && all6Pass && haziMorphPreserved,
+      'Gate 114 (v1.16 Positive Pattern F Real Temp-DB Auditor Gate): Gen 21:14 (H884) and 1Chr 2:54 (H1035 & H2680 HC/Ncmsc+HTd/Ngmsa) accepted atomically and pass all 4 axes in real auditor',
+      JSON.stringify({ all6Pass, haziMorphPreserved, okRefs: ['1:21:14#20','1:21:14#21','13:2:54#3','13:2:54#4','13:2:54#9','13:2:54#10'].map(k => [k, okM.get(k)?.overall]) })
+    );
+
+    // Gate 115 (v1.16 Negative Guards + Real Temp-DB Inverted Order Rejection):
+    const chr2_54_rows = loadVerseRows(prodDb, 13, 2, 54);
+    // (a) Inverted Arabic/source order on 1Chr 2:54 #3/#4
+    const invRows = chr2_54_rows.map(r => r.arPos === 3 ? { ...r, origPos: 4 } : (r.arPos === 4 ? { ...r, origPos: 3 } : r));
+    const invRes = evaluateVerseV16({ book: 13, ch: 2, vs: 54, bhsCh: 2, bhsVs: 54, lang: 'hebrew' }, invRows, chr2_54_toks, { protectedVerseKeys });
+    // (b) Invalid/non-OSHB locator on #3
+    const badLocRows = chr2_54_rows.map(r => r.arPos === 3 ? { ...r, verifiedLocator: 'TR:B13.C2.V54.w3' } : r);
+    const badLocRes = evaluateVerseV16({ book: 13, ch: 2, vs: 54, bhsCh: 2, bhsVs: 54, lang: 'hebrew' }, badLocRows, chr2_54_toks, { protectedVerseKeys });
+    // (c) External row claiming w3
+    const extRows = [...chr2_54_rows, { id: 'ext_row', arPos: 99, arWord: 'شيء', strongsId: 'H1004', origPos: 3, verifiedLocator: 'OSHB:B13.C2.V54.w3' }];
+    const extRes = evaluateVerseV16({ book: 13, ch: 2, vs: 54, bhsCh: 2, bhsVs: 54, lang: 'hebrew' }, extRows, chr2_54_toks, { protectedVerseKeys });
+    // (d) Non-matching Arabic word on #4
+    const badArRows = chr2_54_rows.map(r => r.arPos === 4 ? { ...r, arWord: 'جَبَلٍ' } : r);
+    const badArRes = evaluateVerseV16({ book: 13, ch: 2, vs: 54, bhsCh: 2, bhsVs: 54, lang: 'hebrew' }, badArRows, chr2_54_toks, { protectedVerseKeys });
+
+    // (e) Real temp-DB corruption: swap 1Chr 2:54 #3 (to w4) and #4 (to w3) and run REAL frozen auditor
+    const b3 = gBethlehem.updates[0], b4 = gBethlehem.updates[1];
+    execFileSync(sqlitePath, [tmpV16Db], {
+      input: `
+        BEGIN TRANSACTION;
+        UPDATE word_mappings SET orig_word_position=${b4.after.origPos}, orig_surface=${sv(b4.after.origSurface)}, orig_morphology=${sv(b4.after.origMorph)}, verified_locator=${sv(b4.after.verifiedLocator)} WHERE id=${sv(b3.id)};
+        UPDATE word_mapping_strongs SET orig_word_position=${b4.after.origPos}, orig_component=${sv(b4.after.origSurface)}, orig_morphology=${sv(b4.after.origMorph)} WHERE mapping_id=${sv(b3.id)};
+        UPDATE word_mappings SET orig_word_position=${b3.after.origPos}, orig_surface=${sv(b3.after.origSurface)}, orig_morphology=${sv(b3.after.origMorph)}, verified_locator=${sv(b3.after.verifiedLocator)} WHERE id=${sv(b4.id)};
+        UPDATE word_mapping_strongs SET orig_word_position=${b3.after.origPos}, orig_component=${sv(b3.after.origSurface)}, orig_morphology=${sv(b3.after.origMorph)} WHERE mapping_id=${sv(b4.id)};
+        COMMIT;
+      `,
+      encoding: 'utf8'
+    });
+    execFileSync(process.execPath, [path.join(repoRoot, 'scripts/audit_full_66_books_readonly.cjs'), '--dump-status', tmpV16Bad], {
+      cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: tmpV16Db }, stdio: 'pipe'
+    });
+    const badM = parseStatus(tmpV16Bad);
+    const swappedRejectedInAuditor = Boolean(badM.get('13:2:54#3') && !badM.get('13:2:54#3').overall && badM.get('13:2:54#4') && !badM.get('13:2:54#4').overall);
+
+    assert(
+      !invRes.accepted.some(g => g.strongsId === 'H1035') &&
+      !badLocRes.accepted.some(g => g.strongsId === 'H1035') &&
+      !extRes.accepted.some(g => g.strongsId === 'H1035') &&
+      !badArRes.accepted.some(g => g.strongsId === 'H1035') &&
+      swappedRejectedInAuditor,
+      'Gate 115 (v1.16 Negative Pattern F Guards + Real Temp-DB Auditor): Inverted order, non-OSHB locator, external position claim, non-matching Arabic half, and swapped 1Chr 2:54 links strictly REJECTED',
+      JSON.stringify({ inv: invRes.deferred.filter(d => d.strongsId === 'H1035'), badLoc: badLocRes.deferred.filter(d => d.strongsId === 'H1035'), ext: extRes.deferred.filter(d => d.strongsId === 'H1035'), badAr: badArRes.deferred.filter(d => d.strongsId === 'H1035'), swappedRejectedInAuditor })
+    );
+  } finally {
+    try { fs.unlinkSync(tmpV16Db); } catch (_) {}
+    try { fs.unlinkSync(tmpV16Ok); } catch (_) {}
+    try { fs.unlinkSync(tmpV16Bad); } catch (_) {}
+  }
+}
+
 console.log('\n================================================================================');
 console.log(`  GENERAL REPAIR ENGINE v1.2 GATES SUMMARY: ${passed} PASSED, ${failed} FAILED (TOTAL ${passed + failed})`);
 console.log('================================================================================');

@@ -45,7 +45,7 @@ jobs:
             exit 1
           fi
 
-      - name: Run 123 Engine Gates Directly from Clean Clone (Auto Gzip TR Fallback)
+      - name: Run 125 Engine Gates Directly from Clean Clone (Auto Gzip TR Fallback)
         run: |
           test ! -f scripts/data/gnt_scrivener.json
           test -f scripts/data/gnt_scrivener.json.gz

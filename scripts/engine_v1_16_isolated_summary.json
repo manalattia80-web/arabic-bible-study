@@ -1,0 +1,1742 @@
+{
+  "engineVersion": "v1.16",
+  "generatedAt": "2026-12-08T12:51:07.457Z",
+  "baseV397Sha256": "bfe7c468451245a96e80f06330988fcb44b59655dc365100a5692dd859fdcc9c",
+  "isolatedDbSha256": "1a6a8f8640e9e0f1db4f89e8dfec2b02a1a8ea213bcdce75592b27816f1448bb",
+  "frozenDiffSha256": "30bc03f07618c1f70295dba6c1ff2f3df25cd0a5cc8a6412cd37c2bdb4779e20",
+  "acceptedPairCount": 114,
+  "totalModifiedRows": 228,
+  "totalDistinctVersesModified": 104,
+  "deferredCount": 380,
+  "deferredByReason": {
+    "REPEATED_COMPOUND_IN_VERSE": 38,
+    "ARABIC_PART_WITNESS_FAIL": 127,
+    "MISSING_OR_DUPLICATE_IN_PLACE_ROWS": 136,
+    "PATTERN_F_NOT_2_PART": 12,
+    "BARE_ARABIC_STOPWORD": 49,
+    "INVALID_OR_NON_OSHB_LOCATOR": 6,
+    "FUSED_SINGLE_WORD_ARABIC": 9,
+    "MONOTONICITY_FAIL": 2,
+    "MISSING_LEXICON_ENTRY": 1
+  },
+  "protectedRegistryUnchanged": true,
+  "protectedFingerprint": {
+    "protectedVerseCount": 92,
+    "protectedRowCount": 1477,
+    "protectedComponentCount": 1622,
+    "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+    "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+  },
+  "acceptedItems": [
+    {
+      "vk": "1:14:18",
+      "ref": "Gen 14:18",
+      "strongsId": "H4442",
+      "lexiconWord": "מַלְכִּי־צֶדֶק",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَمَلْكِي (H4427->H4442)",
+        "#2 صَادِقُ (H6666->H4442)"
+      ]
+    },
+    {
+      "vk": "1:21:14",
+      "ref": "Gen 21:14",
+      "strongsId": "H884",
+      "lexiconWord": "בְּאֵר שֶׁבַע",
+      "span": "w20-w21",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#20 بِئْرِ (H875->H884)",
+        "#21 سَبْعٍ (H7651->H884)"
+      ]
+    },
+    {
+      "vk": "1:31:13",
+      "ref": "Gen 31:13",
+      "strongsId": "H1008",
+      "lexiconWord": "בֵּית־אֵל",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 بَيْتِ (H1004->H1008)",
+        "#4 إِيلَ (H410->H1008)"
+      ]
+    },
+    {
+      "vk": "1:35:8",
+      "ref": "Gen 35:8",
+      "strongsId": "H1008",
+      "lexiconWord": "בֵּית־אֵל",
+      "span": "w7-w8",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#7 بَيْتَ (H1004->H1008)",
+        "#8 إِيلَ (H410->H1008)"
+      ]
+    },
+    {
+      "vk": "1:36:38",
+      "ref": "Gen 36:38",
+      "strongsId": "H1177",
+      "lexiconWord": "בַּעַל חָנָן",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 بَعْلُ (H1168->H1177)",
+        "#6 حَانَانَ (H2605->H1177)"
+      ]
+    },
+    {
+      "vk": "1:36:39",
+      "ref": "Gen 36:39",
+      "strongsId": "H1177",
+      "lexiconWord": "בַּעַל חָנָן",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 بَعْلُ (H1168->H1177)",
+        "#3 حَانَانَ (H2605->H1177)"
+      ]
+    },
+    {
+      "vk": "2:17:15",
+      "ref": "Exod 17:15",
+      "strongsId": "H3071",
+      "lexiconWord": "יְהֹוָה נִסִּי",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HNp",
+        "HNcmsc/Sp1cs"
+      ],
+      "arPair": [
+        "#6 يَهْوَهْ (H3068->H3071)",
+        "#7 نِسِّي (H5251->H3071)"
+      ]
+    },
+    {
+      "vk": "4:22:41",
+      "ref": "Num 22:41",
+      "strongsId": "H1120",
+      "lexiconWord": "בָּמוֹת",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 مُرْتَفَعَاتِ (H1116->H1120)",
+        "#9 بَعْل (H1168->H1120)"
+      ]
+    },
+    {
+      "vk": "4:25:3",
+      "ref": "Num 25:3",
+      "strongsId": "H1187",
+      "lexiconWord": "בַּעַל פְּעוֹר",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 بِبَعْلِ (H1168->H1187)",
+        "#4 فَغُورَ (H6465->H1187)"
+      ]
+    },
+    {
+      "vk": "4:25:5",
+      "ref": "Num 25:5",
+      "strongsId": "H1187",
+      "lexiconWord": "בַּעַל פְּעוֹר",
+      "span": "w10-w11",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#10 بِبَعْلِ (H1168->H1187)",
+        "#11 فَغُورَ (H6465->H1187)"
+      ]
+    },
+    {
+      "vk": "6:11:8",
+      "ref": "Josh 11:8",
+      "strongsId": "H4956",
+      "lexiconWord": "מִשְׂרְפוֹת מַיִם",
+      "span": "w11-w12",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#11 مِسْرَفُوتَ (H4955->H4956)",
+        "#12 مَايِمَ (H4325->H4956)"
+      ]
+    },
+    {
+      "vk": "6:12:20",
+      "ref": "Josh 12:20",
+      "strongsId": "H8112",
+      "lexiconWord": "שִׁמְרוֹן מְראוֹן",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 شِمْرُونَ (H8110->H8112)",
+        "#3 مَرَأُونَ (H4850->H8112)"
+      ]
+    },
+    {
+      "vk": "6:13:6",
+      "ref": "Josh 13:6",
+      "strongsId": "H4956",
+      "lexiconWord": "מִשְׂרְפוֹת מַיִם",
+      "span": "w7-w8",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#7 مِسْرَفُوتَِ (H4955->H4956)",
+        "#8 مَايِمَ (H4325->H4956)"
+      ]
+    },
+    {
+      "vk": "6:13:19",
+      "ref": "Josh 13:19",
+      "strongsId": "H6890",
+      "lexiconWord": "צֶרֶת הַשַּׁחַר",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 وَصَارَثَ (H6873->H6890)",
+        "#4 الشَّحْرِ (H6873->H6890)"
+      ]
+    },
+    {
+      "vk": "6:13:20",
+      "ref": "Josh 13:20",
+      "strongsId": "H1047",
+      "lexiconWord": "בֵּית פְּעוֹר",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَبَيْتَ (H1004->H1047)",
+        "#2 فَغُورَ (H6465->H1047)"
+      ]
+    },
+    {
+      "vk": "6:14:15",
+      "ref": "Josh 14:15",
+      "strongsId": "H7153",
+      "lexiconWord": "קִרְיַת אַרְבַּע",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HNp",
+        "HAcfsa"
+      ],
+      "arPair": [
+        "#4 قَرْيَةُ (H7151->H7153)",
+        "#5 أَرْبَعَ (H704->H7153)"
+      ]
+    },
+    {
+      "vk": "6:15:25",
+      "ref": "Josh 15:25",
+      "strongsId": "H2675",
+      "lexiconWord": "חָצוֹר חֲדַתָּה",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَحَاصُورَ (H2674->H2675)",
+        "#2 وَحَدَتَّةَ (H2313->H2675)"
+      ]
+    },
+    {
+      "vk": "6:15:27",
+      "ref": "Josh 15:27",
+      "strongsId": "H2693",
+      "lexiconWord": "חֲצַר גַּדָּה",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَحَصَرَ (H2682->H2693)",
+        "#2 جَدَّةَ (H1411->H2693)"
+      ]
+    },
+    {
+      "vk": "6:15:27",
+      "ref": "Josh 15:27",
+      "strongsId": "H1046",
+      "lexiconWord": "בֵּית פֶּלֶט",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 وَبَيْتَ (H1004->H1046)",
+        "#5 فَالَطَ (H6556->H1046)"
+      ]
+    },
+    {
+      "vk": "6:15:28",
+      "ref": "Josh 15:28",
+      "strongsId": "H2705",
+      "lexiconWord": "חֲצַר שׁוּעָל",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَحَصَرَ (H2682->H2705)",
+        "#2 شُوعَالَ (H7776->H2705)"
+      ]
+    },
+    {
+      "vk": "6:15:28",
+      "ref": "Josh 15:28",
+      "strongsId": "H884",
+      "lexiconWord": "בְּאֵר שֶׁבַע",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HC/Np",
+        "HAcfsa"
+      ],
+      "arPair": [
+        "#3 وَبِئْرَ (H874->H884)",
+        "#4 سَبْعٍ (H7651->H884)"
+      ]
+    },
+    {
+      "vk": "6:15:34",
+      "ref": "Josh 15:34",
+      "strongsId": "H5873",
+      "lexiconWord": "עֵין גַּנִּים",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 وَعَيْنُ (H5869->H5873)",
+        "#3 جَنِّيمَ (H5888->H5873)"
+      ]
+    },
+    {
+      "vk": "6:15:37",
+      "ref": "Josh 15:37",
+      "strongsId": "H4028",
+      "lexiconWord": "מִגְדַּל־גָּד",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 وَمَجْدَلُ (H4022->H4028)",
+        "#4 جَادَ (H1410->H4028)"
+      ]
+    },
+    {
+      "vk": "6:15:41",
+      "ref": "Josh 15:41",
+      "strongsId": "H1016",
+      "lexiconWord": "בֵּית־דָּגוֹן",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 بَيْتُ (H1004->H1016)",
+        "#3 دَاجُونَ (H1051->H1016)"
+      ]
+    },
+    {
+      "vk": "6:15:49",
+      "ref": "Josh 15:49",
+      "strongsId": "H7158",
+      "lexiconWord": "קִרְיַת סַנָּה",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 وَقَرْيَةُ (H7151->H7158)",
+        "#3 سَنَّةَ (H7151->H7158)"
+      ]
+    },
+    {
+      "vk": "6:15:54",
+      "ref": "Josh 15:54",
+      "strongsId": "H7153",
+      "lexiconWord": "קִרְיַת אַרְבַּע",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HC/Np",
+        "HAcfsa"
+      ],
+      "arPair": [
+        "#2 وَقَرْيَةُ (H7151->H7153)",
+        "#3 أَرْبَعَ (H702->H7153)"
+      ]
+    },
+    {
+      "vk": "6:15:58",
+      "ref": "Josh 15:58",
+      "strongsId": "H1049",
+      "lexiconWord": "בֵּית צוּר",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 وَبَيْتُ (H1004->H1049)",
+        "#3 صُورٍ (H6689->H1049)"
+      ]
+    },
+    {
+      "vk": "6:15:60",
+      "ref": "Josh 15:60",
+      "strongsId": "H7154",
+      "lexiconWord": "קִרְיַת בַּעַל",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 قَرْيَةُ (H7151->H7154)",
+        "#2 بَعْل (H1173->H7154)"
+      ]
+    },
+    {
+      "vk": "6:15:60",
+      "ref": "Josh 15:60",
+      "strongsId": "H7157",
+      "lexiconWord": "קִרְיַת יְעָרִים",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 قَرْيَةُ (H7151->H7157)",
+        "#5 يَعَارِيمَ (H7151->H7157)"
+      ]
+    },
+    {
+      "vk": "6:15:62",
+      "ref": "Josh 15:62",
+      "strongsId": "H5872",
+      "lexiconWord": "עֵין גֶּדִי",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 وَعَيْنُ (H5871->H5872)",
+        "#5 جَدْيٍ (H1423->H5872)"
+      ]
+    },
+    {
+      "vk": "6:16:3",
+      "ref": "Josh 16:3",
+      "strongsId": "H1032",
+      "lexiconWord": "בֵּית חוֹרוֹן",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 بَيْتِ (H1008->H1032)",
+        "#9 حُورُونَ (H2434->H1032)"
+      ]
+    },
+    {
+      "vk": "6:18:19",
+      "ref": "Josh 18:19",
+      "strongsId": "H1031",
+      "lexiconWord": "בֵּית חׇגְלָה",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 بَيْتِ (H1010->H1031)",
+        "#6 حُجْلَةَ (H1010->H1031)"
+      ]
+    },
+    {
+      "vk": "6:18:22",
+      "ref": "Josh 18:22",
+      "strongsId": "H1026",
+      "lexiconWord": "בֵּית הָעֲרָבָה",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَبَيْتَ (H1004->H1026)",
+        "#2 الْعَرَبَةِ (H6160->H1026)"
+      ]
+    },
+    {
+      "vk": "6:18:24",
+      "ref": "Josh 18:24",
+      "strongsId": "H3726",
+      "lexiconWord": "כְּפַר הָעַמּוֹנִי",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَكَفْرَ (H3722->H3726)",
+        "#2 الْعَمُّونِيِّ (H5912->H3726)"
+      ]
+    },
+    {
+      "vk": "6:19:3",
+      "ref": "Josh 19:3",
+      "strongsId": "H2705",
+      "lexiconWord": "חֲצַר שׁוּעָל",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَحَصَرُ (H2682->H2705)",
+        "#2 شُوعَالَ (H7776->H2705)"
+      ]
+    },
+    {
+      "vk": "6:19:5",
+      "ref": "Josh 19:5",
+      "strongsId": "H1024",
+      "lexiconWord": "בֵּית הַמַּרְכָּבוֹת",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 وَبَيْتُ (H1008->H1024)",
+        "#3 الْمَرْكَبُوتِ (H4818->H1024)"
+      ]
+    },
+    {
+      "vk": "6:19:5",
+      "ref": "Josh 19:5",
+      "strongsId": "H2701",
+      "lexiconWord": "חֲצַר סוּסָה",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 وَحَصَرُ (H2682->H2701)",
+        "#5 سُوسَةَ (H5488->H2701)"
+      ]
+    },
+    {
+      "vk": "6:19:6",
+      "ref": "Josh 19:6",
+      "strongsId": "H1034",
+      "lexiconWord": "בֵּית לְבָאוֹת",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَبَيْتُ (H1004->H1034)",
+        "#2 لَبَاوُتَ (H3831->H1034)"
+      ]
+    },
+    {
+      "vk": "6:19:8",
+      "ref": "Josh 19:8",
+      "strongsId": "H1192",
+      "lexiconWord": "בַּעֲלַת בְּאֵר",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 بَعْلَةِ (H1173->H1192)",
+        "#9 بَئْرِ (H875->H1192)"
+      ]
+    },
+    {
+      "vk": "6:19:15",
+      "ref": "Josh 19:15",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 وَبَيْتِ (H1004->H1035)",
+        "#6 لَحْمٍ (H3899->H1035)"
+      ]
+    },
+    {
+      "vk": "6:19:21",
+      "ref": "Josh 19:21",
+      "strongsId": "H5873",
+      "lexiconWord": "עֵין גַּנִּים",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 وَعَيْنِ (H5871->H5873)",
+        "#3 جَنِّيمَ (H1461->H5873)"
+      ]
+    },
+    {
+      "vk": "6:19:21",
+      "ref": "Josh 19:21",
+      "strongsId": "H5876",
+      "lexiconWord": "עֵין חַדָּה",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 وَعَيْنِ (H5869->H5876)",
+        "#5 حَدَّةَ (H2341->H5876)"
+      ]
+    },
+    {
+      "vk": "6:19:21",
+      "ref": "Josh 19:21",
+      "strongsId": "H1048",
+      "lexiconWord": "בֵּית פַּצֵּץ",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#6 وَبَيْتِ (H1004->H1048)",
+        "#7 فَصَّيْصَ (H6467->H1048)"
+      ]
+    },
+    {
+      "vk": "6:19:22",
+      "ref": "Josh 19:22",
+      "strongsId": "H1053",
+      "lexiconWord": "בֵּית שֶׁמֶשׁ",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#6 وَبَيْتِ (H1004->H1053)",
+        "#7 شَمْسٍ (H8121->H1053)"
+      ]
+    },
+    {
+      "vk": "6:19:41",
+      "ref": "Josh 19:41",
+      "strongsId": "H5905",
+      "lexiconWord": "עִיר שֶׁמֶשׁ",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#6 وَعِيرَ (H5895->H5905)",
+        "#7 شَمْسٍ (H8121->H5905)"
+      ]
+    },
+    {
+      "vk": "6:19:45",
+      "ref": "Josh 19:45",
+      "strongsId": "H1139",
+      "lexiconWord": "בְּנֵי־בְּרַק",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 وَبَنِي (H1121->H1139)",
+        "#3 بَرَقَ (H1301->H1139)"
+      ]
+    },
+    {
+      "vk": "6:19:45",
+      "ref": "Josh 19:45",
+      "strongsId": "H1667",
+      "lexiconWord": "גַּת־רִמּוֹן",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 وَجَتَّ (H1661->H1667)",
+        "#5 رِمُّونَ (H7417->H1667)"
+      ]
+    },
+    {
+      "vk": "6:19:46",
+      "ref": "Josh 19:46",
+      "strongsId": "H4313",
+      "lexiconWord": "מֵי הַיַּרְקוֹן",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَمِيَاهَ (H4325->H4313)",
+        "#2 الْيَرْقُونَ (H3423->H4313)"
+      ]
+    },
+    {
+      "vk": "7:1:27",
+      "ref": "Judg 1:27",
+      "strongsId": "H1052",
+      "lexiconWord": "בֵּית שְׁאָן",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 بَيْتِ (H1008->H1052)",
+        "#6 شَانَ (H7598->H1052)"
+      ]
+    },
+    {
+      "vk": "7:7:1",
+      "ref": "Judg 7:1",
+      "strongsId": "H5878",
+      "lexiconWord": "עֵין חֲרֹד",
+      "span": "w11-w12",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#11 عَيْنِ (H5869->H5878)",
+        "#12 حَرُودَ (H2727->H5878)"
+      ]
+    },
+    {
+      "vk": "7:7:22",
+      "ref": "Judg 7:22",
+      "strongsId": "H1029",
+      "lexiconWord": "בֵּית הַשִּׁטָּה",
+      "span": "w16-w17",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#16 بَيْتِ (H1033->H1029)",
+        "#17 شِطَّةَ (H1033->H1029)"
+      ]
+    },
+    {
+      "vk": "7:10:4",
+      "ref": "Judg 10:4",
+      "strongsId": "H2334",
+      "lexiconWord": "חַוּוֹת יָעִיר",
+      "span": "w14-w15",
+      "oshbMorphs": [
+        "HNcfpc",
+        "HNp"
+      ],
+      "arPair": [
+        "#14 حَوُّوثَ (H2333->H2334)",
+        "#15 يَائِيرَ (H2971->H2334)"
+      ]
+    },
+    {
+      "vk": "7:12:8",
+      "ref": "Judg 12:8",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#6 بَيْتِ (H1004->H1035)",
+        "#7 لَحْمٍ (H3899->H1035)"
+      ]
+    },
+    {
+      "vk": "8:1:2",
+      "ref": "Ruth 1:2",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w13-w14",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#13 بَيْتِ (H1004->H1035)",
+        "#14 لَحْمِ (H3899->H1035)"
+      ]
+    },
+    {
+      "vk": "9:6:21",
+      "ref": "1Sam 6:21",
+      "strongsId": "H7157",
+      "lexiconWord": "קִרְיַת יְעָרִים",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 قَرْيَةِ (H7151->H7157)",
+        "#6 يَعَارِيمَ (H3296->H7157)"
+      ]
+    },
+    {
+      "vk": "9:7:1",
+      "ref": "1Sam 7:1",
+      "strongsId": "H7157",
+      "lexiconWord": "קִרְיַת יְעָרִים",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 قَرْيَةِ (H7151->H7157)",
+        "#4 يَعَارِيمَ (H7151->H7157)"
+      ]
+    },
+    {
+      "vk": "9:7:11",
+      "ref": "1Sam 7:11",
+      "strongsId": "H1033",
+      "lexiconWord": "בֵּית כַּר",
+      "span": "w12-w13",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#12 بَيْتِ (H1004->H1033)",
+        "#13 كَارٍ (H3733->H1033)"
+      ]
+    },
+    {
+      "vk": "9:14:23",
+      "ref": "1Sam 14:23",
+      "strongsId": "H1007",
+      "lexiconWord": "בֵּית אָוֶן",
+      "span": "w10-w11",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#10 بَيْتِ (H1004->H1007)",
+        "#11 آوِنَ (H205->H1007)"
+      ]
+    },
+    {
+      "vk": "9:16:4",
+      "ref": "1Sam 16:4",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 بَيْتِ (H1004->H1035)",
+        "#9 لَحْمٍ (H3899->H1035)"
+      ]
+    },
+    {
+      "vk": "9:17:12",
+      "ref": "1Sam 17:12",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 بَيْتِ (H1004->H1035)",
+        "#9 لَحْمِ (H3899->H1035)"
+      ]
+    },
+    {
+      "vk": "9:28:7",
+      "ref": "1Sam 28:7",
+      "strongsId": "H5874",
+      "lexiconWord": "עֵין־דֹּאר",
+      "span": "w20-w21",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#21 عَيْنِ (H5869->H5874)",
+        "#22 دُورٍ (H1754->H5874)"
+      ]
+    },
+    {
+      "vk": "10:20:15",
+      "ref": "2Sam 20:15",
+      "strongsId": "H1038",
+      "lexiconWord": "בֵּית מַעֲכָה",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 بَيْتِ (H1004->H1038)",
+        "#6 مَعْكَةَ (H4601->H1038)"
+      ]
+    },
+    {
+      "vk": "10:23:8",
+      "ref": "2Sam 23:8",
+      "strongsId": "H3429",
+      "lexiconWord": "יֹשֵׁב בַּשֶּׁבֶת",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HVqrmsa",
+        "HNp"
+      ],
+      "arPair": [
+        "#6 يُشَيْبَ (H3427->H3429)",
+        "#7 بَشَّبَثُ (H3426->H3429)"
+      ]
+    },
+    {
+      "vk": "10:23:31",
+      "ref": "2Sam 23:31",
+      "strongsId": "H45",
+      "lexiconWord": "אֲבִי־עַלְבוֹן",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 وَأَبُو (H27->H45)",
+        "#2 عَلْبُونَ (H462->H45)"
+      ]
+    },
+    {
+      "vk": "10:24:2",
+      "ref": "2Sam 24:2",
+      "strongsId": "H884",
+      "lexiconWord": "בְּאֵר שֶׁבַע",
+      "span": "w16-w17",
+      "oshbMorphs": [
+        "HNp",
+        "HAcfsa"
+      ],
+      "arPair": [
+        "#16 بِئْرِ (H875->H884)",
+        "#17 سَبْعٍ (H7651->H884)"
+      ]
+    },
+    {
+      "vk": "11:1:9",
+      "ref": "1Kgs 1:9",
+      "strongsId": "H5883",
+      "lexiconWord": "עֵין רֹגֵל",
+      "span": "w11-w12",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#11 عَيْنِ (H5869->H5883)",
+        "#12 رُوجَلَ (H7461->H5883)"
+      ]
+    },
+    {
+      "vk": "11:4:8",
+      "ref": "1Kgs 4:8",
+      "strongsId": "H1133",
+      "lexiconWord": "בֶּן־חוּר",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HNcmsc",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 ابْنُ (H1121->H1133)",
+        "#4 حُورَ (H2354->H1133)"
+      ]
+    },
+    {
+      "vk": "11:4:9",
+      "ref": "1Kgs 4:9",
+      "strongsId": "H1128",
+      "lexiconWord": "בֶּן־דֶּקֶר",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HNcmsc",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 ابْنُ (H1121->H1128)",
+        "#2 دَقَرَ (H1827->H1128)"
+      ]
+    },
+    {
+      "vk": "11:4:10",
+      "ref": "1Kgs 4:10",
+      "strongsId": "H1136",
+      "lexiconWord": "בֶּן־חֶסֶד",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HNcmsc",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 ابْنُ (H1121->H1136)",
+        "#2 حَسَدَ (H2607->H1136)"
+      ]
+    },
+    {
+      "vk": "11:4:11",
+      "ref": "1Kgs 4:11",
+      "strongsId": "H1125",
+      "lexiconWord": "בֶּן־אֲבִינָדָב",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HNcmsc",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 ابْنُ (H1121->H1125)",
+        "#2 أَبِينَادَابَ (H41->H1125)"
+      ]
+    },
+    {
+      "vk": "11:4:13",
+      "ref": "1Kgs 4:13",
+      "strongsId": "H1127",
+      "lexiconWord": "בֶּן־גֶּבֶר",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HNcmsc",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 ابْنُ (H1121->H1127)",
+        "#2 جَابَرَ (H3587->H1127)"
+      ]
+    },
+    {
+      "vk": "11:19:16",
+      "ref": "1Kgs 19:16",
+      "strongsId": "H65",
+      "lexiconWord": "אָבֵל מְחוֹלָה",
+      "span": "w13-w14",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#13 آبَلَ (H60->H65)",
+        "#14 مَحُولَةَ (H4250->H65)"
+      ]
+    },
+    {
+      "vk": "12:10:14",
+      "ref": "2Kgs 10:14",
+      "strongsId": "H1044",
+      "lexiconWord": "בֵּית עֵקֶד",
+      "span": "w9-w10",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#9 بَيْتِ (H1004->H1044)",
+        "#10 عَقْدٍ (H6127->H1044)"
+      ]
+    },
+    {
+      "vk": "12:23:33",
+      "ref": "2Kgs 23:33",
+      "strongsId": "H6549",
+      "lexiconWord": "פַּרְעֹה נְכֹה",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 فِرْعَوْنُ (H6547->H6549)",
+        "#3 نَخْوُ (H5222->H6549)"
+      ]
+    },
+    {
+      "vk": "12:23:34",
+      "ref": "2Kgs 23:34",
+      "strongsId": "H6549",
+      "lexiconWord": "פַּרְעֹה נְכֹה",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 فِرْعَوْنُ (H6547->H6549)",
+        "#3 نَخْوُ (H5222->H6549)"
+      ]
+    },
+    {
+      "vk": "13:1:49",
+      "ref": "1Chr 1:49",
+      "strongsId": "H1177",
+      "lexiconWord": "בַּעַל חָנָן",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 بَعْلُ (H1167->H1177)",
+        "#6 حَانَانَ (H2605->H1177)"
+      ]
+    },
+    {
+      "vk": "13:1:50",
+      "ref": "1Chr 1:50",
+      "strongsId": "H1177",
+      "lexiconWord": "בַּעַל חָנָן",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 بَعْلُ (H1167->H1177)",
+        "#3 حَانَانَ (H2605->H1177)"
+      ]
+    },
+    {
+      "vk": "13:1:50",
+      "ref": "1Chr 1:50",
+      "strongsId": "H4314",
+      "lexiconWord": "מֵי זָהָב",
+      "span": "w16-w17",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#16 مَاءِ (H4325->H4314)",
+        "#17 ذَهَبٍ (H2091->H4314)"
+      ]
+    },
+    {
+      "vk": "13:2:45",
+      "ref": "1Chr 2:45",
+      "strongsId": "H1049",
+      "lexiconWord": "בֵּית צוּר",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#6 بَيْتِ (H1004->H1049)",
+        "#7 صُورَ (H6689->H1049)"
+      ]
+    },
+    {
+      "vk": "13:2:50",
+      "ref": "1Chr 2:50",
+      "strongsId": "H7157",
+      "lexiconWord": "קִרְיַת יְעָרִים",
+      "span": "w11-w12",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#11 قَرْيَةِ (H7151->H7157)",
+        "#12 يَعَارِيمَ (H7151->H7157)"
+      ]
+    },
+    {
+      "vk": "13:2:51",
+      "ref": "1Chr 2:51",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 بَيْتِ (H1004->H1035)",
+        "#4 لَحْمٍ (H3895->H1035)"
+      ]
+    },
+    {
+      "vk": "13:2:51",
+      "ref": "1Chr 2:51",
+      "strongsId": "H1013",
+      "lexiconWord": "בֵּית־גָּדֵר",
+      "span": "w7-w8",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#7 بَيْتِ (H1004->H1013)",
+        "#8 جَادِيرَ (H1401->H1013)"
+      ]
+    },
+    {
+      "vk": "13:2:52",
+      "ref": "1Chr 2:52",
+      "strongsId": "H2679",
+      "lexiconWord": "חֲצִי הַמְּנֻחוֹת",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNcmsc",
+        "HTd/Np"
+      ],
+      "arPair": [
+        "#8 وَحَصِي (H2677->H2679)",
+        "#9 هَمَّنُوحُوتَ (H4496->H2679)"
+      ]
+    },
+    {
+      "vk": "13:2:53",
+      "ref": "1Chr 2:53",
+      "strongsId": "H7157",
+      "lexiconWord": "קִרְיַת יְעָרִים",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 قَرْيَةِ (H7151->H7157)",
+        "#3 يَعَارِيمَ (H7151->H7157)"
+      ]
+    },
+    {
+      "vk": "13:2:54",
+      "ref": "1Chr 2:54",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 بَيْتُ (H1004->H1035)",
+        "#4 لَحْمٍ (H3899->H1035)"
+      ]
+    },
+    {
+      "vk": "13:2:54",
+      "ref": "1Chr 2:54",
+      "strongsId": "H2680",
+      "lexiconWord": "חֲצִי הַמְּנַחְתִּי",
+      "span": "w9-w10",
+      "oshbMorphs": [
+        "HC/Ncmsc",
+        "HTd/Ngmsa"
+      ],
+      "arPair": [
+        "#9 وَحَصِي (H2677->H2680)",
+        "#10 الْمَنُوحِيِّ (H4496->H2680)"
+      ]
+    },
+    {
+      "vk": "13:3:20",
+      "ref": "1Chr 3:20",
+      "strongsId": "H3142",
+      "lexiconWord": "יוּשַׁב חֶסֶד",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 وَيُوشَبُ (H3102->H3142)",
+        "#6 حَسَدَ (H2617->H3142)"
+      ]
+    },
+    {
+      "vk": "13:4:4",
+      "ref": "1Chr 4:4",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w13-w14",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#13 بَيْتِ (H1004->H1035)",
+        "#14 لَحْمٍ (H3899->H1035)"
+      ]
+    },
+    {
+      "vk": "13:4:20",
+      "ref": "1Chr 4:20",
+      "strongsId": "H1135",
+      "lexiconWord": "בֶּן־חָנָן",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 بْنُ (H1121->H1135)",
+        "#6 حَانَانَ (H2605->H1135)"
+      ]
+    },
+    {
+      "vk": "13:7:24",
+      "ref": "1Chr 7:24",
+      "strongsId": "H1032",
+      "lexiconWord": "בֵּית חוֹרוֹן",
+      "span": "w5-w6",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#5 بَيْتَ (H1004->H1032)",
+        "#6 حُورُونَ (H2722->H1032)"
+      ]
+    },
+    {
+      "vk": "13:11:17",
+      "ref": "1Chr 11:17",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w9-w10",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#9 بَيْتِ (H1004->H1035)",
+        "#10 لَحْمٍ (H3894->H1035)"
+      ]
+    },
+    {
+      "vk": "13:13:11",
+      "ref": "1Chr 13:11",
+      "strongsId": "H6560",
+      "lexiconWord": "פֶּרֶץ עֻזָּא",
+      "span": "w11-w12",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#11 فَارَصَ (H6557->H6560)",
+        "#12 عُزَّا (H5813->H6560)"
+      ]
+    },
+    {
+      "vk": "13:15:18",
+      "ref": "1Chr 15:18",
+      "strongsId": "H5654",
+      "lexiconWord": "עֹבֵד אֱדוֹם",
+      "span": "w16-w17",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#16 وَعُوبِيدَ (H5744->H5654)",
+        "#17 أَدُومَ (H123->H5654)"
+      ]
+    },
+    {
+      "vk": "13:15:21",
+      "ref": "1Chr 15:21",
+      "strongsId": "H5654",
+      "lexiconWord": "עֹבֵד אֱדוֹם",
+      "span": "w4-w5",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#4 وَعُوبِيدُ (H5742->H5654)",
+        "#5 أَدُومَ (H123->H5654)"
+      ]
+    },
+    {
+      "vk": "13:16:5",
+      "ref": "1Chr 16:5",
+      "strongsId": "H5654",
+      "lexiconWord": "עֹבֵד אֱדוֹם",
+      "span": "w11-w12",
+      "oshbMorphs": [
+        "HC/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#11 وَعُوبِيدَ (H5744->H5654)",
+        "#12 أَدُومَ (H123->H5654)"
+      ]
+    },
+    {
+      "vk": "13:25:31",
+      "ref": "1Chr 25:31",
+      "strongsId": "H7320",
+      "lexiconWord": "רוֹמַמְתִּי עֶזֶר",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 لِرُومَمْتِي (H7319->H7320)",
+        "#4 عَزَرَ (H5829->H7320)"
+      ]
+    },
+    {
+      "vk": "13:26:15",
+      "ref": "1Chr 26:15",
+      "strongsId": "H5654",
+      "lexiconWord": "עֹבֵד אֱדוֹם",
+      "span": "w1-w2",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#1 لِعُوبِيدَ (H5744->H5654)",
+        "#2 أَدُومَ (H123->H5654)"
+      ]
+    },
+    {
+      "vk": "14:1:4",
+      "ref": "2Chr 1:4",
+      "strongsId": "H7157",
+      "lexiconWord": "קִרְיַת יְעָרִים",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#7 قَرْيَةِ (H7151->H7157)",
+        "#8 يَعَارِيمَ (H7151->H7157)"
+      ]
+    },
+    {
+      "vk": "14:26:7",
+      "ref": "2Chr 26:7",
+      "strongsId": "H1485",
+      "lexiconWord": "גּוּר־בַּעַל",
+      "span": "w9-w10",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#9 جُورِ (H1123->H1485)",
+        "#10 بَعْلَ (H1123->H1485)"
+      ]
+    },
+    {
+      "vk": "15:2:6",
+      "ref": "Ezra 2:6",
+      "strongsId": "H6355",
+      "lexiconWord": "פַּחַת מוֹאָב",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 فَحَثَ (H6348->H6355)",
+        "#3 مُوآبَ (H4124->H6355)"
+      ]
+    },
+    {
+      "vk": "16:3:11",
+      "ref": "Neh 3:11",
+      "strongsId": "H6355",
+      "lexiconWord": "פַּחַת מוֹאָב",
+      "span": "w9-w10",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#9 فَحَثَ (H6340->H6355)",
+        "#10 مُوآبَ (H4124->H6355)"
+      ]
+    },
+    {
+      "vk": "16:3:16",
+      "ref": "Neh 3:16",
+      "strongsId": "H1049",
+      "lexiconWord": "בֵּית צוּר",
+      "span": "w9-w10",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#9 بَيْتِ (H1004->H1049)",
+        "#10 صُورَ (H6710->H1049)"
+      ]
+    },
+    {
+      "vk": "16:7:11",
+      "ref": "Neh 7:11",
+      "strongsId": "H6355",
+      "lexiconWord": "פַּחַת מוֹאָב",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 فَحَثَ (H6348->H6355)",
+        "#3 مُوآبَ (H4124->H6355)"
+      ]
+    },
+    {
+      "vk": "16:7:26",
+      "ref": "Neh 7:26",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 بَيْتَِ (H1004->H1035)",
+        "#3 لَحْمٍَ (H3994->H1035)"
+      ]
+    },
+    {
+      "vk": "16:7:28",
+      "ref": "Neh 7:28",
+      "strongsId": "H1041",
+      "lexiconWord": "בֵּית עַזְמָוֶת",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 بَيْتِ (H1004->H1041)",
+        "#3 عَزْمُوتَ (H5820->H1041)"
+      ]
+    },
+    {
+      "vk": "16:7:29",
+      "ref": "Neh 7:29",
+      "strongsId": "H7157",
+      "lexiconWord": "קִרְיַת יְעָרִים",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 قَرْيَةِ (H7151->H7157)",
+        "#3 يَعَارِيمَ (H7151->H7157)"
+      ]
+    },
+    {
+      "vk": "19:106:28",
+      "ref": "Ps 106:28",
+      "strongsId": "H1187",
+      "lexiconWord": "בַּעַל פְּעוֹר",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 بِبَعْلِ (H1168->H1187)",
+        "#3 فَغُورَ (H6465->H1187)"
+      ]
+    },
+    {
+      "vk": "24:20:3",
+      "ref": "Jer 20:3",
+      "strongsId": "H4036",
+      "lexiconWord": "מָגוֹר מִסָּבִיב",
+      "span": "w19-w20",
+      "oshbMorphs": [
+        "HNcmsa",
+        "HR/D"
+      ],
+      "arPair": [
+        "#19 مَجُورَ (H4032->H4036)",
+        "#20 مِسَّابِيبَ، (H5439->H4036)"
+      ]
+    },
+    {
+      "vk": "24:38:11",
+      "ref": "Jer 38:11",
+      "strongsId": "H5663",
+      "lexiconWord": "עֶבֶד מֶלֶךְ",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 عَبْدَ (H5665->H5663)",
+        "#3 مَلِكُ (H4428->H5663)"
+      ]
+    },
+    {
+      "vk": "24:38:12",
+      "ref": "Jer 38:12",
+      "strongsId": "H5663",
+      "lexiconWord": "עֶבֶד מֶלֶךְ",
+      "span": "w2-w3",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#2 عَبْدَ (H5647->H5663)",
+        "#3 مَلِكُ (H4428->H5663)"
+      ]
+    },
+    {
+      "vk": "24:39:16",
+      "ref": "Jer 39:16",
+      "strongsId": "H5663",
+      "lexiconWord": "עֶבֶד מֶלֶךְ",
+      "span": "w3-w4",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#3 عَبْدَ (H5650->H5663)",
+        "#4 مَلِكَ (H4427->H5663)"
+      ]
+    },
+    {
+      "vk": "24:41:17",
+      "ref": "Jer 41:17",
+      "strongsId": "H1035",
+      "lexiconWord": "בֵּית לֶחֶם",
+      "span": "w8-w9",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#8 بَيْتِ (H1004->H1035)",
+        "#9 لَحْمٍ (H3899->H1035)"
+      ]
+    },
+    {
+      "vk": "24:48:23",
+      "ref": "Jer 48:23",
+      "strongsId": "H1010",
+      "lexiconWord": "בֵּית בַּעַל מְעוֹן",
+      "span": "w7-w8",
+      "oshbMorphs": [
+        "HNp",
+        "HNp"
+      ],
+      "arPair": [
+        "#7 بَيْتَِ (H1004->H1010)",
+        "#8 مَعُونَ (H4584->H1010)"
+      ]
+    },
+    {
+      "vk": "26:47:10",
+      "ref": "Ezek 47:10",
+      "strongsId": "H5872",
+      "lexiconWord": "עֵין גֶּדִי",
+      "span": "w6-w7",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp"
+      ],
+      "arPair": [
+        "#6 عَيْنِ (H5869->H5872)",
+        "#7 جَدْيٍ (H1423->H5872)"
+      ]
+    }
+  ]
+}
