@@ -2101,13 +2101,24 @@ try {
   const gen21_14_toks = sources.oshbByBook[1].get('Gen.21.14');
   const chr2_54_toks = sources.oshbByBook[13].get('1Chr.2.54');
 
+  const gen21_14_pre = loadVerseRows(prodDb, 1, 21, 14).map(r =>
+    r.arPos === 20 ? { ...r, strongsId: 'H875', relationType: null } :
+    (r.arPos === 21 ? { ...r, strongsId: 'H7651', relationType: null } : r)
+  );
+  const chr2_54_pre = loadVerseRows(prodDb, 13, 2, 54).map(r =>
+    r.arPos === 3 ? { ...r, strongsId: 'H1004', relationType: null } :
+    r.arPos === 4 ? { ...r, strongsId: 'H3899', relationType: null } :
+    r.arPos === 9 ? { ...r, strongsId: 'H2677', relationType: null } :
+    r.arPos === 10 ? { ...r, strongsId: 'H4496', relationType: null } : r
+  );
+
   const resGen21_14 = evaluateVerseV16(
     { book: 1, ch: 21, vs: 14, bhsCh: 21, bhsVs: 14, lang: 'hebrew' },
-    loadVerseRows(prodDb, 1, 21, 14), gen21_14_toks, { protectedVerseKeys }
+    gen21_14_pre, gen21_14_toks, { protectedVerseKeys }
   );
   const resChr2_54 = evaluateVerseV16(
     { book: 13, ch: 2, vs: 54, bhsCh: 2, bhsVs: 54, lang: 'hebrew' },
-    loadVerseRows(prodDb, 13, 2, 54), chr2_54_toks, { protectedVerseKeys }
+    chr2_54_pre, chr2_54_toks, { protectedVerseKeys }
   );
 
   const gBeersheba = resGen21_14.accepted.find(g => g.strongsId === 'H884');
@@ -2177,7 +2188,7 @@ try {
     );
 
     // Gate 115 (v1.16 Negative Guards + Real Temp-DB Inverted Order Rejection):
-    const chr2_54_rows = loadVerseRows(prodDb, 13, 2, 54);
+    const chr2_54_rows = chr2_54_pre;
     // (a) Inverted Arabic/source order on 1Chr 2:54 #3/#4
     const invRows = chr2_54_rows.map(r => r.arPos === 3 ? { ...r, origPos: 4 } : (r.arPos === 4 ? { ...r, origPos: 3 } : r));
     const invRes = evaluateVerseV16({ book: 13, ch: 2, vs: 54, bhsCh: 2, bhsVs: 54, lang: 'hebrew' }, invRows, chr2_54_toks, { protectedVerseKeys });
