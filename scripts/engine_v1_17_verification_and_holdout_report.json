@@ -1,0 +1,243 @@
+{
+  "engineVersion": "v1.17",
+  "generatedAt": "2026-12-09T07:32:14.490Z",
+  "baselineV398": {
+    "label": "v398 Approved Baseline",
+    "cleanRecords": 185367,
+    "totalRecords": 434351,
+    "cleanPct": "42.68",
+    "cleanVerses": 2103,
+    "totalVerses": 31102,
+    "axes": {
+      "lexical": 198937,
+      "lemmaSurface": 192480,
+      "morphology": 197131,
+      "sourceLocator": 385683
+    }
+  },
+  "isolatedV17": {
+    "label": "v1.17 Isolated DB",
+    "cleanRecords": 185381,
+    "totalRecords": 434351,
+    "cleanPct": "42.68",
+    "cleanVerses": 2103,
+    "totalVerses": 31102,
+    "axes": {
+      "lexical": 198951,
+      "lemmaSurface": 192487,
+      "morphology": 197145,
+      "sourceLocator": 385697
+    }
+  },
+  "paZeroAllAxes": true,
+  "netCleanRecords": 14,
+  "netCleanVerses": 0,
+  "totals": {
+    "overall": {
+      "ap": 14,
+      "pa": 0,
+      "net": 14
+    },
+    "lexical": {
+      "ap": 14,
+      "pa": 0,
+      "net": 14
+    },
+    "lemmaSurface": {
+      "ap": 7,
+      "pa": 0,
+      "net": 7
+    },
+    "morphology": {
+      "ap": 14,
+      "pa": 0,
+      "net": 14
+    },
+    "sourceLocator": {
+      "ap": 14,
+      "pa": 0,
+      "net": 14
+    }
+  },
+  "byBucket": {
+    "MODIFIED_V17_N34": {
+      "overall": {
+        "ap": 14,
+        "pa": 0,
+        "net": 14
+      },
+      "lexical": {
+        "ap": 14,
+        "pa": 0,
+        "net": 14
+      },
+      "lemmaSurface": {
+        "ap": 7,
+        "pa": 0,
+        "net": 7
+      },
+      "morphology": {
+        "ap": 14,
+        "pa": 0,
+        "net": 14
+      },
+      "sourceLocator": {
+        "ap": 14,
+        "pa": 0,
+        "net": 14
+      }
+    },
+    "NEIGHBOR_UNMODIFIED": {
+      "overall": {
+        "ap": 0,
+        "pa": 0,
+        "net": 0
+      },
+      "lexical": {
+        "ap": 0,
+        "pa": 0,
+        "net": 0
+      },
+      "lemmaSurface": {
+        "ap": 0,
+        "pa": 0,
+        "net": 0
+      },
+      "morphology": {
+        "ap": 0,
+        "pa": 0,
+        "net": 0
+      },
+      "sourceLocator": {
+        "ap": 0,
+        "pa": 0,
+        "net": 0
+      }
+    }
+  },
+  "regressions": [],
+  "independentSeededHoldout": {
+    "samplingMethod": "SHA-256 counter-mode Fisher-Yates shuffle (seeded, without replacement)",
+    "seed": "engine_v1_17_multipart_3_4_seeded_holdout_2026_12_09",
+    "exclusionRegistryPath": "scripts/engine_v1_17_holdout_exclusion_list.json",
+    "exclusionRegistrySha256": "a145eb9888e97704a548c29eaeec5db09782702389a661870446d7ae5d8c59ef",
+    "totalExcludedVerses": 3605,
+    "overlapWithSample": 0,
+    "remainingUnseenPool": {
+      "ACCEPTED_MULTIPART_N34": 1,
+      "DEFERRED_MULTIPART_N34": 7
+    },
+    "quotas": {
+      "ACCEPTED_MULTIPART_N34": 1,
+      "DEFERRED_MULTIPART_N34": 6,
+      "total": 7
+    },
+    "wholeVerseCleanBefore": 40,
+    "wholeVerseCleanAfter": 44,
+    "wholeVerseTotalRecords": 117,
+    "wholeVerseNetGain": 4,
+    "regressionsPa": 0,
+    "items": [
+      {
+        "vk": "23:8:3",
+        "stratum": "ACCEPTED_MULTIPART_N34",
+        "totalRows": 15,
+        "cleanBefore": 8,
+        "cleanAfter": 12,
+        "deltaClean": 4,
+        "modifiedRows": [
+          {
+            "arPos": 12,
+            "arWord": "مَهَيْرَ",
+            "strongsId": "H4122",
+            "beforeStrongs": "H4118",
+            "afterLocator": "OSHB:B23.C8.V3.w12",
+            "afterSurf": "מַהֵ֥ר",
+            "afterMorph": "HNp"
+          },
+          {
+            "arPos": 13,
+            "arWord": "شَلاَلَ",
+            "strongsId": "H4122",
+            "beforeStrongs": "H7998",
+            "afterLocator": "OSHB:B23.C8.V3.w13",
+            "afterSurf": "שָׁלָ֖ל",
+            "afterMorph": "HNp"
+          },
+          {
+            "arPos": 14,
+            "arWord": "حَاشَ",
+            "strongsId": "H4122",
+            "beforeStrongs": "H2351",
+            "afterLocator": "OSHB:B23.C8.V3.w14",
+            "afterSurf": "חָ֥שׁ",
+            "afterMorph": "HNp"
+          },
+          {
+            "arPos": 15,
+            "arWord": "بَزَ",
+            "strongsId": "H4122",
+            "beforeStrongs": "H957",
+            "afterLocator": "OSHB:B23.C8.V3.w15",
+            "afterSurf": "בַּֽז",
+            "afterMorph": "HNp"
+          }
+        ]
+      },
+      {
+        "vk": "1:24:62",
+        "stratum": "DEFERRED_MULTIPART_N34",
+        "totalRows": 15,
+        "cleanBefore": 2,
+        "cleanAfter": 2,
+        "deltaClean": 0,
+        "modifiedRows": []
+      },
+      {
+        "vk": "12:15:29",
+        "stratum": "DEFERRED_MULTIPART_N34",
+        "totalRows": 26,
+        "cleanBefore": 12,
+        "cleanAfter": 12,
+        "deltaClean": 0,
+        "modifiedRows": []
+      },
+      {
+        "vk": "1:16:14",
+        "stratum": "DEFERRED_MULTIPART_N34",
+        "totalRows": 11,
+        "cleanBefore": 2,
+        "cleanAfter": 2,
+        "deltaClean": 0,
+        "modifiedRows": []
+      },
+      {
+        "vk": "10:21:16",
+        "stratum": "DEFERRED_MULTIPART_N34",
+        "totalRows": 19,
+        "cleanBefore": 9,
+        "cleanAfter": 9,
+        "deltaClean": 0,
+        "modifiedRows": []
+      },
+      {
+        "vk": "5:10:6",
+        "stratum": "DEFERRED_MULTIPART_N34",
+        "totalRows": 19,
+        "cleanBefore": 2,
+        "cleanAfter": 2,
+        "deltaClean": 0,
+        "modifiedRows": []
+      },
+      {
+        "vk": "6:13:17",
+        "stratum": "DEFERRED_MULTIPART_N34",
+        "totalRows": 12,
+        "cleanBefore": 5,
+        "cleanAfter": 5,
+        "deltaClean": 0,
+        "modifiedRows": []
+      }
+    ]
+  }
+}

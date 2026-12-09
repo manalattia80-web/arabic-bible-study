@@ -2237,6 +2237,126 @@ try {
   }
 }
 
+// Gate 116 & Gate 117 (Engine v1.17 3-Part & 4-Part Positive & Negative Real Temp-DB Auditor Gates):
+{
+  const { evaluateVerseV17 } = require('./engine_v1_17_multipart_3_4_compound_engine.cjs');
+  const gen25_11_toks = sources.oshbByBook[1].get('Gen.25.11');
+  const isa8_1_toks = sources.oshbByBook[23].get('Isa.8.1');
+  const jer39_3_toks = sources.oshbByBook[24].get('Jer.39.3');
+  const jer39_13_toks = sources.oshbByBook[24].get('Jer.39.13');
+
+  const gen25_11_pre = loadVerseRows(prodDb, 1, 25, 11).map(r =>
+    r.arPos === 13 ? { ...r, strongsId: 'H875', relationType: null } :
+    r.arPos === 14 ? { ...r, strongsId: 'H2416', relationType: null } :
+    r.arPos === 15 ? { ...r, strongsId: 'H7201', relationType: null } : r
+  );
+  const isa8_1_pre = loadVerseRows(prodDb, 23, 8, 1).map(r =>
+    r.arPos === 12 ? { ...r, strongsId: 'H4118', relationType: null } :
+    r.arPos === 13 ? { ...r, strongsId: 'H7998', relationType: null } :
+    r.arPos === 14 ? { ...r, strongsId: 'H2351', relationType: null } :
+    r.arPos === 15 ? { ...r, strongsId: 'H957', relationType: null } : r
+  );
+
+  const resGen25_11 = evaluateVerseV17(
+    { book: 1, ch: 25, vs: 11, bhsCh: 25, bhsVs: 11, lang: 'hebrew' },
+    gen25_11_pre, gen25_11_toks, { protectedVerseKeys }
+  );
+  const resIsa8_1 = evaluateVerseV17(
+    { book: 23, ch: 8, vs: 1, bhsCh: 8, bhsVs: 1, lang: 'hebrew' },
+    isa8_1_pre, isa8_1_toks, { protectedVerseKeys }
+  );
+
+  const gBeerLahai = resGen25_11.accepted.find(g => g.strongsId === 'H883' && g.partCount === 3);
+  const gMaherShalal = resIsa8_1.accepted.find(g => g.strongsId === 'H4122' && g.partCount === 4);
+
+  const tmpV17Db = path.join(repoRoot, 'scratch/test_v17_multipart_ci.db');
+  const tmpV17Ok = path.join(repoRoot, 'scratch/test_v17_status_ok.tsv');
+  const tmpV17Bad = path.join(repoRoot, 'scratch/test_v17_status_bad.tsv');
+  try {
+    try { fs.unlinkSync(tmpV17Db); } catch (_) {}
+    const createSql = `
+      ATTACH DATABASE '${prodDb.replace(/\\/g, '/')}' AS src;
+      CREATE TABLE verses AS SELECT * FROM src.verses WHERE (book_id=1 AND chapter_num=25 AND verse_num=11) OR (book_id=23 AND chapter_num=8 AND verse_num=1);
+      CREATE TABLE word_mappings AS SELECT wm.* FROM src.word_mappings wm JOIN verses v ON v.id=wm.verse_id;
+      CREATE TABLE word_mapping_strongs AS SELECT wms.* FROM src.word_mapping_strongs wms JOIN word_mappings wm ON wm.id=wms.mapping_id;
+      CREATE TABLE strongs_entries AS SELECT * FROM src.strongs_entries WHERE strongs_id IN (SELECT DISTINCT strongs_id FROM word_mappings WHERE strongs_id IS NOT NULL) OR strongs_id IN ('H883','H4122');
+      DETACH DATABASE src;
+    `;
+    execFileSync(sqlitePath, [tmpV17Db], { input: createSql, encoding: 'utf8' });
+
+    const sv = v => (v === null || v === undefined || v === '') ? 'NULL' : `'${String(v).replace(/'/g, "''")}'`;
+    const applySql = ['BEGIN TRANSACTION;'];
+    for (const grp of [gBeerLahai, gMaherShalal].filter(Boolean)) {
+      for (const u of grp.updates) {
+        const a = u.after;
+        applySql.push(`UPDATE word_mappings SET strongs_id=${sv(a.strongsId)}, orig_word_position=${a.origPos}, orig_word=${sv(a.origWord)}, orig_surface=${sv(a.origSurface)}, orig_morphology=${sv(a.origMorph)}, morph_pos=${sv(a.morphPos)}, morph_case=${sv(a.morphCase)}, verified_locator=${sv(a.verifiedLocator)}, verified_source='oshb_wlc', morph_source='oshb_wlc', orig_word_lang='hebrew', relation_type='compound_phrase', grammar_notes=${sv(a.grammarNotes)} WHERE id=${sv(u.id)};`);
+        applySql.push(`DELETE FROM word_mapping_strongs WHERE mapping_id=${sv(u.id)};`);
+        for (const w of a.wms) {
+          applySql.push(`INSERT INTO word_mapping_strongs (mapping_id, strongs_id, link_order, link_role, orig_component, orig_word_position, orig_morphology, morph_source) VALUES (${sv(u.id)}, ${sv(w.strongsId)}, ${w.order}, ${sv(w.role)}, ${sv(w.comp)}, ${w.pos}, ${sv(w.morph)}, 'oshb_wlc');`);
+        }
+      }
+    }
+    applySql.push('COMMIT;');
+    execFileSync(sqlitePath, [tmpV17Db], { input: applySql.join('\n'), encoding: 'utf8' });
+
+    const parseStatus = p => {
+      const m = new Map();
+      for (const l of fs.readFileSync(p, 'utf8').split('\n')) {
+        if (!l.trim()) continue;
+        const [id, ref, arWord, overall, lex, surf, morph, loc] = l.split('\t');
+        m.set(ref, { id, arWord, overall: overall === '1', lex: lex === '1', surf: surf === '1', morph: morph === '1', loc: loc === '1' });
+      }
+      return m;
+    };
+
+    execFileSync(process.execPath, [path.join(repoRoot, 'scripts/audit_full_66_books_readonly.cjs'), '--dump-status', tmpV17Ok], {
+      cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: tmpV17Db }, stdio: 'pipe'
+    });
+    const okM = parseStatus(tmpV17Ok);
+    const all7Pass = ['1:25:11#13','1:25:11#14','1:25:11#15','23:8:1#12','23:8:1#13','23:8:1#14','23:8:1#15'].every(k => okM.get(k)?.overall);
+
+    assert(
+      Boolean(gBeerLahai && gMaherShalal) && all7Pass && gMaherShalal.updates[0].after.origMorph === 'HR/Np',
+      'Gate 116 (v1.17 Positive 3-Part & 4-Part Real Temp-DB Auditor Gate): Gen 25:11 (3-part H883) & Isa 8:1 (4-part H4122 HR/Np+3xHNp) accepted atomically and pass all 4 axes in real auditor',
+      JSON.stringify({ all7Pass, okRefs: ['1:25:11#13','1:25:11#14','1:25:11#15','23:8:1#12','23:8:1#13','23:8:1#14','23:8:1#15'].map(k => [k, okM.get(k)?.overall]) })
+    );
+
+    // Gate 117 (v1.17 Negative Guards: Jer 39:3 repeated, Jer 39:13 non-matching 3rd part رَئِيسُ, & swapped Isa 8:1 #14/#15 in real auditor):
+    const resJer39_3 = evaluateVerseV17({ book: 24, ch: 39, vs: 3, bhsCh: 39, bhsVs: 3, lang: 'hebrew' }, loadVerseRows(prodDb, 24, 39, 3), jer39_3_toks, { protectedVerseKeys });
+    const resJer39_13 = evaluateVerseV17({ book: 24, ch: 39, vs: 13, bhsCh: 39, bhsVs: 13, lang: 'hebrew' }, loadVerseRows(prodDb, 24, 39, 13), jer39_13_toks, { protectedVerseKeys });
+
+    const u14 = gMaherShalal.updates[2], u15 = gMaherShalal.updates[3];
+    execFileSync(sqlitePath, [tmpV17Db], {
+      input: `
+        BEGIN TRANSACTION;
+        UPDATE word_mappings SET orig_word_position=${u15.after.origPos}, orig_surface=${sv(u15.after.origSurface)}, orig_morphology=${sv(u15.after.origMorph)}, verified_locator=${sv(u15.after.verifiedLocator)} WHERE id=${sv(u14.id)};
+        UPDATE word_mapping_strongs SET orig_word_position=${u15.after.origPos}, orig_component=${sv(u15.after.origSurface)}, orig_morphology=${sv(u15.after.origMorph)} WHERE mapping_id=${sv(u14.id)};
+        UPDATE word_mappings SET orig_word_position=${u14.after.origPos}, orig_surface=${sv(u14.after.origSurface)}, orig_morphology=${sv(u14.after.origMorph)}, verified_locator=${sv(u14.after.verifiedLocator)} WHERE id=${sv(u15.id)};
+        UPDATE word_mapping_strongs SET orig_word_position=${u14.after.origPos}, orig_component=${sv(u14.after.origSurface)}, orig_morphology=${sv(u14.after.origMorph)} WHERE mapping_id=${sv(u15.id)};
+        COMMIT;
+      `,
+      encoding: 'utf8'
+    });
+    execFileSync(process.execPath, [path.join(repoRoot, 'scripts/audit_full_66_books_readonly.cjs'), '--dump-status', tmpV17Bad], {
+      cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: tmpV17Db }, stdio: 'pipe'
+    });
+    const badM = parseStatus(tmpV17Bad);
+    const swappedIsaRejected = ['23:8:1#12','23:8:1#13','23:8:1#14','23:8:1#15'].every(k => badM.get(k) && !badM.get(k).overall);
+
+    assert(
+      resJer39_3.accepted.length === 0 && resJer39_3.deferred.some(d => d.reason === 'REPEATED_COMPOUND_IN_VERSE') &&
+      resJer39_13.accepted.length === 0 && resJer39_13.deferred.some(d => d.reason === 'ARABIC_PART_WITNESS_FAIL') &&
+      swappedIsaRejected,
+      'Gate 117 (v1.17 Negative Multi-Part Guards + Real Temp-DB Auditor): Jer 39:3 repeated, Jer 39:13 non-matching 3rd part, and swapped Isa 8:1 #14/#15 strictly REJECTED',
+      JSON.stringify({ jer39_3: resJer39_3.deferred, jer39_13: resJer39_13.deferred, swappedIsaRejected })
+    );
+  } finally {
+    try { fs.unlinkSync(tmpV17Db); } catch (_) {}
+    try { fs.unlinkSync(tmpV17Ok); } catch (_) {}
+    try { fs.unlinkSync(tmpV17Bad); } catch (_) {}
+  }
+}
+
 console.log('\n================================================================================');
 console.log(`  GENERAL REPAIR ENGINE v1.2 GATES SUMMARY: ${passed} PASSED, ${failed} FAILED (TOTAL ${passed + failed})`);
 console.log('================================================================================');

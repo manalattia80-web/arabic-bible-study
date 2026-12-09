@@ -1,0 +1,219 @@
+{
+  "engineVersion": "v1.17",
+  "generatedAt": "2026-12-09T07:30:25.612Z",
+  "baseV398Sha256": "4a37350711847037bd576f5114f8c3d586862adf7ca7c2a29f24c5bbdda756cf",
+  "isolatedDbSha256": "0a91d75c994b7f7dad1d3fce1af21feb560a50806857b159e81e32cbf935a342",
+  "frozenDiffSha256": "265cd01dd4a791529a1448ce43891a2bdf85756b9f6833beaecf244f90fd8cae",
+  "acceptedCompoundCount": 4,
+  "accepted3PartCount": 2,
+  "accepted4PartCount": 2,
+  "totalModifiedRows": 14,
+  "totalDistinctVersesModified": 4,
+  "deferredCount": 11,
+  "deferredByReason": {
+    "ARABIC_PART_WITNESS_FAIL": 6,
+    "BARE_ARABIC_STOPWORD": 1,
+    "MISSING_OR_DUPLICATE_IN_PLACE_ROWS": 2,
+    "REPEATED_COMPOUND_IN_VERSE": 2
+  },
+  "protectedRegistryUnchanged": true,
+  "protectedFingerprint": {
+    "protectedVerseCount": 92,
+    "protectedRowCount": 1477,
+    "protectedComponentCount": 1622,
+    "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+    "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+  },
+  "acceptedItems": [
+    {
+      "vk": "1:25:11",
+      "ref": "Gen 25:11",
+      "strongsId": "H883",
+      "lexiconWord": "בְּאֵר לַחַי רֹאִי",
+      "partCount": 3,
+      "span": "w13-w15",
+      "oshbMorphs": [
+        "HNp",
+        "HNp",
+        "HNp"
+      ],
+      "arParts": [
+        "#13 بِئْرِ (H875->H883 HNp)",
+        "#14 لَحَيْ (H2416->H883 HNp)",
+        "#15 رُئِي (H7201->H883 HNp)"
+      ]
+    },
+    {
+      "vk": "13:2:54",
+      "ref": "1Chr 2:54",
+      "strongsId": "H5854",
+      "lexiconWord": "עַטְרוֹת בֵּית יוֹאָב",
+      "partCount": 3,
+      "span": "w6-w8",
+      "oshbMorphs": [
+        "HNp",
+        "HNp",
+        "HNp"
+      ],
+      "arParts": [
+        "#6 وَعَطْرُوتُ (H5853->H5854 HNp)",
+        "#7 بَيْتِ (H1004->H5854 HNp)",
+        "#8 يُوآبَ (H3097->H5854 HNp)"
+      ]
+    },
+    {
+      "vk": "23:8:1",
+      "ref": "Isa 8:1",
+      "strongsId": "H4122",
+      "lexiconWord": "מַהֵר שָׁלָל חָשׁ בַּז",
+      "partCount": 4,
+      "span": "w12-w15",
+      "oshbMorphs": [
+        "HR/Np",
+        "HNp",
+        "HNp",
+        "HNp"
+      ],
+      "arParts": [
+        "#12 لِمَهَيْرَ (H4118->H4122 HR/Np)",
+        "#13 شَلاَلَ (H7998->H4122 HNp)",
+        "#14 حَاشَ (H2351->H4122 HNp)",
+        "#15 بَزَ (H957->H4122 HNp)"
+      ]
+    },
+    {
+      "vk": "23:8:3",
+      "ref": "Isa 8:3",
+      "strongsId": "H4122",
+      "lexiconWord": "מַהֵר שָׁלָל חָשׁ בַּז",
+      "partCount": 4,
+      "span": "w12-w15",
+      "oshbMorphs": [
+        "HNp",
+        "HNp",
+        "HNp",
+        "HNp"
+      ],
+      "arParts": [
+        "#12 مَهَيْرَ (H4118->H4122 HNp)",
+        "#13 شَلاَلَ (H7998->H4122 HNp)",
+        "#14 حَاشَ (H2351->H4122 HNp)",
+        "#15 بَزَ (H957->H4122 HNp)"
+      ]
+    }
+  ],
+  "deferredItems": [
+    {
+      "vk": "1:16:14",
+      "span": "w5-w7",
+      "strongsId": "H883",
+      "partCount": 3,
+      "arWords": [
+        "لَحَيْ",
+        "رُئِي",
+        "هَا"
+      ],
+      "reason": "ARABIC_PART_WITNESS_FAIL"
+    },
+    {
+      "vk": "1:24:62",
+      "span": "w4-w6",
+      "strongsId": "H883",
+      "partCount": 3,
+      "arWords": [
+        "أَتَى",
+        "مِنْ",
+        "وُرُودِ"
+      ],
+      "reason": "ARABIC_PART_WITNESS_FAIL"
+    },
+    {
+      "vk": "5:10:6",
+      "span": "w4-w6",
+      "strongsId": "H885",
+      "partCount": 3,
+      "arWords": [
+        "مِنْ",
+        "آبَارِ",
+        "بَنِي"
+      ],
+      "reason": "BARE_ARABIC_STOPWORD"
+    },
+    {
+      "vk": "6:13:17",
+      "span": "w9-w11",
+      "strongsId": "H1010",
+      "partCount": 3,
+      "arWords": [
+        "بَعْل",
+        "وَبَيْتَ",
+        "بَعْلِ"
+      ],
+      "reason": "ARABIC_PART_WITNESS_FAIL"
+    },
+    {
+      "vk": "10:21:16",
+      "span": "w1-w3",
+      "strongsId": "H3430",
+      "partCount": 3,
+      "arWords": [
+        "وَيِشْبِي",
+        "بَنُوبُ",
+        "الَّذِي"
+      ],
+      "reason": "ARABIC_PART_WITNESS_FAIL"
+    },
+    {
+      "vk": "11:4:9",
+      "span": "w7-w9",
+      "strongsId": "H358",
+      "partCount": 3,
+      "arWords": [
+        "شَمْسٍ",
+        "وَأَيْلُونِ",
+        "بَيْتِ"
+      ],
+      "reason": "ARABIC_PART_WITNESS_FAIL"
+    },
+    {
+      "vk": "11:15:20",
+      "span": "w22-w24",
+      "strongsId": "H62",
+      "partCount": 3,
+      "reason": "MISSING_OR_DUPLICATE_IN_PLACE_ROWS"
+    },
+    {
+      "vk": "12:15:29",
+      "span": "w14-w16",
+      "strongsId": "H62",
+      "partCount": 3,
+      "reason": "MISSING_OR_DUPLICATE_IN_PLACE_ROWS"
+    },
+    {
+      "vk": "24:39:3",
+      "span": "w9-w11",
+      "strongsId": "H5371",
+      "partCount": 3,
+      "reason": "REPEATED_COMPOUND_IN_VERSE"
+    },
+    {
+      "vk": "24:39:3",
+      "span": "w18-w20",
+      "strongsId": "H5371",
+      "partCount": 3,
+      "reason": "REPEATED_COMPOUND_IN_VERSE"
+    },
+    {
+      "vk": "24:39:13",
+      "span": "w8-w10",
+      "strongsId": "H5371",
+      "partCount": 3,
+      "arWords": [
+        "وَنَرْجَلُ",
+        "شَرَاصَرُ",
+        "رَئِيسُ"
+      ],
+      "reason": "ARABIC_PART_WITNESS_FAIL"
+    }
+  ]
+}

@@ -1,0 +1,1498 @@
+{
+  "generatedAt": "2026-12-09T07:28:10.943Z",
+  "baseDb": "v398 (4a37350711847037bd576f5114f8c3d586862adf7ca7c2a29f24c5bbdda756cf)",
+  "stats": {
+    "totalCompoundsInOshb": 784,
+    "alreadyCleanOnV398": 167,
+    "alreadyCleanRowsOnV398": 324,
+    "remainingAlertedCompounds": 617,
+    "remainingByReason": {
+      "REPEATED_COMPOUND_IN_VERSE": {
+        "compounds": 66,
+        "affectedRows": 116
+      },
+      "PARTIAL_SPAN_COVERAGE_1_ROW_AT_SPAN": {
+        "compounds": 138,
+        "affectedRows": 138
+      },
+      "FIXED_POS_2_ROWS_ARABIC_WITNESS_OR_TRANSLATED_NAME": {
+        "compounds": 274,
+        "affectedRows": 548
+      },
+      "MULTI_PART_3_PARTS": {
+        "compounds": 11,
+        "affectedRows": 29
+      },
+      "DISPLACED_OR_NO_ROWS_AT_SPAN": {
+        "compounds": 43,
+        "affectedRows": 0
+      },
+      "FIXED_POS_HEBREW_SINGLE_AR_WORD_PATTERN_F": {
+        "compounds": 3,
+        "affectedRows": 3
+      },
+      "FIXED_POS_2_ROWS_LOCATOR_OR_VERSIFICATION_MISMATCH": {
+        "compounds": 8,
+        "affectedRows": 16
+      },
+      "FIXED_POS_2_ROWS_ONE_IS_FUSED_FULL_NAME": {
+        "compounds": 53,
+        "affectedRows": 106
+      },
+      "NON_ADJACENT_OR_INVERTED_2_ROWS_AT_SPAN": {
+        "compounds": 3,
+        "affectedRows": 6
+      },
+      "FIXED_POS_SINGLE_AR_WORD_OTHER_GUARD": {
+        "compounds": 1,
+        "affectedRows": 1
+      },
+      "FIXED_POS_ARAMAIC_SINGLE_AR_WORD_PATTERN_F": {
+        "compounds": 3,
+        "affectedRows": 3
+      },
+      "OSHB_PSALM_SUPERSCRIPTION": {
+        "compounds": 11,
+        "affectedRows": 0
+      },
+      "MULTI_PART_4_PARTS": {
+        "compounds": 2,
+        "affectedRows": 8
+      },
+      "PROTECTED_92_VERSES": {
+        "compounds": 1,
+        "affectedRows": 1
+      }
+    },
+    "multiPart34Count": 15
+  },
+  "multiPart34Details": [
+    {
+      "ref": "Gen 16:14",
+      "vk": "1:16:14",
+      "lang": "hebrew",
+      "strongsId": "H883",
+      "lexicon": "בְּאֵר לַחַי רֹאִי",
+      "partCount": 3,
+      "span": "w5-w7",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 5,
+          "text": "בְּאֵ֥ר",
+          "morph": "HNp"
+        },
+        {
+          "w": 6,
+          "text": "לַחַ֖י",
+          "morph": "HNp"
+        },
+        {
+          "w": 7,
+          "text": "רֹאִ֑י",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 5,
+          "arWord": "لَحَيْ",
+          "strongsId": "H2416",
+          "origPos": 5,
+          "locator": "OSHB:B1.C16.V14.w5",
+          "clean": false
+        },
+        {
+          "arPos": 6,
+          "arWord": "رُئِي",
+          "strongsId": "H7203",
+          "origPos": 6,
+          "locator": "OSHB:B1.C16.V14.w6",
+          "clean": false
+        },
+        {
+          "arPos": 7,
+          "arWord": "هَا",
+          "strongsId": "H2009",
+          "origPos": 7,
+          "locator": "OSHB:B1.C16.V14.w7",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "Gen 24:62",
+      "vk": "1:24:62",
+      "lang": "hebrew",
+      "strongsId": "H883",
+      "lexicon": "בְּאֵר לַחַי רֹאִי",
+      "partCount": 3,
+      "span": "w4-w6",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 4,
+          "text": "בְּאֵ֥ר",
+          "morph": "HNp"
+        },
+        {
+          "w": 5,
+          "text": "לַחַ֖י",
+          "morph": "HNp"
+        },
+        {
+          "w": 6,
+          "text": "רֹאִ֑י",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 4,
+          "arWord": "أَتَى",
+          "strongsId": "H935",
+          "origPos": 4,
+          "locator": "OSHB:B1.C24.V62.w4",
+          "clean": false
+        },
+        {
+          "arPos": 5,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 5,
+          "locator": "OSHB:B1.C24.V62.w5",
+          "clean": false
+        },
+        {
+          "arPos": 6,
+          "arWord": "وُرُودِ",
+          "strongsId": "H935",
+          "origPos": 6,
+          "locator": "OSHB:B1.C24.V62.w6",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "Gen 25:11",
+      "vk": "1:25:11",
+      "lang": "hebrew",
+      "strongsId": "H883",
+      "lexicon": "בְּאֵר לַחַי רֹאִי",
+      "partCount": 3,
+      "span": "w13-w15",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 13,
+          "text": "בְּאֵ֥ר",
+          "morph": "HNp"
+        },
+        {
+          "w": 14,
+          "text": "לַחַ֖י",
+          "morph": "HNp"
+        },
+        {
+          "w": 15,
+          "text": "רֹאִֽי",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 13,
+          "arWord": "بِئْرِ",
+          "strongsId": "H875",
+          "origPos": 13,
+          "locator": "OSHB:B1.C25.V11.w13",
+          "clean": false
+        },
+        {
+          "arPos": 14,
+          "arWord": "لَحَيْ",
+          "strongsId": "H2416",
+          "origPos": 14,
+          "locator": "OSHB:B1.C25.V11.w14",
+          "clean": false
+        },
+        {
+          "arPos": 15,
+          "arWord": "رُئِي",
+          "strongsId": "H7201",
+          "origPos": 15,
+          "locator": "OSHB:B1.C25.V11.w15",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "Deut 10:6",
+      "vk": "5:10:6",
+      "lang": "hebrew",
+      "strongsId": "H885",
+      "lexicon": "בְּאֵרֹת בְּנֵי־יַעֲקַן",
+      "partCount": 3,
+      "span": "w4-w6",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 4,
+          "text": "מִבְּאֵרֹ֥ת",
+          "morph": "HR/Np"
+        },
+        {
+          "w": 5,
+          "text": "בְּנֵי",
+          "morph": "HNp"
+        },
+        {
+          "w": 6,
+          "text": "יַעֲקָ֖ן",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 4,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 4,
+          "locator": "OSHB:B5.C10.V6.w4",
+          "clean": false
+        },
+        {
+          "arPos": 5,
+          "arWord": "آبَارِ",
+          "strongsId": "H875",
+          "origPos": 5,
+          "locator": "OSHB:B5.C10.V6.w5",
+          "clean": false
+        },
+        {
+          "arPos": 6,
+          "arWord": "بَنِي",
+          "strongsId": "H1121",
+          "origPos": 6,
+          "locator": "OSHB:B5.C10.V6.w6",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "Josh 13:17",
+      "vk": "6:13:17",
+      "lang": "hebrew",
+      "strongsId": "H1010",
+      "lexicon": "בֵּית בַּעַל מְעוֹן",
+      "partCount": 3,
+      "span": "w9-w11",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 9,
+          "text": "וּבֵ֖ית",
+          "morph": "HC/Np"
+        },
+        {
+          "w": 10,
+          "text": "בַּ֥עַל",
+          "morph": "HNp"
+        },
+        {
+          "w": 11,
+          "text": "מְעֽוֹן",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 9,
+          "arWord": "بَعْل",
+          "strongsId": "H1119",
+          "origPos": 9,
+          "locator": "OSHB:B6.C13.V17.w9",
+          "clean": false
+        },
+        {
+          "arPos": 10,
+          "arWord": "وَبَيْتَ",
+          "strongsId": "H1004",
+          "origPos": 10,
+          "locator": "OSHB:B6.C13.V17.w10",
+          "clean": false
+        },
+        {
+          "arPos": 11,
+          "arWord": "بَعْلِ",
+          "strongsId": "H1119",
+          "origPos": 11,
+          "locator": "OSHB:B6.C13.V17.w11",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "2Sam 21:16",
+      "vk": "10:21:16",
+      "lang": "hebrew",
+      "strongsId": "H3430",
+      "lexicon": "יִשְׁבּוֹ בְּנֹב",
+      "partCount": 3,
+      "span": "w1-w3",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 1,
+          "text": "וישבו",
+          "morph": "HC/Np"
+        },
+        {
+          "w": 2,
+          "text": "וְיִשְׁבִּ֨י",
+          "morph": "HC/Np"
+        },
+        {
+          "w": 3,
+          "text": "בְּנֹ֜ב",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 1,
+          "arWord": "وَيِشْبِي",
+          "strongsId": "H3438",
+          "origPos": 1,
+          "locator": "OSHB:B10.C21.V16.w1",
+          "clean": false
+        },
+        {
+          "arPos": 2,
+          "arWord": "بَنُوبُ",
+          "strongsId": "H5011",
+          "origPos": 2,
+          "locator": "OSHB:B10.C21.V16.w2",
+          "clean": false
+        },
+        {
+          "arPos": 3,
+          "arWord": "الَّذِي",
+          "strongsId": "H834",
+          "origPos": 3,
+          "locator": "OSHB:B10.C21.V16.w3",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "1Kgs 4:9",
+      "vk": "11:4:9",
+      "lang": "hebrew",
+      "strongsId": "H358",
+      "lexicon": "אֵילוֹן בֵּית חָנָן",
+      "partCount": 3,
+      "span": "w7-w9",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 7,
+          "text": "וְאֵיל֖וֹן",
+          "morph": "HC/Np"
+        },
+        {
+          "w": 8,
+          "text": "בֵּ֥ית",
+          "morph": "HNp"
+        },
+        {
+          "w": 9,
+          "text": "חָנָֽן",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 7,
+          "arWord": "شَمْسٍ",
+          "strongsId": "H8122",
+          "origPos": 7,
+          "locator": "OSHB:B11.C4.V9.w7",
+          "clean": false
+        },
+        {
+          "arPos": 8,
+          "arWord": "وَأَيْلُونِ",
+          "strongsId": "H357",
+          "origPos": 8,
+          "locator": "OSHB:B11.C4.V9.w8",
+          "clean": false
+        },
+        {
+          "arPos": 9,
+          "arWord": "بَيْتِ",
+          "strongsId": "H1004",
+          "origPos": 9,
+          "locator": "OSHB:B11.C4.V9.w9",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "1Kgs 15:20",
+      "vk": "11:15:20",
+      "lang": "hebrew",
+      "strongsId": "H62",
+      "lexicon": "אָבֵל בֵּית־מֲעַכָה",
+      "partCount": 3,
+      "span": "w22-w24",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 22,
+          "text": "אָבֵ֣ל",
+          "morph": "HNp"
+        },
+        {
+          "w": 23,
+          "text": "בֵּֽית",
+          "morph": "HNp"
+        },
+        {
+          "w": 24,
+          "text": "מַעֲכָ֑ה",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "2Kgs 15:29",
+      "vk": "12:15:29",
+      "lang": "hebrew",
+      "strongsId": "H62",
+      "lexicon": "אָבֵל בֵּית־מֲעַכָה",
+      "partCount": 3,
+      "span": "w14-w16",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 14,
+          "text": "אָבֵ֣ל",
+          "morph": "HNp"
+        },
+        {
+          "w": 15,
+          "text": "בֵּֽית",
+          "morph": "HNp"
+        },
+        {
+          "w": 16,
+          "text": "מַעֲכָ֡ה",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 14,
+          "arWord": "بَيْتِ",
+          "strongsId": "H1004",
+          "origPos": 14,
+          "locator": "OSHB:B12.C15.V29.w14",
+          "clean": false
+        },
+        {
+          "arPos": 15,
+          "arWord": "مَعْكَةَ",
+          "strongsId": "H4601",
+          "origPos": 15,
+          "locator": "OSHB:B12.C15.V29.w15",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "1Chr 2:54",
+      "vk": "13:2:54",
+      "lang": "hebrew",
+      "strongsId": "H5854",
+      "lexicon": "עַטְרוֹת בֵּית יוֹאָב",
+      "partCount": 3,
+      "span": "w6-w8",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 6,
+          "text": "עַטְר֖וֹת",
+          "morph": "HNp"
+        },
+        {
+          "w": 7,
+          "text": "בֵּ֣ית",
+          "morph": "HNp"
+        },
+        {
+          "w": 8,
+          "text": "יוֹאָ֑ב",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 6,
+          "arWord": "وَعَطْرُوتُ",
+          "strongsId": "H5853",
+          "origPos": 6,
+          "locator": "OSHB:B13.C2.V54.w6",
+          "clean": false
+        },
+        {
+          "arPos": 7,
+          "arWord": "بَيْتِ",
+          "strongsId": "H1004",
+          "origPos": 7,
+          "locator": "OSHB:B13.C2.V54.w7",
+          "clean": false
+        },
+        {
+          "arPos": 8,
+          "arWord": "يُوآبَ",
+          "strongsId": "H3097",
+          "origPos": 8,
+          "locator": "OSHB:B13.C2.V54.w8",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "Isa 8:1",
+      "vk": "23:8:1",
+      "lang": "hebrew",
+      "strongsId": "H4122",
+      "lexicon": "מַהֵר שָׁלָל חָשׁ בַּז",
+      "partCount": 4,
+      "span": "w12-w15",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 12,
+          "text": "לְמַהֵ֥ר",
+          "morph": "HR/Np"
+        },
+        {
+          "w": 13,
+          "text": "שָׁלָ֖ל",
+          "morph": "HNp"
+        },
+        {
+          "w": 14,
+          "text": "חָ֥שׁ",
+          "morph": "HNp"
+        },
+        {
+          "w": 15,
+          "text": "בַּֽז",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 12,
+          "arWord": "لِمَهَيْرَ",
+          "strongsId": "H4118",
+          "origPos": 12,
+          "locator": "OSHB:B23.C8.V1.w12",
+          "clean": false
+        },
+        {
+          "arPos": 13,
+          "arWord": "شَلاَلَ",
+          "strongsId": "H7998",
+          "origPos": 13,
+          "locator": "OSHB:B23.C8.V1.w13",
+          "clean": false
+        },
+        {
+          "arPos": 14,
+          "arWord": "حَاشَ",
+          "strongsId": "H2351",
+          "origPos": 14,
+          "locator": "OSHB:B23.C8.V1.w14",
+          "clean": false
+        },
+        {
+          "arPos": 15,
+          "arWord": "بَزَ",
+          "strongsId": "H957",
+          "origPos": 15,
+          "locator": "OSHB:B23.C8.V1.w15",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "Isa 8:3",
+      "vk": "23:8:3",
+      "lang": "hebrew",
+      "strongsId": "H4122",
+      "lexicon": "מַהֵר שָׁלָל חָשׁ בַּז",
+      "partCount": 4,
+      "span": "w12-w15",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 12,
+          "text": "מַהֵ֥ר",
+          "morph": "HNp"
+        },
+        {
+          "w": 13,
+          "text": "שָׁלָ֖ל",
+          "morph": "HNp"
+        },
+        {
+          "w": 14,
+          "text": "חָ֥שׁ",
+          "morph": "HNp"
+        },
+        {
+          "w": 15,
+          "text": "בַּֽז",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 12,
+          "arWord": "مَهَيْرَ",
+          "strongsId": "H4118",
+          "origPos": 12,
+          "locator": "OSHB:B23.C8.V3.w12",
+          "clean": false
+        },
+        {
+          "arPos": 13,
+          "arWord": "شَلاَلَ",
+          "strongsId": "H7998",
+          "origPos": 13,
+          "locator": "OSHB:B23.C8.V3.w13",
+          "clean": false
+        },
+        {
+          "arPos": 14,
+          "arWord": "حَاشَ",
+          "strongsId": "H2351",
+          "origPos": 14,
+          "locator": "OSHB:B23.C8.V3.w14",
+          "clean": false
+        },
+        {
+          "arPos": 15,
+          "arWord": "بَزَ",
+          "strongsId": "H957",
+          "origPos": 15,
+          "locator": "OSHB:B23.C8.V3.w15",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": []
+    },
+    {
+      "ref": "Jer 39:3",
+      "vk": "24:39:3",
+      "lang": "hebrew",
+      "strongsId": "H5371",
+      "lexicon": "נֵרְגַּל שַׁרְאֶצֶר",
+      "partCount": 3,
+      "span": "w9-w11",
+      "isProtected": false,
+      "isRepeatedInVerse": true,
+      "oshbParts": [
+        {
+          "w": 9,
+          "text": "נֵרְגַ֣ל",
+          "morph": "HNp"
+        },
+        {
+          "w": 10,
+          "text": "שַׂר",
+          "morph": "HNp"
+        },
+        {
+          "w": 11,
+          "text": "אֶ֠צֶר",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 10,
+          "arWord": "نَرْجَلَ",
+          "strongsId": "H5371",
+          "origPos": 10,
+          "locator": "OSHB:B24.C39.V3.w10",
+          "clean": false
+        },
+        {
+          "arPos": 11,
+          "arWord": "شَرَاصَرُ،",
+          "strongsId": "H8270",
+          "origPos": 11,
+          "locator": "OSHB:B24.C39.V3.w11",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": [
+        {
+          "arPos": 10,
+          "arWord": "نَرْجَلَ",
+          "origPos": 10,
+          "locator": "OSHB:B24.C39.V3.w10"
+        },
+        {
+          "arPos": 17,
+          "arWord": "وَنَرْجَلَ",
+          "origPos": 16,
+          "locator": "OSHB:B24.C39.V3.w16"
+        }
+      ]
+    },
+    {
+      "ref": "Jer 39:3",
+      "vk": "24:39:3",
+      "lang": "hebrew",
+      "strongsId": "H5371",
+      "lexicon": "נֵרְגַּל שַׁרְאֶצֶר",
+      "partCount": 3,
+      "span": "w18-w20",
+      "isProtected": false,
+      "isRepeatedInVerse": true,
+      "oshbParts": [
+        {
+          "w": 18,
+          "text": "נֵרְגַ֤ל",
+          "morph": "HNp"
+        },
+        {
+          "w": 19,
+          "text": "שַׂר",
+          "morph": "HNp"
+        },
+        {
+          "w": 20,
+          "text": "אֶ֨צֶר֙",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 19,
+          "arWord": "رَئِيسُ",
+          "strongsId": "H7227",
+          "origPos": 18,
+          "locator": "OSHB:B24.C39.V3.w18",
+          "clean": false
+        },
+        {
+          "arPos": 20,
+          "arWord": "الْمَجُوسِ،",
+          "strongsId": "H7248",
+          "origPos": 19,
+          "locator": "OSHB:B24.C39.V3.w19",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": [
+        {
+          "arPos": 10,
+          "arWord": "نَرْجَلَ",
+          "origPos": 10,
+          "locator": "OSHB:B24.C39.V3.w10"
+        },
+        {
+          "arPos": 17,
+          "arWord": "وَنَرْجَلَ",
+          "origPos": 16,
+          "locator": "OSHB:B24.C39.V3.w16"
+        }
+      ]
+    },
+    {
+      "ref": "Jer 39:13",
+      "vk": "24:39:13",
+      "lang": "hebrew",
+      "strongsId": "H5371",
+      "lexicon": "נֵרְגַּל שַׁרְאֶצֶר",
+      "partCount": 3,
+      "span": "w8-w10",
+      "isProtected": false,
+      "isRepeatedInVerse": false,
+      "oshbParts": [
+        {
+          "w": 8,
+          "text": "וְנֵרְגַ֥ל",
+          "morph": "HC/Np"
+        },
+        {
+          "w": 9,
+          "text": "שַׂר",
+          "morph": "HNp"
+        },
+        {
+          "w": 10,
+          "text": "אֶ֖צֶר",
+          "morph": "HNp"
+        }
+      ],
+      "inSpanDbRows": [
+        {
+          "arPos": 8,
+          "arWord": "وَنَرْجَلُ",
+          "strongsId": "H5371",
+          "origPos": 8,
+          "locator": "OSHB:B24.C39.V13.w8",
+          "clean": false
+        },
+        {
+          "arPos": 9,
+          "arWord": "شَرَاصَرُ",
+          "strongsId": "H8272",
+          "origPos": 9,
+          "locator": "OSHB:B24.C39.V13.w9",
+          "clean": false
+        },
+        {
+          "arPos": 10,
+          "arWord": "رَئِيسُ",
+          "strongsId": "H7227",
+          "origPos": 10,
+          "locator": "OSHB:B24.C39.V13.w10",
+          "clean": false
+        }
+      ],
+      "allSameStrongsInVerse": [
+        {
+          "arPos": 8,
+          "arWord": "وَنَرْجَلُ",
+          "origPos": 8,
+          "locator": "OSHB:B24.C39.V13.w8"
+        }
+      ]
+    }
+  ],
+  "fixedPositionRemainingSamples": {
+    "FIXED_POS_2_ROWS_ARABIC_WITNESS_OR_TRANSLATED_NAME": [
+      {
+        "ref": "Gen 14:6",
+        "vk": "1:14:6",
+        "lang": "hebrew",
+        "strongsId": "H364",
+        "lexicon": "אֵיל פָּארָן",
+        "span": "w6-w7",
+        "oshbSurface": "אֵ֣יל פָּארָ֔ן",
+        "rows": [
+          "#6:بُطْمَةِ(H352@w6)",
+          "#7:فَارَانَ(H6290@w7)"
+        ]
+      },
+      {
+        "ref": "Gen 14:7",
+        "vk": "1:14:7",
+        "lang": "hebrew",
+        "strongsId": "H5880",
+        "lexicon": "עֵין מִשְׁפָּט",
+        "span": "w4-w5",
+        "oshbSurface": "עֵ֤ין מִשְׁפָּט֙",
+        "rows": [
+          "#4:إِلَى(H413@w4)",
+          "#5:عَيْنِ(H5871@w5)"
+        ]
+      },
+      {
+        "ref": "Gen 19:38",
+        "vk": "1:19:38",
+        "lang": "hebrew",
+        "strongsId": "H1151",
+        "lexicon": "בֶּן־עַמִּי",
+        "span": "w8-w9",
+        "oshbSurface": "בֶּן עַמִּ֑י",
+        "rows": [
+          "#8:عَمِّي(H5983@w8)",
+          "#9:وَهُوَ(H1931@w9)"
+        ]
+      },
+      {
+        "ref": "Gen 24:10",
+        "vk": "1:24:10",
+        "lang": "hebrew",
+        "strongsId": "H763",
+        "lexicon": "אֲרַם נַהֲרַיִם",
+        "span": "w15-w16",
+        "oshbSurface": "אֲרַ֥ם נַֽהֲרַ֖יִם",
+        "rows": [
+          "#15:فَقَامَ(H6965@w15)",
+          "#16:وَذَهَبَ(H3212@w16)"
+        ]
+      },
+      {
+        "ref": "Gen 25:20",
+        "vk": "1:25:20",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexicon": "פַּדָּן",
+        "span": "w12-w13",
+        "oshbSurface": "מִפַּדַּ֖ן אֲרָ֑ם",
+        "rows": [
+          "#12:بَتُوئِيلَ(H1328@w12)",
+          "#13:الأَرَامِيِّ(H761@w13)"
+        ]
+      },
+      {
+        "ref": "Gen 28:10",
+        "vk": "1:28:10",
+        "lang": "hebrew",
+        "strongsId": "H884",
+        "lexicon": "בְּאֵר שֶׁבַע",
+        "span": "w3-w4",
+        "oshbSurface": "מִבְּאֵ֣ר שָׁ֑בַע",
+        "rows": [
+          "#3:مِنْ(H4480@w3)",
+          "#4:بِئْرِ(H875@w4)"
+        ]
+      },
+      {
+        "ref": "Gen 28:19",
+        "vk": "1:28:19",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexicon": "בֵּית־אֵל",
+        "span": "w6-w7",
+        "oshbSurface": "בֵּֽית אֵ֑ל",
+        "rows": [
+          "#6:إِيلَ(H1008@w6)",
+          "#7:وَلكِنِ(H1931@w7)"
+        ]
+      },
+      {
+        "ref": "Gen 35:1",
+        "vk": "1:35:1",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexicon": "בֵּית־אֵל",
+        "span": "w7-w8",
+        "oshbSurface": "בֵֽית אֵ֖ל",
+        "rows": [
+          "#7:إِلَى(H413@w7)",
+          "#8:بَيْتَِ(H1004@w8)"
+        ]
+      },
+      {
+        "ref": "Gen 35:3",
+        "vk": "1:35:3",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexicon": "בֵּית־אֵל",
+        "span": "w3-w4",
+        "oshbSurface": "בֵּֽית אֵ֑ל",
+        "rows": [
+          "#3:إِلَى(H413@w3)",
+          "#4:بَيْتِ(H1004@w4)"
+        ]
+      },
+      {
+        "ref": "Gen 35:6",
+        "vk": "1:35:6",
+        "lang": "hebrew",
+        "strongsId": "H1008",
+        "lexicon": "בֵּית־אֵל",
+        "span": "w8-w9",
+        "oshbSurface": "בֵּֽית אֵ֑ל",
+        "rows": [
+          "#8:كَنْعَانَ(H3667@w8)",
+          "#9:وَهِيَ(H1931@w9)"
+        ]
+      },
+      {
+        "ref": "Gen 35:9",
+        "vk": "1:35:9",
+        "lang": "hebrew",
+        "strongsId": "H6307",
+        "lexicon": "פַּדָּן",
+        "span": "w7-w8",
+        "oshbSurface": "מִפַּדַּ֣ן אֲרָ֑ם",
+        "rows": [
+          "#7:مِنْ(H4480@w7)",
+          "#8:فَدَّانَِ(H6307@w8)"
+        ]
+      },
+      {
+        "ref": "Gen 35:18",
+        "vk": "1:35:18",
+        "lang": "hebrew",
+        "strongsId": "H1126",
+        "lexicon": "בֶּן־אוֹנִי",
+        "span": "w8-w9",
+        "oshbSurface": "בֶּן אוֹנִ֑י",
+        "rows": [
+          "#8:دَعَتِ(H7121@w8)",
+          "#9:اسْمَهُ(H8034@w9)"
+        ]
+      },
+      {
+        "ref": "Gen 35:21",
+        "vk": "1:35:21",
+        "lang": "hebrew",
+        "strongsId": "H4029",
+        "lexicon": "מִגְדַּל־עֵדֶר",
+        "span": "w6-w7",
+        "oshbSurface": "לְמִגְדַּל עֵֽדֶר",
+        "rows": [
+          "#6:وَرَاءَ(H310@w6)",
+          "#7:مَجْدَلَ(H4022@w7)"
+        ]
+      },
+      {
+        "ref": "Gen 35:27",
+        "vk": "1:35:27",
+        "lang": "hebrew",
+        "strongsId": "H7153",
+        "lexicon": "קִרְיַת אַרְבַּע",
+        "span": "w7-w8",
+        "oshbSurface": "קִרְיַ֣ת הָֽאַרְבַּ֑ע",
+        "rows": [
+          "#7:مَمْرَا(H4471@w7)",
+          "#8:قَرْيَةِ(H7151@w8)"
+        ]
+      },
+      {
+        "ref": "Gen 36:39",
+        "vk": "1:36:39",
+        "lang": "hebrew",
+        "strongsId": "H4314",
+        "lexicon": "מֵי זָהָב",
+        "span": "w18-w19",
+        "oshbSurface": "מֵ֥י זָהָֽב",
+        "rows": [
+          "#18:بِنْتِ(H1323@w18)",
+          "#19:مَاءِ(H4325@w19)"
+        ]
+      }
+    ],
+    "FIXED_POS_HEBREW_SINGLE_AR_WORD_PATTERN_F": [
+      {
+        "ref": "Num 2:12",
+        "vk": "4:2:12",
+        "lang": "hebrew",
+        "strongsId": "H6701",
+        "lexicon": "צוּרִישַׁדַּי",
+        "span": "w10-w11",
+        "oshbSurface": "צוּרִֽי שַׁדָּֽי",
+        "rows": [
+          "#10:صُورِيشَدَّاي(H6694@w10)"
+        ]
+      },
+      {
+        "ref": "Num 10:19",
+        "vk": "4:10:19",
+        "lang": "hebrew",
+        "strongsId": "H6701",
+        "lexicon": "צוּרִישַׁדַּי",
+        "span": "w8-w9",
+        "oshbSurface": "צוּרִֽי שַׁדָּֽי",
+        "rows": [
+          "#8:صُورِيشَدَّاي(H6694@w8)"
+        ]
+      },
+      {
+        "ref": "Dan 1:7",
+        "vk": "27:1:7",
+        "lang": "hebrew",
+        "strongsId": "H5664",
+        "lexicon": "עֲבֵד נְגוֹ",
+        "span": "w14-w15",
+        "oshbSurface": "עֲבֵ֥ד נְגֽוֹ",
+        "rows": [
+          "#14:«عَبْدَنَغُوَ».(H5647@w14)"
+        ]
+      }
+    ],
+    "FIXED_POS_2_ROWS_LOCATOR_OR_VERSIFICATION_MISMATCH": [
+      {
+        "ref": "Deut 23:4",
+        "vk": "5:23:4",
+        "lang": "hebrew",
+        "strongsId": "H763",
+        "lexicon": "אֲרַם נַהֲרַיִם",
+        "span": "w20-w21",
+        "oshbSurface": "אֲרַ֥ם נַהֲרַ֖יִם",
+        "rows": [
+          "#20:مِنْ(H4480@w20)",
+          "#21:فَتُورِ(H6604@w21)"
+        ]
+      },
+      {
+        "ref": "1Sam 24:1",
+        "vk": "9:24:1",
+        "lang": "hebrew",
+        "strongsId": "H5872",
+        "lexicon": "עֵין גֶּדִי",
+        "span": "w13-w14",
+        "oshbSurface": "עֵ֥ין גֶּֽדִי",
+        "rows": [
+          "#13:عَيْنِ(H5869@w13)",
+          "#14:جَدْيٍ(H1423@w14)"
+        ]
+      },
+      {
+        "ref": "2Sam 19:16",
+        "vk": "10:19:16",
+        "lang": "hebrew",
+        "strongsId": "H1145",
+        "lexicon": "בֶּן־יְמִינִי",
+        "span": "w5-w6",
+        "oshbSurface": "בֶּן הַיְמִינִ֔י",
+        "rows": [
+          "#5:الْبَنْيَامِينِيُّ(H1145@w5)",
+          "#6:الَّذِي(H834@w6)"
+        ]
+      },
+      {
+        "ref": "1Kgs 4:25",
+        "vk": "11:4:25",
+        "lang": "hebrew",
+        "strongsId": "H884",
+        "lexicon": "בְּאֵר שֶׁבַע",
+        "span": "w12-w13",
+        "oshbSurface": "בְּאֵ֣ר שָׁ֑בַע",
+        "rows": [
+          "#12:دَانَ(H1835@w12)",
+          "#13:إِلَى(H5704@w13)"
+        ]
+      },
+      {
+        "ref": "2Kgs 12:1",
+        "vk": "12:12:1",
+        "lang": "hebrew",
+        "strongsId": "H884",
+        "lexicon": "בְּאֵר שֶׁבַע",
+        "span": "w13-w14",
+        "oshbSurface": "מִבְּאֵ֥ר שָֽׁבַע",
+        "rows": [
+          "#13:أُمِّهِ(H517@w13)",
+          "#14:ظَبْيَةُ(H6643@w14)"
+        ]
+      },
+      {
+        "ref": "Neh 10:14",
+        "vk": "16:10:14",
+        "lang": "hebrew",
+        "strongsId": "H6355",
+        "lexicon": "פַּחַת מוֹאָב",
+        "span": "w4-w5",
+        "oshbSurface": "פַּחַ֣ת מוֹאָ֔ב",
+        "rows": [
+          "#4:وَفَحَثُ(H6348@w4)",
+          "#5:مُوآبَ(H4124@w5)"
+        ]
+      },
+      {
+        "ref": "Ps 83:10",
+        "vk": "19:83:10",
+        "lang": "hebrew",
+        "strongsId": "H5874",
+        "lexicon": "עֵין־דֹּאר",
+        "span": "w2-w3",
+        "oshbSurface": "בְֽעֵין דֹּ֑אר",
+        "rows": [
+          "#2:فِي(H5869@w2)",
+          "#3:عَيْنِ(H5869@w3)"
+        ]
+      },
+      {
+        "ref": "Song 7:4",
+        "vk": "22:7:4",
+        "lang": "hebrew",
+        "strongsId": "H1337",
+        "lexicon": "בַּת רַבִּים",
+        "span": "w9-w10",
+        "oshbSurface": "בַּת רַבִּ֔ים",
+        "rows": [
+          "#9:عِنْدَ(H5921@w9)",
+          "#10:بَابِ(H8179@w10)"
+        ]
+      }
+    ],
+    "FIXED_POS_2_ROWS_ONE_IS_FUSED_FULL_NAME": [
+      {
+        "ref": "Judg 6:11",
+        "vk": "7:6:11",
+        "lang": "hebrew",
+        "strongsId": "H33",
+        "lexicon": "אֲבִי הָעֶזְרִי",
+        "span": "w11-w12",
+        "oshbSurface": "אֲבִ֣י הָֽעֶזְרִ֑י",
+        "rows": [
+          "#11:لِيُوآشَ(H3060@w11)",
+          "#12:الأَبِيعَزَرِيِّ(H44@w12)"
+        ]
+      },
+      {
+        "ref": "Judg 6:24",
+        "vk": "7:6:24",
+        "lang": "hebrew",
+        "strongsId": "H33",
+        "lexicon": "אֲבִי הָעֶזְרִי",
+        "span": "w15-w16",
+        "oshbSurface": "אֲבִ֥י הָעֶזְרִֽי",
+        "rows": [
+          "#15:عَفْرَةِ(H6084@w15)",
+          "#16:الأَبِيعَزَرِيِّينَ(H35@w16)"
+        ]
+      },
+      {
+        "ref": "1Sam 4:21",
+        "vk": "9:4:21",
+        "lang": "hebrew",
+        "strongsId": "H350",
+        "lexicon": "אִי־כָבוֹד",
+        "span": "w3-w4",
+        "oshbSurface": "אִֽי כָבוֹד֙",
+        "rows": [
+          "#3:إِيخَابُودَ(H350@w3)",
+          "#4:قَائِلَةً(H559@w4)"
+        ]
+      },
+      {
+        "ref": "1Sam 6:14",
+        "vk": "9:6:14",
+        "lang": "hebrew",
+        "strongsId": "H1030",
+        "lexicon": "בֵּית הַשִּׁמְשִׁי",
+        "span": "w6-w7",
+        "oshbSurface": "בֵּֽית הַשִּׁמְשִׁי֙",
+        "rows": [
+          "#6:الْبَيْتَشَمْسِيِّ(H1054@w6)",
+          "#7:وَوَقَفَتْ(H5975@w7)"
+        ]
+      },
+      {
+        "ref": "1Sam 6:19",
+        "vk": "9:6:19",
+        "lang": "hebrew",
+        "strongsId": "H1053",
+        "lexicon": "בֵּית שֶׁמֶשׁ",
+        "span": "w3-w4",
+        "oshbSurface": "בֵֽית שֶׁ֗מֶשׁ",
+        "rows": [
+          "#3:بَيْتَشَمْسَ(H1053@w3)",
+          "#4:لأَنَّهُمْ(H3588@w4)"
+        ]
+      },
+      {
+        "ref": "1Sam 6:20",
+        "vk": "9:6:20",
+        "lang": "hebrew",
+        "strongsId": "H1053",
+        "lexicon": "בֵּית שֶׁמֶשׁ",
+        "span": "w3-w4",
+        "oshbSurface": "בֵֽית שֶׁ֔מֶשׁ",
+        "rows": [
+          "#3:بَيْتَشَمْسَ(H1053@w3)",
+          "#4:مَنْ(H4310@w4)"
+        ]
+      },
+      {
+        "ref": "1Sam 9:21",
+        "vk": "9:9:21",
+        "lang": "hebrew",
+        "strongsId": "H1145",
+        "lexicon": "בֶּן־יְמִינִי",
+        "span": "w5-w6",
+        "oshbSurface": "בֶן יְמִינִ֤י",
+        "rows": [
+          "#5:أَنَا(H595@w5)",
+          "#6:بَنْيَامِينِيٌّ(H1145@w6)"
+        ]
+      },
+      {
+        "ref": "1Sam 14:49",
+        "vk": "9:14:49",
+        "lang": "hebrew",
+        "strongsId": "H4444",
+        "lexicon": "מַלְכִּישׁוּעַ",
+        "span": "w6-w7",
+        "oshbSurface": "וּמַלְכִּי שׁ֑וּעַ",
+        "rows": [
+          "#6:وَمَلْكِيشُوعَ(H4444@w6)",
+          "#7:وَاسْمَا(H8034@w7)"
+        ]
+      },
+      {
+        "ref": "1Sam 16:1",
+        "vk": "9:16:1",
+        "lang": "hebrew",
+        "strongsId": "H1022",
+        "lexicon": "בֵּית הַלַּחְמִי",
+        "span": "w23-w24",
+        "oshbSurface": "בֵּֽית הַלַּחְמִ֔י",
+        "rows": [
+          "#23:يَسَّى(H3448@w23)",
+          "#24:الْبَيْتَلَحْمِيِّ(H1022@w24)"
+        ]
+      },
+      {
+        "ref": "2Sam 2:12",
+        "vk": "10:2:12",
+        "lang": "hebrew",
+        "strongsId": "H378",
+        "lexicon": "אִישׁ־בֹּשֶׁת",
+        "span": "w6-w7",
+        "oshbSurface": "אִֽישׁ בֹּ֣שֶׁת",
+        "rows": [
+          "#6:إِيشْبُوشَثَ(H378@w6)",
+          "#7:بْنِ(H1121@w7)"
+        ]
+      },
+      {
+        "ref": "2Sam 2:15",
+        "vk": "10:2:15",
+        "lang": "hebrew",
+        "strongsId": "H378",
+        "lexicon": "אִישׁ־בֹּשֶׁת",
+        "span": "w7-w8",
+        "oshbSurface": "וּלְאִ֥ישׁ בֹּ֨שֶׁת֙",
+        "rows": [
+          "#7:بَنْيَامِينَ(H1144@w7)",
+          "#8:وَإِيشْبُوشَثَ(H378@w8)"
+        ]
+      },
+      {
+        "ref": "2Sam 3:8",
+        "vk": "10:3:8",
+        "lang": "hebrew",
+        "strongsId": "H378",
+        "lexicon": "אִישׁ־בֹּשֶׁת",
+        "span": "w6-w7",
+        "oshbSurface": "אִֽישׁ בֹּ֗שֶׁת",
+        "rows": [
+          "#6:إِيشْبُوشَثَ(H378@w6)",
+          "#7:وَقَالَ(H559@w7)"
+        ]
+      },
+      {
+        "ref": "2Sam 3:15",
+        "vk": "10:3:15",
+        "lang": "hebrew",
+        "strongsId": "H378",
+        "lexicon": "אִישׁ־בֹּשֶׁת",
+        "span": "w2-w3",
+        "oshbSurface": "אִ֣ישׁ בֹּ֔שֶׁת",
+        "rows": [
+          "#2:إِيشْبُوشَثُ(H378@w2)",
+          "#3:وَأَخَذَهَا(H3947@w3)"
+        ]
+      },
+      {
+        "ref": "2Sam 4:5",
+        "vk": "10:4:5",
+        "lang": "hebrew",
+        "strongsId": "H378",
+        "lexicon": "אִישׁ־בֹּשֶׁת",
+        "span": "w12-w13",
+        "oshbSurface": "אִ֣ישׁ בֹּ֑שֶׁת",
+        "rows": [
+          "#12:بَيْتِ(H1004@w12)",
+          "#13:إِيشْبُوشَثَ(H378@w13)"
+        ]
+      },
+      {
+        "ref": "2Sam 16:4",
+        "vk": "10:16:4",
+        "lang": "hebrew",
+        "strongsId": "H4648",
+        "lexicon": "מְפִיבֹשֶׁת",
+        "span": "w8-w9",
+        "oshbSurface": "לִמְפִי בֹ֑שֶׁת",
+        "rows": [
+          "#8:لِمَفِيبُوشَثَ(H4648@w8)",
+          "#9:فَقَالَ(H559@w9)"
+        ]
+      }
+    ],
+    "FIXED_POS_SINGLE_AR_WORD_OTHER_GUARD": [
+      {
+        "ref": "1Kgs 20:1",
+        "vk": "11:20:1",
+        "lang": "hebrew",
+        "strongsId": "H1130",
+        "lexicon": "בֶּן־הֲדַד",
+        "span": "w1-w2",
+        "oshbSurface": "וּבֶן הֲדַ֣ד",
+        "rows": [
+          "#2:بَنْهَدَدُ(H1130@w2)"
+        ]
+      }
+    ],
+    "FIXED_POS_ARAMAIC_SINGLE_AR_WORD_PATTERN_F": [
+      {
+        "ref": "Ezra 5:6",
+        "vk": "15:5:6",
+        "lang": "aramaic",
+        "strongsId": "H8370",
+        "lexicon": "שְׁתַר בּוֹזְנַי",
+        "span": "w9-w10",
+        "oshbSurface": "וּשְׁתַ֤ר בּוֹזְנַי֙",
+        "rows": [
+          "#9:وَشَتَرْبُوزْنَايُ(H8421@w9)"
+        ]
+      },
+      {
+        "ref": "Dan 3:13",
+        "vk": "27:3:13",
+        "lang": "aramaic",
+        "strongsId": "H5665",
+        "lexicon": "עֲבֵד נְגוֹא",
+        "span": "w9-w10",
+        "oshbSurface": "וַעֲבֵ֣ד נְג֑וֹ",
+        "rows": [
+          "#9:وَعَبْدَنَغُوَ.(H5648@w9)"
+        ]
+      },
+      {
+        "ref": "Dan 3:16",
+        "vk": "27:3:16",
+        "lang": "aramaic",
+        "strongsId": "H5665",
+        "lexicon": "עֲבֵד נְגוֹא",
+        "span": "w4-w5",
+        "oshbSurface": "וַעֲבֵ֣ד נְג֔וֹ",
+        "rows": [
+          "#4:وَعَبْدَنَغُوَ(H5648@w4)"
+        ]
+      }
+    ]
+  }
+}
