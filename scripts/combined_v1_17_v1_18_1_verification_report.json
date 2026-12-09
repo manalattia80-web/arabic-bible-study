@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-09T10:05:30.854Z",
+  "baseDbVersion": "v398",
+  "baseDbSha256": "4a37350711847037bd576f5114f8c3d586862adf7ca7c2a29f24c5bbdda756cf",
+  "combinedIsolatedDbPath": "scratch/isolated_combined_v399_candidate.db",
+  "combinedIsolatedDbSha256": "f6aa0fd63a24a48e7c15afa786f828cede98183274ba1488feb5a33221c0dbe5",
+  "combinedIsolatedDbUnpackedBytes": 366022656,
+  "frozenDiffsApplied": {
+    "v1_17": {
+      "rows": 14,
+      "verses": 4,
+      "sha256": "265cd01dd4a791529a1448ce43891a2bdf85756b9f6833beaecf244f90fd8cae"
+    },
+    "v1_18_1": {
+      "rows": 847,
+      "verses": 287,
+      "sha256": "059849a84d0b7695770839fa0ddefe93a7054accecb1632ca935490e991c01e6"
+    },
+    "overlap": {
+      "rows": 0,
+      "verses": 0
+    },
+    "totalModifiedRows": 861,
+    "totalTouchedVerses": 291,
+    "preUpdateBeforeValuesMatched": 861
+  },
+  "totalRecords": 434351,
+  "totalVerses": 31102,
+  "baseCleanRecords": 185367,
+  "combinedCleanRecords": 186209,
+  "netCleanGain": 842,
+  "baseCleanPct": 42.68,
+  "combinedCleanPct": 42.87,
+  "baseCleanVerses": 2103,
+  "combinedCleanVerses": 2334,
+  "addedCleanVerses": 231,
+  "unmodifiedNeighborRowsChanged": 0,
+  "allAxesPaZero": true,
+  "regressions": [],
+  "protected92VersesIdentical": true,
+  "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+  "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
+  "b20Pass": true,
+  "automatedDatabaseAuditZeroFailures": true,
+  "matrices": {
+    "overall": {
+      "cleanToClean": 185367,
+      "alertToClean": 842,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 248142,
+      "baseClean": 185367,
+      "combinedClean": 186209,
+      "netDelta": 842
+    },
+    "lexical": {
+      "cleanToClean": 198937,
+      "alertToClean": 861,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 234553,
+      "baseClean": 198937,
+      "combinedClean": 199798,
+      "netDelta": 861
+    },
+    "lemmaSurface": {
+      "cleanToClean": 192480,
+      "alertToClean": 852,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 241019,
+      "baseClean": 192480,
+      "combinedClean": 193332,
+      "netDelta": 852
+    },
+    "morphology": {
+      "cleanToClean": 197131,
+      "alertToClean": 823,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 236397,
+      "baseClean": 197131,
+      "combinedClean": 197954,
+      "netDelta": 823
+    },
+    "sourceLocator": {
+      "cleanToClean": 385683,
+      "alertToClean": 151,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 48517,
+      "baseClean": 385683,
+      "combinedClean": 385834,
+      "netDelta": 151
+    }
+  }
+}
