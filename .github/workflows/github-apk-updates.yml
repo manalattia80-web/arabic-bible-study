@@ -1,4 +1,5 @@
 name: Build GitHub APK with Verified Direct Updates
+# Trigger: v1.0.399+399 (Engine v1.17 + v1.18.1 combined 861-row frozen batch)
 
 on:
   push:
