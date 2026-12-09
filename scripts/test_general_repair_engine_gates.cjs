@@ -2679,7 +2679,13 @@ try {
       ['H4480|منه', 80],
       ['H5045|جنوبا', 10],
       ['H6924|شرقا', 10],
-      ['H4196|المذبح', 40]
+      ['H4196|المذبح', 40],
+      ['H413|الي', 500],
+      ['H5921|في', 20],
+      ['H5921|علي', 500],
+      ['H4616|اجل', 30],
+      ['H4616|لاجلي', 30],
+      ['H5973|معك', 30]
     ]),
     diacPosCount: new Map(),
     diacTotalCount: new Map()
@@ -2824,6 +2830,40 @@ try {
     !neg123_chr29.accepted && neg123_chr29.reason === 'DEFERRED_DIRECTIONAL_HE_CASE_CONFLICT',
     'Gate 123 (v1.19.1 Negative Linguistic Guards): Exod 12:10 #3 & Lev 27:9 #11 (مِنْهُ vs HR/Sp1cp) AND Directional He Sd (Josh 18:14 #14, Josh 18:19 #7, 2Chr 29:22 #8) ALL strictly REJECTED',
     JSON.stringify({ exod: neg123_exod.reason, lev: neg123_lev.reason, josh14: neg123_josh14.reason, josh19: neg123_josh19.reason, chr29: neg123_chr29.reason })
+  );
+
+  // Gate 124 (v1.19.2 Slice A Negative Guards: Bare Arabic Prep on HR/Sp* [Exod 24:12 #6, Jer 44:29 #9, Amos 3:2 #10],
+  // Repeated Strongs in Verse [Isa 48:11 #2], & Pausal 2ms/2fs Gender Conflict [1Sam 20:13 #19 مَعَكَ vs עִמָּךְ HR/Sp2fs])
+  const exod24_12_toks = oshbByBook[2].get('Exod.24.12');
+  const exod24_12_r = { ...loadSingleV19Row(2, 24, 12, 6), morphPerson: null, morphGender: null, morphNumber: null, st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const neg124_exod24 = evaluateRowSliceAMorph({ r: exod24_12_r, tok: exod24_12_toks.find(t => t.index === exod24_12_r.origPos), tokens: exod24_12_toks, lang: 'hebrew', book: 2, ch: 24, vs: 12, bhsCh: 24, bhsVs: 12, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  const jer44_29_toks = oshbByBook[24].get('Jer.44.29');
+  const jer44_29_r = { ...loadSingleV19Row(24, 44, 29, 9), morphPerson: null, morphGender: null, morphNumber: null, st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const neg124_jer44 = evaluateRowSliceAMorph({ r: jer44_29_r, tok: jer44_29_toks.find(t => t.index === jer44_29_r.origPos), tokens: jer44_29_toks, lang: 'hebrew', book: 24, ch: 44, vs: 29, bhsCh: 44, bhsVs: 29, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  const amos3_2_toks = oshbByBook[30].get('Amos.3.2');
+  const amos3_2_r = { ...loadSingleV19Row(30, 3, 2, 10), morphPerson: null, morphGender: null, morphNumber: null, st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const neg124_amos3 = evaluateRowSliceAMorph({ r: amos3_2_r, tok: amos3_2_toks.find(t => t.index === amos3_2_r.origPos), tokens: amos3_2_toks, lang: 'hebrew', book: 30, ch: 3, vs: 2, bhsCh: 3, bhsVs: 2, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  const isa48_11_toks = oshbByBook[23].get('Isa.48.11');
+  const isa48_11_r = { ...loadSingleV19Row(23, 48, 11, 2), morphPerson: null, morphGender: null, morphNumber: null, st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const neg124_isa48_raw = evaluateRowSliceAMorph({ r: isa48_11_r, tok: isa48_11_toks.find(t => t.index === isa48_11_r.origPos), tokens: isa48_11_toks, lang: 'hebrew', book: 23, ch: 48, vs: 11, bhsCh: 48, bhsVs: 11, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+  const neg124_isa48_rep = evaluateRowSliceAMorph({ r: { ...isa48_11_r, arWord: 'لأَجْلِي' }, tok: isa48_11_toks.find(t => t.index === isa48_11_r.origPos), tokens: isa48_11_toks, lang: 'hebrew', book: 23, ch: 48, vs: 11, bhsCh: 48, bhsVs: 11, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  const sam1_20_13_toks = oshbByBook[9].get('1Sam.20.13');
+  const sam1_20_13_r = { ...loadSingleV19Row(9, 20, 13, 19), morphPerson: null, morphGender: null, morphNumber: null, st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const neg124_1sam20 = evaluateRowSliceAMorph({ r: sam1_20_13_r, tok: sam1_20_13_toks.find(t => t.index === sam1_20_13_r.origPos), tokens: sam1_20_13_toks, lang: 'hebrew', book: 9, ch: 20, vs: 13, bhsCh: 20, bhsVs: 13, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  assert(
+    !neg124_exod24.accepted && String(neg124_exod24.reason).startsWith('DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE') &&
+    !neg124_jer44.accepted && String(neg124_jer44.reason).startsWith('DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE') &&
+    !neg124_amos3.accepted && String(neg124_amos3.reason).startsWith('DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE') &&
+    !neg124_isa48_raw.accepted &&
+    !neg124_isa48_rep.accepted && String(neg124_isa48_rep.reason).startsWith('DEFERRED_REPEATED_STRONGS_IN_SOURCE_VERSE') &&
+    !neg124_1sam20.accepted && String(neg124_1sam20.reason).startsWith('DEFERRED_ARABIC_2S_GENDER_CONFLICT'),
+    'Gate 124 (v1.19.2 Slice A Negative Guards): Bare Arabic preps (Exod 24:12 #6, Jer 44:29 #9, Amos 3:2 #10), repeated Strongs (Isa 48:11 #2), and pausal 2ms/2fs conflict (1Sam 20:13 #19 مَعَكَ vs עִמָּךְ Sp2fs) ALL strictly REJECTED',
+    JSON.stringify({ exod24: neg124_exod24.reason, jer44: neg124_jer44.reason, amos3: neg124_amos3.reason, isa48_raw: neg124_isa48_raw.reason, isa48_rep: neg124_isa48_rep.reason, sam20: neg124_1sam20.reason })
   );
 }
 

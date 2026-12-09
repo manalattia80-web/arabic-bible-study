@@ -241,10 +241,39 @@ function checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtect
   return null;
 }
 
+function parseArabic2sDiacritizedGender(rawArWord) {
+  const rawClean = String(rawArWord || '').replace(/[.,;:!?«»""''()\[\]—\-،؛؟\u0640]/g, '').trim();
+  if (/ك\u0651?\u064E$/.test(rawClean)) return 'masculine';
+  if (/ك\u0651?\u0650$/.test(rawClean)) return 'feminine';
+  return null;
+}
+
+function checkRepeatedStrongsInSourceVerse(r, tokens, verseCleanAnchors) {
+  if (!tokens || !tokens.length || !r.strongsId) return null;
+  const isGreek = r.book >= 40;
+  const matching = [];
+  for (const t of tokens) {
+    const ok = isGreek
+      ? (t.lemma && greekStrongsMatchesLemma(r.strongsId, t.lemma))
+      : (t.lemma && verifyHebrewStrongsAgainstLemma(r.strongsId, t.lemma, r.origMorph || t.morph));
+    if (ok) matching.push(t.index);
+  }
+  if (matching.length <= 1) return null;
+  const cleanPosSet = new Set();
+  for (const a of (verseCleanAnchors || [])) {
+    for (let p = a.minPos; p <= a.maxPos; p++) cleanPosSet.add(p);
+  }
+  const otherUnverified = matching.filter(idx => idx !== r.origPos && !cleanPosSet.has(idx));
+  if (otherUnverified.length > 0) {
+    return `DEFERRED_REPEATED_STRONGS_IN_SOURCE_VERSE(${r.strongsId}@w${r.origPos},otherUnverified=${otherUnverified.join(',')})`;
+  }
+  return null;
+}
+
 /**
  * Pure evaluator for Slice A (Derived Morphology Only).
  */
-function evaluateRowSliceAMorph({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, verseCleanAnchors }) {
+function evaluateRowSliceAMorph({ r, tok, tokens, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, verseCleanAnchors }) {
   if (!r.st || !(r.st.lexical && r.st.sourceLocator && r.st.lemmaSurface && !r.st.morphology)) {
     return { accepted: false, reason: 'NOT_IN_SLICE_A', inSlicePool: false };
   }
@@ -256,17 +285,40 @@ function evaluateRowSliceAMorph({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isPr
   const err = checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, derived, verseCleanAnchors });
   if (err) return { accepted: false, reason: err, inSlicePool: true };
 
-  // v1.19.1 Guard 2: Reject Arabic-vs-OSHB pronominal suffix person/number conflict on HR/Sp* (e.g. Exod 12:10 #3 & Lev 27:9 #11 مِنْهُ vs Sp1cp)
+  // v1.19.1 + v1.19.2 Guards on HR/Sp* / AR/Sp* pronominal suffixes (checked BEFORE verse-level repetition for precise diagnostics)
   if (lang !== 'greek' && r.origMorph && /\/Sp\d/.test(r.origMorph) && derived.morphPos === 'preposition') {
     const arPn = parseArabicPrepSuffixPersonNumber(r.arWord);
-    if (arPn && (arPn.person !== derived.morphPerson || arPn.number !== derived.morphNumber)) {
+    // v1.19.2 Guard A1: Bare Arabic preposition without attached pronoun cannot receive suffix person/gender/number (Exod 24:12 #6, Jer 44:29 #9, Amos 3:2 #10)
+    if (!arPn) {
+      return {
+        accepted: false,
+        reason: `DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE(ar=${canonArabicWord(r.arWord)},src=${r.origMorph})`,
+        inSlicePool: true
+      };
+    }
+    if (arPn.person !== derived.morphPerson || arPn.number !== derived.morphNumber) {
       return {
         accepted: false,
         reason: `DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT(ar=${arPn.person}${arPn.number[0]},src=${derived.morphPerson}${(derived.morphNumber || '?')[0]})`,
         inSlicePool: true
       };
     }
+    // v1.19.2 Guard A3: Diacritized 2ms (ـكَ) vs 2fs (ـكِ) gender conflict (catches pausal עִמָּךְ in 1Sam 20:13 #19!)
+    if (derived.morphPerson === '2' && derived.morphNumber === 'singular' && (derived.morphGender === 'masculine' || derived.morphGender === 'feminine')) {
+      const ar2sG = parseArabic2sDiacritizedGender(r.arWord);
+      if (ar2sG && ar2sG !== derived.morphGender) {
+        return {
+          accepted: false,
+          reason: `DEFERRED_ARABIC_2S_GENDER_CONFLICT(ar=${ar2sG},src=${derived.morphGender})`,
+          inSlicePool: true
+        };
+      }
+    }
   }
+
+  // v1.19.2 Guard A2: Reject repeated Strong's in source verse when another occurrence is unverified (e.g. Isa 48:11 #2)
+  const repErr = checkRepeatedStrongsInSourceVerse(r, tokens, verseCleanAnchors);
+  if (repErr) return { accepted: false, reason: repErr, inSlicePool: true };
 
   const before = {
     morph_pos: normNull(r.morphPos),
@@ -501,7 +553,7 @@ function runIsolatedV19() {
 
     if (r.st.lexical && r.st.sourceLocator && r.st.lemmaSurface && !r.st.morphology) {
       sliceAStats.candidates++;
-      const resA = evaluateRowSliceAMorph({ r, tok, lang, book: r.book, ch: r.ch, vs: r.vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, verseCleanAnchors });
+      const resA = evaluateRowSliceAMorph({ r, tok, tokens, lang, book: r.book, ch: r.ch, vs: r.vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, verseCleanAnchors });
       if (resA.accepted) {
         sliceAStats.accepted++;
         sliceAStats.acceptedByLang[lang]++;
@@ -571,7 +623,7 @@ function runIsolatedV19() {
   const resDbComb = applySql(OUT_COMB_DB, [...sqlA, ...sqlB]);
 
   const summary = {
-    engine: 'Engine v1.19.1 (Verified-Link Derived Morph Slice A + Canonical Lemma Slice B — Hardened)',
+    engine: 'Engine v1.19.2 (Verified-Link Derived Morph Slice A Hardened + Approved Slice B 19 Rows)',
     generatedAt: new Date().toISOString(),
     baseDbVersion: 'v399',
     baseDbSha256: baseSha,

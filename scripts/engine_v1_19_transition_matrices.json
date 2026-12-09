@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-09T13:57:26.173Z",
+  "generatedAt": "2026-12-09T14:29:49.978Z",
   "totalRecords": 434351,
   "totalVerses": 31102,
   "sliceA": {
     "label": "Slice A (Derived Morph Only)",
-    "modifiedRowsTotal": 215,
-    "modifiedAlertToClean": 215,
+    "modifiedRowsTotal": 58,
+    "modifiedAlertToClean": 58,
     "modifiedStillAlert": 0,
     "modifiedStillAlertSamples": [],
     "unmodifiedNeighborRowsChanged": 0,
     "baseCleanRecords": 186209,
-    "afterCleanRecords": 186424,
-    "netCleanGain": 215,
+    "afterCleanRecords": 186267,
+    "netCleanGain": 58,
     "baseCleanPct": 42.87,
-    "afterCleanPct": 42.92,
+    "afterCleanPct": 42.88,
     "baseCleanVerses": 2334,
-    "afterCleanVerses": 2355,
-    "addedCleanVerses": 21,
+    "afterCleanVerses": 2352,
+    "addedCleanVerses": 18,
     "allAxesPaZero": true,
     "regressions": [],
     "protected92VersesIdentical": true,
@@ -25,12 +25,12 @@
     "matrices": {
       "overall": {
         "cleanToClean": 186209,
-        "alertToClean": 215,
+        "alertToClean": 58,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 247927,
+        "alertToAlert": 248084,
         "baseClean": 186209,
-        "afterClean": 186424,
-        "netDelta": 215
+        "afterClean": 186267,
+        "netDelta": 58
       },
       "lexical": {
         "cleanToClean": 199798,
@@ -52,12 +52,12 @@
       },
       "morphology": {
         "cleanToClean": 197954,
-        "alertToClean": 215,
+        "alertToClean": 58,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 236182,
+        "alertToAlert": 236339,
         "baseClean": 197954,
-        "afterClean": 198169,
-        "netDelta": 215
+        "afterClean": 198012,
+        "netDelta": 58
       },
       "sourceLocator": {
         "cleanToClean": 385834,
@@ -140,19 +140,19 @@
   },
   "combined": {
     "label": "Combined (Slice A + Slice B)",
-    "modifiedRowsTotal": 234,
-    "modifiedAlertToClean": 234,
+    "modifiedRowsTotal": 77,
+    "modifiedAlertToClean": 77,
     "modifiedStillAlert": 0,
     "modifiedStillAlertSamples": [],
     "unmodifiedNeighborRowsChanged": 0,
     "baseCleanRecords": 186209,
-    "afterCleanRecords": 186443,
-    "netCleanGain": 234,
+    "afterCleanRecords": 186286,
+    "netCleanGain": 77,
     "baseCleanPct": 42.87,
-    "afterCleanPct": 42.92,
+    "afterCleanPct": 42.89,
     "baseCleanVerses": 2334,
-    "afterCleanVerses": 2357,
-    "addedCleanVerses": 23,
+    "afterCleanVerses": 2354,
+    "addedCleanVerses": 20,
     "allAxesPaZero": true,
     "regressions": [],
     "protected92VersesIdentical": true,
@@ -161,12 +161,12 @@
     "matrices": {
       "overall": {
         "cleanToClean": 186209,
-        "alertToClean": 234,
+        "alertToClean": 77,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 247908,
+        "alertToAlert": 248065,
         "baseClean": 186209,
-        "afterClean": 186443,
-        "netDelta": 234
+        "afterClean": 186286,
+        "netDelta": 77
       },
       "lexical": {
         "cleanToClean": 199798,
@@ -188,12 +188,12 @@
       },
       "morphology": {
         "cleanToClean": 197954,
-        "alertToClean": 215,
+        "alertToClean": 58,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 236182,
+        "alertToAlert": 236339,
         "baseClean": 197954,
-        "afterClean": 198169,
-        "netDelta": 215
+        "afterClean": 198012,
+        "netDelta": 58
       },
       "sourceLocator": {
         "cleanToClean": 385834,
