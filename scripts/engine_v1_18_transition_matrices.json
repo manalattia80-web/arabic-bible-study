@@ -1,0 +1,295 @@
+{
+  "generatedAt": "2026-12-09T08:26:24.091Z",
+  "totalRecords": 434351,
+  "totalVerses": 31102,
+  "baseCleanVerses": 2103,
+  "v18CleanVerses": 2334,
+  "addedCleanVerses": 231,
+  "baseCleanPct": 42.68,
+  "v18CleanPct": 42.87,
+  "modifiedRowsTotal": 847,
+  "modifiedAlertToClean": 828,
+  "modifiedStillAlert": 19,
+  "modifiedStillAlertSamples": [
+    {
+      "ref": "1:2:15#5",
+      "arWord": "وَوَضَعَهُ",
+      "after": {
+        "id": "84953e90-98eb-4a82-9a99-f1bf88d8fe87",
+        "ref": "1:2:15#5",
+        "arWord": "وَوَضَعَهُ",
+        "vk": "1:2:15",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": false,
+        "morphology": true,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "1:41:6#10",
+      "arWord": "وَرَاءَهَا",
+      "after": {
+        "id": "72dab81e-5950-4b82-a0ff-445f4135bafe",
+        "ref": "1:41:6#10",
+        "arWord": "وَرَاءَهَا",
+        "vk": "1:41:6",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "1:42:20#4",
+      "arWord": "إِلَيَّ",
+      "after": {
+        "id": "ed64d9d1-4f28-4e69-95fb-702e5e819067",
+        "ref": "1:42:20#4",
+        "arWord": "إِلَيَّ",
+        "vk": "1:42:20",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "2:32:26#9",
+      "arWord": "فَإِلَيَّ",
+      "after": {
+        "id": "05f680a8-1e32-4d99-b5aa-6810732b524c",
+        "ref": "2:32:26#9",
+        "arWord": "فَإِلَيَّ",
+        "vk": "2:32:26",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "2:32:26#11",
+      "arWord": "إِلَيْهِ",
+      "after": {
+        "id": "4db19af7-47e8-4a45-921d-79002fad90e7",
+        "ref": "2:32:26#11",
+        "arWord": "إِلَيْهِ",
+        "vk": "2:32:26",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "4:23:18#9",
+      "arWord": "إِلَيَّ",
+      "after": {
+        "id": "ff15585e-7c3b-4cb3-a9e3-581824166c6c",
+        "ref": "4:23:18#9",
+        "arWord": "إِلَيَّ",
+        "vk": "4:23:18",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "7:13:9#18",
+      "arWord": "مَعَهَا",
+      "after": {
+        "id": "01cc0a28-815b-4e6d-9a6e-97f170694d33",
+        "ref": "7:13:9#18",
+        "arWord": "مَعَهَا",
+        "vk": "7:13:9",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "9:12:13#12",
+      "arWord": "عَلَيْكُمْ",
+      "after": {
+        "id": "e27c1327-ec54-4bd9-b2cc-e0b4a34eb452",
+        "ref": "9:12:13#12",
+        "arWord": "عَلَيْكُمْ",
+        "vk": "9:12:13",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "10:3:24#12",
+      "arWord": "إِلَيْكَ",
+      "after": {
+        "id": "42c0ec6d-04b4-4f4a-8287-2a4b8684ece3",
+        "ref": "10:3:24#12",
+        "arWord": "إِلَيْكَ",
+        "vk": "10:3:24",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "11:8:62#6",
+      "arWord": "مَعَهُ",
+      "after": {
+        "id": "1bc0a912-2756-4451-b1e7-be39cc888b79",
+        "ref": "11:8:62#6",
+        "arWord": "مَعَهُ",
+        "vk": "11:8:62",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "12:17:22#12",
+      "arWord": "عَنْهَا",
+      "after": {
+        "id": "e57ed7d1-b560-4b25-bb3d-1579224f87e9",
+        "ref": "12:17:22#12",
+        "arWord": "عَنْهَا",
+        "vk": "12:17:22",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "19:50:17#7",
+      "arWord": "خَلْفَكَ",
+      "after": {
+        "id": "5d54f812-adbd-4efa-be1b-acd0deb0d739",
+        "ref": "19:50:17#7",
+        "arWord": "خَلْفَكَ",
+        "vk": "19:50:17",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "23:54:7#4",
+      "arWord": "عَظِيمَةٍ",
+      "after": {
+        "id": "3c1aa41b-e6ef-495c-ae32-fbe78799d3e7",
+        "ref": "23:54:7#4",
+        "arWord": "عَظِيمَةٍ",
+        "vk": "23:54:7",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": false,
+        "morphology": true,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "24:25:4#4",
+      "arWord": "إِلَيْكُمْ",
+      "after": {
+        "id": "8431a43b-edf9-45a5-9ce6-d2eda8732e15",
+        "ref": "24:25:4#4",
+        "arWord": "إِلَيْكُمْ",
+        "vk": "24:25:4",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    },
+    {
+      "ref": "25:3:61#7",
+      "arWord": "عَلَيَّ",
+      "after": {
+        "id": "fb663014-afdc-453a-8450-838536d5d468",
+        "ref": "25:3:61#7",
+        "arWord": "عَلَيَّ",
+        "vk": "25:3:61",
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      }
+    }
+  ],
+  "unmodifiedNeighborRowsChanged": 0,
+  "allAxesPaZero": true,
+  "regressions": [],
+  "protected92VersesIdentical": true,
+  "overlapWithApprovedV17": {
+    "verses": 0,
+    "rows": 0
+  },
+  "matrices": {
+    "overall": {
+      "cleanToClean": 185367,
+      "alertToClean": 828,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 248156,
+      "baseClean": 185367,
+      "v18Clean": 186195,
+      "netDelta": 828
+    },
+    "lexical": {
+      "cleanToClean": 198937,
+      "alertToClean": 847,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 234567,
+      "baseClean": 198937,
+      "v18Clean": 199784,
+      "netDelta": 847
+    },
+    "lemmaSurface": {
+      "cleanToClean": 192480,
+      "alertToClean": 845,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 241026,
+      "baseClean": 192480,
+      "v18Clean": 193325,
+      "netDelta": 845
+    },
+    "morphology": {
+      "cleanToClean": 197131,
+      "alertToClean": 809,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 236411,
+      "baseClean": 197131,
+      "v18Clean": 197940,
+      "netDelta": 809
+    },
+    "sourceLocator": {
+      "cleanToClean": 385683,
+      "alertToClean": 137,
+      "cleanToAlert_pa": 0,
+      "alertToAlert": 48531,
+      "baseClean": 385683,
+      "v18Clean": 385820,
+      "netDelta": 137
+    }
+  }
+}

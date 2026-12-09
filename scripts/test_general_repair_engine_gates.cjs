@@ -2357,6 +2357,195 @@ try {
   }
 }
 
+// ============================================================================
+// Engine v1.18 Gates (Gate 118 Positive Hebrew+Greek Real Temp-DB Auditor,
+// Gate 119 All 5 Negative Guards: repeated triple, anchor crossing, external
+// secondary-WMS claimant, edition mismatch/TR, valid triple + wrong Arabic)
+// ============================================================================
+{
+  const { evaluateVerseStrictMonotonicExactTriple } = require('./engine_v1_18_strict_monotonic_exact_triple.cjs');
+  const { oshbByBook, sblByBook } = sources;
+
+  const loadV18Rows = (dbFile, b, c, v) => {
+    const raw = execFileSync(sqlitePath, [dbFile], {
+      input: `.mode list\n.separator "|"\nSELECT wm.id, wm.ar_word_position, wm.ar_word, COALESCE(wm.strongs_id,''), COALESCE(wm.orig_word_position,''), COALESCE(wm.verified_locator,''), COALESCE(wm.orig_surface,''), COALESCE(wm.orig_morphology,''), COALESCE(wm.morph_pos,''), COALESCE(wm.morph_source,''), COALESCE(wm.verified_source,''), COALESCE(wm.relation_type,'') FROM verses vr JOIN word_mappings wm ON wm.verse_id=vr.id WHERE vr.book_id=${b} AND vr.chapter_num=${c} AND vr.verse_num=${v} ORDER BY wm.ar_word_position;\n`,
+      encoding: 'utf8'
+    });
+    const wmsRaw = execFileSync(sqlitePath, [dbFile], {
+      input: `.mode list\n.separator "|"\nSELECT wms.rowid, wms.mapping_id, COALESCE(wms.strongs_id,''), COALESCE(wms.link_role,''), COALESCE(wms.orig_word_position,'') FROM verses vr JOIN word_mappings wm ON wm.verse_id=vr.id JOIN word_mapping_strongs wms ON wms.mapping_id=wm.id WHERE vr.book_id=${b} AND vr.chapter_num=${c} AND vr.verse_num=${v} ORDER BY wms.mapping_id, wms.link_order;\n`,
+      encoding: 'utf8'
+    });
+    const wmsMap = new Map();
+    for (const l of wmsRaw.split('\n')) {
+      if (!l.trim()) continue;
+      const [rid, mid, sid, role, pos] = l.split('|');
+      if (!wmsMap.has(mid)) wmsMap.set(mid, []);
+      wmsMap.get(mid).push({ id: rid, strongsId: sid || null, role: role || null, origPos: pos ? parseInt(pos, 10) : null });
+    }
+    return raw.split('\n').filter(l => l.trim()).map(l => {
+      const p = l.split('|');
+      return {
+        id: p[0], arPos: parseInt(p[1], 10), arWord: p[2],
+        strongsId: p[3] || null, origPos: p[4] ? parseInt(p[4], 10) : null,
+        locator: p[5] || null, origSurface: p[6] || null, origMorph: p[7] || null,
+        morphPos: p[8] || null, morphSource: p[9] || null, verifiedSource: p[10] || null,
+        relType: p[11] || null, wms: wmsMap.get(p[0]) || [],
+        st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+      };
+    });
+  };
+
+  // Pre-reset Gen 1:10 (#12->w12, #13->w13) & Matt 8:19 (#1->w1) so Gate 118 stays idempotent before & after promotion
+  const gen1_10_toks = oshbByBook[1].get('Gen.1.10');
+  const matt8_19_toks = sblByBook[40].get('8:19');
+
+  const gen1_10_rows = loadV18Rows(prodDb, 1, 1, 10).map(r => {
+    if (r.arPos === 12) return { ...r, origPos: 12, locator: 'OSHB:B1.C1.V10.w12', wms: r.wms.map(w => ({ ...w, origPos: 12 })), st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } };
+    if (r.arPos === 13) return { ...r, origPos: 13, locator: 'OSHB:B1.C1.V10.w13', wms: r.wms.map(w => ({ ...w, origPos: 13 })), st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false } };
+    return r;
+  });
+  const matt8_19_rows = loadV18Rows(prodDb, 40, 8, 19).map(r => {
+    if (r.arPos === 1) return { ...r, origPos: 1, locator: 'SBLGNT:B40.C8.V19.w1', wms: r.wms.map(w => ({ ...w, origPos: 1 })), st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } };
+    return r;
+  });
+
+  // Minimal deterministic witness index covering the positive cases (and NOT bogus Arabic words)
+  const testWitnessIdx = {
+    pairCount: new Map([
+      ['H3588|انه', 421],
+      ['H2896|حسن', 18],
+      ['G4334|تقدم', 15],
+      ['G4334|فتقدم', 15]
+    ]),
+    diacPosCount: new Map(),
+    diacTotalCount: new Map()
+  };
+
+  const resGen1_10 = evaluateVerseStrictMonotonicExactTriple({
+    book: 1, ch: 1, vs: 10, bhsCh: 1, bhsVs: 10, lang: 'hebrew',
+    tokens: gen1_10_toks, rows: gen1_10_rows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+  const resMatt8_19 = evaluateVerseStrictMonotonicExactTriple({
+    book: 40, ch: 8, vs: 19, bhsCh: 8, bhsVs: 19, lang: 'greek',
+    tokens: matt8_19_toks, rows: matt8_19_rows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+
+  const tmpV18Db = path.join(repoRoot, 'scratch/test_v18_monotonic_ci.db');
+  const tmpV18Status = path.join(repoRoot, 'scratch/test_v18_status_ok.tsv');
+  try {
+    try { fs.unlinkSync(tmpV18Db); } catch (_) {}
+    execFileSync(sqlitePath, [tmpV18Db], {
+      input: `
+        ATTACH DATABASE '${prodDb.replace(/\\/g, '/')}' AS src;
+        CREATE TABLE verses AS SELECT * FROM src.verses WHERE (book_id=1 AND chapter_num=1 AND verse_num=10) OR (book_id=40 AND chapter_num=8 AND verse_num=19);
+        CREATE TABLE word_mappings AS SELECT wm.* FROM src.word_mappings wm JOIN verses v ON v.id=wm.verse_id;
+        CREATE TABLE word_mapping_strongs AS SELECT wms.* FROM src.word_mapping_strongs wms JOIN word_mappings wm ON wm.id=wms.mapping_id;
+        CREATE TABLE strongs_entries AS SELECT * FROM src.strongs_entries WHERE strongs_id IN (SELECT DISTINCT strongs_id FROM word_mappings WHERE strongs_id IS NOT NULL);
+        DETACH DATABASE src;
+      `,
+      encoding: 'utf8'
+    });
+
+    const applySql = ['BEGIN TRANSACTION;'];
+    for (const m of [...(resGen1_10.moves || []), ...(resMatt8_19.moves || [])]) {
+      const escLoc = m.toLocator.replace(/'/g, "''");
+      const escId = m.id.replace(/'/g, "''");
+      applySql.push(`UPDATE word_mappings SET orig_word_position=${m.toPos}, verified_locator='${escLoc}' WHERE id='${escId}';`);
+      applySql.push(`UPDATE word_mapping_strongs SET orig_word_position=${m.toPos} WHERE mapping_id='${escId}' AND link_role='primary';`);
+    }
+    applySql.push('COMMIT;');
+    execFileSync(sqlitePath, [tmpV18Db], { input: applySql.join('\n'), encoding: 'utf8' });
+
+    execFileSync(process.execPath, [path.join(repoRoot, 'scripts/audit_full_66_books_readonly.cjs'), '--dump-status', tmpV18Status], {
+      cwd: repoRoot, env: { ...process.env, AUDIT_DB_PATH: tmpV18Db }, stdio: 'pipe'
+    });
+    const stM = new Map();
+    for (const l of fs.readFileSync(tmpV18Status, 'utf8').split('\n')) {
+      if (!l.trim()) continue;
+      const [id, ref, arWord, overall] = l.split('\t');
+      stM.set(ref, overall === '1');
+    }
+    const all3Pass = stM.get('1:1:10#12') === true && stM.get('1:1:10#13') === true && stM.get('40:8:19#1') === true;
+
+    assert(
+      resGen1_10.accepted && resGen1_10.moves.length === 2 &&
+      resMatt8_19.accepted && resMatt8_19.moves.length === 1 &&
+      all3Pass,
+      'Gate 118 (v1.18 Positive Hebrew+Greek Real Temp-DB Auditor Gate): Gen 1:10 (#12,#13) & Matt 8:19 (#1) re-indexed atomically and pass all 4 axes in real frozen auditor',
+      JSON.stringify({ gen1_10: resGen1_10.accepted, matt8_19: resMatt8_19.accepted, all3Pass })
+    );
+  } finally {
+    try { fs.unlinkSync(tmpV18Db); } catch (_) {}
+    try { fs.unlinkSync(tmpV18Status); } catch (_) {}
+  }
+
+  // Gate 119: All 5 Required Negative Guards
+  // (1) Repeated exact triple in source
+  const dupToks = [...gen1_10_toks, { ...gen1_10_toks.find(t => t.index === 11), index: 99 }];
+  const neg1 = evaluateVerseStrictMonotonicExactTriple({
+    book: 1, ch: 1, vs: 10, bhsCh: 1, bhsVs: 10, lang: 'hebrew',
+    tokens: dupToks, rows: gen1_10_rows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+
+  // (2) Crossing a fixed/clean anchor (clean non-syntactic anchor at arPos=10 with origPos=13 so #12->w11 crosses it while w11 & w12 are free)
+  const crossRows = gen1_10_rows.map(r => r.arPos === 10 ? { ...r, origPos: 13, locator: 'OSHB:B1.C1.V10.w13', wms: [{ id: 'x', strongsId: r.strongsId, role: 'primary', origPos: 13 }] } : r);
+  const neg2 = evaluateVerseStrictMonotonicExactTriple({
+    book: 1, ch: 1, vs: 10, bhsCh: 1, bhsVs: 10, lang: 'hebrew',
+    tokens: gen1_10_toks, rows: crossRows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+
+  // (3) External claimant (secondary WMS component on a clean neighbor claims target w11)
+  const extClaimRows = gen1_10_rows.map(r => r.arPos === 10 ? { ...r, wms: [...r.wms, { id: 'sec', strongsId: 'H3588', role: 'secondary', origPos: 11 }] } : r);
+  const neg3 = evaluateVerseStrictMonotonicExactTriple({
+    book: 1, ch: 1, vs: 10, bhsCh: 1, bhsVs: 10, lang: 'hebrew',
+    tokens: gen1_10_toks, rows: extClaimRows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+
+  // (4) Edition mismatch (TR locator / morph_source='morphgnt_tr')
+  const trRows = matt8_19_rows.map(r => r.arPos === 1 ? { ...r, locator: 'TR:B40.C8.V19.w1', morphSource: 'morphgnt_tr' } : r);
+  const neg4 = evaluateVerseStrictMonotonicExactTriple({
+    book: 40, ch: 8, vs: 19, bhsCh: 8, bhsVs: 19, lang: 'greek',
+    tokens: matt8_19_toks, rows: trRows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+
+  // (5a) Valid exact triple with contextually WRONG Arabic POS (copula وَكَانَ on conjunction H3588)
+  const wrongArPosRows = gen1_10_rows.map(r => r.arPos === 12 ? { ...r, arWord: 'وَكَانَ' } : r);
+  const neg5a = evaluateVerseStrictMonotonicExactTriple({
+    book: 1, ch: 1, vs: 10, bhsCh: 1, bhsVs: 10, lang: 'hebrew',
+    tokens: gen1_10_toks, rows: wrongArPosRows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+
+  // (5b) Valid exact triple with contextually WRONG Arabic lexical witness (أُورُشَلِيمَ on H2896 טוֹב)
+  const wrongArLexRows = gen1_10_rows.map(r => r.arPos === 13 ? { ...r, arWord: 'أُورُشَلِيمَ' } : r);
+  const neg5b = evaluateVerseStrictMonotonicExactTriple({
+    book: 1, ch: 1, vs: 10, bhsCh: 1, bhsVs: 10, lang: 'hebrew',
+    tokens: gen1_10_toks, rows: wrongArLexRows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+
+  // (5c) Valid exact triple on pure Greek conjunction G2532 καὶ with Arabic content verb وَقَالَ (Mark 8:24 #2)
+  const mark8_24_toks = sblByBook[41].get('8:24');
+  const mark8_24_rows = loadV18Rows(prodDb, 41, 8, 24).map(r =>
+    r.arPos === 2 ? { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } } : r
+  );
+  const neg5c = evaluateVerseStrictMonotonicExactTriple({
+    book: 41, ch: 8, vs: 24, bhsCh: 8, bhsVs: 24, lang: 'greek',
+    tokens: mark8_24_toks, rows: mark8_24_rows, isProtected: false,
+    witnessIdx: { pairCount: new Map([['G2532|وقال', 73]]), diacPosCount: new Map(), diacTotalCount: new Map() }
+  });
+
+  assert(
+    !neg1.accepted && neg1.reason === 'DEFERRED_REPEATED_EXACT_TRIPLE_IN_SOURCE' &&
+    !neg2.accepted && neg2.reason === 'DEFERRED_ANCHOR_CROSSING_OR_NON_MONOTONIC' &&
+    !neg3.accepted && neg3.reason === 'DEFERRED_EXTERNAL_CLAIMANT_OCCUPIES_TARGET' &&
+    !neg4.accepted && neg4.reason === 'DEFERRED_EDITION_TR_EXCLUDED' &&
+    !neg5a.accepted && String(neg5a.reason).startsWith('DEFERRED_CONTEXTUAL_GUARD:') &&
+    !neg5b.accepted && neg5b.reason === 'DEFERRED_ZERO_CLEAN_ARABIC_WITNESS' &&
+    !neg5c.accepted && String(neg5c.reason).includes('DEFERRED_PURE_CONJ_ON_CONTENT_WORD'),
+    'Gate 119 (v1.18 All 5 Negative Guards + Mark 8:24 Pure-Conj Guard): repeated triple, anchor crossing, external secondary-WMS claimant, TR edition mismatch, and valid-triple/wrong-Arabic (POS, lexical, & Mark 8:24 وَقَالَ->καὶ) ALL strictly REJECTED',
+    JSON.stringify({ neg1: neg1.reason, neg2: neg2.reason, neg3: neg3.reason, neg4: neg4.reason, neg5a: neg5a.reason, neg5b: neg5b.reason, neg5c: neg5c.reason })
+  );
+}
+
 console.log('\n================================================================================');
 console.log(`  GENERAL REPAIR ENGINE v1.2 GATES SUMMARY: ${passed} PASSED, ${failed} FAILED (TOTAL ${passed + failed})`);
 console.log('================================================================================');

@@ -1,0 +1,58 @@
+{
+  "engine": "Engine v1.18 (Strict Monotonic Full-Verse Exact-Triple Bijection)",
+  "generatedAt": "2026-12-09T08:25:43.367Z",
+  "baseDbVersion": "v398",
+  "baseDbSha256": "4a37350711847037bd576f5114f8c3d586862adf7ca7c2a29f24c5bbdda756cf",
+  "isolatedDbPath": "scratch/isolated_full_66books_engine_v1_18.db",
+  "isolatedDbSha256": "f7d916c8f5a6e51c4563a0a0aefb62ca5a39263cf41456e52d20c697f9c26ded",
+  "frozenDiffPath": "scripts/engine_v1_18_frozen_diff.jsonl",
+  "frozenDiffSha256": "059849a84d0b7695770839fa0ddefe93a7054accecb1632ca935490e991c01e6",
+  "allowedNormalizationSpec": {
+    "lexicalOT": "verifyHebrewStrongsAgainstLemma(strongs_id, tok.lemma, orig_morphology), excluding OSHB + compounds",
+    "lexicalNT": "greekStrongsMatchesLemma(strongs_id, tok.lemma) on SBLGNT only (TR excluded)",
+    "surfaceOT": "canonHebSurface(orig_surface) === canonHebSurface(tok.text) (cantillation/punctuation strip, preserves letters/nikkud)",
+    "surfaceNT": "normGreekWord(orig_surface) === normGreekWord(tok.surfaceClean|surfaceNorm|surfacePunct) (NFC + lowercase + punctuation strip)",
+    "morphology": "exact string equality orig_morphology === tok.morph",
+    "contextualArabicProof": "checkFullContextualGuards + cleanWitnessCount(strongs_id, arWordVariant) >= 1"
+  },
+  "strictMonotonicCandidatePool": {
+    "verses": 447,
+    "rows": 1535,
+    "byLang": {
+      "hebrew": 1453,
+      "aramaic": 0,
+      "greek": 82
+    }
+  },
+  "accepted": {
+    "verses": 287,
+    "rows": 847,
+    "byLang": {
+      "hebrew": 809,
+      "aramaic": 0,
+      "greek": 38
+    }
+  },
+  "deferredFromStrictPoolVersesByReason": {
+    "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS": 150,
+    "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH(ar=ام,pos=noun)": 3,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 1,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=الأَشْرَارُ,targetPos=verb,cleanTot=13)": 1,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_GREEK_PREP_PRONOUN_INCOMPLETE": 2,
+    "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE(ar=وكان,pos=conjunction)": 1,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PURE_CONJ_ON_CONTENT_WORD(ar=وقال)": 1,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=هِيرُودُسَ,targetPos=proper_noun,cleanTot=12)": 1
+  },
+  "deferredFromStrictPoolRowsByReason": {
+    "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS": 664,
+    "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH(ar=ام,pos=noun)": 3,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 3,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=الأَشْرَارُ,targetPos=verb,cleanTot=13)": 3,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_GREEK_PREP_PRONOUN_INCOMPLETE": 6,
+    "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE(ar=وكان,pos=conjunction)": 1,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PURE_CONJ_ON_CONTENT_WORD(ar=وقال)": 1,
+    "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=هِيرُودُسَ,targetPos=proper_noun,cleanTot=12)": 7
+  },
+  "protectedRegistry92VersesIdentical": true,
+  "elapsedMs": 19612
+}

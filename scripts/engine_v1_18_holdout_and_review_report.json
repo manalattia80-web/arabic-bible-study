@@ -1,0 +1,726 @@
+{
+  "engineVersion": "v1.18",
+  "generatedAt": "2026-12-09T08:26:49.792Z",
+  "samplingMethod": "SHA-256 counter-mode Fisher-Yates shuffle (seeded, without replacement)",
+  "seed": "engine_v1_18_strict_monotonic_exact_triple_holdout_2026_12_09",
+  "exclusionRegistryPath": "scripts/engine_v1_18_holdout_exclusion_list.json",
+  "exclusionRegistrySha256": "59312f700ccf502306ea66e44eab74eeb845eb95917fc124aba02fcde51d3435",
+  "totalExcludedVerses": 3615,
+  "overlapWithSample": 0,
+  "unseenEligiblePoolCounts": {
+    "ACCEPTED_HEBREW": 222,
+    "ACCEPTED_GREEK": 16,
+    "DEFERRED_STRICT_POOL": 134
+  },
+  "quotas": {
+    "ACCEPTED_HEBREW": 10,
+    "ACCEPTED_GREEK": 5,
+    "DEFERRED_STRICT_POOL": 5,
+    "total": 20
+  },
+  "wholeVerseTotalRecords": 185,
+  "wholeVerseCleanBefore": 114,
+  "wholeVerseCleanAfter": 160,
+  "wholeVerseNetGain": 46,
+  "regressionsPa": 0,
+  "items": [
+    {
+      "vk": "11:13:19",
+      "ref": "1Kgs 13:19",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 8,
+      "cleanBefore": 5,
+      "cleanAfter": 8,
+      "deltaClean": 3,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 6,
+          "arWord": "بَيْتِهِ",
+          "strongsId": "H1004",
+          "origSurface": "בְּבֵית֖וֹ",
+          "origMorph": "HR/Ncmsc/Sp3ms",
+          "move": "w6->w5",
+          "cleanWitnessCount": 61
+        },
+        {
+          "arPos": 7,
+          "arWord": "وَشَرِبَ",
+          "strongsId": "H8354",
+          "origSurface": "וַיֵּ֥שְׁתְּ",
+          "origMorph": "HC/Vqw3ms",
+          "move": "w7->w6",
+          "cleanWitnessCount": 11
+        },
+        {
+          "arPos": 8,
+          "arWord": "مَاءً",
+          "strongsId": "H4325",
+          "origSurface": "מָֽיִם",
+          "origMorph": "HNcmpa",
+          "move": "w8->w7",
+          "cleanWitnessCount": 87
+        }
+      ]
+    },
+    {
+      "vk": "1:42:31",
+      "ref": "Gen 42:31",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 6,
+      "cleanBefore": 5,
+      "cleanAfter": 6,
+      "deltaClean": 1,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "نَحْنُ",
+          "strongsId": "H587",
+          "origSurface": "אֲנָ֑חְנוּ",
+          "origMorph": "HPp1cp",
+          "move": "w3->w4",
+          "cleanWitnessCount": 39
+        }
+      ]
+    },
+    {
+      "vk": "20:14:27",
+      "ref": "Prov 14:27",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 8,
+      "cleanBefore": 6,
+      "cleanAfter": 8,
+      "deltaClean": 2,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 7,
+          "arWord": "أَشْرَاكِ",
+          "strongsId": "H4170",
+          "origSurface": "מִמֹּ֥קְשֵׁי",
+          "origMorph": "HR/Ncmpc",
+          "move": "w7->w6",
+          "cleanWitnessCount": 1
+        },
+        {
+          "arPos": 8,
+          "arWord": "الْمَوْتِ",
+          "strongsId": "H4194",
+          "origSurface": "מָֽוֶת",
+          "origMorph": "HNcmsa",
+          "move": "w8->w7",
+          "cleanWitnessCount": 32
+        }
+      ]
+    },
+    {
+      "vk": "13:19:8",
+      "ref": "1Chr 19:8",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 8,
+      "cleanBefore": 5,
+      "cleanAfter": 8,
+      "deltaClean": 3,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 2,
+          "arWord": "سَمِعَ",
+          "strongsId": "H8085",
+          "origSurface": "וַיִּשְׁמַ֖ע",
+          "origMorph": "HC/Vqw3ms",
+          "move": "w2->w1",
+          "cleanWitnessCount": 117
+        },
+        {
+          "arPos": 3,
+          "arWord": "دَاوُدُ",
+          "strongsId": "H1732",
+          "origSurface": "דָּוִ֑יד",
+          "origMorph": "HNp",
+          "move": "w3->w2",
+          "cleanWitnessCount": 640
+        },
+        {
+          "arPos": 4,
+          "arWord": "أَرْسَلَ",
+          "strongsId": "H7971",
+          "origSurface": "וַיִּשְׁלַח֙",
+          "origMorph": "HC/Vqw3ms",
+          "move": "w4->w3",
+          "cleanWitnessCount": 207
+        }
+      ]
+    },
+    {
+      "vk": "5:32:1",
+      "ref": "Deut 32:1",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 8,
+      "cleanBefore": 2,
+      "cleanAfter": 8,
+      "deltaClean": 6,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "السَّمَاوَاتُ",
+          "strongsId": "H8064",
+          "origSurface": "הַשָּׁמַ֖יִם",
+          "origMorph": "HTd/Ncmpa",
+          "move": "w3->w2",
+          "cleanWitnessCount": 70
+        },
+        {
+          "arPos": 4,
+          "arWord": "فَأَتَكَلَّمَ",
+          "strongsId": "H1696",
+          "origSurface": "וַאֲדַבֵּ֑רָה",
+          "origMorph": "HC/Vph1cs",
+          "move": "w4->w3",
+          "cleanWitnessCount": 24
+        },
+        {
+          "arPos": 5,
+          "arWord": "وَلْتَسْمَعِ",
+          "strongsId": "H8085",
+          "origSurface": "וְתִשְׁמַ֥ע",
+          "origMorph": "HC/Vqj3fs",
+          "move": "w5->w4",
+          "cleanWitnessCount": 25
+        },
+        {
+          "arPos": 6,
+          "arWord": "الأَرْضُ",
+          "strongsId": "H776",
+          "origSurface": "הָאָ֖רֶץ",
+          "origMorph": "HTd/Ncbsa",
+          "move": "w6->w5",
+          "cleanWitnessCount": 569
+        },
+        {
+          "arPos": 7,
+          "arWord": "أَقْوَالَ",
+          "strongsId": "H561",
+          "origSurface": "אִמְרֵי",
+          "origMorph": "HNcmpc",
+          "move": "w7->w6",
+          "cleanWitnessCount": 1
+        },
+        {
+          "arPos": 8,
+          "arWord": "فَمِي",
+          "strongsId": "H6310",
+          "origSurface": "פִֽי",
+          "origMorph": "HNcmsc/Sp1cs",
+          "move": "w8->w7",
+          "cleanWitnessCount": 19
+        }
+      ]
+    },
+    {
+      "vk": "14:7:4",
+      "ref": "2Chr 7:4",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 9,
+      "cleanBefore": 2,
+      "cleanAfter": 9,
+      "deltaClean": 7,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "الْمَلِكَ",
+          "strongsId": "H4428",
+          "origSurface": "וְהַמֶּ֖לֶךְ",
+          "origMorph": "HC/Td/Ncmsa",
+          "move": "w3->w1",
+          "cleanWitnessCount": 526
+        },
+        {
+          "arPos": 4,
+          "arWord": "وَكُلَّ",
+          "strongsId": "H3605",
+          "origSurface": "וְכָל",
+          "origMorph": "HC/Ncmsc",
+          "move": "w4->w2",
+          "cleanWitnessCount": 1127
+        },
+        {
+          "arPos": 5,
+          "arWord": "الشَّعْبِ",
+          "strongsId": "H5971",
+          "origSurface": "הָעָ֑ם",
+          "origMorph": "HTd/Ncmsa",
+          "move": "w5->w3",
+          "cleanWitnessCount": 366
+        },
+        {
+          "arPos": 6,
+          "arWord": "ذَبَحُوا",
+          "strongsId": "H2076",
+          "origSurface": "זֹבְחִ֥ים",
+          "origMorph": "HVqrmpa",
+          "move": "w6->w4",
+          "cleanWitnessCount": 9
+        },
+        {
+          "arPos": 7,
+          "arWord": "ذَبَائِحَ",
+          "strongsId": "H2077",
+          "origSurface": "זֶ֖בַח",
+          "origMorph": "HNcmsa",
+          "move": "w7->w5",
+          "cleanWitnessCount": 15
+        },
+        {
+          "arPos": 8,
+          "arWord": "أَمَامَ",
+          "strongsId": "H6440",
+          "origSurface": "לִפְנֵ֥י",
+          "origMorph": "HR/Ncbpc",
+          "move": "w8->w6",
+          "cleanWitnessCount": 238
+        },
+        {
+          "arPos": 9,
+          "arWord": "الرَّبِّ",
+          "strongsId": "H3068",
+          "origSurface": "יְהוָֽה",
+          "origMorph": "HNp",
+          "move": "w9->w7",
+          "cleanWitnessCount": 2606
+        }
+      ]
+    },
+    {
+      "vk": "19:26:10",
+      "ref": "Ps 26:10",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 7,
+      "cleanBefore": 2,
+      "cleanAfter": 7,
+      "deltaClean": 5,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "أَيْدِيهِمْ",
+          "strongsId": "H3027",
+          "origSurface": "בִּידֵיהֶ֥ם",
+          "origMorph": "HR/Ncbdc/Sp3mp",
+          "move": "w3->w2",
+          "cleanWitnessCount": 32
+        },
+        {
+          "arPos": 4,
+          "arWord": "رَذِيلَةٌ",
+          "strongsId": "H2154",
+          "origSurface": "זִמָּ֑ה",
+          "origMorph": "HNcfsa",
+          "move": "w4->w3",
+          "cleanWitnessCount": 4
+        },
+        {
+          "arPos": 5,
+          "arWord": "وَيَمِينُهُمْ",
+          "strongsId": "H3225",
+          "origSurface": "וִֽ֝ימִינָ֗ם",
+          "origMorph": "HC/Ncfsc/Sp3mp",
+          "move": "w5->w4",
+          "cleanWitnessCount": 2
+        },
+        {
+          "arPos": 6,
+          "arWord": "مَلآنَةٌ",
+          "strongsId": "H4390",
+          "origSurface": "מָ֣לְאָה",
+          "origMorph": "HVqp3fs",
+          "move": "w6->w5",
+          "cleanWitnessCount": 5
+        },
+        {
+          "arPos": 7,
+          "arWord": "رِشْوَةً",
+          "strongsId": "H7810",
+          "origSurface": "שֹּֽׁחַד",
+          "origMorph": "HNcmsa",
+          "move": "w7->w6",
+          "cleanWitnessCount": 1
+        }
+      ]
+    },
+    {
+      "vk": "19:78:42",
+      "ref": "Ps 78:42",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 7,
+      "cleanBefore": 5,
+      "cleanAfter": 7,
+      "deltaClean": 2,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "يَدَهُ",
+          "strongsId": "H3027",
+          "origSurface": "יָד֑וֹ",
+          "origMorph": "HNcbsc/Sp3ms",
+          "move": "w3->w4",
+          "cleanWitnessCount": 97
+        },
+        {
+          "arPos": 4,
+          "arWord": "يَوْمَ",
+          "strongsId": "H3117",
+          "origSurface": "י֝֗וֹם",
+          "origMorph": "HNcmsa",
+          "move": "w4->w5",
+          "cleanWitnessCount": 114
+        }
+      ]
+    },
+    {
+      "vk": "3:2:12",
+      "ref": "Lev 2:12",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 11,
+      "cleanBefore": 10,
+      "cleanAfter": 11,
+      "deltaClean": 1,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 4,
+          "arWord": "لِلرَّبِّ",
+          "strongsId": "H3068",
+          "origSurface": "לַיהוָ֑ה",
+          "origMorph": "HR/Np",
+          "move": "w4->w5",
+          "cleanWitnessCount": 232
+        }
+      ]
+    },
+    {
+      "vk": "10:3:24",
+      "ref": "2Sam 3:24",
+      "lang": "hebrew",
+      "stratum": "ACCEPTED_HEBREW",
+      "deferredReason": null,
+      "totalRows": 15,
+      "cleanBefore": 11,
+      "cleanAfter": 14,
+      "deltaClean": 3,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 10,
+          "arWord": "جَاءَ",
+          "strongsId": "H935",
+          "origSurface": "בָ֤א",
+          "origMorph": "HVqp3ms",
+          "move": "w10->w9",
+          "cleanWitnessCount": 178
+        },
+        {
+          "arPos": 11,
+          "arWord": "أَبْنَيْرُ",
+          "strongsId": "H74",
+          "origSurface": "אַבְנֵר֙",
+          "origMorph": "HNp",
+          "move": "w11->w10",
+          "cleanWitnessCount": 30
+        },
+        {
+          "arPos": 12,
+          "arWord": "إِلَيْكَ",
+          "strongsId": "H413",
+          "origSurface": "אֵלֶ֔יךָ",
+          "origMorph": "HR/Sp2ms",
+          "move": "w12->w11",
+          "cleanWitnessCount": 29
+        },
+        {
+          "arPos": 13,
+          "arWord": "لِمَاذَا",
+          "strongsId": "H4100",
+          "origSurface": "לָמָּה",
+          "origMorph": "HR/Ti",
+          "move": "w13->w12",
+          "cleanWitnessCount": 223
+        }
+      ]
+    },
+    {
+      "vk": "43:18:9",
+      "ref": "John 18:9",
+      "lang": "greek",
+      "stratum": "ACCEPTED_GREEK",
+      "deferredReason": null,
+      "totalRows": 11,
+      "cleanBefore": 6,
+      "cleanAfter": 11,
+      "deltaClean": 5,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 1,
+          "arWord": "لِيَتِمَّ",
+          "strongsId": "G4137",
+          "origSurface": "πληρωθῇ",
+          "origMorph": "V- 3APS-S--",
+          "move": "w1->w2",
+          "cleanWitnessCount": 10
+        },
+        {
+          "arPos": 2,
+          "arWord": "الْقَوْلُ",
+          "strongsId": "G3056",
+          "origSurface": "λόγος",
+          "origMorph": "N- ----NSM-",
+          "move": "w2->w4",
+          "cleanWitnessCount": 6
+        },
+        {
+          "arPos": 3,
+          "arWord": "الَّذِي",
+          "strongsId": "G3739",
+          "origSurface": "ὃν",
+          "origMorph": "RR ----ASM-",
+          "move": "w3->w5",
+          "cleanWitnessCount": 219
+        },
+        {
+          "arPos": 4,
+          "arWord": "قَالَهُ",
+          "strongsId": "G3004",
+          "origSurface": "εἶπεν",
+          "origMorph": "V- 3AAI-S--",
+          "move": "w4->w6",
+          "cleanWitnessCount": 1
+        },
+        {
+          "arPos": 6,
+          "arWord": "الَّذِينَ",
+          "strongsId": "G3739",
+          "origSurface": "Οὓς",
+          "origMorph": "RR ----APM-",
+          "move": "w6->w8",
+          "cleanWitnessCount": 25
+        }
+      ]
+    },
+    {
+      "vk": "43:14:13",
+      "ref": "John 14:13",
+      "lang": "greek",
+      "stratum": "ACCEPTED_GREEK",
+      "deferredReason": null,
+      "totalRows": 8,
+      "cleanBefore": 7,
+      "cleanAfter": 8,
+      "deltaClean": 1,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 1,
+          "arWord": "وَمَهْمَا",
+          "strongsId": "G3739",
+          "origSurface": "ὅ",
+          "origMorph": "RR ----ASN-",
+          "move": "w1->w2",
+          "cleanWitnessCount": 4
+        }
+      ]
+    },
+    {
+      "vk": "45:8:2",
+      "ref": "Rom 8:2",
+      "lang": "greek",
+      "stratum": "ACCEPTED_GREEK",
+      "deferredReason": null,
+      "totalRows": 13,
+      "cleanBefore": 8,
+      "cleanAfter": 13,
+      "deltaClean": 5,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 1,
+          "arWord": "لأَنَّ",
+          "strongsId": "G1063",
+          "origSurface": "γὰρ",
+          "origMorph": "C- --------",
+          "move": "w1->w2",
+          "cleanWitnessCount": 139
+        },
+        {
+          "arPos": 2,
+          "arWord": "نَامُوسَ",
+          "strongsId": "G3551",
+          "origSurface": "νόμος",
+          "origMorph": "N- ----NSM-",
+          "move": "w2->w3",
+          "cleanWitnessCount": 14
+        },
+        {
+          "arPos": 3,
+          "arWord": "رُوحِ",
+          "strongsId": "G4151",
+          "origSurface": "πνεύματος",
+          "origMorph": "N- ----GSN-",
+          "move": "w3->w5",
+          "cleanWitnessCount": 35
+        },
+        {
+          "arPos": 5,
+          "arWord": "فِي",
+          "strongsId": "G1722",
+          "origSurface": "ἐν",
+          "origMorph": "P- --------",
+          "move": "w5->w8",
+          "cleanWitnessCount": 778
+        },
+        {
+          "arPos": 11,
+          "arWord": "نَامُوسِ",
+          "strongsId": "G3551",
+          "origSurface": "νόμου",
+          "origMorph": "N- ----GSM-",
+          "move": "w2->w15",
+          "cleanWitnessCount": 14
+        }
+      ]
+    },
+    {
+      "vk": "40:9:34",
+      "ref": "Matt 9:34",
+      "lang": "greek",
+      "stratum": "ACCEPTED_GREEK",
+      "deferredReason": null,
+      "totalRows": 7,
+      "cleanBefore": 6,
+      "cleanAfter": 7,
+      "deltaClean": 1,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 1,
+          "arWord": "أَمَّا",
+          "strongsId": "G1161",
+          "origSurface": "δὲ",
+          "origMorph": "C- --------",
+          "move": "w1->w2",
+          "cleanWitnessCount": 144
+        }
+      ]
+    },
+    {
+      "vk": "48:1:1",
+      "ref": "Gal 1:1",
+      "lang": "greek",
+      "stratum": "ACCEPTED_GREEK",
+      "deferredReason": null,
+      "totalRows": 16,
+      "cleanBefore": 15,
+      "cleanAfter": 16,
+      "deltaClean": 1,
+      "pa": 0,
+      "modifiedRows": [
+        {
+          "arPos": 7,
+          "arWord": "بِإِنْسَانٍ",
+          "strongsId": "G444",
+          "origSurface": "ἀνθρώπου",
+          "origMorph": "N- ----GSM-",
+          "move": "w7->w8",
+          "cleanWitnessCount": 46
+        }
+      ]
+    },
+    {
+      "vk": "4:11:30",
+      "ref": "Num 11:30",
+      "lang": "hebrew",
+      "stratum": "DEFERRED_STRICT_POOL",
+      "deferredReason": "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS",
+      "totalRows": 8,
+      "cleanBefore": 1,
+      "cleanAfter": 1,
+      "deltaClean": 0,
+      "pa": 0,
+      "modifiedRows": []
+    },
+    {
+      "vk": "19:118:11",
+      "ref": "Ps 118:11",
+      "lang": "hebrew",
+      "stratum": "DEFERRED_STRICT_POOL",
+      "deferredReason": "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS",
+      "totalRows": 6,
+      "cleanBefore": 5,
+      "cleanAfter": 5,
+      "deltaClean": 0,
+      "pa": 0,
+      "modifiedRows": []
+    },
+    {
+      "vk": "44:15:26",
+      "ref": "Acts 15:26",
+      "lang": "greek",
+      "stratum": "DEFERRED_STRICT_POOL",
+      "deferredReason": "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS",
+      "totalRows": 9,
+      "cleanBefore": 8,
+      "cleanAfter": 8,
+      "deltaClean": 0,
+      "pa": 0,
+      "modifiedRows": []
+    },
+    {
+      "vk": "23:42:18",
+      "ref": "Isa 42:18",
+      "lang": "hebrew",
+      "stratum": "DEFERRED_STRICT_POOL",
+      "deferredReason": "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS",
+      "totalRows": 7,
+      "cleanBefore": 2,
+      "cleanAfter": 2,
+      "deltaClean": 0,
+      "pa": 0,
+      "modifiedRows": []
+    },
+    {
+      "vk": "23:42:6",
+      "ref": "Isa 42:6",
+      "lang": "hebrew",
+      "stratum": "DEFERRED_STRICT_POOL",
+      "deferredReason": "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS",
+      "totalRows": 13,
+      "cleanBefore": 3,
+      "cleanAfter": 3,
+      "deltaClean": 0,
+      "pa": 0,
+      "modifiedRows": []
+    }
+  ]
+}

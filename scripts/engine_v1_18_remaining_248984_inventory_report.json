@@ -1,0 +1,328 @@
+{
+  "generatedAt": "2026-12-09T08:01:08.045Z",
+  "baseDb": "v398 (4a37350711847037bd576f5114f8c3d586862adf7ca7c2a29f24c5bbdda756cf)",
+  "totalAlerted": 248984,
+  "g1Sub": {
+    "morphOnly": 929,
+    "surfOnly": 1527,
+    "bothMorphAndSurf": 4896,
+    "byLang": {
+      "hebrew": 5408,
+      "aramaic": 84,
+      "greek": 1860
+    }
+  },
+  "g2Sub": {
+    "badOrMissingLocator": 264,
+    "duplicateCollision": 1530,
+    "wmsSyncOnly": 1942
+  },
+  "buckets": {
+    "G1_VERIFIED_LINK_MORPH_OR_SURFACE_ONLY": {
+      "total": 7352,
+      "hebrew": 5408,
+      "aramaic": 84,
+      "greek": 1860,
+      "samples": [
+        {
+          "ref": "Gen 1:6 #11",
+          "arWord": "مِيَاهٍ",
+          "strongsId": "H4325",
+          "origPos": 11,
+          "origMorph": "HNcmpa",
+          "morphCase": "absolute",
+          "surfOk": false,
+          "morphOk": true
+        },
+        {
+          "ref": "Gen 1:29 #14",
+          "arWord": "وَكُلَّ",
+          "strongsId": "H3605",
+          "origPos": 14,
+          "origMorph": "HNcmsc",
+          "morphCase": "construct",
+          "surfOk": false,
+          "morphOk": true
+        },
+        {
+          "ref": "Gen 1:30 #2",
+          "arWord": "حَيَوَانِ",
+          "strongsId": "H2416",
+          "origPos": 2,
+          "origMorph": "HNcfsc",
+          "morphCase": "construct",
+          "surfOk": false,
+          "morphOk": true
+        },
+        {
+          "ref": "Gen 2:4 #2",
+          "arWord": "مَبَادِئُ",
+          "strongsId": "H8435",
+          "origPos": 2,
+          "origMorph": "HNcfpc",
+          "morphCase": "construct",
+          "surfOk": false,
+          "morphOk": true
+        }
+      ]
+    },
+    "G2_LEXICAL_PASS_LOCATOR_FAIL": {
+      "total": 3736,
+      "hebrew": 3022,
+      "aramaic": 90,
+      "greek": 624,
+      "samples": [
+        {
+          "ref": "Gen 1:1 #2",
+          "arWord": "الْبَدْءِ",
+          "strongsId": "H7225",
+          "origPos": 1,
+          "loc": "Gen.1.1#ar2->orig#1 (H7225, HR/Ncfsa)"
+        },
+        {
+          "ref": "Gen 1:1 #4",
+          "arWord": "اللهُ",
+          "strongsId": "H430",
+          "origPos": 3,
+          "loc": "Gen.1.1#ar4->orig#3 (H430, HNcmpa)"
+        },
+        {
+          "ref": "Gen 1:1 #5",
+          "arWord": "السَّمَاوَاتِ",
+          "strongsId": "H8064",
+          "origPos": 5,
+          "loc": "Gen.1.1#ar5->orig#5 (H8064, HTd/Ncmpa)"
+        },
+        {
+          "ref": "Gen 1:1 #6",
+          "arWord": "وَالأَرْضَ",
+          "strongsId": "H776",
+          "origPos": 7,
+          "loc": "Gen.1.1#ar6->orig#7 (H776, HTd/Ncbsa)"
+        }
+      ]
+    },
+    "G3_DISPLACED_UNIQUE_FREE_TARGET": {
+      "total": 10255,
+      "hebrew": 8795,
+      "aramaic": 90,
+      "greek": 1370,
+      "samples": [
+        {
+          "ref": "Gen 1:6 #6",
+          "arWord": "وَسَطِ",
+          "strongsId": "H8432",
+          "fromPos": 6,
+          "toPos": 5
+        },
+        {
+          "ref": "Gen 1:10 #12",
+          "arWord": "أَنَّهُ",
+          "strongsId": "H3588",
+          "fromPos": 12,
+          "toPos": 11
+        },
+        {
+          "ref": "Gen 1:12 #15",
+          "arWord": "اللهُ",
+          "strongsId": "H430",
+          "fromPos": 15,
+          "toPos": 16
+        },
+        {
+          "ref": "Gen 1:14 #6",
+          "arWord": "جَلَدِ",
+          "strongsId": "H7549",
+          "fromPos": 6,
+          "toPos": 5
+        }
+      ]
+    },
+    "G4_DISPLACED_UNIQUE_OCCUPIED_BY_ALERTED": {
+      "total": 100226,
+      "hebrew": 78627,
+      "aramaic": 942,
+      "greek": 20657,
+      "samples": [
+        {
+          "ref": "Gen 1:6 #9",
+          "arWord": "فَاصِلاً",
+          "strongsId": "H914",
+          "fromPos": 9,
+          "toPos": 8,
+          "occ": [
+            "#8:وَلْيَكُنْ(clean=false)"
+          ]
+        },
+        {
+          "ref": "Gen 1:6 #10",
+          "arWord": "بَيْنَ",
+          "strongsId": "H996",
+          "fromPos": 10,
+          "toPos": 9,
+          "occ": [
+            "#9:فَاصِلاً(clean=false)"
+          ]
+        },
+        {
+          "ref": "Gen 1:7 #4",
+          "arWord": "وَفَصَلَ",
+          "strongsId": "H914",
+          "fromPos": 4,
+          "toPos": 5,
+          "occ": [
+            "#5:بَيْنَ(clean=false)"
+          ]
+        },
+        {
+          "ref": "Gen 1:7 #8",
+          "arWord": "تَحْتَ",
+          "strongsId": "H8478",
+          "fromPos": 8,
+          "toPos": 9,
+          "occ": [
+            "#9:الْجَلَدِ(clean=false)"
+          ]
+        }
+      ]
+    },
+    "G5_DISPLACED_REPEATED_IN_SOURCE": {
+      "total": 79194,
+      "hebrew": 56549,
+      "aramaic": 830,
+      "greek": 21815,
+      "samples": [
+        {
+          "ref": "Gen 1:6 #7",
+          "arWord": "الْمِيَاهِ",
+          "strongsId": "H4325",
+          "srcOcc": 3,
+          "arOcc": 3
+        },
+        {
+          "ref": "Gen 1:6 #8",
+          "arWord": "وَلْيَكُنْ",
+          "strongsId": "H1961",
+          "srcOcc": 2,
+          "arOcc": 2
+        },
+        {
+          "ref": "Gen 1:6 #12",
+          "arWord": "وَمِيَاهٍ",
+          "strongsId": "H4325",
+          "srcOcc": 3,
+          "arOcc": 3
+        },
+        {
+          "ref": "Gen 1:7 #3",
+          "arWord": "الْجَلَدَ",
+          "strongsId": "H7549",
+          "srcOcc": 3,
+          "arOcc": 3
+        }
+      ]
+    },
+    "G6_STRONGS_ABSENT_FROM_SOURCE_VERSE": {
+      "total": 45493,
+      "hebrew": 34384,
+      "aramaic": 1329,
+      "greek": 9780,
+      "samples": [
+        {
+          "ref": "Gen 1:30 #8",
+          "arWord": "دَبَّابَةٍ",
+          "strongsId": "H7431",
+          "origPos": 8
+        },
+        {
+          "ref": "Gen 2:6 #2",
+          "arWord": "كَانَ",
+          "strongsId": "H1961",
+          "origPos": 2
+        },
+        {
+          "ref": "Gen 3:8 #13",
+          "arWord": "آدَمُ",
+          "strongsId": "H121",
+          "origPos": 13
+        },
+        {
+          "ref": "Gen 3:9 #8",
+          "arWord": "أَنْتَ",
+          "strongsId": "H859",
+          "origPos": 8
+        }
+      ]
+    },
+    "G7_MISSING_STRONGS_NON_SYNTACTIC": {
+      "total": 2,
+      "hebrew": 1,
+      "aramaic": 1,
+      "greek": 0,
+      "samples": [
+        {
+          "ref": "Gen 3:18 #4",
+          "arWord": "لَكَ",
+          "origPos": 4
+        },
+        {
+          "ref": "Ezra 7:21 #11",
+          "arWord": "فِي",
+          "origPos": 10
+        }
+      ]
+    },
+    "G8_AR_SYNTACTIC_ALERTED": {
+      "total": 2375,
+      "hebrew": 2268,
+      "aramaic": 18,
+      "greek": 89,
+      "samples": [
+        {
+          "ref": "Gen 1:1 #1",
+          "arWord": "فِي",
+          "loc": "Gen.1.1#ar1->orig#1"
+        },
+        {
+          "ref": "Gen 1:21 #12",
+          "arWord": "بِهَا",
+          "loc": "AR_SYNTACTIC:B1.C1.V21.w12"
+        },
+        {
+          "ref": "Gen 1:28 #4",
+          "arWord": "لَهُمْ",
+          "loc": "AR_SYNTACTIC:B1.C1.V28.w4"
+        },
+        {
+          "ref": "Gen 1:29 #21",
+          "arWord": "لَكُمْ",
+          "loc": "AR_SYNTACTIC:B1.C1.V29.w21"
+        }
+      ]
+    },
+    "G9_PROTECTED_VERSES": {
+      "total": 351,
+      "hebrew": 143,
+      "aramaic": 48,
+      "greek": 160,
+      "samples": [
+        {
+          "ref": "Gen 3:6 #4",
+          "arWord": "الشَّجَرَةَ"
+        },
+        {
+          "ref": "Gen 3:6 #5",
+          "arWord": "جَيِّدَةٌ"
+        },
+        {
+          "ref": "Gen 3:6 #7",
+          "arWord": "وَأَنَّهَا"
+        },
+        {
+          "ref": "Gen 3:6 #8",
+          "arWord": "بَهِجَةٌ"
+        }
+      ]
+    }
+  }
+}
