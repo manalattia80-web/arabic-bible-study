@@ -1,0 +1,956 @@
+{
+  "generatedAt": "2026-12-09T13:02:20.252Z",
+  "baseDb": "v399 (f6aa0fd63a24a48e7c15afa786f828cede98183274ba1488feb5a33221c0dbe5)",
+  "totalAlerted": 248142,
+  "part1_updatedInventory248142": {
+    "g1Sub": {
+      "morphOnly": 946,
+      "surfOnly": 1529,
+      "bothMorphAndSurf": 4896,
+      "byLang": {
+        "hebrew": 5426,
+        "aramaic": 84,
+        "greek": 1861
+      }
+    },
+    "g2Sub": {
+      "badOrMissingLocator": 264,
+      "duplicateCollision": 1530,
+      "wmsSyncOnly": 1942
+    },
+    "buckets": {
+      "G1_VERIFIED_LINK_MORPH_OR_SURFACE_ONLY": {
+        "total": 7371,
+        "hebrew": 5426,
+        "aramaic": 84,
+        "greek": 1861
+      },
+      "G2_LEXICAL_PASS_LOCATOR_FAIL": {
+        "total": 3736,
+        "hebrew": 3022,
+        "aramaic": 90,
+        "greek": 624
+      },
+      "G3_DISPLACED_UNIQUE_FREE_TARGET": {
+        "total": 9969,
+        "hebrew": 8520,
+        "aramaic": 90,
+        "greek": 1359
+      },
+      "G4_DISPLACED_UNIQUE_OCCUPIED_BY_ALERTED": {
+        "total": 99753,
+        "hebrew": 78167,
+        "aramaic": 942,
+        "greek": 20644
+      },
+      "G5_DISPLACED_REPEATED_IN_SOURCE": {
+        "total": 79106,
+        "hebrew": 56475,
+        "aramaic": 830,
+        "greek": 21801
+      },
+      "G6_STRONGS_ABSENT_FROM_SOURCE_VERSE": {
+        "total": 45479,
+        "hebrew": 34370,
+        "aramaic": 1329,
+        "greek": 9780
+      },
+      "G7_MISSING_STRONGS_NON_SYNTACTIC": {
+        "total": 2,
+        "hebrew": 1,
+        "aramaic": 1,
+        "greek": 0
+      },
+      "G8_AR_SYNTACTIC_ALERTED": {
+        "total": 2375,
+        "hebrew": 2268,
+        "aramaic": 18,
+        "greek": 89
+      },
+      "G9_PROTECTED_VERSES": {
+        "total": 351,
+        "hebrew": 143,
+        "aramaic": 48,
+        "greek": 160
+      }
+    }
+  },
+  "part2_nineteenResidualV18Rows": {
+    "count": 19,
+    "rows": [
+      {
+        "ref": "Gen 2:15 #5",
+        "vk": "1:2:15",
+        "id": "84953e90-98eb-4a82-9a99-f1bf88d8fe87",
+        "lang": "hebrew",
+        "arWord": "وَوَضَعَهُ",
+        "strongsId": "H3240",
+        "locator": "OSHB:B1.C2.V15.w6",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": false,
+          "morphology": true,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "נוּחַ",
+          "origSurface": "וַיַּנִּחֵ֣הוּ",
+          "origMorph": "HC/Vhw3ms/Sp3ms",
+          "morphPos": "verb",
+          "morphCase": null,
+          "morphPerson": "3",
+          "morphGender": "masculine",
+          "morphNumber": "singular"
+        },
+        "sourceToken": {
+          "surface": "וַיַּנִּחֵ֣הוּ",
+          "lemma": "c/3240",
+          "morph": "HC/Vhw3ms/Sp3ms"
+        },
+        "canonicalDerived": {
+          "morphPos": "verb",
+          "morphStem": "hiphil",
+          "morphTense": "wayyiqtol",
+          "morphVoice": "active",
+          "morphMood": "indicative",
+          "morphPerson": "3",
+          "morphGender": "masculine",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Gen 41:6 #10",
+        "vk": "1:41:6",
+        "id": "72dab81e-5950-4b82-a0ff-445f4135bafe",
+        "lang": "hebrew",
+        "arWord": "وَرَاءَهَا",
+        "strongsId": "H310",
+        "locator": "OSHB:B1.C41.V6.w8",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "אַחַר",
+          "origSurface": "אַחֲרֵיהֶֽן",
+          "origMorph": "HR/Sp3fp",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "אַחֲרֵיהֶֽן",
+          "lemma": "310 a",
+          "morph": "HR/Sp3fp"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "3",
+          "morphGender": "feminine",
+          "morphNumber": "plural",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Gen 42:20 #4",
+        "vk": "1:42:20",
+        "id": "ed64d9d1-4f28-4e69-95fb-702e5e819067",
+        "lang": "hebrew",
+        "arWord": "إِلَيَّ",
+        "strongsId": "H413",
+        "locator": "OSHB:B1.C42.V20.w5",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "אֵל",
+          "origSurface": "אֵלַ֔י",
+          "origMorph": "HR/Sp1cs",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "אֵלַ֔י",
+          "lemma": "413",
+          "morph": "HR/Sp1cs"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "1",
+          "morphGender": "common",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Exod 32:26 #9",
+        "vk": "2:32:26",
+        "id": "05f680a8-1e32-4d99-b5aa-6810732b524c",
+        "lang": "hebrew",
+        "arWord": "فَإِلَيَّ",
+        "strongsId": "H413",
+        "locator": "OSHB:B2.C32.V26.w8",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "אֵל",
+          "origSurface": "אֵלָ֑י",
+          "origMorph": "HR/Sp1cs",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "אֵלָ֑י",
+          "lemma": "413",
+          "morph": "HR/Sp1cs"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "1",
+          "morphGender": "common",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Exod 32:26 #11",
+        "vk": "2:32:26",
+        "id": "4db19af7-47e8-4a45-921d-79002fad90e7",
+        "lang": "hebrew",
+        "arWord": "إِلَيْهِ",
+        "strongsId": "H413",
+        "locator": "OSHB:B2.C32.V26.w10",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "אֵל",
+          "origSurface": "אֵלָ֖יו",
+          "origMorph": "HR/Sp3ms",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "אֵלָ֖יו",
+          "lemma": "413",
+          "morph": "HR/Sp3ms"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "3",
+          "morphGender": "masculine",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Num 23:18 #9",
+        "vk": "4:23:18",
+        "id": "ff15585e-7c3b-4cb3-a9e3-581824166c6c",
+        "lang": "hebrew",
+        "arWord": "إِلَيَّ",
+        "strongsId": "H5704",
+        "locator": "OSHB:B4.C23.V18.w8",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "עַד",
+          "origSurface": "עָדַ֖י",
+          "origMorph": "HR/Sp1cs",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "עָדַ֖י",
+          "lemma": "5704",
+          "morph": "HR/Sp1cs"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "1",
+          "morphGender": "common",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Judg 13:9 #18",
+        "vk": "7:13:9",
+        "id": "01cc0a28-815b-4e6d-9a6e-97f170694d33",
+        "lang": "hebrew",
+        "arWord": "مَعَهَا",
+        "strongsId": "H5973",
+        "locator": "OSHB:B7.C13.V9.w17",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "עִם",
+          "origSurface": "עִמָּֽהּ",
+          "origMorph": "HR/Sp3fs",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "עִמָּֽהּ",
+          "lemma": "5973 a",
+          "morph": "HR/Sp3fs"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "3",
+          "morphGender": "feminine",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "1Sam 12:13 #12",
+        "vk": "9:12:13",
+        "id": "e27c1327-ec54-4bd9-b2cc-e0b4a34eb452",
+        "lang": "hebrew",
+        "arWord": "عَلَيْكُمْ",
+        "strongsId": "H5921",
+        "locator": "OSHB:B9.C12.V13.w11",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "עַל",
+          "origSurface": "עֲלֵיכֶ֖ם",
+          "origMorph": "HR/Sp2mp",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "עֲלֵיכֶ֖ם",
+          "lemma": "5921 a",
+          "morph": "HR/Sp2mp"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "2",
+          "morphGender": "masculine",
+          "morphNumber": "plural",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "2Sam 3:24 #12",
+        "vk": "10:3:24",
+        "id": "42c0ec6d-04b4-4f4a-8287-2a4b8684ece3",
+        "lang": "hebrew",
+        "arWord": "إِلَيْكَ",
+        "strongsId": "H413",
+        "locator": "OSHB:B10.C3.V24.w11",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "אֵל",
+          "origSurface": "אֵלֶ֔יךָ",
+          "origMorph": "HR/Sp2ms",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "אֵלֶ֔יךָ",
+          "lemma": "413",
+          "morph": "HR/Sp2ms"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "2",
+          "morphGender": "masculine",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "1Kgs 8:62 #6",
+        "vk": "11:8:62",
+        "id": "1bc0a912-2756-4451-b1e7-be39cc888b79",
+        "lang": "hebrew",
+        "arWord": "مَعَهُ",
+        "strongsId": "H5973",
+        "locator": "OSHB:B11.C8.V62.w4",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "עִם",
+          "origSurface": "עִמּ֑וֹ",
+          "origMorph": "HR/Sp3ms",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "עִמּ֑וֹ",
+          "lemma": "5973 a",
+          "morph": "HR/Sp3ms"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "3",
+          "morphGender": "masculine",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "2Kgs 17:22 #12",
+        "vk": "12:17:22",
+        "id": "e57ed7d1-b560-4b25-bb3d-1579224f87e9",
+        "lang": "hebrew",
+        "arWord": "عَنْهَا",
+        "strongsId": "H4480",
+        "locator": "OSHB:B12.C17.V22.w11",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "מִן",
+          "origSurface": "מִמֶּֽנָּה",
+          "origMorph": "HR/Sp3fs",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "מִמֶּֽנָּה",
+          "lemma": "4480 a",
+          "morph": "HR/Sp3fs"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "3",
+          "morphGender": "feminine",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Ps 50:17 #7",
+        "vk": "19:50:17",
+        "id": "5d54f812-adbd-4efa-be1b-acd0deb0d739",
+        "lang": "hebrew",
+        "arWord": "خَلْفَكَ",
+        "strongsId": "H310",
+        "locator": "OSHB:B19.C50.V17.w6",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "אַחַר",
+          "origSurface": "אַחֲרֶֽיךָ",
+          "origMorph": "HR/Sp2ms",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "אַחֲרֶֽיךָ",
+          "lemma": "310 a",
+          "morph": "HR/Sp2ms"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "2",
+          "morphGender": "masculine",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Isa 54:7 #4",
+        "vk": "23:54:7",
+        "id": "3c1aa41b-e6ef-495c-ae32-fbe78799d3e7",
+        "lang": "hebrew",
+        "arWord": "عَظِيمَةٍ",
+        "strongsId": "H1419",
+        "locator": "OSHB:B23.C54.V7.w5",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": false,
+          "morphology": true,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "גָּדַל",
+          "origSurface": "גְּדֹלִ֖ים",
+          "origMorph": "HAampa",
+          "morphPos": "adjective",
+          "morphCase": "absolute",
+          "morphPerson": null,
+          "morphGender": "masculine",
+          "morphNumber": "plural"
+        },
+        "sourceToken": {
+          "surface": "גְּדֹלִ֖ים",
+          "lemma": "1419 a",
+          "morph": "HAampa"
+        },
+        "canonicalDerived": {
+          "morphPos": "adjective",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": null,
+          "morphGender": "masculine",
+          "morphNumber": "plural",
+          "morphCase": "absolute"
+        }
+      },
+      {
+        "ref": "Jer 25:4 #4",
+        "vk": "24:25:4",
+        "id": "8431a43b-edf9-45a5-9ce6-d2eda8732e15",
+        "lang": "hebrew",
+        "arWord": "إِلَيْكُمْ",
+        "strongsId": "H413",
+        "locator": "OSHB:B24.C25.V4.w3",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "אֵל",
+          "origSurface": "אֲלֵיכֶ֜ם",
+          "origMorph": "HR/Sp2mp",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "אֲלֵיכֶ֜ם",
+          "lemma": "413",
+          "morph": "HR/Sp2mp"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "2",
+          "morphGender": "masculine",
+          "morphNumber": "plural",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Lam 3:61 #7",
+        "vk": "25:3:61",
+        "id": "fb663014-afdc-453a-8450-838536d5d468",
+        "lang": "hebrew",
+        "arWord": "عَلَيَّ",
+        "strongsId": "H5921",
+        "locator": "OSHB:B25.C3.V61.w6",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "עַל",
+          "origSurface": "עָלָֽי",
+          "origMorph": "HR/Sp1cs",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "עָלָֽי",
+          "lemma": "5921 a",
+          "morph": "HR/Sp1cs"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "1",
+          "morphGender": "common",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Ezek 6:2 #10",
+        "vk": "26:6:2",
+        "id": "7c4dfbd3-ac3e-4c5c-9636-9982b353c17e",
+        "lang": "hebrew",
+        "arWord": "عَلَيْهَا",
+        "strongsId": "H413",
+        "locator": "OSHB:B26.C6.V2.w9",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "אֵל",
+          "origSurface": "אֲלֵיהֶֽם",
+          "origMorph": "HR/Sp3mp",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "אֲלֵיהֶֽם",
+          "lemma": "413",
+          "morph": "HR/Sp3mp"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "3",
+          "morphGender": "masculine",
+          "morphNumber": "plural",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Ezek 25:2 #10",
+        "vk": "26:25:2",
+        "id": "c378e447-f046-4b77-b448-c5d7e87ba6de",
+        "lang": "hebrew",
+        "arWord": "عَلَيْهِمْ",
+        "strongsId": "H5921",
+        "locator": "OSHB:B26.C25.V2.w9",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "עַל",
+          "origSurface": "עֲלֵיהֶֽם",
+          "origMorph": "HR/Sp3mp",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "עֲלֵיהֶֽם",
+          "lemma": "5921 a",
+          "morph": "HR/Sp3mp"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "3",
+          "morphGender": "masculine",
+          "morphNumber": "plural",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "Ezek 28:21 #9",
+        "vk": "26:28:21",
+        "id": "7800d1e4-4a0b-4746-802e-8b3993ede55c",
+        "lang": "hebrew",
+        "arWord": "عَلَيْهَا",
+        "strongsId": "H5921",
+        "locator": "OSHB:B26.C28.V21.w8",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "עַל",
+          "origSurface": "עָלֶֽיהָ",
+          "origMorph": "HR/Sp3fs",
+          "morphPos": "preposition",
+          "morphCase": null,
+          "morphPerson": null,
+          "morphGender": null,
+          "morphNumber": null
+        },
+        "sourceToken": {
+          "surface": "עָלֶֽיהָ",
+          "lemma": "5921 a",
+          "morph": "HR/Sp3fs"
+        },
+        "canonicalDerived": {
+          "morphPos": "preposition",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": "3",
+          "morphGender": "feminine",
+          "morphNumber": "singular",
+          "morphCase": null
+        }
+      },
+      {
+        "ref": "John 6:68 #2",
+        "vk": "43:6:68",
+        "id": "f0ac3b27-7dc2-4b2e-9104-b12d926da571",
+        "lang": "greek",
+        "arWord": "سِمْعَانُ",
+        "strongsId": "G4613",
+        "locator": "SBLGNT:B43.C6.V68.w3",
+        "failingAxes": {
+          "lexical": true,
+          "lemmaSurface": true,
+          "morphology": false,
+          "sourceLocator": true
+        },
+        "current": {
+          "origWord": "Σίμων",
+          "origSurface": "Σίμων",
+          "origMorph": "N- ----NSM-",
+          "morphPos": "proper_noun",
+          "morphCase": "nominative",
+          "morphPerson": null,
+          "morphGender": "masculine",
+          "morphNumber": "singular"
+        },
+        "sourceToken": {
+          "surface": "Σίμων",
+          "lemma": "Σίμων",
+          "morph": "N- ----NSM-"
+        },
+        "canonicalDerived": {
+          "morphPos": "proper_noun",
+          "morphStem": null,
+          "morphTense": null,
+          "morphVoice": null,
+          "morphMood": null,
+          "morphPerson": null,
+          "morphNumber": "singular",
+          "morphGender": "masculine",
+          "morphCase": "nominative"
+        }
+      }
+    ]
+  },
+  "part3_reevalDeferredStrictMonotonicUnderV399": {
+    "strictPoolVerses": 160,
+    "strictPoolRows": 688,
+    "newlyAcceptedVerses": 0,
+    "newlyAcceptedRows": 0,
+    "byLang": {
+      "hebrew": 0,
+      "aramaic": 0,
+      "greek": 0
+    },
+    "newlyAcceptedSamples": [],
+    "stillDeferredByReasonVerses": {
+      "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS": 150,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH(ar=ام,pos=noun)": 3,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=الأَشْرَارُ,targetPos=verb,cleanTot=13)": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_GREEK_PREP_PRONOUN_INCOMPLETE": 2,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE(ar=وكان,pos=conjunction)": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PURE_CONJ_ON_CONTENT_WORD(ar=وقال)": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=هِيرُودُسَ,targetPos=proper_noun,cleanTot=12)": 1
+    },
+    "stillDeferredByReasonRows": {
+      "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS": 664,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH(ar=ام,pos=noun)": 3,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 3,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=الأَشْرَارُ,targetPos=verb,cleanTot=13)": 3,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_GREEK_PREP_PRONOUN_INCOMPLETE": 6,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE(ar=وكان,pos=conjunction)": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PURE_CONJ_ON_CONTENT_WORD(ar=وقال)": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=هِيرُودُسَ,targetPos=proper_noun,cleanTot=12)": 7
+    }
+  },
+  "part4_nonMonotonicFullVerseExactTripleCandidates": {
+    "candidateVerses": 435,
+    "candidateRows": 1615,
+    "acceptedVerses": 249,
+    "acceptedRows": 775,
+    "byLang": {
+      "hebrew": 646,
+      "aramaic": 0,
+      "greek": 129
+    },
+    "deferredVerses": 186,
+    "deferredRows": 840,
+    "samples": {
+      "hebrew": [
+        {
+          "ref": "Gen 2:16",
+          "moves": [
+            "#4 آدَمَ (H120, w4->w5)",
+            "#5 قَائِلاً (H559, w5->w6)"
+          ]
+        },
+        {
+          "ref": "Gen 4:11",
+          "moves": [
+            "#8 فَاهَا (H6310, w8->w9)",
+            "#9 لِتَقْبَلَ (H3947, w9->w10)",
+            "#10 دَمَ (H1818, w10->w12)"
+          ]
+        },
+        {
+          "ref": "Gen 5:19",
+          "moves": [
+            "#5 وَلَدَ (H3205, w5->w4)",
+            "#12 وَبَنَاتٍ (H853, w12->w5)"
+          ]
+        }
+      ],
+      "greek": [
+        {
+          "ref": "Matt 3:1",
+          "moves": [
+            "#8 فِي (G1722, w8->w11)"
+          ]
+        },
+        {
+          "ref": "Matt 15:1",
+          "moves": [
+            "#8 مِنْ (G575, w8->w5)"
+          ]
+        },
+        {
+          "ref": "Matt 16:15",
+          "moves": [
+            "#4 مَنْ (G5101, w4->w5)",
+            "#5 تَقُولُونَ (G3004, w5->w7)",
+            "#6 إِنِّي (G1161, w6->w4)",
+            "#7 أَنَا (G1473, w7->w6)"
+          ]
+        }
+      ]
+    }
+  }
+}

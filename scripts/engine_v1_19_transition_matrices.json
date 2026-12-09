@@ -1,0 +1,209 @@
+{
+  "generatedAt": "2026-12-09T13:23:33.099Z",
+  "totalRecords": 434351,
+  "totalVerses": 31102,
+  "sliceA": {
+    "label": "Slice A (Derived Morph Only)",
+    "modifiedRowsTotal": 250,
+    "modifiedAlertToClean": 250,
+    "modifiedStillAlert": 0,
+    "modifiedStillAlertSamples": [],
+    "unmodifiedNeighborRowsChanged": 0,
+    "baseCleanRecords": 186209,
+    "afterCleanRecords": 186459,
+    "netCleanGain": 250,
+    "baseCleanPct": 42.87,
+    "afterCleanPct": 42.93,
+    "baseCleanVerses": 2334,
+    "afterCleanVerses": 2358,
+    "addedCleanVerses": 24,
+    "allAxesPaZero": true,
+    "regressions": [],
+    "protected92VersesIdentical": true,
+    "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+    "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
+    "matrices": {
+      "overall": {
+        "cleanToClean": 186209,
+        "alertToClean": 250,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 247892,
+        "baseClean": 186209,
+        "afterClean": 186459,
+        "netDelta": 250
+      },
+      "lexical": {
+        "cleanToClean": 199798,
+        "alertToClean": 0,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 234553,
+        "baseClean": 199798,
+        "afterClean": 199798,
+        "netDelta": 0
+      },
+      "lemmaSurface": {
+        "cleanToClean": 193332,
+        "alertToClean": 0,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 241019,
+        "baseClean": 193332,
+        "afterClean": 193332,
+        "netDelta": 0
+      },
+      "morphology": {
+        "cleanToClean": 197954,
+        "alertToClean": 250,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 236147,
+        "baseClean": 197954,
+        "afterClean": 198204,
+        "netDelta": 250
+      },
+      "sourceLocator": {
+        "cleanToClean": 385834,
+        "alertToClean": 0,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 48517,
+        "baseClean": 385834,
+        "afterClean": 385834,
+        "netDelta": 0
+      }
+    }
+  },
+  "sliceB": {
+    "label": "Slice B (Canonical Lemma orig_word Only)",
+    "modifiedRowsTotal": 26,
+    "modifiedAlertToClean": 26,
+    "modifiedStillAlert": 0,
+    "modifiedStillAlertSamples": [],
+    "unmodifiedNeighborRowsChanged": 0,
+    "baseCleanRecords": 186209,
+    "afterCleanRecords": 186235,
+    "netCleanGain": 26,
+    "baseCleanPct": 42.87,
+    "afterCleanPct": 42.88,
+    "baseCleanVerses": 2334,
+    "afterCleanVerses": 2336,
+    "addedCleanVerses": 2,
+    "allAxesPaZero": true,
+    "regressions": [],
+    "protected92VersesIdentical": true,
+    "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+    "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
+    "matrices": {
+      "overall": {
+        "cleanToClean": 186209,
+        "alertToClean": 26,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 248116,
+        "baseClean": 186209,
+        "afterClean": 186235,
+        "netDelta": 26
+      },
+      "lexical": {
+        "cleanToClean": 199798,
+        "alertToClean": 0,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 234553,
+        "baseClean": 199798,
+        "afterClean": 199798,
+        "netDelta": 0
+      },
+      "lemmaSurface": {
+        "cleanToClean": 193332,
+        "alertToClean": 26,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 240993,
+        "baseClean": 193332,
+        "afterClean": 193358,
+        "netDelta": 26
+      },
+      "morphology": {
+        "cleanToClean": 197954,
+        "alertToClean": 0,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 236397,
+        "baseClean": 197954,
+        "afterClean": 197954,
+        "netDelta": 0
+      },
+      "sourceLocator": {
+        "cleanToClean": 385834,
+        "alertToClean": 0,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 48517,
+        "baseClean": 385834,
+        "afterClean": 385834,
+        "netDelta": 0
+      }
+    }
+  },
+  "combined": {
+    "label": "Combined (Slice A + Slice B)",
+    "modifiedRowsTotal": 276,
+    "modifiedAlertToClean": 276,
+    "modifiedStillAlert": 0,
+    "modifiedStillAlertSamples": [],
+    "unmodifiedNeighborRowsChanged": 0,
+    "baseCleanRecords": 186209,
+    "afterCleanRecords": 186485,
+    "netCleanGain": 276,
+    "baseCleanPct": 42.87,
+    "afterCleanPct": 42.93,
+    "baseCleanVerses": 2334,
+    "afterCleanVerses": 2360,
+    "addedCleanVerses": 26,
+    "allAxesPaZero": true,
+    "regressions": [],
+    "protected92VersesIdentical": true,
+    "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+    "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
+    "matrices": {
+      "overall": {
+        "cleanToClean": 186209,
+        "alertToClean": 276,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 247866,
+        "baseClean": 186209,
+        "afterClean": 186485,
+        "netDelta": 276
+      },
+      "lexical": {
+        "cleanToClean": 199798,
+        "alertToClean": 0,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 234553,
+        "baseClean": 199798,
+        "afterClean": 199798,
+        "netDelta": 0
+      },
+      "lemmaSurface": {
+        "cleanToClean": 193332,
+        "alertToClean": 26,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 240993,
+        "baseClean": 193332,
+        "afterClean": 193358,
+        "netDelta": 26
+      },
+      "morphology": {
+        "cleanToClean": 197954,
+        "alertToClean": 250,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 236147,
+        "baseClean": 197954,
+        "afterClean": 198204,
+        "netDelta": 250
+      },
+      "sourceLocator": {
+        "cleanToClean": 385834,
+        "alertToClean": 0,
+        "cleanToAlert_pa": 0,
+        "alertToAlert": 48517,
+        "baseClean": 385834,
+        "afterClean": 385834,
+        "netDelta": 0
+      }
+    }
+  }
+}
