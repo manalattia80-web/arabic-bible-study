@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-09T13:23:33.099Z",
+  "generatedAt": "2026-12-09T13:57:26.173Z",
   "totalRecords": 434351,
   "totalVerses": 31102,
   "sliceA": {
     "label": "Slice A (Derived Morph Only)",
-    "modifiedRowsTotal": 250,
-    "modifiedAlertToClean": 250,
+    "modifiedRowsTotal": 215,
+    "modifiedAlertToClean": 215,
     "modifiedStillAlert": 0,
     "modifiedStillAlertSamples": [],
     "unmodifiedNeighborRowsChanged": 0,
     "baseCleanRecords": 186209,
-    "afterCleanRecords": 186459,
-    "netCleanGain": 250,
+    "afterCleanRecords": 186424,
+    "netCleanGain": 215,
     "baseCleanPct": 42.87,
-    "afterCleanPct": 42.93,
+    "afterCleanPct": 42.92,
     "baseCleanVerses": 2334,
-    "afterCleanVerses": 2358,
-    "addedCleanVerses": 24,
+    "afterCleanVerses": 2355,
+    "addedCleanVerses": 21,
     "allAxesPaZero": true,
     "regressions": [],
     "protected92VersesIdentical": true,
@@ -25,12 +25,12 @@
     "matrices": {
       "overall": {
         "cleanToClean": 186209,
-        "alertToClean": 250,
+        "alertToClean": 215,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 247892,
+        "alertToAlert": 247927,
         "baseClean": 186209,
-        "afterClean": 186459,
-        "netDelta": 250
+        "afterClean": 186424,
+        "netDelta": 215
       },
       "lexical": {
         "cleanToClean": 199798,
@@ -52,12 +52,12 @@
       },
       "morphology": {
         "cleanToClean": 197954,
-        "alertToClean": 250,
+        "alertToClean": 215,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 236147,
+        "alertToAlert": 236182,
         "baseClean": 197954,
-        "afterClean": 198204,
-        "netDelta": 250
+        "afterClean": 198169,
+        "netDelta": 215
       },
       "sourceLocator": {
         "cleanToClean": 385834,
@@ -72,14 +72,14 @@
   },
   "sliceB": {
     "label": "Slice B (Canonical Lemma orig_word Only)",
-    "modifiedRowsTotal": 26,
-    "modifiedAlertToClean": 26,
+    "modifiedRowsTotal": 19,
+    "modifiedAlertToClean": 19,
     "modifiedStillAlert": 0,
     "modifiedStillAlertSamples": [],
     "unmodifiedNeighborRowsChanged": 0,
     "baseCleanRecords": 186209,
-    "afterCleanRecords": 186235,
-    "netCleanGain": 26,
+    "afterCleanRecords": 186228,
+    "netCleanGain": 19,
     "baseCleanPct": 42.87,
     "afterCleanPct": 42.88,
     "baseCleanVerses": 2334,
@@ -93,12 +93,12 @@
     "matrices": {
       "overall": {
         "cleanToClean": 186209,
-        "alertToClean": 26,
+        "alertToClean": 19,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 248116,
+        "alertToAlert": 248123,
         "baseClean": 186209,
-        "afterClean": 186235,
-        "netDelta": 26
+        "afterClean": 186228,
+        "netDelta": 19
       },
       "lexical": {
         "cleanToClean": 199798,
@@ -111,12 +111,12 @@
       },
       "lemmaSurface": {
         "cleanToClean": 193332,
-        "alertToClean": 26,
+        "alertToClean": 19,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 240993,
+        "alertToAlert": 241000,
         "baseClean": 193332,
-        "afterClean": 193358,
-        "netDelta": 26
+        "afterClean": 193351,
+        "netDelta": 19
       },
       "morphology": {
         "cleanToClean": 197954,
@@ -140,19 +140,19 @@
   },
   "combined": {
     "label": "Combined (Slice A + Slice B)",
-    "modifiedRowsTotal": 276,
-    "modifiedAlertToClean": 276,
+    "modifiedRowsTotal": 234,
+    "modifiedAlertToClean": 234,
     "modifiedStillAlert": 0,
     "modifiedStillAlertSamples": [],
     "unmodifiedNeighborRowsChanged": 0,
     "baseCleanRecords": 186209,
-    "afterCleanRecords": 186485,
-    "netCleanGain": 276,
+    "afterCleanRecords": 186443,
+    "netCleanGain": 234,
     "baseCleanPct": 42.87,
-    "afterCleanPct": 42.93,
+    "afterCleanPct": 42.92,
     "baseCleanVerses": 2334,
-    "afterCleanVerses": 2360,
-    "addedCleanVerses": 26,
+    "afterCleanVerses": 2357,
+    "addedCleanVerses": 23,
     "allAxesPaZero": true,
     "regressions": [],
     "protected92VersesIdentical": true,
@@ -161,12 +161,12 @@
     "matrices": {
       "overall": {
         "cleanToClean": 186209,
-        "alertToClean": 276,
+        "alertToClean": 234,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 247866,
+        "alertToAlert": 247908,
         "baseClean": 186209,
-        "afterClean": 186485,
-        "netDelta": 276
+        "afterClean": 186443,
+        "netDelta": 234
       },
       "lexical": {
         "cleanToClean": 199798,
@@ -179,21 +179,21 @@
       },
       "lemmaSurface": {
         "cleanToClean": 193332,
-        "alertToClean": 26,
+        "alertToClean": 19,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 240993,
+        "alertToAlert": 241000,
         "baseClean": 193332,
-        "afterClean": 193358,
-        "netDelta": 26
+        "afterClean": 193351,
+        "netDelta": 19
       },
       "morphology": {
         "cleanToClean": 197954,
-        "alertToClean": 250,
+        "alertToClean": 215,
         "cleanToAlert_pa": 0,
-        "alertToAlert": 236147,
+        "alertToAlert": 236182,
         "baseClean": 197954,
-        "afterClean": 198204,
-        "netDelta": 250
+        "afterClean": 198169,
+        "netDelta": 215
       },
       "sourceLocator": {
         "cleanToClean": 385834,

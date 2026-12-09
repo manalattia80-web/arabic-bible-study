@@ -2674,7 +2674,12 @@ try {
       ['H4430|الملك', 40],
       ['G3588|الذين', 20],
       ['H2416|حيوان', 9],
-      ['G2537|جديدة', 7]
+      ['G2570|الجيدة', 3],
+      ['G2537|جديدة', 7],
+      ['H4480|منه', 80],
+      ['H5045|جنوبا', 10],
+      ['H6924|شرقا', 10],
+      ['H4196|المذبح', 40]
     ]),
     diacPosCount: new Map(),
     diacTotalCount: new Map()
@@ -2703,21 +2708,26 @@ try {
   const john6_22_tok = sblByBook[43].get('6:22').find(t => t.index === john6_22_r.origPos);
   const negA_plRel = evaluateRowSliceAMorph({ r: john6_22_r, tok: john6_22_tok, lang: 'greek', book: 43, ch: 6, vs: 22, bhsCh: 6, bhsVs: 22, isProtected: false, isCompound: false, witnessIdx: v19Witness });
 
-  // --- Gate 122: Slice B Positive (Gen 1:30 #2 حَيَوَانِ H2416 + Mark 2:21 #7 جَدِيدَةٍ G2537) & Negative ---
+  // --- Gate 122: Slice B Positive (Gen 1:30 #2 حَيَوَانِ H2416 + John 2:10 #8 الْجَيِّدَةَ G2570) & Negative (incl. Mark 2:21 #7 crossing) ---
   const gen1_30_r = { ...loadSingleV19Row(1, 1, 30, 2), origWord: 'חַיָּה', st: { overall: false, lexical: true, lemmaSurface: false, morphology: true, sourceLocator: true } };
   const gen1_30_tok = oshbByBook[1].get('Gen.1.30').find(t => t.index === gen1_30_r.origPos);
-  const resB_gen = evaluateRowSliceBLemma({ r: gen1_30_r, tok: gen1_30_tok, lang: 'hebrew', book: 1, ch: 1, vs: 30, bhsCh: 1, bhsVs: 30, isProtected: false, isCompound: false, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap });
+  const resB_gen = evaluateRowSliceBLemma({ r: gen1_30_r, tok: gen1_30_tok, lang: 'hebrew', book: 1, ch: 1, vs: 30, bhsCh: 1, bhsVs: 30, isProtected: false, isCompound: false, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap, verseCleanAnchors: [] });
+
+  const john2_10_r = { ...loadSingleV19Row(43, 2, 10, 8), origWord: 'καλὸν', st: { overall: false, lexical: true, lemmaSurface: false, morphology: true, sourceLocator: true } };
+  const john2_10_tok = sblByBook[43].get('2:10').find(t => t.index === john2_10_r.origPos);
+  const resB_john = evaluateRowSliceBLemma({ r: john2_10_r, tok: john2_10_tok, lang: 'greek', book: 43, ch: 2, vs: 10, bhsCh: 2, bhsVs: 10, isProtected: false, isCompound: false, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap, verseCleanAnchors: [] });
+
+  // Negative Slice B checks: orig_surface mismatch (locked!), compound, wrong Arabic witness, AND Mark 2:21 #7 crossing clean anchor
+  const negB_surfLock = evaluateRowSliceBLemma({ r: { ...gen1_30_r, origSurface: 'בַּיִת' }, tok: gen1_30_tok, lang: 'hebrew', book: 1, ch: 1, vs: 30, bhsCh: 1, bhsVs: 30, isProtected: false, isCompound: false, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap, verseCleanAnchors: [] });
+  const negB_comp = evaluateRowSliceBLemma({ r: gen1_30_r, tok: gen1_30_tok, lang: 'hebrew', book: 1, ch: 1, vs: 30, bhsCh: 1, bhsVs: 30, isProtected: false, isCompound: true, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap, verseCleanAnchors: [] });
+  const negB_wrongAr = evaluateRowSliceBLemma({ r: { ...gen1_30_r, arWord: 'أُورُشَلِيمَ' }, tok: gen1_30_tok, lang: 'hebrew', book: 1, ch: 1, vs: 30, bhsCh: 1, bhsVs: 30, isProtected: false, isCompound: false, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap, verseCleanAnchors: [] });
 
   const mark2_21_r = { ...loadSingleV19Row(41, 2, 21, 7), origWord: 'καινὸν', st: { overall: false, lexical: true, lemmaSurface: false, morphology: true, sourceLocator: true } };
   const mark2_21_tok = sblByBook[41].get('2:21').find(t => t.index === mark2_21_r.origPos);
-  const resB_mark = evaluateRowSliceBLemma({ r: mark2_21_r, tok: mark2_21_tok, lang: 'greek', book: 41, ch: 2, vs: 21, bhsCh: 2, bhsVs: 21, isProtected: false, isCompound: false, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap });
+  const mark2_21_cleanAnchors = [{ id: 'clean-after-7', arPos: 11, minPos: 12, maxPos: 12 }];
+  const negB_markCross = evaluateRowSliceBLemma({ r: mark2_21_r, tok: mark2_21_tok, lang: 'greek', book: 41, ch: 2, vs: 21, bhsCh: 2, bhsVs: 21, isProtected: false, isCompound: false, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap, verseCleanAnchors: mark2_21_cleanAnchors });
 
-  // Negative Slice B checks: orig_surface mismatch (locked!), TR, compound, wrong Arabic witness
-  const negB_surfLock = evaluateRowSliceBLemma({ r: { ...gen1_30_r, origSurface: 'בַּיִת' }, tok: gen1_30_tok, lang: 'hebrew', book: 1, ch: 1, vs: 30, bhsCh: 1, bhsVs: 30, isProtected: false, isCompound: false, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap });
-  const negB_comp = evaluateRowSliceBLemma({ r: gen1_30_r, tok: gen1_30_tok, lang: 'hebrew', book: 1, ch: 1, vs: 30, bhsCh: 1, bhsVs: 30, isProtected: false, isCompound: true, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap });
-  const negB_wrongAr = evaluateRowSliceBLemma({ r: { ...gen1_30_r, arWord: 'أُورُشَلِيمَ' }, tok: gen1_30_tok, lang: 'hebrew', book: 1, ch: 1, vs: 30, bhsCh: 1, bhsVs: 30, isProtected: false, isCompound: false, witnessIdx: v19Witness, hebLexMap: strongsHebrewMap });
-
-  // Real temp-DB auditor check for BOTH Slice A (Gen 8:17 #4, Dan 2:10 #14) and Slice B (Gen 1:30 #2, Mark 2:21 #7)
+  // Real temp-DB auditor check for BOTH Slice A (Gen 8:17 #4, Dan 2:10 #14) and Slice B (Gen 1:30 #2, John 2:10 #8)
   const tmpV19Db = path.join(repoRoot, 'scratch/test_v19_slices_ci.db');
   const tmpV19St = path.join(repoRoot, 'scratch/test_v19_status_ok.tsv');
   try {
@@ -2725,7 +2735,7 @@ try {
     execFileSync(sqlitePath, [tmpV19Db], {
       input: `
         ATTACH DATABASE '${prodDb.replace(/\\/g, '/')}' AS src;
-        CREATE TABLE verses AS SELECT * FROM src.verses WHERE (book_id=1 AND chapter_num=8 AND verse_num=17) OR (book_id=27 AND chapter_num=2 AND verse_num=10) OR (book_id=1 AND chapter_num=1 AND verse_num=30) OR (book_id=41 AND chapter_num=2 AND verse_num=21);
+        CREATE TABLE verses AS SELECT * FROM src.verses WHERE (book_id=1 AND chapter_num=8 AND verse_num=17) OR (book_id=27 AND chapter_num=2 AND verse_num=10) OR (book_id=1 AND chapter_num=1 AND verse_num=30) OR (book_id=43 AND chapter_num=2 AND verse_num=10);
         CREATE TABLE word_mappings AS SELECT wm.* FROM src.word_mappings wm JOIN verses v ON v.id=wm.verse_id;
         CREATE TABLE word_mapping_strongs AS SELECT wms.* FROM src.word_mapping_strongs wms JOIN word_mappings wm ON wm.id=wms.mapping_id;
         CREATE TABLE strongs_entries AS SELECT * FROM src.strongs_entries WHERE strongs_id IN (SELECT DISTINCT strongs_id FROM word_mappings WHERE strongs_id IS NOT NULL);
@@ -2741,7 +2751,7 @@ try {
         applyV19.push(`UPDATE word_mappings SET morph_pos=${sv19(a.morph_pos)}, morph_stem=${sv19(a.morph_stem)}, morph_tense=${sv19(a.morph_tense)}, morph_voice=${sv19(a.morph_voice)}, morph_mood=${sv19(a.morph_mood)}, morph_person=${sv19(a.morph_person)}, morph_number=${sv19(a.morph_number)}, morph_gender=${sv19(a.morph_gender)}, morph_case=${sv19(a.morph_case)} WHERE id=${sv19(row.id)};`);
       }
     }
-    for (const [row, res] of [[gen1_30_r, resB_gen], [mark2_21_r, resB_mark]]) {
+    for (const [row, res] of [[gen1_30_r, resB_gen], [john2_10_r, resB_john]]) {
       if (res.accepted) {
         applyV19.push(`UPDATE word_mappings SET orig_word=${sv19(res.after.orig_word)} WHERE id=${sv19(row.id)};`);
       }
@@ -2771,18 +2781,50 @@ try {
 
     assert(
       resB_gen.accepted && resB_gen.after.orig_word === 'חַי' &&
-      resB_mark.accepted && resB_mark.after.orig_word === 'καινός' &&
-      st19.get('1:1:30#2') === true && st19.get('41:2:21#7') === true &&
+      resB_john.accepted && resB_john.after.orig_word === 'καλός' &&
+      st19.get('1:1:30#2') === true && st19.get('43:2:10#8') === true &&
       !negB_surfLock.accepted && negB_surfLock.reason === 'DEFERRED_ORIG_SURFACE_LOCKED_MISMATCH' &&
       !negB_comp.accepted && negB_comp.reason === 'DEFERRED_COMPOUND_EXCLUDED' &&
-      !negB_wrongAr.accepted && negB_wrongAr.reason === 'DEFERRED_ZERO_CLEAN_ARABIC_WITNESS',
-      'Gate 122 (v1.19 Slice B Canonical Lemma orig_word Positive+Negative Real Temp-DB Auditor): Gen 1:30 #2 (חַי) & Mark 2:21 #7 (καινός) pass all 4 axes with orig_surface locked; surface-drift, compound, and wrong-Arabic strictly REJECTED',
-      JSON.stringify({ gen: resB_gen.after, mark: resB_mark.after, stGen: st19.get('1:1:30#2'), stMark: st19.get('41:2:21#7'), negB_surfLock: negB_surfLock.reason })
+      !negB_wrongAr.accepted && negB_wrongAr.reason === 'DEFERRED_ZERO_CLEAN_ARABIC_WITNESS' &&
+      !negB_markCross.accepted && String(negB_markCross.reason).startsWith('DEFERRED_CROSSES_CLEAN_ANCHOR'),
+      'Gate 122 (v1.19.1 Slice B Canonical Lemma orig_word Positive+Negative Real Temp-DB Auditor): Gen 1:30 #2 (חַי) & John 2:10 #8 (καλός) pass all 4 axes; Mark 2:21 #7 crossing-anchor, surface-drift, compound, and wrong-Arabic strictly REJECTED',
+      JSON.stringify({ gen: resB_gen.after, john: resB_john.after, stGen: st19.get('1:1:30#2'), stJohn: st19.get('43:2:10#8'), negB_markCross: negB_markCross.reason })
     );
   } finally {
     try { fs.unlinkSync(tmpV19Db); } catch (_) {}
     try { fs.unlinkSync(tmpV19St); } catch (_) {}
   }
+
+  // Gate 123 (v1.19.1 Negative Linguistic Guards: Exod 12:10 #3 & Lev 27:9 #11 مِنْهُ vs Sp1cp + Directional He Sd in Josh 18:14 #14, Josh 18:19 #7, 2Chr 29:22 #8)
+  const exod12_10_r = { ...loadSingleV19Row(2, 12, 10, 3), morphPerson: null, morphGender: null, morphNumber: null, st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const exod12_10_tok = oshbByBook[2].get('Exod.12.10').find(t => t.index === exod12_10_r.origPos);
+  const neg123_exod = evaluateRowSliceAMorph({ r: exod12_10_r, tok: exod12_10_tok, lang: 'hebrew', book: 2, ch: 12, vs: 10, bhsCh: 12, bhsVs: 10, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  const lev27_9_r = { ...loadSingleV19Row(3, 27, 9, 11), morphPerson: null, morphGender: null, morphNumber: null, st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const lev27_9_tok = oshbByBook[3].get('Lev.27.9').find(t => t.index === lev27_9_r.origPos);
+  const neg123_lev = evaluateRowSliceAMorph({ r: lev27_9_r, tok: lev27_9_tok, lang: 'hebrew', book: 3, ch: 27, vs: 9, bhsCh: 27, bhsVs: 9, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  const josh18_14_r = { ...loadSingleV19Row(6, 18, 14, 14), st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const josh18_14_tok = oshbByBook[6].get('Josh.18.14').find(t => t.index === josh18_14_r.origPos);
+  const neg123_josh14 = evaluateRowSliceAMorph({ r: josh18_14_r, tok: josh18_14_tok, lang: 'hebrew', book: 6, ch: 18, vs: 14, bhsCh: 18, bhsVs: 14, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  const josh18_19_r = { ...loadSingleV19Row(6, 18, 19, 7), st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const josh18_19_tok = oshbByBook[6].get('Josh.18.19').find(t => t.index === josh18_19_r.origPos);
+  const neg123_josh19 = evaluateRowSliceAMorph({ r: josh18_19_r, tok: josh18_19_tok, lang: 'hebrew', book: 6, ch: 18, vs: 19, bhsCh: 18, bhsVs: 19, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  const chr29_22_r = { ...loadSingleV19Row(14, 29, 22, 8), st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } };
+  const chr29_22_tok = oshbByBook[14].get('2Chr.29.22').find(t => t.index === chr29_22_r.origPos);
+  const neg123_chr29 = evaluateRowSliceAMorph({ r: chr29_22_r, tok: chr29_22_tok, lang: 'hebrew', book: 14, ch: 29, vs: 22, bhsCh: 29, bhsVs: 22, isProtected: false, isCompound: false, witnessIdx: v19Witness, verseCleanAnchors: [] });
+
+  assert(
+    !neg123_exod.accepted && String(neg123_exod.reason).startsWith('DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT') &&
+    !neg123_lev.accepted && String(neg123_lev.reason).startsWith('DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT') &&
+    !neg123_josh14.accepted && neg123_josh14.reason === 'DEFERRED_DIRECTIONAL_HE_CASE_CONFLICT' &&
+    !neg123_josh19.accepted && neg123_josh19.reason === 'DEFERRED_DIRECTIONAL_HE_CASE_CONFLICT' &&
+    !neg123_chr29.accepted && neg123_chr29.reason === 'DEFERRED_DIRECTIONAL_HE_CASE_CONFLICT',
+    'Gate 123 (v1.19.1 Negative Linguistic Guards): Exod 12:10 #3 & Lev 27:9 #11 (مِنْهُ vs HR/Sp1cp) AND Directional He Sd (Josh 18:14 #14, Josh 18:19 #7, 2Chr 29:22 #8) ALL strictly REJECTED',
+    JSON.stringify({ exod: neg123_exod.reason, lev: neg123_lev.reason, josh14: neg123_josh14.reason, josh19: neg123_josh19.reason, chr29: neg123_chr29.reason })
+  );
 }
 
 console.log('\n================================================================================');

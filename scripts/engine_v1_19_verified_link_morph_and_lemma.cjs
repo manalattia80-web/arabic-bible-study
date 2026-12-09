@@ -60,11 +60,60 @@ const {
 const {
   validateOldLocatorIdentity,
   verifyProtectedFingerprintsEqual,
-  getCleanWitnessCount
+  getCleanWitnessCount,
+  parseLocatorPositions
 } = require('./engine_v1_18_strict_monotonic_exact_triple.cjs');
 
 const AR_VALID_CONJ_RE = /^(?:[وف])?(?:و|ف|ثم|او|ام|بل|لكن|اما|ايضا|كي|لكي|لئلا|حتى|اذا|اذ|لو|لولا|كما|بينما|لما|انما|حيث|الا|(?:ل|ب)?ان(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?|لكن(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?)$/;
 const AR_PLURAL_REL_RE = /^(?:[وف])?(?:ب|ل|ك)?(?:الذين|اللذين|اللواتي|اللاتي|اللائي)$/;
+
+const AR_PREP_STEMS_FOR_SUFFIX = '(?:من|عن|الي|علي|ال|عل|في|مع|ب|ل|عند|بين|تحت|فوق|امام|وراء|خلف|حول|بعد|قبل|دون|نحو|قدام|مثل|ضد|لدن|اجل|لاجل|تجاه|وسط)';
+const AR_PREP_SUFFIX_PATTERNS = [
+  { re: new RegExp(`^[وف]?${AR_PREP_STEMS_FOR_SUFFIX}(?:نا)$`), person: '1', number: 'plural' },
+  { re: new RegExp(`^[وف]?${AR_PREP_STEMS_FOR_SUFFIX}(?:ني|ي)$`), person: '1', number: 'singular' },
+  { re: new RegExp(`^[وف]?${AR_PREP_STEMS_FOR_SUFFIX}(?:كم|كن|كما)$`), person: '2', number: 'plural' },
+  { re: new RegExp(`^[وف]?${AR_PREP_STEMS_FOR_SUFFIX}(?:ك)$`), person: '2', number: 'singular' },
+  { re: new RegExp(`^[وف]?${AR_PREP_STEMS_FOR_SUFFIX}(?:هم|هن|هما)$`), person: '3', number: 'plural' },
+  { re: new RegExp(`^[وف]?${AR_PREP_STEMS_FOR_SUFFIX}(?:ه|ها)$`), person: '3', number: 'singular' }
+];
+
+function parseArabicPrepSuffixPersonNumber(rawArWord) {
+  const arClean = canonArabicWord(rawArWord);
+  if (!arClean) return null;
+  // Special handling for عَلَيَّ / إِلَيَّ / فِيَّ (ending in ي with shadda = 1s) vs bare على / إلى / في
+  const rawClean = String(rawArWord || '').replace(/[.,;:!?«»""''()\[\]—\-،؛؟]/g, '').trim();
+  if (/^[وف]?(?:على|إلى|الى|في)$/.test(arClean)) {
+    if (/ي[\u064B-\u0650\u0652]*\u0651|\u0651[\u064B-\u0650\u0652]*ي$/.test(rawClean)) {
+      return { person: '1', number: 'singular' };
+    }
+    return null;
+  }
+  // Handle عليّ / إليّ normalized to علي / الي
+  if (/^[وف]?(?:علي|الي|في)$/.test(arClean)) {
+    if (/ي[\u064B-\u0650\u0652]*\u0651|\u0651[\u064B-\u0650\u0652]*ي$/.test(rawClean)) {
+      return { person: '1', number: 'singular' };
+    }
+    return null;
+  }
+  for (const pat of AR_PREP_SUFFIX_PATTERNS) {
+    if (pat.re.test(arClean)) return { person: pat.person, number: pat.number };
+  }
+  return null;
+}
+
+function checkVerseCleanAnchorCrossing(r, verseCleanAnchors) {
+  if (!verseCleanAnchors || verseCleanAnchors.length === 0 || !r.origPos) return null;
+  for (const a of verseCleanAnchors) {
+    if (a.id === r.id) continue;
+    if (a.arPos < r.arPos && a.maxPos > r.origPos) {
+      return `DEFERRED_CROSSES_CLEAN_ANCHOR(row=#${r.arPos}@w${r.origPos},anchor=#${a.arPos}@w${a.maxPos})`;
+    }
+    if (a.arPos > r.arPos && a.minPos < r.origPos) {
+      return `DEFERRED_CROSSES_CLEAN_ANCHOR(row=#${r.arPos}@w${r.origPos},anchor=#${a.arPos}@w${a.minPos})`;
+    }
+  }
+  return null;
+}
 
 function sha256File(p) {
   return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
@@ -133,7 +182,7 @@ function deriveStrictSliceAMorph(lang, rawMorph, curRow) {
   };
 }
 
-function checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, derived }) {
+function checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, derived, verseCleanAnchors }) {
   if (isProtected) return 'DEFERRED_PROTECTED_VERSE';
   const isGreek = lang === 'greek';
   const expectedMorphSource = isGreek ? 'morphgnt_sblgnt' : 'oshb_wlc';
@@ -154,6 +203,9 @@ function checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtect
   if (oldLocErr) {
     return `DEFERRED_LOCATOR_IDENTITY:${oldLocErr}`;
   }
+  // v1.19.1 Guard 1: Reject rows whose link crosses a clean anchor in the same verse (e.g. Mark 2:21 #7 @ w18)
+  const crossErr = checkVerseCleanAnchorCrossing(r, verseCleanAnchors);
+  if (crossErr) return crossErr;
   if (!tok) return 'DEFERRED_NO_SOURCE_TOKEN';
 
   // Re-verify lexical match independently
@@ -192,13 +244,29 @@ function checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtect
 /**
  * Pure evaluator for Slice A (Derived Morphology Only).
  */
-function evaluateRowSliceAMorph({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx }) {
+function evaluateRowSliceAMorph({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, verseCleanAnchors }) {
   if (!r.st || !(r.st.lexical && r.st.sourceLocator && r.st.lemmaSurface && !r.st.morphology)) {
     return { accepted: false, reason: 'NOT_IN_SLICE_A', inSlicePool: false };
   }
+  // v1.19.1 Guard 3: Never overwrite Directional He (Sd) / morph_case='directional' with 'absolute'
+  if ((r.origMorph && /(?:^|\/)Sd(?:$|\/)/.test(r.origMorph)) || normNull(r.morphCase) === 'directional') {
+    return { accepted: false, reason: 'DEFERRED_DIRECTIONAL_HE_CASE_CONFLICT', inSlicePool: true };
+  }
   const derived = tok ? deriveStrictSliceAMorph(lang, tok.morph, r) : null;
-  const err = checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, derived });
+  const err = checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, derived, verseCleanAnchors });
   if (err) return { accepted: false, reason: err, inSlicePool: true };
+
+  // v1.19.1 Guard 2: Reject Arabic-vs-OSHB pronominal suffix person/number conflict on HR/Sp* (e.g. Exod 12:10 #3 & Lev 27:9 #11 مِنْهُ vs Sp1cp)
+  if (lang !== 'greek' && r.origMorph && /\/Sp\d/.test(r.origMorph) && derived.morphPos === 'preposition') {
+    const arPn = parseArabicPrepSuffixPersonNumber(r.arWord);
+    if (arPn && (arPn.person !== derived.morphPerson || arPn.number !== derived.morphNumber)) {
+      return {
+        accepted: false,
+        reason: `DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT(ar=${arPn.person}${arPn.number[0]},src=${derived.morphPerson}${(derived.morphNumber || '?')[0]})`,
+        inSlicePool: true
+      };
+    }
+  }
 
   const before = {
     morph_pos: normNull(r.morphPos),
@@ -242,13 +310,13 @@ function evaluateRowSliceAMorph({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isPr
 /**
  * Pure evaluator for Slice B (Lexical Lemma orig_word Only).
  */
-function evaluateRowSliceBLemma({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, hebLexMap }) {
+function evaluateRowSliceBLemma({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, hebLexMap, verseCleanAnchors }) {
   if (!r.st || !(r.st.lexical && r.st.sourceLocator && r.st.morphology && !r.st.lemmaSurface)) {
     return { accepted: false, reason: 'NOT_IN_SLICE_B', inSlicePool: false };
   }
   const isGreek = lang === 'greek';
   const derived = tok ? deriveStrictSliceAMorph(lang, tok.morph, r) : null;
-  const err = checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, derived });
+  const err = checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, derived, verseCleanAnchors });
   if (err) return { accepted: false, reason: err, inSlicePool: true };
 
   // Strict lock on orig_surface AND wms.orig_component: BOTH must ALREADY match the source token!
@@ -394,6 +462,17 @@ function runIsolatedV19() {
   console.log('Building enriched v399 clean-corpus witness index (186,209 clean records)...');
   const witnessIdx = buildCleanCorpusWitnessIndex(allRows, statusMap);
 
+  // Build per-verse clean anchor spans (including secondary WMS positions) for Guard 1
+  const cleanAnchorsByVerse = new Map();
+  for (const r of allRows) {
+    const isSynt = r.morphPos === 'syntactic_ar' || (r.locator && r.locator.startsWith('AR_SYNTACTIC'));
+    if (isSynt || !r.st || !r.st.overall) continue;
+    const posArr = parseLocatorPositions(r.locator, r.origPos, r.wms);
+    if (!posArr.length) continue;
+    if (!cleanAnchorsByVerse.has(r.vk)) cleanAnchorsByVerse.set(r.vk, []);
+    cleanAnchorsByVerse.get(r.vk).push({ id: r.id, arPos: r.arPos, minPos: posArr[0], maxPos: posArr[posArr.length - 1] });
+  }
+
   const sliceAStats = { candidates: 0, accepted: 0, acceptedByLang: { hebrew: 0, aramaic: 0, greek: 0 }, deferredByReason: {}, touchedVerses: new Set() };
   const sliceBStats = { candidates: 0, accepted: 0, acceptedByLang: { hebrew: 0, aramaic: 0, greek: 0 }, deferredByReason: {}, touchedVerses: new Set() };
   const diffALines = [];
@@ -418,9 +497,11 @@ function runIsolatedV19() {
     const isCompound = (lang !== 'greek' && tokens && r.origPos) ? Boolean(findOshbCompoundSpanAt(tokens, r.origPos)) : false;
     const isProtected = protectedSet.has(r.vk);
 
+    const verseCleanAnchors = cleanAnchorsByVerse.get(r.vk) || [];
+
     if (r.st.lexical && r.st.sourceLocator && r.st.lemmaSurface && !r.st.morphology) {
       sliceAStats.candidates++;
-      const resA = evaluateRowSliceAMorph({ r, tok, lang, book: r.book, ch: r.ch, vs: r.vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx });
+      const resA = evaluateRowSliceAMorph({ r, tok, lang, book: r.book, ch: r.ch, vs: r.vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, verseCleanAnchors });
       if (resA.accepted) {
         sliceAStats.accepted++;
         sliceAStats.acceptedByLang[lang]++;
@@ -440,7 +521,7 @@ function runIsolatedV19() {
       }
     } else if (r.st.lexical && r.st.sourceLocator && r.st.morphology && !r.st.lemmaSurface) {
       sliceBStats.candidates++;
-      const resB = evaluateRowSliceBLemma({ r, tok, lang, book: r.book, ch: r.ch, vs: r.vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, hebLexMap: strongsHebrewMap });
+      const resB = evaluateRowSliceBLemma({ r, tok, lang, book: r.book, ch: r.ch, vs: r.vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, hebLexMap: strongsHebrewMap, verseCleanAnchors });
       if (resB.accepted) {
         sliceBStats.accepted++;
         sliceBStats.acceptedByLang[lang]++;
@@ -490,7 +571,7 @@ function runIsolatedV19() {
   const resDbComb = applySql(OUT_COMB_DB, [...sqlA, ...sqlB]);
 
   const summary = {
-    engine: 'Engine v1.19 (Verified-Link Derived Morph Slice A + Canonical Lemma Slice B)',
+    engine: 'Engine v1.19.1 (Verified-Link Derived Morph Slice A + Canonical Lemma Slice B — Hardened)',
     generatedAt: new Date().toISOString(),
     baseDbVersion: 'v399',
     baseDbSha256: baseSha,
@@ -539,6 +620,8 @@ if (require.main === module) {
 
 module.exports = {
   deriveStrictSliceAMorph,
+  parseArabicPrepSuffixPersonNumber,
+  checkVerseCleanAnchorCrossing,
   evaluateRowSliceAMorph,
   evaluateRowSliceBLemma
 };
