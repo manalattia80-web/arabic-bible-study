@@ -2363,7 +2363,7 @@ try {
 // secondary-WMS claimant, edition mismatch/TR, valid triple + wrong Arabic)
 // ============================================================================
 {
-  const { evaluateVerseStrictMonotonicExactTriple } = require('./engine_v1_18_strict_monotonic_exact_triple.cjs');
+  const { evaluateVerseStrictMonotonicExactTriple, verifyProtectedFingerprintsEqual } = require('./engine_v1_18_strict_monotonic_exact_triple.cjs');
   const { oshbByBook, sblByBook } = sources;
 
   const loadV18Rows = (dbFile, b, c, v) => {
@@ -2543,6 +2543,88 @@ try {
     !neg5c.accepted && String(neg5c.reason).includes('DEFERRED_PURE_CONJ_ON_CONTENT_WORD'),
     'Gate 119 (v1.18 All 5 Negative Guards + Mark 8:24 Pure-Conj Guard): repeated triple, anchor crossing, external secondary-WMS claimant, TR edition mismatch, and valid-triple/wrong-Arabic (POS, lexical, & Mark 8:24 وَقَالَ->καὶ) ALL strictly REJECTED',
     JSON.stringify({ neg1: neg1.reason, neg2: neg2.reason, neg3: neg3.reason, neg4: neg4.reason, neg5a: neg5a.reason, neg5b: neg5b.reason, neg5c: neg5c.reason })
+  );
+
+  // Gate 120 (v1.18.1 Negative Injection Gate: Protected Registry Both-Table Tamper + Missing Fingerprint + Old Locator Identity Lock)
+  const badBookRows = gen1_10_rows.map(r => r.arPos === 12 ? { ...r, locator: 'OSHB:B99.C99.V99.w12' } : r);
+  const negLocBook = evaluateVerseStrictMonotonicExactTriple({
+    book: 1, ch: 1, vs: 10, bhsCh: 1, bhsVs: 10, lang: 'hebrew',
+    tokens: gen1_10_toks, rows: badBookRows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+  const brokenLocRows = gen1_10_rows.map(r => r.arPos === 12 ? { ...r, locator: 'OSHB:broken' } : r);
+  const negLocBroken = evaluateVerseStrictMonotonicExactTriple({
+    book: 1, ch: 1, vs: 10, bhsCh: 1, bhsVs: 10, lang: 'hebrew',
+    tokens: gen1_10_toks, rows: brokenLocRows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+  const mismatchPosRows = gen1_10_rows.map(r => r.arPos === 12 ? { ...r, locator: 'OSHB:B1.C1.V10.w9' } : r);
+  const negLocPos = evaluateVerseStrictMonotonicExactTriple({
+    book: 1, ch: 1, vs: 10, bhsCh: 1, bhsVs: 10, lang: 'hebrew',
+    tokens: gen1_10_toks, rows: mismatchPosRows, isProtected: false, witnessIdx: testWitnessIdx
+  });
+
+  // Protected fingerprint tamper injection on BOTH word_mappings and word_mapping_strongs + undefined/missing
+  const { computeProtectedRegistryFingerprint } = require('./protected_adjudicated_registry.cjs');
+  const tmpProtDb = path.join(repoRoot, 'scratch/test_v18_1_prot_tamper_ci.db');
+  let missingFpThrew = false;
+  let wmTamperThrew = false;
+  let wmsTamperThrew = false;
+  try {
+    try { verifyProtectedFingerprintsEqual({ sha256: undefined }, { sha256: undefined }); } catch (e) {
+      missingFpThrew = String(e.message).includes('PROTECTED_FINGERPRINT_INVALID');
+    }
+    try { fs.unlinkSync(tmpProtDb); } catch (_) {}
+    execFileSync(sqlitePath, [tmpProtDb], {
+      input: `
+        ATTACH DATABASE '${prodDb.replace(/\\/g, '/')}' AS src;
+        CREATE TABLE verses AS SELECT * FROM src.verses WHERE book_id=1 AND chapter_num=1 AND verse_num=1;
+        CREATE TABLE word_mappings AS SELECT wm.* FROM src.word_mappings wm JOIN verses v ON v.id=wm.verse_id;
+        CREATE TABLE word_mapping_strongs AS SELECT wms.* FROM src.word_mapping_strongs wms JOIN word_mappings wm ON wm.id=wms.mapping_id;
+        DETACH DATABASE src;
+      `,
+      encoding: 'utf8'
+    });
+    const protOne = new Set(['1:1:1']);
+    const fpOrig = computeProtectedRegistryFingerprint(tmpProtDb, protOne);
+    verifyProtectedFingerprintsEqual(fpOrig, fpOrig);
+
+    // Mutate protected word_mappings row
+    execFileSync(sqlitePath, [tmpProtDb], {
+      input: `UPDATE word_mappings SET orig_surface = 'TAMPERED' WHERE ar_word_position = 2;`,
+      encoding: 'utf8'
+    });
+    const fpMutWm = computeProtectedRegistryFingerprint(tmpProtDb, protOne);
+    try { verifyProtectedFingerprintsEqual(fpOrig, fpMutWm); } catch (e) {
+      wmTamperThrew = String(e.message).includes('wordMappingsSha256');
+    }
+
+    // Recreate clean and mutate protected word_mapping_strongs row
+    try { fs.unlinkSync(tmpProtDb); } catch (_) {}
+    execFileSync(sqlitePath, [tmpProtDb], {
+      input: `
+        ATTACH DATABASE '${prodDb.replace(/\\/g, '/')}' AS src;
+        CREATE TABLE verses AS SELECT * FROM src.verses WHERE book_id=1 AND chapter_num=1 AND verse_num=1;
+        CREATE TABLE word_mappings AS SELECT wm.* FROM src.word_mappings wm JOIN verses v ON v.id=wm.verse_id;
+        CREATE TABLE word_mapping_strongs AS SELECT wms.* FROM src.word_mapping_strongs wms JOIN word_mappings wm ON wm.id=wms.mapping_id;
+        DETACH DATABASE src;
+        UPDATE word_mapping_strongs SET orig_component = 'TAMPERED_WMS' WHERE rowid = (SELECT MIN(rowid) FROM word_mapping_strongs);
+      `,
+      encoding: 'utf8'
+    });
+    const fpMutWms = computeProtectedRegistryFingerprint(tmpProtDb, protOne);
+    try { verifyProtectedFingerprintsEqual(fpOrig, fpMutWms); } catch (e) {
+      wmsTamperThrew = String(e.message).includes('wordMappingStrongsSha256');
+    }
+  } finally {
+    try { fs.unlinkSync(tmpProtDb); } catch (_) {}
+  }
+
+  assert(
+    !negLocBook.accepted && String(negLocBook.reason).startsWith('DEFERRED_INVALID_OR_MISMATCHED_OLD_LOCATOR:BOOK_MISMATCH') &&
+    !negLocBroken.accepted && String(negLocBroken.reason).startsWith('DEFERRED_INVALID_OR_MISMATCHED_OLD_LOCATOR:MALFORMED_OLD_LOCATOR') &&
+    !negLocPos.accepted && String(negLocPos.reason).startsWith('DEFERRED_INVALID_OR_MISMATCHED_OLD_LOCATOR:OLD_POS_MISMATCH') &&
+    missingFpThrew && wmTamperThrew && wmsTamperThrew,
+    'Gate 120 (v1.18.1 Negative Injection Gate): old locator identity lock (B99.C99.V99.w12, OSHB:broken, pos mismatch) AND protected fingerprint tamper detection (word_mappings, word_mapping_strongs, & missing/undefined) ALL strictly caught',
+    JSON.stringify({ negLocBook: negLocBook.reason, negLocBroken: negLocBroken.reason, negLocPos: negLocPos.reason, missingFpThrew, wmTamperThrew, wmsTamperThrew })
   );
 }
 

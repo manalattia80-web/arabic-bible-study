@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T08:26:24.091Z",
+  "generatedAt": "2026-12-09T09:09:11.864Z",
   "totalRecords": 434351,
   "totalVerses": 31102,
   "baseCleanVerses": 2103,
@@ -241,6 +241,8 @@
   "allAxesPaZero": true,
   "regressions": [],
   "protected92VersesIdentical": true,
+  "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+  "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
   "overlapWithApprovedV17": {
     "verses": 0,
     "rows": 0

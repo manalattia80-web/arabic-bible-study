@@ -1,6 +1,6 @@
 {
-  "engine": "Engine v1.18 (Strict Monotonic Full-Verse Exact-Triple Bijection)",
-  "generatedAt": "2026-12-09T08:25:43.367Z",
+  "engine": "Engine v1.18.1 (Strict Monotonic Full-Verse Exact-Triple Bijection)",
+  "generatedAt": "2026-12-09T09:08:20.794Z",
   "baseDbVersion": "v398",
   "baseDbSha256": "4a37350711847037bd576f5114f8c3d586862adf7ca7c2a29f24c5bbdda756cf",
   "isolatedDbPath": "scratch/isolated_full_66books_engine_v1_18.db",
@@ -13,7 +13,8 @@
     "surfaceOT": "canonHebSurface(orig_surface) === canonHebSurface(tok.text) (cantillation/punctuation strip, preserves letters/nikkud)",
     "surfaceNT": "normGreekWord(orig_surface) === normGreekWord(tok.surfaceClean|surfaceNorm|surfacePunct) (NFC + lowercase + punctuation strip)",
     "morphology": "exact string equality orig_morphology === tok.morph",
-    "contextualArabicProof": "checkFullContextualGuards + cleanWitnessCount(strongs_id, arWordVariant) >= 1"
+    "oldLocatorIdentityLock": "strict ^(OSHB|SBLGNT):B{book}.C{bhsCh|ch}.V{bhsVs|vs}.w{origPos}$ + primary wms pos agreement (allows out-of-bounds origPos within same verse)",
+    "contextualArabicProof": "checkFullContextualGuards + checkPureConjunctionArabicGuard + cleanWitnessCount(strongs_id, arWordVariant) >= 1"
   },
   "strictMonotonicCandidatePool": {
     "verses": 447,
@@ -54,5 +55,7 @@
     "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=هِيرُودُسَ,targetPos=proper_noun,cleanTot=12)": 7
   },
   "protectedRegistry92VersesIdentical": true,
-  "elapsedMs": 19612
+  "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+  "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
+  "elapsedMs": 25834
 }

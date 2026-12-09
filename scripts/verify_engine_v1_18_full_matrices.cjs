@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { loadProtectedAdjudicatedVerses, computeProtectedRegistryFingerprint } = require('./protected_adjudicated_registry.cjs');
+const { verifyProtectedFingerprintsEqual } = require('./engine_v1_18_strict_monotonic_exact_triple.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const BASE_DB = path.join(ROOT, 'scratch/v398_approved_backup.db');
@@ -111,6 +112,7 @@ for (const ax of axes) {
 const protectedSet = loadProtectedAdjudicatedVerses();
 const fpBase = computeProtectedRegistryFingerprint(BASE_DB, protectedSet);
 const fpV18 = computeProtectedRegistryFingerprint(V18_DB, protectedSet);
+const protCheck = verifyProtectedFingerprintsEqual(fpBase, fpV18);
 
 // Check overlap with approved v1.17 frozen diff
 const v17DiffPath = path.join(ROOT, 'scripts/engine_v1_17_frozen_diff.jsonl');
@@ -150,8 +152,9 @@ const report = {
   unmodifiedNeighborRowsChanged: unmodifiedChanged,
   allAxesPaZero: axes.every(ax => matrices[ax].cleanToAlert_pa === 0),
   regressions,
-  protected92VersesIdentical: fpBase.sha256 === fpV18.sha256,
-  protectedSha256: fpV18.sha256,
+  protected92VersesIdentical: protCheck.identical,
+  protectedWordMappingsSha256: protCheck.wordMappingsSha256,
+  protectedWordMappingStrongsSha256: protCheck.wordMappingStrongsSha256,
   overlapWithApprovedV17: { verses: v17OverlapVerses, rows: v17OverlapRows },
   matrices
 };

@@ -104,6 +104,67 @@ function parseLocatorPositions(locator, origPos, wmsList) {
   return [...positions].sort((a, b) => a - b);
 }
 
+const HEX64_RE = /^[0-9a-f]{64}$/i;
+
+function verifyProtectedFingerprintsEqual(preFp, postFp) {
+  if (!preFp || !postFp) {
+    throw new Error('PROTECTED_FINGERPRINT_MISSING: preFp or postFp is null/undefined');
+  }
+  const fields = ['wordMappingsSha256', 'wordMappingStrongsSha256'];
+  for (const f of fields) {
+    if (typeof preFp[f] !== 'string' || !HEX64_RE.test(preFp[f])) {
+      throw new Error(`PROTECTED_FINGERPRINT_INVALID: preFp.${f} missing or not 64-hex (got ${String(preFp[f])})`);
+    }
+    if (typeof postFp[f] !== 'string' || !HEX64_RE.test(postFp[f])) {
+      throw new Error(`PROTECTED_FINGERPRINT_INVALID: postFp.${f} missing or not 64-hex (got ${String(postFp[f])})`);
+    }
+    if (preFp[f] !== postFp[f]) {
+      throw new Error(`PROTECTED_FINGERPRINT_MISMATCH: ${f} changed (${preFp[f]} !== ${postFp[f]})`);
+    }
+  }
+  return {
+    identical: true,
+    wordMappingsSha256: postFp.wordMappingsSha256,
+    wordMappingStrongsSha256: postFp.wordMappingStrongsSha256
+  };
+}
+
+const CANONICAL_SINGLE_LOCATOR_RE = /^(OSHB|SBLGNT):B(\d+)\.C(\d+)\.V(\d+)\.w(\d+)$/;
+
+function validateOldLocatorIdentity(r, { book, ch, vs, bhsCh, bhsVs, isGreek }) {
+  if (!r || !r.locator || typeof r.locator !== 'string') {
+    return 'MISSING_OLD_LOCATOR';
+  }
+  const m = CANONICAL_SINGLE_LOCATOR_RE.exec(r.locator.trim());
+  if (!m) {
+    return `MALFORMED_OLD_LOCATOR(${r.locator})`;
+  }
+  const [, edition, bStr, cStr, vStr, wStr] = m;
+  const expectedEd = isGreek ? 'SBLGNT' : 'OSHB';
+  if (edition !== expectedEd) {
+    return `EDITION_MISMATCH(${edition}!=${expectedEd})`;
+  }
+  const locB = parseInt(bStr, 10);
+  const locC = parseInt(cStr, 10);
+  const locV = parseInt(vStr, 10);
+  const locW = parseInt(wStr, 10);
+  if (locB !== book) {
+    return `BOOK_MISMATCH(B${locB}!=B${book})`;
+  }
+  const cvMatchesBhs = (locC === bhsCh && locV === bhsVs);
+  const cvMatchesAr = (!isGreek && locC === ch && locV === vs);
+  if (!cvMatchesBhs && !cvMatchesAr) {
+    return `CHAPTER_VERSE_MISMATCH(C${locC}.V${locV}!=C${bhsCh}.V${bhsVs})`;
+  }
+  if (!r.origPos || r.origPos <= 0 || locW !== r.origPos) {
+    return `OLD_POS_MISMATCH(locW=${locW}!=origPos=${r.origPos})`;
+  }
+  if (r.wms && r.wms.length === 1 && r.wms[0].origPos !== r.origPos) {
+    return `OLD_WMS_POS_MISMATCH(wmsPos=${r.wms[0].origPos}!=origPos=${r.origPos})`;
+  }
+  return null;
+}
+
 const AR_VALID_CONJ_OR_COMPLEMENTIZER_RE = /^(?:[وف])?(?:و|ف|ثم|او|ام|بل|لكن|اما|ايضا|كي|لكي|لئلا|حتى|اذا|اذ|لو|لولا|كما|بينما|لما|انما|حيث|الا|(?:ل|ب)?ان(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?|لكن(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?)$/;
 
 function checkPureConjunctionArabicGuard(arWord, derived) {
@@ -156,6 +217,10 @@ function evaluateVerseStrictMonotonicExactTriple({
     }
     if (r.relType === 'compound_phrase') {
       return { accepted: false, reason: 'DEFERRED_COMPOUND_PHRASE', moves: [], inStrictPool: false };
+    }
+    const oldLocErr = validateOldLocatorIdentity(r, { book, ch, vs, bhsCh, bhsVs, isGreek });
+    if (oldLocErr) {
+      return { accepted: false, reason: `DEFERRED_INVALID_OR_MISMATCHED_OLD_LOCATOR:${oldLocErr}`, moves: [], inStrictPool: false };
     }
   }
 
@@ -463,10 +528,11 @@ function runIsolatedV18() {
   }
 
   const postProtFp = computeProtectedRegistryFingerprint(OUT_DB, protectedSet);
+  const protVerification = verifyProtectedFingerprintsEqual(preProtFp, postProtFp);
   const outSha = sha256File(OUT_DB);
 
   const summary = {
-    engine: 'Engine v1.18 (Strict Monotonic Full-Verse Exact-Triple Bijection)',
+    engine: 'Engine v1.18.1 (Strict Monotonic Full-Verse Exact-Triple Bijection)',
     generatedAt: new Date().toISOString(),
     baseDbVersion: 'v398',
     baseDbSha256: baseSha,
@@ -480,14 +546,16 @@ function runIsolatedV18() {
       surfaceOT: 'canonHebSurface(orig_surface) === canonHebSurface(tok.text) (cantillation/punctuation strip, preserves letters/nikkud)',
       surfaceNT: 'normGreekWord(orig_surface) === normGreekWord(tok.surfaceClean|surfaceNorm|surfacePunct) (NFC + lowercase + punctuation strip)',
       morphology: 'exact string equality orig_morphology === tok.morph',
-      contextualArabicProof: 'checkFullContextualGuards + cleanWitnessCount(strongs_id, arWordVariant) >= 1'
+      oldLocatorIdentityLock: 'strict ^(OSHB|SBLGNT):B{book}.C{bhsCh|ch}.V{bhsVs|vs}.w{origPos}$ + primary wms pos agreement (allows out-of-bounds origPos within same verse)',
+      contextualArabicProof: 'checkFullContextualGuards + checkPureConjunctionArabicGuard + cleanWitnessCount(strongs_id, arWordVariant) >= 1'
     },
     strictMonotonicCandidatePool: strictPoolStats,
     accepted: acceptedStats,
     deferredFromStrictPoolVersesByReason: deferredFromStrictPool,
     deferredFromStrictPoolRowsByReason: deferredFromStrictPoolRows,
-    protectedRegistry92VersesIdentical: postProtFp.sha256 === preProtFp.sha256,
-    protectedRegistrySha256: postProtFp.sha256,
+    protectedRegistry92VersesIdentical: protVerification.identical,
+    protectedWordMappingsSha256: protVerification.wordMappingsSha256,
+    protectedWordMappingStrongsSha256: protVerification.wordMappingStrongsSha256,
     elapsedMs: Date.now() - t0
   };
 
@@ -502,6 +570,8 @@ if (require.main === module) {
 
 module.exports = {
   evaluateVerseStrictMonotonicExactTriple,
+  validateOldLocatorIdentity,
+  verifyProtectedFingerprintsEqual,
   getCleanWitnessCount,
   parseLocatorPositions
 };
