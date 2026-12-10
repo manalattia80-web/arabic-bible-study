@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-12-10T10:36:55.964Z",
+  "elapsedMs": 250597,
+  "baseDb": "scratch/v400_approved_backup.db",
+  "baseDbSha256": "e9d4ddb41c9cc8c7eda3a434c472dd6be843a8c17d1ed48c60585026acd02f6f",
+  "automatedAuditZeroFailuresOnUnion": true,
+  "case1_v120_on_v400": {
+    "diffCount": 137,
+    "diffSha256": "6b3525dd83fc4d7b290b680437899f491a86ed4dc11fd71324d4c8016b10252e",
+    "dbSha256": "ea62de56b67a9cd4f094ccf972866ea855adf0e529d3f38a5fabedb919da87c1",
+    "protectedFingerprints": {
+      "identical": true,
+      "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    },
+    "totalRecords": 434351,
+    "baseCleanRecords": 191681,
+    "candCleanRecords": 191817,
+    "deltaCleanRecords": 136,
+    "baseCleanPct": 44.1304,
+    "candCleanPct": 44.1617,
+    "baseCompleteVerses": 2394,
+    "candCompleteVerses": 2396,
+    "deltaCompleteVerses": 2,
+    "modifiedRowCount": 137,
+    "modifiedGainOverall": 136,
+    "modifiedRemainedAlerted": 1,
+    "unmodifiedStatusChanged": 0,
+    "unmodifiedChangedSamples": [],
+    "matrix": {
+      "overall": {
+        "pp": 191681,
+        "pa": 0,
+        "ap": 136,
+        "aa": 242534
+      },
+      "lexical": {
+        "pp": 205253,
+        "pa": 0,
+        "ap": 136,
+        "aa": 228962
+      },
+      "lemmaSurface": {
+        "pp": 198837,
+        "pa": 0,
+        "ap": 137,
+        "aa": 235377
+      },
+      "morphology": {
+        "pp": 203265,
+        "pa": 0,
+        "ap": 129,
+        "aa": 230957
+      },
+      "sourceLocator": {
+        "pp": 386032,
+        "pa": 0,
+        "ap": 16,
+        "aa": 48303
+      }
+    },
+    "paSamples": []
+  },
+  "case2_v121_variable_shift": {
+    "diffCount": 293,
+    "diffSha256": "910321b411e9b14288eb53158b54b8b7afc8b73d9796521c4a4a2e82eeba7982",
+    "dbSha256": "a463f61bad1332b5ee20865d531062b9a5eb196c0ed5a31880beb4a13e3e83d2",
+    "protectedFingerprints": {
+      "identical": true,
+      "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    },
+    "totalRecords": 434351,
+    "baseCleanRecords": 191681,
+    "candCleanRecords": 191968,
+    "deltaCleanRecords": 287,
+    "baseCleanPct": 44.1304,
+    "candCleanPct": 44.1965,
+    "baseCompleteVerses": 2394,
+    "candCompleteVerses": 2400,
+    "deltaCompleteVerses": 6,
+    "modifiedRowCount": 293,
+    "modifiedGainOverall": 287,
+    "modifiedRemainedAlerted": 6,
+    "unmodifiedStatusChanged": 0,
+    "unmodifiedChangedSamples": [],
+    "matrix": {
+      "overall": {
+        "pp": 191681,
+        "pa": 0,
+        "ap": 287,
+        "aa": 242383
+      },
+      "lexical": {
+        "pp": 205253,
+        "pa": 0,
+        "ap": 281,
+        "aa": 228817
+      },
+      "lemmaSurface": {
+        "pp": 198837,
+        "pa": 0,
+        "ap": 293,
+        "aa": 235221
+      },
+      "morphology": {
+        "pp": 203265,
+        "pa": 0,
+        "ap": 262,
+        "aa": 230824
+      },
+      "sourceLocator": {
+        "pp": 386032,
+        "pa": 0,
+        "ap": 24,
+        "aa": 48295
+      }
+    },
+    "paSamples": []
+  },
+  "case3_deduplicated_union": {
+    "diffCount": 422,
+    "diffSha256": "8a79f7a4f541fcadedc76a3d9a960f33960650952a87f67993667d92b1df91ff",
+    "dbSha256": "72589b083f716c72ea4fac03d3998a4e6db43e1f57a7e39edd05df3cffc3e262",
+    "protectedFingerprints": {
+      "identical": true,
+      "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    },
+    "totalRecords": 434351,
+    "baseCleanRecords": 191681,
+    "candCleanRecords": 192096,
+    "deltaCleanRecords": 415,
+    "baseCleanPct": 44.1304,
+    "candCleanPct": 44.226,
+    "baseCompleteVerses": 2394,
+    "candCompleteVerses": 2402,
+    "deltaCompleteVerses": 8,
+    "modifiedRowCount": 422,
+    "modifiedGainOverall": 415,
+    "modifiedRemainedAlerted": 7,
+    "unmodifiedStatusChanged": 0,
+    "unmodifiedChangedSamples": [],
+    "matrix": {
+      "overall": {
+        "pp": 191681,
+        "pa": 0,
+        "ap": 415,
+        "aa": 242255
+      },
+      "lexical": {
+        "pp": 205253,
+        "pa": 0,
+        "ap": 409,
+        "aa": 228689
+      },
+      "lemmaSurface": {
+        "pp": 198837,
+        "pa": 0,
+        "ap": 422,
+        "aa": 235092
+      },
+      "morphology": {
+        "pp": 203265,
+        "pa": 0,
+        "ap": 385,
+        "aa": 230701
+      },
+      "sourceLocator": {
+        "pp": 386032,
+        "pa": 0,
+        "ap": 40,
+        "aa": 48279
+      }
+    },
+    "paSamples": []
+  }
+}

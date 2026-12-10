@@ -3135,6 +3135,136 @@ try {
       paThrown
     })
   );
+
+  // =========================================================================
+  // GATE 127 & 128: Engine v1.21 Variable-Shift Monotonic Blocks + AR_VALID_CONJ_RE (حتى->حتي) Fix
+  // =========================================================================
+  const { evaluateVerseVariableShiftBlocks } = require('./engine_v1_21_variable_shift_blocks.cjs');
+  const gate127Witness = buildGate125RealWitnessIndex([
+    'H5375', 'H1', 'G3666', 'G444', 'H5892', 'H3881', 'H1004', 'H6547', 'H3588', 'H3318', 'H1121',
+    'H3068', 'H430', 'H3808', 'H1961', 'G2564', 'G2264', 'G3097', 'G2977', 'H559', 'H6509', 'H7235', 'H6529', 'H6086', 'H834'
+  ]);
+
+  // Gate 127 (Positive Variable-Shift + Exod 3:11 وَحَتَّى normalization fix)
+  const gen45_19_rows = loadVerseRowsForV20Gate(1, 45, 19);
+  for (const r of gen45_19_rows) {
+    if (r.arPos === 14 || r.arPos === 15) {
+      r.origPos = r.arPos; r.locator = `OSHB:B1.C45.V19.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v21PosHeb = evaluateVerseVariableShiftBlocks({
+    book: 1, ch: 45, vs: 19, bhsCh: 45, bhsVs: 19, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.45.19'), rows: gen45_19_rows, isProtected: false, witnessIdx: gate127Witness
+  });
+
+  const luke7_31_rows = loadVerseRowsForV20Gate(42, 7, 31);
+  for (const r of luke7_31_rows) {
+    if (r.arPos === 5 || r.arPos === 6) {
+      r.origPos = r.arPos; r.locator = `SBLGNT:B42.C7.V31.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v21PosGrk = evaluateVerseVariableShiftBlocks({
+    book: 42, ch: 7, vs: 31, bhsCh: 7, bhsVs: 31, lang: 'greek',
+    tokens: sblByBook[42].get('7:31'), rows: luke7_31_rows, isProtected: false, witnessIdx: gate127Witness
+  });
+
+  const lev25_32_rows = loadVerseRowsForV20Gate(3, 25, 32);
+  for (const r of lev25_32_rows) {
+    if (r.arPos >= 2 && r.arPos <= 5) {
+      const prePos = r.arPos === 5 ? 2 : r.arPos;
+      r.origPos = prePos; r.locator = `OSHB:B3.C25.V32.w${prePos}`; r.wms = r.wms.map(w => ({ ...w, origPos: prePos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v21PosMixed = evaluateVerseVariableShiftBlocks({
+    book: 3, ch: 25, vs: 32, bhsCh: 25, bhsVs: 32, lang: 'hebrew',
+    tokens: oshbByBook[3].get('Lev.25.32'), rows: lev25_32_rows, isProtected: false, witnessIdx: gate127Witness
+  });
+
+  const exod3_11_rows = loadVerseRowsForV20Gate(2, 3, 11);
+  for (const r of exod3_11_rows) {
+    if (r.arPos >= 9 && r.arPos <= 12) {
+      r.origPos = r.arPos; r.locator = `OSHB:B2.C3.V11.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v21PosExod = evaluateVerseVariableShiftBlocks({
+    book: 2, ch: 3, vs: 11, bhsCh: 3, bhsVs: 11, lang: 'hebrew',
+    tokens: oshbByBook[2].get('Exod.3.11'), rows: exod3_11_rows, isProtected: false, witnessIdx: gate127Witness
+  });
+
+  assert(
+    v21PosHeb.acceptedBlocks.length === 1 && v21PosHeb.moves.length === 2 && v21PosHeb.acceptedBlocks[0].deltaSeq === '-2,-1' &&
+    v21PosGrk.acceptedBlocks.length === 1 && v21PosGrk.moves.length === 2 && v21PosGrk.acceptedBlocks[0].deltaSeq === '-2,-1' &&
+    v21PosMixed.acceptedBlocks.length === 1 && v21PosMixed.moves.length === 4 && v21PosMixed.acceptedBlocks[0].deltaSeq === '-1,-1,-1,+2' &&
+    v21PosExod.acceptedBlocks.length === 1 && v21PosExod.moves.length === 4 && v21PosExod.acceptedBlocks[0].deltaSeq === '+1,+1,+1,+2',
+    'Gate 127 (Engine v1.21 Positive Variable-Shift + Exod 3:11 وَحَتَّى Fix): Gen 45:19 (-2,-1), Luke 7:31 (-2,-1), Lev 25:32 (-1,-1,-1,+2), & Exod 3:11 (#10 وَحَتَّى->وحتي, +1,+1,+1,+2) ALL accepted with real witness index',
+    JSON.stringify({
+      heb: v21PosHeb.acceptedBlocks.map(b => b.deltaSeq),
+      grk: v21PosGrk.acceptedBlocks.map(b => b.deltaSeq),
+      mixed: v21PosMixed.acceptedBlocks.map(b => b.deltaSeq),
+      exod: v21PosExod.acceptedBlocks.map(b => b.deltaSeq)
+    })
+  );
+
+  // Gate 128 (Negative Variable-Shift + Real Content Word on Conjunction)
+  const exod3_11_contentWordRows = exod3_11_rows.map(r => (r.arPos === 10 ? { ...r, arWord: 'شَجَرَةً' } : r));
+  const neg128_contentConj = evaluateVerseVariableShiftBlocks({
+    book: 2, ch: 3, vs: 11, bhsCh: 3, bhsVs: 11, lang: 'hebrew',
+    tokens: oshbByBook[2].get('Exod.3.11'), rows: exod3_11_contentWordRows, isProtected: false, witnessIdx: gate127Witness
+  });
+
+  const gen2_5_rows = loadVerseRowsForV20Gate(1, 2, 5);
+  const neg128_nonMonoHeb = evaluateVerseVariableShiftBlocks({
+    book: 1, ch: 2, vs: 5, bhsCh: 2, bhsVs: 5, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.2.5'), rows: gen2_5_rows, isProtected: false, witnessIdx: gate127Witness
+  });
+
+  const matt2_7_rows = loadVerseRowsForV20Gate(40, 2, 7);
+  const neg128_nonMonoGrk = evaluateVerseVariableShiftBlocks({
+    book: 40, ch: 2, vs: 7, bhsCh: 2, bhsVs: 7, lang: 'greek',
+    tokens: sblByBook[40].get('2:7'), rows: matt2_7_rows, isProtected: false, witnessIdx: gate127Witness
+  });
+
+  const gen3_3_rows = loadVerseRowsForV20Gate(1, 3, 3);
+  const neg128_collision = evaluateVerseVariableShiftBlocks({
+    book: 1, ch: 3, vs: 3, bhsCh: 3, bhsVs: 3, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.3.3'), rows: gen3_3_rows, isProtected: false, witnessIdx: gate127Witness
+  });
+
+  const gen1_22_rows = loadVerseRowsForV20Gate(1, 1, 22);
+  for (const r of gen1_22_rows) {
+    if (r.arPos === 11) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+  }
+  const neg128_crossing = evaluateVerseVariableShiftBlocks({
+    book: 1, ch: 1, vs: 22, bhsCh: 1, bhsVs: 22, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.1.22'), rows: gen1_22_rows, isProtected: false, witnessIdx: gate127Witness
+  });
+
+  const neg128_nullWit = evaluateVerseVariableShiftBlocks({
+    book: 1, ch: 45, vs: 19, bhsCh: 45, bhsVs: 19, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.45.19'), rows: gen45_19_rows, isProtected: false, witnessIdx: null
+  });
+
+  assert(
+    neg128_contentConj.acceptedBlocks.length === 0 && neg128_contentConj.deferredBlocks.some(d => d.reason.startsWith('DEFERRED_PURE_CONJ_ON_CONTENT_WORD')) &&
+    neg128_nonMonoHeb.acceptedBlocks.length === 0 && neg128_nonMonoHeb.deferredBlocks.some(d => d.reason === 'DEFERRED_BLOCK_INTERNAL_NON_MONOTONIC') &&
+    neg128_nonMonoGrk.acceptedBlocks.length === 0 && neg128_nonMonoGrk.deferredBlocks.some(d => d.reason === 'DEFERRED_BLOCK_INTERNAL_NON_MONOTONIC') &&
+    neg128_collision.acceptedBlocks.length === 0 && neg128_collision.deferredBlocks.some(d => d.reason === 'DEFERRED_BLOCK_INTERNAL_COLLISION') &&
+    neg128_crossing.acceptedBlocks.length === 0 && neg128_crossing.deferredBlocks.some(d => d.reason.startsWith('DEFERRED_CROSSES_OUTSIDE_NEIGHBOR')) &&
+    neg128_nullWit.acceptedBlocks.length === 0 && neg128_nullWit.deferredBlocks.some(d => d.reason === 'DEFERRED_MISSING_WITNESS_INDEX'),
+    'Gate 128 (Engine v1.21 Negative Guards): Content word on conjunction (شَجَرَةً->وְכִי), non-monotonic (Gen 2:5 & Matt 2:7), internal collision (Gen 3:3), anchor crossing (Gen 1:22), & null witnessIdx ALL strictly REJECTED',
+    JSON.stringify({
+      contentConj: neg128_contentConj.deferredBlocks.map(d => d.reason),
+      nonMonoHeb: neg128_nonMonoHeb.deferredBlocks.map(d => d.reason),
+      nonMonoGrk: neg128_nonMonoGrk.deferredBlocks.map(d => d.reason),
+      collision: neg128_collision.deferredBlocks.map(d => d.reason),
+      crossing: neg128_crossing.deferredBlocks.map(d => d.reason),
+      nullWit: neg128_nullWit.deferredBlocks.map(d => d.reason)
+    })
+  );
 }
 
 console.log('\n================================================================================');

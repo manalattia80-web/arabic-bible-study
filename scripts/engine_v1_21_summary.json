@@ -1,0 +1,88 @@
+{
+  "engine": "Engine v1.21 — 3-Case Isolated Trial on Approved v400 (Uniform Residual, Variable-Shift New Slice, & Deduplicated Union)",
+  "generatedAt": "2026-12-10T10:32:23.186Z",
+  "elapsedMs": 93476,
+  "baseDb": "scratch/v400_approved_backup.db",
+  "baseDbSha256": "e9d4ddb41c9cc8c7eda3a434c472dd6be843a8c17d1ed48c60585026acd02f6f",
+  "hattaNormalizationFixEffect": {
+    "rule": "AR_VALID_CONJ_RE: حتى -> حت[ىي] (aligned with canonArabicWord)",
+    "case1VersesAffected": [
+      {
+        "vk": "23:43:22",
+        "count": 3,
+        "words": [
+          "#5 يَعْقُوبُ",
+          "#6 حَتَّى",
+          "#7 تَتْعَبَ"
+        ]
+      }
+    ],
+    "case2VersesAffected": [
+      {
+        "vk": "2:3:11",
+        "count": 4,
+        "words": [
+          "#9 فِرْعَوْنَ",
+          "#10 وَحَتَّى",
+          "#11 أُخْرِجَ",
+          "#12 بَنِي"
+        ]
+      }
+    ],
+    "case1AddedRows": 3,
+    "case2AddedRows": 4
+  },
+  "case1_v120_on_v400": {
+    "rows": 137,
+    "verses": 49,
+    "byLang": {
+      "hebrew": 135,
+      "aramaic": 0,
+      "greek": 2
+    },
+    "diffPath": "scripts/engine_v1_21_case1_v120_on_v400_frozen_diff.jsonl",
+    "diffSha256": "6b3525dd83fc4d7b290b680437899f491a86ed4dc11fd71324d4c8016b10252e",
+    "dbSha256": "ea62de56b67a9cd4f094ccf972866ea855adf0e529d3f38a5fabedb919da87c1",
+    "protectedFingerprints": {
+      "identical": true,
+      "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    }
+  },
+  "case2_v121_variable_shift": {
+    "rows": 293,
+    "verses": 108,
+    "byLang": {
+      "hebrew": 205,
+      "aramaic": 0,
+      "greek": 88
+    },
+    "diffPath": "scripts/engine_v1_21_case2_variable_shift_frozen_diff.jsonl",
+    "diffSha256": "910321b411e9b14288eb53158b54b8b7afc8b73d9796521c4a4a2e82eeba7982",
+    "dbSha256": "a463f61bad1332b5ee20865d531062b9a5eb196c0ed5a31880beb4a13e3e83d2",
+    "protectedFingerprints": {
+      "identical": true,
+      "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    }
+  },
+  "case3_deduplicated_union": {
+    "rows": 422,
+    "verses": 154,
+    "byLang": {
+      "hebrew": 332,
+      "aramaic": 0,
+      "greek": 90
+    },
+    "overlapWithCase1": 8,
+    "strictlyNewFromCase2": 285,
+    "diffPath": "scripts/engine_v1_21_case3_union_frozen_diff.jsonl",
+    "diffSha256": "8a79f7a4f541fcadedc76a3d9a960f33960650952a87f67993667d92b1df91ff",
+    "dbSha256": "72589b083f716c72ea4fac03d3998a4e6db43e1f57a7e39edd05df3cffc3e262",
+    "protectedFingerprints": {
+      "identical": true,
+      "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    }
+  }
+}

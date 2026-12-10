@@ -64,7 +64,7 @@ const {
   parseArabicPrepSuffixPersonNumber
 } = require('./engine_v1_19_verified_link_morph_and_lemma.cjs');
 
-const AR_VALID_CONJ_RE = /^(?:[وف])?(?:و|ف|ثم|او|ام|بل|لكن|اما|ايضا|كي|لكي|لئلا|حتى|اذا|اذ|لو|لولا|كما|بينما|لما|انما|حيث|الا|(?:ل|ب)?ان(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?|لكن(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?)$/;
+const AR_VALID_CONJ_RE = /^(?:[وف])?(?:و|ف|ثم|او|ام|بل|لكن|اما|ايضا|كي|لكي|لئلا|حت[ىي]|اذا|اذ|لو|لولا|كما|بينما|لما|انما|حيث|الا|(?:ل|ب)?ان(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?|لكن(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?)$/;
 const AR_PLURAL_REL_RE = /^(?:[وف])?(?:ب|ل|ك)?(?:الذين|اللذين|اللواتي|اللاتي|اللائي)$/;
 // Engine v1.20.1: Standalone Arabic nominative pronouns (incl. circumstantial وَهُوَ / وَهِيَ / وَهُمْ)
 // NEVER map to Greek oblique-case personal pronouns (RP in genitive/dative/accusative, e.g. Luke 18:43 #5 وَهُوَ -> αὐτῷ).
