@@ -2957,10 +2957,17 @@ try {
   }
 
   // Gate 125 (Positive Real Temp-DB Gate): Hebrew Gen 1:12 (Δ=+1, len=2) + Greek Matt 3:3 (Δ=+1, len=5)
+  // Reset block rows to their pre-v1.20 displaced state so Gate 125/126 remain idempotent after v400 promotion!
   const gen1_12_rows = loadVerseRowsForV20Gate(1, 1, 12);
-  // Mark non-block rows clean (matching v399 reality for arPos 14-15 alerted)
   for (const r of gen1_12_rows) {
-    if (r.arPos !== 14 && r.arPos !== 15) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    if (r.arPos === 14 || r.arPos === 15) {
+      r.origPos = r.arPos;
+      r.locator = `OSHB:B1.C1.V12.w${r.arPos}`;
+      r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else {
+      r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    }
   }
   const gen1_12_toks = oshbByBook[1].get('Gen.1.12');
   const v20PosHeb = evaluateVerseUniformShiftBlocks({
@@ -2970,7 +2977,14 @@ try {
 
   const matt3_3_rows = loadVerseRowsForV20Gate(40, 3, 3);
   for (const r of matt3_3_rows) {
-    if (r.arPos < 8 || r.arPos > 12) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    if (r.arPos >= 8 && r.arPos <= 12) {
+      r.origPos = r.arPos;
+      r.locator = `SBLGNT:B40.C3.V3.w${r.arPos}`;
+      r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else {
+      r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    }
   }
   const matt3_3_toks = sblByBook[40].get('3:3');
   const v20PosGrk = evaluateVerseUniformShiftBlocks({
