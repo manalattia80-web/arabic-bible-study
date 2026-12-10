@@ -66,6 +66,9 @@ const {
 
 const AR_VALID_CONJ_RE = /^(?:[وف])?(?:و|ف|ثم|او|ام|بل|لكن|اما|ايضا|كي|لكي|لئلا|حتى|اذا|اذ|لو|لولا|كما|بينما|لما|انما|حيث|الا|(?:ل|ب)?ان(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?|لكن(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?)$/;
 const AR_PLURAL_REL_RE = /^(?:[وف])?(?:ب|ل|ك)?(?:الذين|اللذين|اللواتي|اللاتي|اللائي)$/;
+// Engine v1.20.1: Standalone Arabic nominative pronouns (incl. circumstantial وَهُوَ / وَهِيَ / وَهُمْ)
+// NEVER map to Greek oblique-case personal pronouns (RP in genitive/dative/accusative, e.g. Luke 18:43 #5 وَهُوَ -> αὐτῷ).
+const AR_NOMINATIVE_INDEP_PRON_RE = /^(?:[وف])?(?:هو|هي|هم|هن|هما|انا|انت|انتم|انتن|انتما|نحن)$/;
 
 function parseArabic2sDiacritizedGender(rawArWord) {
   const rawClean = String(rawArWord || '').replace(/[.,;:!?«»""''()\[\]—\-،؛؟\u0640]/g, '').trim();
@@ -140,7 +143,7 @@ function buildOutsideVerseCleanWitnessIndex(dbPath, statusMap, sqlitePath) {
 }
 
 function getOutsideVerseCleanWitnessCount(witnessIdx, arWord, strongsId, candidateVk) {
-  if (!witnessIdx) return 99;
+  if (!witnessIdx || !witnessIdx.pairCount || !witnessIdx.pairVerseCount) return 0;
   let maxC = 0;
   for (const v of witnessArVariants(arWord)) {
     const k = `${strongsId}|${v}`;
@@ -153,9 +156,12 @@ function getOutsideVerseCleanWitnessCount(witnessIdx, arWord, strongsId, candida
 }
 
 /**
- * Full contextual guard suite through v1.19.2 on a proposed target token.
+ * Full contextual guard suite through v1.19.2 + v1.20.1 on a proposed target token.
  */
 function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) {
+  if (!witnessIdx || !witnessIdx.pairCount || !witnessIdx.pairVerseCount || !witnessIdx.diacTotalCount) {
+    return { ok: false, reason: 'DEFERRED_MISSING_WITNESS_INDEX', derived: null, witnessCount: 0 };
+  }
   const isGreek = lang === 'greek';
   const derived = deriveStrictSliceAMorph(lang, targetTok.morph, r);
   if (!derived || !derived.morphPos) {
@@ -174,6 +180,17 @@ function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) 
   const arCleanRel = canonArabicWord(r.arWord);
   if (AR_PLURAL_REL_RE.test(arCleanRel) && derived.morphNumber === 'singular') {
     return { ok: false, reason: `DEFERRED_PLURAL_ARABIC_REL_ON_SINGULAR_SOURCE(ar=${arCleanRel})`, derived, witnessCount: 0 };
+  }
+  // v1.20.1 Guard: Standalone Arabic nominative pronoun (e.g. وَهُوَ) cannot map to Greek oblique RP (e.g. αὐτῷ dative in Luke 18:43 #5)
+  if (isGreek && /^RP\b/.test(targetTok.morph || '') && derived.morphCase && derived.morphCase !== 'nominative') {
+    if (AR_NOMINATIVE_INDEP_PRON_RE.test(arCleanRel)) {
+      return {
+        ok: false,
+        reason: `DEFERRED_ARABIC_NOMINATIVE_PRON_ON_OBLIQUE_GREEK_RP(ar=${arCleanRel},case=${derived.morphCase})`,
+        derived,
+        witnessCount: 0
+      };
+    }
   }
   // v1.19.1 + v1.19.2 HR/Sp* / AR/Sp* pronominal suffix guards
   if (!isGreek && r.origMorph && /\/Sp\d/.test(r.origMorph) && derived.morphPos === 'preposition') {
@@ -353,12 +370,26 @@ function evaluateVerseUniformShiftBlocks({
       continue;
     }
 
-    // 3b. Reserve ALL positions of ALL rows outside this block — INCLUDING alerted/pending neighbors AND ALL WMS components!
+    // 3b. Reserve ALL positions of ALL rows outside this block — INCLUDING alerted/pending neighbors
+    // AND real word_mapping_strongs components even on AR_SYNTACTIC rows (e.g. Luke 23:43 #3 يَسُوعُ: G2424@w3),
+    // while ignoring dummy Arabic-position numbers in AR_SYNTACTIC:B..wN locators!
     const outsideOccupied = new Set();
     const outsideSpans = [];
-    for (const r of nonSynt) {
+    for (const r of rows) {
       if (blkIds.has(r.id)) continue;
-      const posArr = parseLocatorPositions(r.locator, r.origPos, r.wms);
+      const isSynt = r.morphPos === 'syntactic_ar' || (r.locator && r.locator.startsWith('AR_SYNTACTIC'));
+      let posArr;
+      if (isSynt) {
+        const realWmsPos = new Set();
+        for (const c of (r.wms || [])) {
+          if (c.origPos && c.origPos > 0 && c.strongsId && /^[HG]\d+/.test(c.strongsId)) {
+            realWmsPos.add(c.origPos);
+          }
+        }
+        posArr = [...realWmsPos].sort((a, b) => a - b);
+      } else {
+        posArr = parseLocatorPositions(r.locator, r.origPos, r.wms);
+      }
       for (const p of posArr) outsideOccupied.add(p);
       if (posArr.length > 0) {
         outsideSpans.push({
@@ -720,7 +751,7 @@ function runIsolatedV120() {
   const outSha = sha256File(OUT_DB);
 
   const summary = {
-    engine: 'Engine v1.20 — Strict Monotonic Contiguous Uniform-Shift Exact-Triple Blocks',
+    engine: 'Engine v1.20.1 — Strict Monotonic Contiguous Uniform-Shift Exact-Triple Blocks',
     generatedAt: new Date().toISOString(),
     elapsedMs: Date.now() - t0,
     baseDb: 'scratch/v399_approved_backup.db',

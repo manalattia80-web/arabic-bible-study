@@ -2867,10 +2867,56 @@ try {
   );
 
   // =========================================================================
-  // GATE 125 & 126: Engine v1.20 Uniform-Shift Exact-Triple Blocks (Positive Real Temp-DB + Negative Guards)
+  // GATE 125 & 126: Engine v1.20.1 Uniform-Shift Exact-Triple Blocks (Positive Real Temp-DB + Negative Guards)
   // =========================================================================
   const { evaluateVerseUniformShiftBlocks } = require('./engine_v1_20_uniform_shift_blocks.cjs');
+  const { assertZeroRegressions } = require('./verify_engine_v1_20_alone_and_combined.cjs');
   const rootV20 = path.resolve(__dirname, '..');
+
+  // Build real outside-verse witness index from prodDb for Gate 125/126 Strong's IDs (NEVER witnessIdx: null!)
+  function buildGate125RealWitnessIndex(strongsList) {
+    const tmpSql = path.join(rootV20, 'scratch/_tmp_gate125_wit.sql');
+    const tmpOut = path.join(rootV20, 'scratch/_tmp_gate125_wit.tsv');
+    const inClause = strongsList.map(s => `'${s}'`).join(',');
+    fs.writeFileSync(tmpSql,
+      `.mode tabs\n.headers off\n.output ${tmpOut.replace(/\\/g, '/')}\n` +
+      `SELECT vr.book_id, vr.chapter_num, vr.verse_num, wm.strongs_id, wm.ar_word, COALESCE(wm.morph_pos,'') FROM word_mappings wm JOIN verses vr ON wm.verse_id = vr.id WHERE wm.strongs_id IN (${inClause});\n`,
+      'utf8'
+    );
+    execFileSync(sqlitePath, [prodDb], { input: `.read ${tmpSql.replace(/\\/g, '/')}\n`, maxBuffer: 32 * 1024 * 1024 });
+    const pairCount = new Map();
+    const pairVerseCount = new Map();
+    const diacPosCount = new Map();
+    const diacTotalCount = new Map();
+    const { canonArabicWord: canonArGate } = require('./whole_verse_general_repair_engine.cjs');
+    for (const line of fs.readFileSync(tmpOut, 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      const [b, c, v, sid, arWord, mpos] = line.split('\t');
+      const vk = `${b}:${c}:${v}`;
+      const s = canonArGate(arWord);
+      if (!s) continue;
+      const vars = new Set([s]);
+      if (/^[وف]/.test(s) && s.length > 2) vars.add(s.slice(1));
+      for (const x of [...vars]) {
+        if (/^[بلك]/.test(x) && x.length > 3 && !x.startsWith('ال')) vars.add(x.slice(1));
+      }
+      for (const vr of vars) {
+        const k = `${sid}|${vr}`;
+        pairCount.set(k, (pairCount.get(k) || 0) + 1);
+        const kv = `${k}|${vk}`;
+        pairVerseCount.set(kv, (pairVerseCount.get(kv) || 0) + 1);
+      }
+      let dAr = String(arWord || '').replace(/[.,;:!?«»""''()\[\]—\-،؛؟\u0640]/g, '').trim();
+      dAr = dAr.replace(/^[وف][\u064E\u064F\u0650]?/, (m) => (dAr.length > m.length + 2 ? '' : m));
+      if (dAr && mpos) {
+        diacTotalCount.set(dAr, (diacTotalCount.get(dAr) || 0) + 1);
+        diacPosCount.set(`${dAr}|${mpos}`, (diacPosCount.get(`${dAr}|${mpos}`) || 0) + 1);
+      }
+    }
+    try { fs.unlinkSync(tmpSql); fs.unlinkSync(tmpOut); } catch (_) {}
+    return { pairCount, pairVerseCount, diacPosCount, diacTotalCount };
+  }
+  const gate125Witness = buildGate125RealWitnessIndex(['H7200', 'H430', 'G4396', 'G3004', 'G5456', 'G994', 'G1722', 'G190', 'G846', 'G1392']);
 
   function loadVerseRowsForV20Gate(bookId, chNum, vsNum) {
     const tmpSql = path.join(rootV20, 'scratch/_tmp_gate125_load.sql');
@@ -2919,7 +2965,7 @@ try {
   const gen1_12_toks = oshbByBook[1].get('Gen.1.12');
   const v20PosHeb = evaluateVerseUniformShiftBlocks({
     book: 1, ch: 1, vs: 12, bhsCh: 1, bhsVs: 12, lang: 'hebrew',
-    tokens: gen1_12_toks, rows: gen1_12_rows, isProtected: false, witnessIdx: null
+    tokens: gen1_12_toks, rows: gen1_12_rows, isProtected: false, witnessIdx: gate125Witness
   });
 
   const matt3_3_rows = loadVerseRowsForV20Gate(40, 3, 3);
@@ -2929,7 +2975,7 @@ try {
   const matt3_3_toks = sblByBook[40].get('3:3');
   const v20PosGrk = evaluateVerseUniformShiftBlocks({
     book: 40, ch: 3, vs: 3, bhsCh: 3, bhsVs: 3, lang: 'greek',
-    tokens: matt3_3_toks, rows: matt3_3_rows, isProtected: false, witnessIdx: null
+    tokens: matt3_3_toks, rows: matt3_3_rows, isProtected: false, witnessIdx: gate125Witness
   });
 
   // Verify on a real temp SQLite DB that applying Gate 125 moves updates orig_word_position, verified_locator, and primary WMS atomically
@@ -2959,12 +3005,15 @@ try {
     JSON.stringify({ hebMoves: v20PosHeb.moves.length, grkMoves: v20PosGrk.moves.length, dbSynced: g125Check })
   );
 
-  // Gate 126 (Engine v1.20 Negative Guards):
+  // Gate 126 (Engine v1.20.1 Negative Guards):
   //   1. Collision with an alerted/pending neighbor outside the block
   //   2. Secondary WMS component occupancy on an outside row
   //   3. Repeated exact triple in source verse
   //   4. Crossing an outside neighbor / anchor
-  //   5. Contextually wrong Arabic despite valid exact triple (pure conjunction on content word + zero outside-verse clean witness)
+  //   5. Wrong Arabic word (الْحَجَرُ -> H430) with real witness index (0 outside-verse witness)
+  //   6. Luke 18:43 #5 (وَهُوَ -> αὐτῷ RP ----DSM-): Arabic nominative pronoun on Greek oblique RP
+  //   7. Luke 23:43 #2 (لَهُ -> w3): AR_SYNTACTIC row #3 (يَسُوعُ:) holds real WMS G2424@w3
+  //   8. Missing witnessIdx (null) strictly REJECTED + assertZeroRegressions throws on pa=1
   const neg126_alertedNeighborRows = gen1_12_rows.map(r => ({ ...r, wms: r.wms.map(w => ({ ...w })) }));
   neg126_alertedNeighborRows.push({
     id: 'fake-alerted-neighbor', book: 1, ch: 1, vs: 12, arPos: 16, arWord: 'طَيِّبٌ',
@@ -2975,7 +3024,7 @@ try {
   });
   const neg126_1 = evaluateVerseUniformShiftBlocks({
     book: 1, ch: 1, vs: 12, bhsCh: 1, bhsVs: 12, lang: 'hebrew',
-    tokens: gen1_12_toks, rows: neg126_alertedNeighborRows, isProtected: false, witnessIdx: null
+    tokens: gen1_12_toks, rows: neg126_alertedNeighborRows, isProtected: false, witnessIdx: gate125Witness
   });
 
   const neg126_secWmsRows = gen1_12_rows.map(r => ({
@@ -2986,13 +3035,13 @@ try {
   }));
   const neg126_2 = evaluateVerseUniformShiftBlocks({
     book: 1, ch: 1, vs: 12, bhsCh: 1, bhsVs: 12, lang: 'hebrew',
-    tokens: gen1_12_toks, rows: neg126_secWmsRows, isProtected: false, witnessIdx: null
+    tokens: gen1_12_toks, rows: neg126_secWmsRows, isProtected: false, witnessIdx: gate125Witness
   });
 
   const dupTok = { ...gen1_12_toks.find(t => t.index === 16), index: 99 };
   const neg126_3 = evaluateVerseUniformShiftBlocks({
     book: 1, ch: 1, vs: 12, bhsCh: 1, bhsVs: 12, lang: 'hebrew',
-    tokens: [...gen1_12_toks, dupTok], rows: gen1_12_rows, isProtected: false, witnessIdx: null
+    tokens: [...gen1_12_toks, dupTok], rows: gen1_12_rows, isProtected: false, witnessIdx: gate125Witness
   });
 
   const neg126_crossRows = gen1_12_rows.map(r => (
@@ -3002,31 +3051,74 @@ try {
   ));
   const neg126_4 = evaluateVerseUniformShiftBlocks({
     book: 1, ch: 1, vs: 12, bhsCh: 1, bhsVs: 12, lang: 'hebrew',
-    tokens: gen1_12_toks, rows: neg126_crossRows, isProtected: false, witnessIdx: null
+    tokens: gen1_12_toks, rows: neg126_crossRows, isProtected: false, witnessIdx: gate125Witness
   });
 
-  const emptyWitnessIdx = { pairCount: new Map(), pairVerseCount: new Map(), diacPosCount: new Map(), diacTotalCount: new Map() };
   const neg126_wrongArRows = gen1_12_rows.map(r => (
     r.arPos === 15 ? { ...r, arWord: 'الْحَجَرُ' } : r
   ));
   const neg126_5 = evaluateVerseUniformShiftBlocks({
     book: 1, ch: 1, vs: 12, bhsCh: 1, bhsVs: 12, lang: 'hebrew',
-    tokens: gen1_12_toks, rows: neg126_wrongArRows, isProtected: false, witnessIdx: emptyWitnessIdx
+    tokens: gen1_12_toks, rows: neg126_wrongArRows, isProtected: false, witnessIdx: gate125Witness
   });
+
+  // 6. Luke 18:43 #5 (وَهُوَ -> αὐτῷ RP ----DSM-)
+  const luke18_43_rows = loadVerseRowsForV20Gate(42, 18, 43);
+  for (const r of luke18_43_rows) {
+    if (r.arPos < 4 || r.arPos > 6) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+  }
+  const neg126_6 = evaluateVerseUniformShiftBlocks({
+    book: 42, ch: 18, vs: 43, bhsCh: 18, bhsVs: 43, lang: 'greek',
+    tokens: sblByBook[42].get('18:43'), rows: luke18_43_rows, isProtected: false, witnessIdx: gate125Witness
+  });
+
+  // 7. Luke 23:43 #2 (لَهُ -> w3 while AR_SYNTACTIC #3 يَسُوعُ: has real WMS G2424@w3)
+  const luke23_43_rows = loadVerseRowsForV20Gate(42, 23, 43);
+  for (const r of luke23_43_rows) {
+    if (r.arPos > 2) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+  }
+  const neg126_7 = evaluateVerseUniformShiftBlocks({
+    book: 42, ch: 23, vs: 43, bhsCh: 23, bhsVs: 43, lang: 'greek',
+    tokens: sblByBook[42].get('23:43'), rows: luke23_43_rows, isProtected: false, witnessIdx: gate125Witness
+  });
+
+  // 8. Missing witnessIdx (null) MUST reject + assertZeroRegressions MUST throw on pa=1
+  const neg126_8a = evaluateVerseUniformShiftBlocks({
+    book: 1, ch: 1, vs: 12, bhsCh: 1, bhsVs: 12, lang: 'hebrew',
+    tokens: gen1_12_toks, rows: neg126_wrongArRows, isProtected: false, witnessIdx: null
+  });
+  let paThrown = false;
+  try {
+    assertZeroRegressions('sim_pa_1', {
+      matrix: {
+        overall: { pa: 1 }, lexical: { pa: 0 }, lemmaSurface: { pa: 0 }, morphology: { pa: 0 }, sourceLocator: { pa: 0 }
+      }
+    });
+  } catch (e) {
+    paThrown = String(e.message).includes('ZERO_REGRESSION_VIOLATION');
+  }
 
   assert(
     neg126_1.acceptedBlocks.length === 0 && neg126_1.deferredBlocks.some(d => d.reason.startsWith('DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS')) &&
     neg126_2.acceptedBlocks.length === 0 && neg126_2.deferredBlocks.some(d => d.reason.startsWith('DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS')) &&
     neg126_3.acceptedBlocks.length === 0 && neg126_3.verseReason === 'NO_UNIFORM_SHIFT_BLOCK' &&
     neg126_4.acceptedBlocks.length === 0 && neg126_4.deferredBlocks.some(d => d.reason.startsWith('DEFERRED_CROSSES_OUTSIDE_NEIGHBOR')) &&
-    neg126_5.acceptedBlocks.length === 0 && neg126_5.deferredBlocks.some(d => d.reason === 'DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS'),
-    'Gate 126 (Engine v1.20 Negative Guards): Collision with alerted outside neighbor, secondary WMS occupancy, repeated exact triple, crossing outside neighbor, & wrong Arabic/zero outside-verse witness ALL strictly REJECTED',
+    neg126_5.acceptedBlocks.length === 0 && neg126_5.deferredBlocks.some(d => d.reason === 'DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS') &&
+    neg126_6.acceptedBlocks.length === 0 && neg126_6.deferredBlocks.some(d => d.reason.startsWith('DEFERRED_ARABIC_NOMINATIVE_PRON_ON_OBLIQUE_GREEK_RP')) &&
+    neg126_7.acceptedBlocks.length === 0 && neg126_7.deferredBlocks.some(d => d.reason.startsWith('DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS')) &&
+    neg126_8a.acceptedBlocks.length === 0 && neg126_8a.deferredBlocks.some(d => d.reason === 'DEFERRED_MISSING_WITNESS_INDEX') &&
+    paThrown,
+    'Gate 126 (Engine v1.20.1 Negative Guards): Alerted neighbor, secondary WMS, repeated triple, crossing, wrong Arabic, Luke 18:43 (وَهُوَ->αὐτῷ), Luke 23:43 (AR_SYNTACTIC real WMS), null witnessIdx, & pa=1 throw ALL strictly enforced',
     JSON.stringify({
       alertedNeighbor: neg126_1.deferredBlocks.map(d => d.reason),
       secWms: neg126_2.deferredBlocks.map(d => d.reason),
       dupTriple: neg126_3.verseReason,
       crossNeighbor: neg126_4.deferredBlocks.map(d => d.reason),
-      wrongArabic: neg126_5.deferredBlocks.map(d => d.reason)
+      wrongArabic: neg126_5.deferredBlocks.map(d => d.reason),
+      luke18_43: neg126_6.deferredBlocks.map(d => d.reason),
+      luke23_43: neg126_7.deferredBlocks.map(d => d.reason),
+      nullWitness: neg126_8a.deferredBlocks.map(d => d.reason),
+      paThrown
     })
   );
 }

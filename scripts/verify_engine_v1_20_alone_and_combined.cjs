@@ -199,6 +199,24 @@ function buildCombinedDb(diffA, diffB, diffV120) {
   }
 }
 
+function assertZeroRegressions(label, matrixRes) {
+  if (!matrixRes || !matrixRes.matrix) {
+    throw new Error(`ZERO_REGRESSION_VIOLATION(${label}): missing matrix`);
+  }
+  const axes = ['overall', 'lexical', 'lemmaSurface', 'morphology', 'sourceLocator'];
+  const violations = [];
+  for (const ax of axes) {
+    const pa = matrixRes.matrix[ax] ? matrixRes.matrix[ax].pa : null;
+    if (typeof pa !== 'number' || pa > 0) {
+      violations.push(`${ax}.pa=${pa}`);
+    }
+  }
+  if (violations.length > 0) {
+    throw new Error(`ZERO_REGRESSION_VIOLATION(${label}): ${violations.join(', ')}`);
+  }
+  return true;
+}
+
 function main() {
   const t0 = Date.now();
   const protectedSet = loadProtectedAdjudicatedVerses();
@@ -218,24 +236,22 @@ function main() {
 
   console.log(`Diff counts: SliceA=${diffA.length}, SliceB=${diffB.length}, v1.20=${diffV120.length}, overlapA=${overlapWithA.length}, overlapB=${overlapWithB.length}, combinedUnique=${combinedIds.size}`);
 
-  // 1. Audit v1.20 alone (reuse if fresh)
-  if (!fs.existsSync(V120_STATUS) || fs.statSync(V120_STATUS).mtimeMs < fs.statSync(V120_DB).mtimeMs) {
-    runAuditor(V120_DB, V120_STATUS);
-  }
+  // 1. Audit v1.20 alone (always re-run when DB updated)
+  runAuditor(V120_DB, V120_STATUS);
   const baseSt = loadStatus(BASE_STATUS);
   const v120St = loadStatus(V120_STATUS);
   const v120AloneMatrix = computeMatrix(baseSt, v120St, idsV120);
   const v120ProtFp = verifyProtectedFingerprintsEqual(preProtectedFp, computeProtectedRegistryFingerprint(V120_DB, protectedSet));
+  assertZeroRegressions('v1_20_alone', v120AloneMatrix);
 
-  // 2. Build & audit combined v1.19.2 + v1.20 (reuse if fresh)
-  if (!fs.existsSync(COMBINED_DB) || !fs.existsSync(COMBINED_STATUS) || fs.statSync(COMBINED_STATUS).mtimeMs < fs.statSync(DIFF_V120).mtimeMs) {
-    console.log('Building combined v1.19.2 + v1.20 isolated DB with strict pre-update matching...');
-    buildCombinedDb(diffA, diffB, diffV120);
-    runAuditor(COMBINED_DB, COMBINED_STATUS);
-  }
+  // 2. Build & audit combined v1.19.2 + v1.20 (always rebuild from frozen diffs)
+  console.log('Building combined v1.19.2 + v1.20 isolated DB with strict pre-update matching...');
+  buildCombinedDb(diffA, diffB, diffV120);
+  runAuditor(COMBINED_DB, COMBINED_STATUS);
   const combinedSt = loadStatus(COMBINED_STATUS);
   const combinedMatrix = computeMatrix(baseSt, combinedSt, combinedIds);
   const combinedProtFp = verifyProtectedFingerprintsEqual(preProtectedFp, computeProtectedRegistryFingerprint(COMBINED_DB, protectedSet));
+  assertZeroRegressions('combined_v1_19_2_plus_v1_20', combinedMatrix);
 
   // 3. Run automated_database_audit.cjs on combined DB
   console.log('Running automated_database_audit.cjs on combined DB...');
@@ -293,4 +309,8 @@ function main() {
   console.log(`Elapsed       : ${report.elapsedMs}ms`);
 }
 
-main();
+module.exports = { assertZeroRegressions, computeMatrix };
+
+if (require.main === module) {
+  main();
+}
