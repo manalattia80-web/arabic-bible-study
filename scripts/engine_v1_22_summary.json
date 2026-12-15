@@ -1,0 +1,537 @@
+{
+  "engine": "Engine v1.22 — Truly Coupled Multi-Row Atomic Shift Components (|C| >= 2)",
+  "generatedAt": "2026-12-15T10:29:17.398Z",
+  "elapsedMs": 24226,
+  "baseDb": "scratch/v401_approved_backup.db",
+  "baseDbSha256": "72589b083f716c72ea4fac03d3998a4e6db43e1f57a7e39edd05df3cffc3e262",
+  "isolatedOutDb": "scratch/isolated_v1_22_coupled_groups.db",
+  "isolatedOutDbSha256": "a0c7cfe6a718f613edaf77dcc7d7e0788a3dbc3047c7214cc327172ac2c308a2",
+  "frozenDiffPath": "scripts/engine_v1_22_frozen_diff.jsonl",
+  "frozenDiffSha256": "99318aa0427b6eb7bd99eb6be2e2226d223b574b1bca14351f2844dfd49ba786",
+  "applyInfo": {
+    "componentsApplied": 517,
+    "sqlChanges": 2882
+  },
+  "protectedFingerprints": {
+    "identical": true,
+    "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+    "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+  },
+  "stats": {
+    "trulyCoupledComponents": 517,
+    "trulyCoupledRows": 1441,
+    "trulyCoupledVerses": 512,
+    "independentSingletonsTotal": 2648,
+    "independentSingletonsInMultiMoveVerses": 253,
+    "independentSingletonsInSingleMoveVerses": 2395,
+    "byLang": {
+      "hebrew": {
+        "components": 470,
+        "rows": 1326,
+        "verses": 465,
+        "independentSingletons": 2219
+      },
+      "aramaic": {
+        "components": 3,
+        "rows": 9,
+        "verses": 3,
+        "independentSingletons": 20
+      },
+      "greek": {
+        "components": 44,
+        "rows": 106,
+        "verses": 44,
+        "independentSingletons": 409
+      }
+    },
+    "byComponentSize": {
+      "2": 304,
+      "3": 104,
+      "4": 63,
+      "5": 24,
+      "6": 13,
+      "7": 5,
+      "9": 4
+    },
+    "dependencyType": {
+      "positionUnblocking": 494,
+      "orderOnlyNoPosUnblocking": 23
+    }
+  },
+  "multilingualExamples": {
+    "hebrew": [
+      {
+        "vk": "1:1:6",
+        "book": 1,
+        "lang": "hebrew",
+        "arVerseText": "وَقَالَ اللهُ لِيَكُنْ جَلَدٌ فِي وَسَطِ الْمِيَاهِ وَلْيَكُنْ فَاصِلاً بَيْنَ مِيَاهٍ وَمِيَاهٍ",
+        "sourceTokens": "w1:וַיֹּ֣אמֶר w2:אֱלֹהִ֔ים w3:יְהִ֥י w4:רָקִ֖יעַ w5:בְּת֣וֹךְ w6:הַמָּ֑יִם w7:וִיהִ֣י w8:מַבְדִּ֔יל w9:בֵּ֥ין w10:מַ֖יִם w11:לָמָֽיִם",
+        "moves": [
+          {
+            "arPos": 6,
+            "arWord": "وَسَطِ",
+            "strongsId": "H8432",
+            "origSurface": "בְּת֣וֹךְ",
+            "origMorph": "HR/Ncmsc",
+            "fromPos": 6,
+            "toPos": 5,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1",
+            "witnessCount": 62
+          },
+          {
+            "arPos": 7,
+            "arWord": "الْمِيَاهِ",
+            "strongsId": "H4325",
+            "origSurface": "הַמָּ֑יִם",
+            "origMorph": "HTd/Ncmpa",
+            "fromPos": 7,
+            "toPos": 6,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1",
+            "witnessCount": 69
+          },
+          {
+            "arPos": 8,
+            "arWord": "وَلْيَكُنْ",
+            "strongsId": "H1961",
+            "origSurface": "וִיהִ֣י",
+            "origMorph": "HC/Vqi3ms",
+            "fromPos": 8,
+            "toPos": 7,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1",
+            "witnessCount": 64
+          }
+        ]
+      },
+      {
+        "vk": "2:2:14",
+        "book": 2,
+        "lang": "hebrew",
+        "arVerseText": "فَقَالَ مَنْ جَعَلَكَ رَئِيسًا وَقَاضِيًا عَلَيْنَا أَمُفْتَكِرٌ أَنْتَ بِقَتْلِي كَمَا قَتَلْتَ الْمِصْرِيَّ فَخَافَ مُوسَى وَقَالَ حَقًّا قَدْ عُرِفَ الأَمْرُ",
+        "sourceTokens": "w1:וַ֠יֹּאמֶר w2:מִ֣י w3:שָֽׂמְךָ֞ w4:לְאִ֨ישׁ w5:שַׂ֤ר w6:וְשֹׁפֵט֙ w7:עָלֵ֔ינוּ w8:הַלְהָרְגֵ֨נִי֙ w9:אַתָּ֣ה w10:אֹמֵ֔ר w11:כַּאֲשֶׁ֥ר w12:הָרַ֖גְתָּ w13:אֶת w14:הַמִּצְרִ֑י w15:וַיִּירָ֤א w16:מֹשֶׁה֙ w17:וַיֹּאמַ֔ר w18:אָכֵ֖ן w19:נוֹדַ֥ע w20:הַדָּבָֽר",
+        "moves": [
+          {
+            "arPos": 13,
+            "arWord": "فَخَافَ",
+            "strongsId": "H3372",
+            "origSurface": "וַיִּירָ֤א",
+            "origMorph": "HC/Vqw3ms",
+            "fromPos": 13,
+            "toPos": 15,
+            "delta": 2,
+            "deltaSeq": "+2,+2",
+            "witnessCount": 20
+          },
+          {
+            "arPos": 15,
+            "arWord": "وَقَالَ",
+            "strongsId": "H559",
+            "origSurface": "וַיֹּאמַ֔ר",
+            "origMorph": "HC/Vqw3ms",
+            "fromPos": 15,
+            "toPos": 17,
+            "delta": 2,
+            "deltaSeq": "+2,+2",
+            "witnessCount": 1862
+          }
+        ]
+      },
+      {
+        "vk": "3:5:15",
+        "book": 3,
+        "lang": "hebrew",
+        "arVerseText": "«إِذَا خَانَ أَحَدٌ خِيَانَةً وَأَخْطَأَ سَهْوًا فِي أَقْدَاسِ الرَّبِّ، يَأْتِي إِلَى الرَّبِّ بِذَبِيحَةٍ لإِثْمِهِ: كَبْشًا صَحِيحًا مِنَ الْغَنَمِ بِتَقْوِيمِكَ مِنْ شَوَاقِلِ فِضَّةٍ عَلَى شَاقِلِ الْقُدْسِ، ذَبِيحَةَ إِثْمٍ.",
+        "sourceTokens": "w1:נֶ֚פֶשׁ w2:כִּֽי w3:תִמְעֹ֣ל w4:מַ֔עַל w5:וְחָֽטְאָה֙ w6:בִּשְׁגָגָ֔ה w7:מִקָּדְשֵׁ֖י w8:יְהוָ֑ה w9:וְהֵבִיא֩ w10:אֶת w11:אֲשָׁמ֨וֹ w12:לַֽיהוָ֜ה w13:אַ֧יִל w14:תָּמִ֣ים w15:מִן w16:הַצֹּ֗אן w17:בְּעֶרְכְּךָ֛ w18:כֶּֽסֶף w19:שְׁקָלִ֥ים w20:בְּשֶֽׁקֶל w21:הַקֹּ֖דֶשׁ w22:לְאָשָֽׁם",
+        "moves": [
+          {
+            "arPos": 8,
+            "arWord": "أَقْدَاسِ",
+            "strongsId": "H6944",
+            "origSurface": "מִקָּדְשֵׁ֖י",
+            "origMorph": "HR/Ncmpc",
+            "fromPos": 8,
+            "toPos": 7,
+            "delta": -1,
+            "deltaSeq": "-1,-1",
+            "witnessCount": 7
+          },
+          {
+            "arPos": 9,
+            "arWord": "الرَّبِّ،",
+            "strongsId": "H3068",
+            "origSurface": "יְהוָ֑ה",
+            "origMorph": "HNp",
+            "fromPos": 9,
+            "toPos": 8,
+            "delta": -1,
+            "deltaSeq": "-1,-1",
+            "witnessCount": 2769
+          }
+        ]
+      },
+      {
+        "vk": "4:1:36",
+        "book": 4,
+        "lang": "hebrew",
+        "arVerseText": "بَنُو بَنْيَامِينَ تَوَالِيدُهُمْ حَسَبَ عَشَائِرِهِمْ وَبُيُوتِ آبَائِهِمْ بِعَدَدِ الأَسْمَاءِ مِنِ ابْنِ عِشْرِينَ سَنَةً فَصَاعِدًا كُلُّ خَارِجٍ لِلْحَرْبِ",
+        "sourceTokens": "w1:לִבְנֵ֣י w2:בִנְיָמִ֔ן w3:תּוֹלְדֹתָ֥ם w4:לְמִשְׁפְּחֹתָ֖ם w5:לְבֵ֣ית w6:אֲבֹתָ֑ם w7:בְּמִסְפַּ֣ר w8:שֵׁמֹ֗ת w9:מִבֶּ֨ן w10:עֶשְׂרִ֤ים w11:שָׁנָה֙ w12:וָמַ֔עְלָה w13:כֹּ֖ל w14:יֹצֵ֥א w15:צָבָֽא",
+        "moves": [
+          {
+            "arPos": 8,
+            "arWord": "بِعَدَدِ",
+            "strongsId": "H4557",
+            "origSurface": "בְּמִסְפַּ֣ר",
+            "origMorph": "HR/Ncmsc",
+            "fromPos": 8,
+            "toPos": 7,
+            "delta": -1,
+            "deltaSeq": "-1,-1",
+            "witnessCount": 28
+          },
+          {
+            "arPos": 9,
+            "arWord": "الأَسْمَاءِ",
+            "strongsId": "H8034",
+            "origSurface": "שֵׁמֹ֗ת",
+            "origMorph": "HNcmpa",
+            "fromPos": 9,
+            "toPos": 8,
+            "delta": -1,
+            "deltaSeq": "-1,-1",
+            "witnessCount": 3
+          }
+        ]
+      },
+      {
+        "vk": "5:1:46",
+        "book": 5,
+        "lang": "hebrew",
+        "arVerseText": "وَقَعَدْتُمْ فِي قَادَشَ أَيَّامًا كَثِيرَةً كَالأَيَّامِ الَّتِي قَعَدْتُمْ فِيهَا",
+        "sourceTokens": "w1:וַתֵּשְׁב֥וּ w2:בְקָדֵ֖שׁ w3:יָמִ֣ים w4:רַבִּ֑ים w5:כַּיָּמִ֖ים w6:אֲשֶׁ֥ר w7:יְשַׁבְתֶּֽם",
+        "moves": [
+          {
+            "arPos": 3,
+            "arWord": "قَادَشَ",
+            "strongsId": "H6946",
+            "origSurface": "בְקָדֵ֖שׁ",
+            "origMorph": "HR/Np",
+            "fromPos": 3,
+            "toPos": 2,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1,-1",
+            "witnessCount": 6
+          },
+          {
+            "arPos": 4,
+            "arWord": "أَيَّامًا",
+            "strongsId": "H3117",
+            "origSurface": "יָמִ֣ים",
+            "origMorph": "HNcmpa",
+            "fromPos": 4,
+            "toPos": 3,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1,-1",
+            "witnessCount": 19
+          },
+          {
+            "arPos": 5,
+            "arWord": "كَثِيرَةً",
+            "strongsId": "H7227",
+            "origSurface": "רַבִּ֑ים",
+            "origMorph": "HAampa",
+            "fromPos": 5,
+            "toPos": 4,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1,-1",
+            "witnessCount": 46
+          },
+          {
+            "arPos": 6,
+            "arWord": "كَالأَيَّامِ",
+            "strongsId": "H3117",
+            "origSurface": "כַּיָּמִ֖ים",
+            "origMorph": "HRd/Ncmpa",
+            "fromPos": 6,
+            "toPos": 5,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1,-1",
+            "witnessCount": 86
+          }
+        ]
+      }
+    ],
+    "aramaic": [
+      {
+        "vk": "15:6:12",
+        "book": 15,
+        "lang": "aramaic",
+        "arVerseText": "وَاللهُ الَّذِي أَسْكَنَ اسْمَهُ هُنَاكَ يُهْلِكُ كُلَّ مَلِكٍ وَشَعْبٍ يَمُدُّ يَدَهُ لِتَغْيِيرِ أَوْ لِهَدْمِ بَيْتِ اللهِ هذَا الَّذِي فِي أُورُشَلِيمَ أَنَا دَارِيُوسُ قَدْ أَمَرْتُ فَلْيُفْعَلْ عَاجِلاً",
+        "sourceTokens": "w1:וֵֽאלָהָ֞א w2:דִּ֣י w3:שַׁכִּ֧ן w4:שְׁמֵ֣הּ w5:תַּמָּ֗ה w6:יְמַגַּ֞ר w7:כָּל w8:מֶ֤לֶךְ w9:וְעַם֙ w10:דִּ֣י w11:יִשְׁלַ֣ח w12:יְדֵ֗הּ w13:לְהַשְׁנָיָ֛ה w14:לְחַבָּלָ֛ה w15:בֵּית w16:אֱלָהָ֥א w17:דֵ֖ךְ w18:דִּ֣י w19:בִירוּשְׁלֶ֑ם w20:אֲנָ֤ה w21:דָרְיָ֨וֶשׁ֙ w22:שָׂ֣מֶת w23:טְעֵ֔ם w24:אָסְפַּ֖רְנָא w25:יִתְעֲבִֽד",
+        "moves": [
+          {
+            "arPos": 20,
+            "arWord": "أُورُشَلِيمَ",
+            "strongsId": "H3390",
+            "origSurface": "בִירוּשְׁלֶ֑ם",
+            "origMorph": "AR/Np",
+            "fromPos": 20,
+            "toPos": 19,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1",
+            "witnessCount": 10
+          },
+          {
+            "arPos": 21,
+            "arWord": "أَنَا",
+            "strongsId": "H576",
+            "origSurface": "אֲנָ֤ה",
+            "origMorph": "APp1cs",
+            "fromPos": 21,
+            "toPos": 20,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1",
+            "witnessCount": 7
+          },
+          {
+            "arPos": 22,
+            "arWord": "دَارِيُوسُ",
+            "strongsId": "H1868",
+            "origSurface": "דָרְיָ֨וֶשׁ֙",
+            "origMorph": "ANp",
+            "fromPos": 22,
+            "toPos": 21,
+            "delta": -1,
+            "deltaSeq": "-1,-1,-1",
+            "witnessCount": 9
+          }
+        ]
+      },
+      {
+        "vk": "27:2:45",
+        "book": 27,
+        "lang": "aramaic",
+        "arVerseText": "لأَنَّكَ رَأَيْتَ أَنَّهُ قَدْ قُطِعَ حَجَرٌ مِنْ جَبَل لاَ بِيَدَيْنِ فَسَحَقَ الْحَدِيدَ وَالنُّحَاسَ وَالْخَزَفَ وَالْفِضَّةَ وَالذَّهَبَ اَللهُ الْعَظِيمُ قَدْ عَرَّفَ الْمَلِكَ مَا سَيَأْتِي بَعْدَ هذَا اَلْحُلْمُ حَقٌّ وَتَعْبِيرُهُ يَقِينٌ",
+        "sourceTokens": "w1:כָּל w2:קֳבֵ֣ל w3:דִּֽי w4:חֲזַ֡יְתָ w5:דִּ֣י w6:מִטּוּרָא֩ w7:אִתְגְּזֶ֨רֶת w8:אֶ֜בֶן w9:דִּי w10:לָ֣א w11:בִידַ֗יִן w12:וְ֠הַדֶּקֶת w13:פַּרְזְלָ֨א w14:נְחָשָׁ֤א w15:חַסְפָּא֙ w16:כַּסְפָּ֣א w17:וְדַהֲבָ֔א w18:אֱלָ֥הּ w19:רַב֙ w20:הוֹדַ֣ע w21:לְמַלְכָּ֔א w22:מָ֛ה w23:דִּ֥י w24:לֶהֱוֵ֖א w25:אַחֲרֵ֣י w26:דְנָ֑ה w27:וְיַצִּ֥יב w28:חֶלְמָ֖א w29:וּמְהֵימַ֥ן w30:פִּשְׁרֵֽהּ",
+        "moves": [
+          {
+            "arPos": 15,
+            "arWord": "وَالْفِضَّةَ",
+            "strongsId": "H3702",
+            "origSurface": "כַּסְפָּ֣א",
+            "origMorph": "ANcmsd/Td",
+            "fromPos": 15,
+            "toPos": 16,
+            "delta": 1,
+            "deltaSeq": "+1,+1,+1,+1",
+            "witnessCount": 2
+          },
+          {
+            "arPos": 16,
+            "arWord": "وَالذَّهَبَ",
+            "strongsId": "H1722",
+            "origSurface": "וְדַהֲבָ֔א",
+            "origMorph": "AC/Ncmsd/Td",
+            "fromPos": 16,
+            "toPos": 17,
+            "delta": 1,
+            "deltaSeq": "+1,+1,+1,+1",
+            "witnessCount": 6
+          },
+          {
+            "arPos": 17,
+            "arWord": "اَللهُ",
+            "strongsId": "H426",
+            "origSurface": "אֱלָ֥הּ",
+            "origMorph": "ANcmsa",
+            "fromPos": 17,
+            "toPos": 18,
+            "delta": 1,
+            "deltaSeq": "+1,+1,+1,+1",
+            "witnessCount": 10
+          },
+          {
+            "arPos": 18,
+            "arWord": "الْعَظِيمُ",
+            "strongsId": "H7229",
+            "origSurface": "רַב֙",
+            "origMorph": "AAamsa",
+            "fromPos": 18,
+            "toPos": 19,
+            "delta": 1,
+            "deltaSeq": "+1,+1,+1,+1",
+            "witnessCount": 2
+          }
+        ]
+      },
+      {
+        "vk": "27:5:5",
+        "book": 27,
+        "lang": "aramaic",
+        "arVerseText": "فِي تِلْكَ السَّاعَةِ ظَهَرَتْ أَصَابعُ يَدِ إِنْسَانٍ وَكَتَبَتْ بِإِزَاءِ النِّبْرَاسِ عَلَى مُكَلَّسِ حَائِطِ قَصْرِ الْمَلِكِ وَالْمَلِكُ يَنْظُرُ طَرَفَ الْيَدِ الْكَاتِبَةِ",
+        "sourceTokens": "w1:בַּהּ w2:שַׁעֲתָ֗ה w3:נפקו w4:נְפַ֨קָה֙ w5:אֶצְבְּעָן֙ w6:דִּ֣י w7:יַד w8:אֱנָ֔שׁ w9:וְכָֽתְבָן֙ w10:לָקֳבֵ֣ל w11:נֶבְרַשְׁתָּ֔א w12:עַל w13:גִּירָ֕א w14:דִּֽי w15:כְתַ֥ל w16:הֵיכְלָ֖א w17:דִּ֣י w18:מַלְכָּ֑א w19:וּמַלְכָּ֣א w20:חָזֵ֔ה w21:פַּ֥ס w22:יְדָ֖ה w23:דִּ֥י w24:כָתְבָֽה",
+        "moves": [
+          {
+            "arPos": 15,
+            "arWord": "الْمَلِكِ",
+            "strongsId": "H4430",
+            "origSurface": "מַלְכָּ֑א",
+            "origMorph": "ANcmsd/Td",
+            "fromPos": 20,
+            "toPos": 18,
+            "delta": -2,
+            "deltaSeq": "-2,-1",
+            "witnessCount": 47
+          },
+          {
+            "arPos": 16,
+            "arWord": "وَالْمَلِكُ",
+            "strongsId": "H4430",
+            "origSurface": "וּמַלְכָּ֣א",
+            "origMorph": "AC/Ncmsd/Td",
+            "fromPos": 20,
+            "toPos": 19,
+            "delta": -1,
+            "deltaSeq": "-2,-1",
+            "witnessCount": 47
+          }
+        ]
+      }
+    ],
+    "greek": [
+      {
+        "vk": "40:10:38",
+        "book": 40,
+        "lang": "greek",
+        "arVerseText": "وَمَنْ لاَ يَأْخُذُ صَلِيبَهُ وَيَتْبَعُني فَلاَ يَسْتَحِقُّنِي",
+        "sourceTokens": "w1:καὶ w2:ὃς w3:οὐ w4:λαμβάνει w5:τὸν w6:σταυρὸν w7:αὐτοῦ w8:καὶ w9:ἀκολουθεῖ w10:ὀπίσω w11:μου w12:οὐκ w13:ἔστιν w14:μου w15:ἄξιος",
+        "moves": [
+          {
+            "arPos": 4,
+            "arWord": "صَلِيبَهُ",
+            "strongsId": "G4716",
+            "origSurface": "σταυρὸν",
+            "origMorph": "N- ----ASM-",
+            "fromPos": 4,
+            "toPos": 6,
+            "delta": 2,
+            "deltaSeq": "+2,+6",
+            "witnessCount": 7
+          },
+          {
+            "arPos": 6,
+            "arWord": "فَلاَ",
+            "strongsId": "G3756",
+            "origSurface": "οὐκ",
+            "origMorph": "D- --------",
+            "fromPos": 6,
+            "toPos": 12,
+            "delta": 6,
+            "deltaSeq": "+2,+6",
+            "witnessCount": 251
+          }
+        ]
+      },
+      {
+        "vk": "41:5:21",
+        "book": 41,
+        "lang": "greek",
+        "arVerseText": "وَلَمَّا اجْتَازَ يَسُوعُ فِي السَّفِينَةِ أَيْضًا إِلَى الْعَبْرِ اجْتَمَعَ إِلَيْهِ جَمْعٌ كَثِيرٌ وَكَانَ عِنْدَ الْبَحْرِ",
+        "sourceTokens": "w1:Καὶ w2:διαπεράσαντος w3:τοῦ w4:Ἰησοῦ w5:ἐν w6:τῷ w7:πλοίῳ w8:πάλιν w9:εἰς w10:τὸ w11:πέραν w12:συνήχθη w13:ὄχλος w14:πολὺς w15:ἐπ’ w16:αὐτόν w17:καὶ w18:ἦν w19:παρὰ w20:τὴν w21:θάλασσαν",
+        "moves": [
+          {
+            "arPos": 5,
+            "arWord": "السَّفِينَةِ",
+            "strongsId": "G4143",
+            "origSurface": "πλοίῳ",
+            "origMorph": "N- ----DSN-",
+            "fromPos": 5,
+            "toPos": 7,
+            "delta": 2,
+            "deltaSeq": "+2,+2",
+            "witnessCount": 34
+          },
+          {
+            "arPos": 7,
+            "arWord": "إِلَى",
+            "strongsId": "G1519",
+            "origSurface": "εἰς",
+            "origMorph": "P- --------",
+            "fromPos": 7,
+            "toPos": 9,
+            "delta": 2,
+            "deltaSeq": "+2,+2",
+            "witnessCount": 365
+          }
+        ]
+      },
+      {
+        "vk": "42:1:5",
+        "book": 42,
+        "lang": "greek",
+        "arVerseText": "كَانَ فِي أَيَّامِ هِيرُودُسَ مَلِكِ الْيَهُودِيَّةِ كَاهِنٌ اسْمُهُ زَكَرِيَّا مِنْ فِرْقَةِ أَبِيَّا وَامْرَأَتُهُ مِنْ بَنَاتِ هارُونَ وَاسْمُهَا أَلِيصَابَاتُ",
+        "sourceTokens": "w1:Ἐγένετο w2:ἐν w3:ταῖς w4:ἡμέραις w5:Ἡρῴδου w6:βασιλέως w7:τῆς w8:Ἰουδαίας w9:ἱερεύς w10:τις w11:ὀνόματι w12:Ζαχαρίας w13:ἐξ w14:ἐφημερίας w15:Ἀβιά w16:καὶ w17:γυνὴ w18:αὐτῷ w19:ἐκ w20:τῶν w21:θυγατέρων w22:Ἀαρών w23:καὶ w24:τὸ w25:ὄνομα w26:αὐτῆς w27:Ἐλισάβετ",
+        "moves": [
+          {
+            "arPos": 8,
+            "arWord": "اسْمُهُ",
+            "strongsId": "G3686",
+            "origSurface": "ὀνόματι",
+            "origMorph": "N- ----DSN-",
+            "fromPos": 8,
+            "toPos": 11,
+            "delta": 3,
+            "deltaSeq": "+3,+3",
+            "witnessCount": 37
+          },
+          {
+            "arPos": 10,
+            "arWord": "مِنْ",
+            "strongsId": "G1537",
+            "origSurface": "ἐξ",
+            "origMorph": "P- --------",
+            "fromPos": 10,
+            "toPos": 13,
+            "delta": 3,
+            "deltaSeq": "+3,+3",
+            "witnessCount": 283
+          }
+        ]
+      },
+      {
+        "vk": "43:11:18",
+        "book": 43,
+        "lang": "greek",
+        "arVerseText": "وَكَانَتْ بَيْتُ عَنْيَا قَرِيبَةً مِنْ أُورُشَلِيمَ نَحْوَ خَمْسَ عَشْرَةَ غَلْوَةً",
+        "sourceTokens": "w1:ἦν w2:δὲ w3:ἡ w4:Βηθανία w5:ἐγγὺς w6:τῶν w7:Ἱεροσολύμων w8:ὡς w9:ἀπὸ w10:σταδίων w11:δεκαπέντε",
+        "moves": [
+          {
+            "arPos": 3,
+            "arWord": "عَنْيَا",
+            "strongsId": "G963",
+            "origSurface": "Βηθανία",
+            "origMorph": "N- ----NSF-",
+            "fromPos": 3,
+            "toPos": 4,
+            "delta": 1,
+            "deltaSeq": "+1,+1",
+            "witnessCount": 2
+          },
+          {
+            "arPos": 4,
+            "arWord": "قَرِيبَةً",
+            "strongsId": "G1451",
+            "origSurface": "ἐγγὺς",
+            "origMorph": "P- --------",
+            "fromPos": 4,
+            "toPos": 5,
+            "delta": 1,
+            "deltaSeq": "+1,+1",
+            "witnessCount": 1
+          }
+        ]
+      }
+    ]
+  }
+}

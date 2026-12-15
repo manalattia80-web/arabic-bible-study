@@ -3265,6 +3265,137 @@ try {
       nullWit: neg128_nullWit.deferredBlocks.map(d => d.reason)
     })
   );
+
+  // =========================================================================
+  // GATE 129 & 130: Engine v1.22 Truly Coupled Multi-Row Components + Atomic Rollback
+  // =========================================================================
+  const { evaluateVerseCoupledAtomicComponents } = require('./engine_v1_22_coupled_groups.cjs');
+  const gate129Witness = buildGate125RealWitnessIndex([
+    'H3372', 'H559', 'G4143', 'G1519', 'H3390', 'H576', 'H1868', 'H5414', 'H2233', 'H802', 'H5750', 'H8034', 'H5775', 'H776', 'H6440'
+  ]);
+
+  // Gate 129a: Positive Coupled Components in Hebrew (Exod 2:14), Greek (Mark 5:21), & Aramaic (Ezra 6:12)
+  const exod2_14_rows = loadVerseRowsForV20Gate(2, 2, 14);
+  for (const r of exod2_14_rows) {
+    if (r.arPos === 13 || r.arPos === 15) {
+      r.origPos = r.arPos; r.locator = `OSHB:B2.C2.V14.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v22PosHeb = evaluateVerseCoupledAtomicComponents({
+    book: 2, ch: 2, vs: 14, bhsCh: 2, bhsVs: 14, lang: 'hebrew',
+    tokens: oshbByBook[2].get('Exod.2.14'), rows: exod2_14_rows, isProtected: false, witnessIdx: gate129Witness
+  });
+
+  const mark5_21_rows = loadVerseRowsForV20Gate(41, 5, 21);
+  for (const r of mark5_21_rows) {
+    if (r.arPos === 5 || r.arPos === 7) {
+      r.origPos = r.arPos; r.locator = `SBLGNT:B41.C5.V21.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v22PosGrk = evaluateVerseCoupledAtomicComponents({
+    book: 41, ch: 5, vs: 21, bhsCh: 5, bhsVs: 21, lang: 'greek',
+    tokens: sblByBook[41].get('5:21'), rows: mark5_21_rows, isProtected: false, witnessIdx: gate129Witness
+  });
+
+  const ezra6_12_rows = loadVerseRowsForV20Gate(15, 6, 12);
+  for (const r of ezra6_12_rows) {
+    if (r.arPos >= 20 && r.arPos <= 22) {
+      r.origPos = r.arPos; r.locator = `OSHB:B15.C6.V12.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v22PosAra = evaluateVerseCoupledAtomicComponents({
+    book: 15, ch: 6, vs: 12, bhsCh: 6, bhsVs: 12, lang: 'aramaic',
+    tokens: oshbByBook[15].get('Ezra.6.12'), rows: ezra6_12_rows, isProtected: false, witnessIdx: gate129Witness
+  });
+
+  // Gate 129b: Real SQLite Partial-Failure & Full Transaction Rollback Verification
+  const g129Db = path.join(rootV20, 'scratch/_tmp_gate129_rollback.db');
+  const g129Sql = path.join(rootV20, 'scratch/_tmp_gate129_rollback.sql');
+  fs.copyFileSync(prodDb, g129Db);
+  const firstMove = v22PosHeb.moves[0];
+  const prePos = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mappings WHERE id='${firstMove.id}';`], { encoding: 'utf8' }).trim();
+  const preWmsPos = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=${firstMove.wmsPrimaryId};`], { encoding: 'utf8' }).trim();
+  fs.writeFileSync(g129Sql, [
+    '.bail on',
+    'BEGIN IMMEDIATE TRANSACTION;',
+    `UPDATE word_mappings SET orig_word_position = 999, verified_locator = 'OSHB:B2.C2.V14.w999' WHERE id = '${firstMove.id}';`,
+    `UPDATE word_mapping_strongs SET orig_word_position = 999 WHERE rowid = ${firstMove.wmsPrimaryId};`,
+    // Simulate mid-component partial failure (primary key collision / constraint abort)
+    `INSERT INTO verses (id, book_id, chapter_num, verse_num, text_ar) VALUES ((SELECT id FROM verses LIMIT 1), 1, 1, 1, 'ROLLBACK_TRIGGER');`,
+    'COMMIT;'
+  ].join('\n') + '\n', 'utf8');
+  let rollbackTriggered = false;
+  try {
+    execFileSync(sqlitePath, [g129Db], { input: `.read ${g129Sql.replace(/\\/g, '/')}\n`, encoding: 'utf8', stdio: 'pipe' });
+  } catch (_) {
+    rollbackTriggered = true;
+  }
+  const postPos = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mappings WHERE id='${firstMove.id}';`], { encoding: 'utf8' }).trim();
+  const postWmsPos = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=${firstMove.wmsPrimaryId};`], { encoding: 'utf8' }).trim();
+  try { fs.unlinkSync(g129Db); fs.unlinkSync(g129Sql); } catch (_) {}
+
+  assert(
+    v22PosHeb.coupledComponents.length === 1 && v22PosHeb.moves.length === 2 &&
+    v22PosGrk.coupledComponents.length === 1 && v22PosGrk.moves.length === 2 &&
+    v22PosAra.coupledComponents.length === 1 && v22PosAra.moves.length === 3 &&
+    rollbackTriggered && prePos === postPos && preWmsPos === postWmsPos,
+    'Gate 129 (Engine v1.22 Positive Multilingual Coupled Components + Atomic Rollback): Hebrew Exod 2:14, Greek Mark 5:21, & Aramaic Ezra 6:12 accepted; simulated partial failure rolled back 100% atomically',
+    JSON.stringify({ heb: v22PosHeb.moves.length, grk: v22PosGrk.moves.length, ara: v22PosAra.moves.length, rollbackTriggered, prePos, postPos, preWmsPos, postWmsPos })
+  );
+
+  // Gate 130 (Engine v1.22 Negative Guards):
+  //   1. Independent co-occurring moves (Gen 1:29 #5 & #20) excluded from coupled components (|C|===1)
+  //   2. Internal crossing (Gen 4:25) strictly rejected
+  //   3. Outside anchor crossing (Gen 1:20) strictly rejected
+  //   4. Missing witnessIdx (null) strictly rejected
+  const gen1_29_rows = loadVerseRowsForV20Gate(1, 1, 29);
+  for (const r of gen1_29_rows) {
+    if (r.arPos === 5 || r.arPos === 20) {
+      r.origPos = r.arPos; r.locator = `OSHB:B1.C1.V29.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const neg130_indep = evaluateVerseCoupledAtomicComponents({
+    book: 1, ch: 1, vs: 29, bhsCh: 1, bhsVs: 29, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.1.29'), rows: gen1_29_rows, isProtected: false, witnessIdx: gate129Witness
+  });
+
+  const gen4_25_rows = loadVerseRowsForV20Gate(1, 4, 25);
+  const neg130_crossInt = evaluateVerseCoupledAtomicComponents({
+    book: 1, ch: 4, vs: 25, bhsCh: 4, bhsVs: 25, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.4.25'), rows: gen4_25_rows, isProtected: false, witnessIdx: gate129Witness
+  });
+
+  const gen1_20_rows = loadVerseRowsForV20Gate(1, 1, 20);
+  for (const r of gen1_20_rows) {
+    if (r.arPos === 9) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+  }
+  const neg130_crossOut = evaluateVerseCoupledAtomicComponents({
+    book: 1, ch: 1, vs: 20, bhsCh: 1, bhsVs: 20, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.1.20'), rows: gen1_20_rows, isProtected: false, witnessIdx: gate129Witness
+  });
+
+  const neg130_nullWit = evaluateVerseCoupledAtomicComponents({
+    book: 2, ch: 2, vs: 14, bhsCh: 2, bhsVs: 14, lang: 'hebrew',
+    tokens: oshbByBook[2].get('Exod.2.14'), rows: exod2_14_rows, isProtected: false, witnessIdx: null
+  });
+
+  assert(
+    neg130_indep.coupledComponents.length === 0 && neg130_indep.moves.length === 0 && neg130_indep.independentSingletons.length === 2 &&
+    neg130_crossInt.coupledComponents.length === 0 && neg130_crossInt.rejectedCandidates.some(x => x.reason === 'DEFERRED_INTERNAL_CROSSING_IN_GROUP') &&
+    neg130_crossOut.coupledComponents.length === 0 && neg130_crossOut.rejectedCandidates.some(x => x.reason.startsWith('DEFERRED_CROSSES_OUTSIDE_NEIGHBOR')) &&
+    neg130_nullWit.coupledComponents.length === 0 && neg130_nullWit.rejectedCandidates.some(x => x.reason === 'DEFERRED_MISSING_WITNESS_INDEX'),
+    'Gate 130 (Engine v1.22 Negative Guards): Independent moves (Gen 1:29 #5/#20 -> 2 singletons, 0 coupled), internal crossing (Gen 4:25), outside crossing (Gen 1:20), & null witnessIdx ALL strictly enforced',
+    JSON.stringify({
+      indep: { coupled: neg130_indep.coupledComponents.length, singletons: neg130_indep.independentSingletons.length },
+      crossInt: neg130_crossInt.rejectedCandidates.map(x => x.reason).slice(0, 3),
+      crossOut: neg130_crossOut.rejectedCandidates.map(x => x.reason).slice(0, 3),
+      nullWit: neg130_nullWit.rejectedCandidates.map(x => x.reason).slice(0, 2)
+    })
+  );
 }
 
 console.log('\n================================================================================');
