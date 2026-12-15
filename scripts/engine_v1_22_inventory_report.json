@@ -1,0 +1,4024 @@
+{
+  "generatedAt": "2026-12-13T09:54:37.910Z",
+  "elapsedMs": 97603,
+  "baseDb": "scratch/v401_approved_backup.db",
+  "baseDbSha256": "72589b083f716c72ea4fac03d3998a4e6db43e1f57a7e39edd05df3cffc3e262",
+  "part1_v401AlertedInventory": {
+    "totalRecords": 434351,
+    "cleanRecords": 192096,
+    "alertedRecords": 242255,
+    "alertedByLang": {
+      "hebrew": 182836,
+      "aramaic": 3425,
+      "greek": 55994
+    },
+    "alertedByProfile": {
+      "lex=0,surf=0,morph=0,loc=1": 179780,
+      "lex=0,surf=0,morph=0,loc=0": 41713,
+      "lex=0,surf=0,morph=1,loc=1": 5418,
+      "lex=1,surf=0,morph=0,loc=1": 4865,
+      "lex=1,surf=1,morph=1,loc=0": 3513,
+      "lex=1,surf=0,morph=1,loc=1": 1517,
+      "lex=1,surf=0,morph=0,loc=0": 1357,
+      "lex=1,surf=1,morph=0,loc=1": 1084,
+      "lex=1,surf=1,morph=0,loc=0": 1022,
+      "lex=0,surf=1,morph=1,loc=1": 659,
+      "lex=0,surf=1,morph=0,loc=1": 653,
+      "lex=0,surf=0,morph=1,loc=0": 234,
+      "lex=0,surf=1,morph=0,loc=0": 227,
+      "lex=1,surf=0,morph=1,loc=0": 208,
+      "lex=0,surf=1,morph=1,loc=0": 5
+    }
+  },
+  "part2_existingRulesReevalOnV401": {
+    "v120_uniform": {
+      "rows": 7,
+      "verses": 3
+    },
+    "v121_variable": {
+      "rows": 2,
+      "verses": 1
+    },
+    "v119_sliceA_morph": {
+      "rows": 78,
+      "verses": 77,
+      "items": [
+        {
+          "vk": "1:24:31",
+          "arPos": 4,
+          "arWord": "مُبَارَكَ",
+          "strongsId": "H1288",
+          "origMorph": "HVqsmsc",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "construct"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "construct"
+          }
+        },
+        {
+          "vk": "1:26:26",
+          "arPos": 2,
+          "arWord": "إِلَيْهِ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "1:42:9",
+          "arPos": 8,
+          "arWord": "لَهُمْ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "1:42:34",
+          "arPos": 4,
+          "arWord": "إِلَيَّ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "1:48:6",
+          "arPos": 5,
+          "arWord": "بَعْدَهُمَا",
+          "strongsId": "H310",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "2:3:9",
+          "arPos": 8,
+          "arWord": "إِلَيَّ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "2:4:5",
+          "arPos": 6,
+          "arWord": "لَكَ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp2ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "2:14:28",
+          "arPos": 11,
+          "arWord": "وَرَاءَهُمْ",
+          "strongsId": "H310",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "2:20:26",
+          "arPos": 9,
+          "arWord": "عَلَيْهِ",
+          "strongsId": "H5921",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "2:28:6",
+          "arPos": 9,
+          "arWord": "مَبْرُومٍ",
+          "strongsId": "H7806",
+          "origMorph": "HVHsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "hophal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "hophal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "2:39:5",
+          "arPos": 13,
+          "arWord": "مَبْرُومٍ",
+          "strongsId": "H7806",
+          "origMorph": "HVHsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "hophal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "hophal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "4:11:12",
+          "arPos": 11,
+          "arWord": "لِي",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "4:11:25",
+          "arPos": 6,
+          "arWord": "مَعَهُ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "4:22:20",
+          "arPos": 14,
+          "arWord": "مَعَهُمْ",
+          "strongsId": "H854",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "4:22:31",
+          "arPos": 14,
+          "arWord": "مَسْلُولٌ",
+          "strongsId": "H8025",
+          "origMorph": "HVqsfsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "4:28:20",
+          "arPos": 4,
+          "arWord": "مَلْتُوتٍ",
+          "strongsId": "H1101",
+          "origMorph": "HVqsfsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "5:7:16",
+          "arPos": 12,
+          "arWord": "عَلَيْهِمْ",
+          "strongsId": "H5921",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "5:28:3",
+          "arPos": 5,
+          "arWord": "وَمُبَارَكًا",
+          "strongsId": "H1288",
+          "origMorph": "HC/Vqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "5:28:6",
+          "arPos": 5,
+          "arWord": "وَمُبَارَكًا",
+          "strongsId": "H1288",
+          "origMorph": "HC/Vqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "5:28:16",
+          "arPos": 5,
+          "arWord": "وَمَلْعُونًا",
+          "strongsId": "H779",
+          "origMorph": "HC/Vqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "5:28:19",
+          "arPos": 5,
+          "arWord": "وَمَلْعُونًا",
+          "strongsId": "H779",
+          "origMorph": "HC/Vqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "5:28:61",
+          "arPos": 7,
+          "arWord": "تُكْتَبْ",
+          "strongsId": "H3789",
+          "origMorph": "HVqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "5:33:29",
+          "arPos": 5,
+          "arWord": "مِثْلُكَ",
+          "strongsId": "H3644",
+          "origMorph": "HR/Sp2ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "6:7:21",
+          "arPos": 26,
+          "arWord": "تَحْتَهَا",
+          "strongsId": "H8478",
+          "origMorph": "HR/Sp3fs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "6:10:31",
+          "arPos": 6,
+          "arWord": "مَعَهُ",
+          "strongsId": "H5973",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "6:10:34",
+          "arPos": 6,
+          "arWord": "مَعَهُ",
+          "strongsId": "H5973",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "6:10:36",
+          "arPos": 6,
+          "arWord": "مَعَهُ",
+          "strongsId": "H5973",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "6:10:38",
+          "arPos": 6,
+          "arWord": "مَعَهُ",
+          "strongsId": "H5973",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "6:14:6",
+          "arPos": 9,
+          "arWord": "لَهُ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "7:10:3",
+          "arPos": 3,
+          "arWord": "بَعْدَهُ",
+          "strongsId": "H310",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "11:2:16",
+          "arPos": 9,
+          "arWord": "لَهُ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "11:12:12",
+          "arPos": 15,
+          "arWord": "إِلَيَّ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "11:13:28",
+          "arPos": 4,
+          "arWord": "مَطْرُوحَةً",
+          "strongsId": "H7993",
+          "origMorph": "HVHsfsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "hophal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "hophal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "11:20:5",
+          "arPos": 11,
+          "arWord": "إِلَيْكَ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp2ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "12:2:5",
+          "arPos": 10,
+          "arWord": "لَهُ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "12:3:12",
+          "arPos": 7,
+          "arWord": "إِلَيْهِ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "12:6:15",
+          "arPos": 15,
+          "arWord": "لَهُ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "12:23:21",
+          "arPos": 12,
+          "arWord": "مَكْتُوبٌ",
+          "strongsId": "H3789",
+          "origMorph": "HRd/Vqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "14:17:9",
+          "arPos": 4,
+          "arWord": "وَمَعَهُمْ",
+          "strongsId": "H5973",
+          "origMorph": "HC/R/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "14:20:32",
+          "arPos": 8,
+          "arWord": "عَنْهَا",
+          "strongsId": "H4480",
+          "origMorph": "HR/Sp3fs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "15:3:2",
+          "arPos": 20,
+          "arWord": "مَكْتُوبٌ",
+          "strongsId": "H3789",
+          "origMorph": "HRd/Vqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "15:3:4",
+          "arPos": 6,
+          "arWord": "مَكْتُوبٌ",
+          "strongsId": "H3789",
+          "origMorph": "HRd/Vqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "15:5:15",
+          "arPos": 9,
+          "arWord": "الْهَيْكَلِ",
+          "strongsId": "H1965",
+          "origMorph": "AR/Ncmsd/Td",
+          "changedFields": [
+            "morph_case"
+          ],
+          "before": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "determined"
+          }
+        },
+        {
+          "vk": "15:6:4",
+          "arPos": 14,
+          "arWord": "الْمَلِكِ",
+          "strongsId": "H4430",
+          "origMorph": "ANcmsd/Td",
+          "changedFields": [
+            "morph_case"
+          ],
+          "before": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "determined"
+          }
+        },
+        {
+          "vk": "15:6:5",
+          "arPos": 7,
+          "arWord": "ذَهَبٍ",
+          "strongsId": "H1722",
+          "origMorph": "ANcmsd/Td",
+          "changedFields": [
+            "morph_case"
+          ],
+          "before": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "determined"
+          }
+        },
+        {
+          "vk": "15:6:5",
+          "arPos": 8,
+          "arWord": "وَفِضَّةٍ",
+          "strongsId": "H3702",
+          "origMorph": "AC/Ncmsd/Td",
+          "changedFields": [
+            "morph_case"
+          ],
+          "before": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "determined"
+          }
+        },
+        {
+          "vk": "16:2:3",
+          "arPos": 18,
+          "arWord": "أَكَلَتْهَا",
+          "strongsId": "H398",
+          "origMorph": "HVQp3cp",
+          "changedFields": [
+            "morph_stem"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": "qatal",
+            "morph_voice": "passive",
+            "morph_mood": "indicative",
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "common",
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal_passive",
+            "morph_tense": "qatal",
+            "morph_voice": "passive",
+            "morph_mood": "indicative",
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "16:2:17",
+          "arPos": 3,
+          "arWord": "لَهُمْ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "17:3:11",
+          "arPos": 6,
+          "arWord": "أُعْطِيَتْ",
+          "strongsId": "H5414",
+          "origMorph": "HVqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "18:21:21",
+          "arPos": 6,
+          "arWord": "بَعْدَهُ",
+          "strongsId": "H310",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "18:26:4",
+          "arPos": 7,
+          "arWord": "مِنْكَ",
+          "strongsId": "H4480",
+          "origMorph": "HR/Sp2ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "18:39:11",
+          "arPos": 8,
+          "arWord": "لَهُ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "20:22:6",
+          "arPos": 10,
+          "arWord": "عَنْهُ",
+          "strongsId": "H4480",
+          "origMorph": "HR/Sp3fs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "24:1:9",
+          "arPos": 8,
+          "arWord": "لِي",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "24:26:5",
+          "arPos": 8,
+          "arWord": "إِلَيْكُمْ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp2mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "24:36:4",
+          "arPos": 16,
+          "arWord": "بِهِ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "24:49:37",
+          "arPos": 17,
+          "arWord": "وَرَاءَهُمُ",
+          "strongsId": "H310",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "24:51:25",
+          "arPos": 13,
+          "arWord": "عَلَيْكَ",
+          "strongsId": "H5921",
+          "origMorph": "HR/Sp2ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "25:5:21",
+          "arPos": 4,
+          "arWord": "إِلَيْكَ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp2ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "26:5:16",
+          "arPos": 15,
+          "arWord": "عَلَيْكُمْ",
+          "strongsId": "H5921",
+          "origMorph": "HR/Sp2mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "26:8:5",
+          "arPos": 3,
+          "arWord": "لِي",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "26:8:8",
+          "arPos": 3,
+          "arWord": "لِي",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "26:12:13",
+          "arPos": 3,
+          "arWord": "عَلَيْهِ",
+          "strongsId": "H5921",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "26:32:2",
+          "arPos": 11,
+          "arWord": "لَهُ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp3ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "26:35:3",
+          "arPos": 14,
+          "arWord": "عَلَيْكَ",
+          "strongsId": "H5921",
+          "origMorph": "HR/Sp2ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "26:37:11",
+          "arPos": 3,
+          "arWord": "لِي",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "26:41:4",
+          "arPos": 12,
+          "arWord": "لِي",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "26:43:16",
+          "arPos": 8,
+          "arWord": "مُرَبَّعًا",
+          "strongsId": "H7251",
+          "origMorph": "HVqsmsa",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "vk": "26:44:15",
+          "arPos": 17,
+          "arWord": "إِلَيَّ",
+          "strongsId": "H413",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "27:7:14",
+          "arPos": 8,
+          "arWord": "الشُّعُوبِ",
+          "strongsId": "H5972",
+          "origMorph": "ANcmpd/Td",
+          "changedFields": [
+            "morph_case"
+          ],
+          "before": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "noun",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": "determined"
+          }
+        },
+        {
+          "vk": "27:10:21",
+          "arPos": 10,
+          "arWord": "مَعِي",
+          "strongsId": "H5973",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "27:12:7",
+          "arPos": 3,
+          "arWord": "اللاَّبِسَ",
+          "strongsId": "H3847",
+          "origMorph": "HVqsmsc",
+          "changedFields": [
+            "morph_mood"
+          ],
+          "before": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "construct"
+          },
+          "after": {
+            "morph_pos": "verb",
+            "morph_stem": "qal",
+            "morph_tense": null,
+            "morph_voice": "passive",
+            "morph_mood": "passive_participle",
+            "morph_person": null,
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": "construct"
+          }
+        },
+        {
+          "vk": "28:4:5",
+          "arPos": 7,
+          "arWord": "مَعَكَ",
+          "strongsId": "H5973",
+          "origMorph": "HR/Sp2ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "30:4:6",
+          "arPos": 16,
+          "arWord": "إِلَيَّ",
+          "strongsId": "H5704",
+          "origMorph": "HR/Sp1cs",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "30:7:10",
+          "arPos": 13,
+          "arWord": "عَلَيْكَ",
+          "strongsId": "H5921",
+          "origMorph": "HR/Sp2ms",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "30:9:12",
+          "arPos": 10,
+          "arWord": "عَلَيْهِمْ",
+          "strongsId": "H5921",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "33:4:7",
+          "arPos": 9,
+          "arWord": "عَلَيْهِمْ",
+          "strongsId": "H5921",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        },
+        {
+          "vk": "38:10:5",
+          "arPos": 11,
+          "arWord": "مَعَهُمْ",
+          "strongsId": "H5973",
+          "origMorph": "HR/Sp3mp",
+          "changedFields": [
+            "morph_person",
+            "morph_number",
+            "morph_gender"
+          ],
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          }
+        }
+      ]
+    },
+    "v119_sliceB_lemma": {
+      "rows": 7,
+      "verses": 7,
+      "items": [
+        {
+          "vk": "1:1:20",
+          "arPos": 8,
+          "arWord": "حَيَّةٍ",
+          "strongsId": "H2416",
+          "before": {
+            "orig_word": "חַיָּה"
+          },
+          "after": {
+            "orig_word": "חַי"
+          }
+        },
+        {
+          "vk": "1:1:24",
+          "arPos": 7,
+          "arWord": "حَيَّةٍ",
+          "strongsId": "H2416",
+          "before": {
+            "orig_word": "חַיָּה"
+          },
+          "after": {
+            "orig_word": "חַי"
+          }
+        },
+        {
+          "vk": "1:1:30",
+          "arPos": 13,
+          "arWord": "حَيَّةٌ",
+          "strongsId": "H2416",
+          "before": {
+            "orig_word": "חַיָּה"
+          },
+          "after": {
+            "orig_word": "חַי"
+          }
+        },
+        {
+          "vk": "1:2:19",
+          "arPos": 25,
+          "arWord": "حَيَّةٍ",
+          "strongsId": "H2416",
+          "before": {
+            "orig_word": "חַיָּה"
+          },
+          "after": {
+            "orig_word": "חַי"
+          }
+        },
+        {
+          "vk": "2:14:31",
+          "arPos": 4,
+          "arWord": "الْعَظِيمَ",
+          "strongsId": "H1419",
+          "before": {
+            "orig_word": "גָּדַל"
+          },
+          "after": {
+            "orig_word": "גָּדוֹל"
+          }
+        },
+        {
+          "vk": "27:9:7",
+          "arPos": 4,
+          "arWord": "الْبِرُّ",
+          "strongsId": "H6666",
+          "before": {
+            "orig_word": "צֶדֶק"
+          },
+          "after": {
+            "orig_word": "צְדָקָה"
+          }
+        },
+        {
+          "vk": "43:2:25",
+          "arPos": 12,
+          "arWord": "مَا",
+          "strongsId": "G5100",
+          "before": {
+            "orig_word": "τις"
+          },
+          "after": {
+            "orig_word": "τίς"
+          }
+        }
+      ]
+    }
+  },
+  "part3_closedAtomicShiftGroups": {
+    "totalVersesWithAcceptedGroup": 3007,
+    "totalAcceptedRows": 4089,
+    "byLang": {
+      "hebrew": {
+        "verses": 2538,
+        "rows": 3545,
+        "multiRowVerses": 559,
+        "multiRowRows": 1566,
+        "singletons": 1979
+      },
+      "aramaic": {
+        "verses": 23,
+        "rows": 29,
+        "multiRowVerses": 3,
+        "multiRowRows": 9,
+        "singletons": 20
+      },
+      "greek": {
+        "verses": 446,
+        "rows": 515,
+        "multiRowVerses": 50,
+        "multiRowRows": 119,
+        "singletons": 396
+      }
+    },
+    "multiRowClosedGroups": {
+      "verses": 612,
+      "rows": 1694,
+      "withInternalUnblocking": 489,
+      "contiguousOnly": 415,
+      "nonContiguous": 197
+    },
+    "singletonMonotonicMoves": {
+      "verses": 2395,
+      "rows": 2395
+    },
+    "acceptedByGroupSize": {
+      "1": 2395,
+      "2": 371,
+      "3": 112,
+      "4": 74,
+      "5": 28,
+      "6": 18,
+      "7": 4,
+      "8": 1,
+      "9": 4
+    },
+    "rejectedCandidateReasons": {
+      "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS": 19315,
+      "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS": 66681,
+      "DEFERRED_CROSSES_OUTSIDE_NEIGHBOR": 17326,
+      "DEFERRED_INTERNAL_CROSSING_IN_GROUP": 11466,
+      "DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE": 919,
+      "DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT": 370,
+      "DEFERRED_TARGET_COLLISION_IN_GROUP": 12963,
+      "DEFERRED_PURE_CONJ_ON_CONTENT_WORD": 1156,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH": 65,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH": 1747,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE": 604,
+      "DEFERRED_ARABIC_2S_GENDER_CONFLICT": 36,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_QUANTIFIER_KULL_ON_VERB": 34,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PURE_CONJ_ON_VERB": 78,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 684,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_COMPLEMENTIZER_MISMATCH": 283,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PREP_SOURCE_MISMATCH": 140,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_VOCATIVE_SOURCE_MISMATCH": 289,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PREP_PRONOUN_ON_CONJUNCTION": 99,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COMPLEMENTIZER_SOURCE_MISMATCH": 104,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_DEM_SOURCE_MISMATCH": 43,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DEMONSTRATIVE_ON_NOUN": 18,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_VERB_AMARA_ON_NOUN": 8,
+      "DEFERRED_PLURAL_ARABIC_REL_ON_SINGULAR_SOURCE": 56,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_TEMPORAL_CONJ_ON_NOUN": 2,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_EXPLICIT_PLURAL_ON_SINGULAR": 8,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_GREEK_PREP_PRONOUN_INCOMPLETE": 724,
+      "DEFERRED_ARABIC_NOMINATIVE_PRON_ON_OBLIQUE_GREEK_RP": 123,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_COPULA_GREEK_VERB": 137,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PRONOUN_VERB_PERSON_NUMBER_MISMATCH": 36
+    }
+  },
+  "part4_v121SevenRemainedAlertedRows": [
+    {
+      "vk": "24:1:9",
+      "lang": "hebrew",
+      "id": "05ee8abe-fd3f-45f4-8bc4-42d3b22b2c56",
+      "arPos": 8,
+      "arWord": "لِي",
+      "strongsId": "H413",
+      "origPos": 10,
+      "origWord": "אֵל",
+      "origSurface": "אֵלַ֔י",
+      "origMorph": "HR/Sp1cs",
+      "axes": {
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      },
+      "currentMorph": {
+        "pos": "preposition",
+        "stem": null,
+        "tense": null,
+        "voice": null,
+        "mood": null,
+        "person": null,
+        "number": null,
+        "gender": null,
+        "case": null
+      },
+      "sliceAEligible": true,
+      "sliceAReason": null,
+      "sliceAChangedFields": [
+        "morph_person",
+        "morph_number",
+        "morph_gender"
+      ],
+      "sliceAAfter": {
+        "morph_pos": "preposition",
+        "morph_stem": null,
+        "morph_tense": null,
+        "morph_voice": null,
+        "morph_mood": null,
+        "morph_person": "1",
+        "morph_number": "singular",
+        "morph_gender": "common",
+        "morph_case": null
+      },
+      "sliceBEligible": false,
+      "sliceBReason": "NOT_IN_SLICE_B",
+      "sliceBAfter": null
+    },
+    {
+      "vk": "13:26:17",
+      "lang": "hebrew",
+      "id": "9262b671-931b-4e82-bc48-c58e0cdf822a",
+      "arPos": 9,
+      "arWord": "الشِّمَالِ",
+      "strongsId": "H6828",
+      "origPos": 4,
+      "origWord": "צָפוֹן",
+      "origSurface": "לַצָּפ֤וֹנָה",
+      "origMorph": "HRd/Ncfsa/Sd",
+      "axes": {
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      },
+      "currentMorph": {
+        "pos": "noun",
+        "stem": null,
+        "tense": null,
+        "voice": null,
+        "mood": null,
+        "person": null,
+        "number": "singular",
+        "gender": "feminine",
+        "case": "directional"
+      },
+      "sliceAEligible": false,
+      "sliceAReason": "DEFERRED_DIRECTIONAL_HE_CASE_CONFLICT",
+      "sliceAChangedFields": [],
+      "sliceAAfter": null,
+      "sliceBEligible": false,
+      "sliceBReason": "NOT_IN_SLICE_B",
+      "sliceBAfter": null
+    },
+    {
+      "vk": "15:3:2",
+      "lang": "hebrew",
+      "id": "14fdce82-aef7-4722-8fc1-479e01aa72a6",
+      "arPos": 20,
+      "arWord": "مَكْتُوبٌ",
+      "strongsId": "H3789",
+      "origPos": 19,
+      "origWord": "כָּתַב",
+      "origSurface": "כַּכָּת֕וּב",
+      "origMorph": "HRd/Vqsmsa",
+      "axes": {
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      },
+      "currentMorph": {
+        "pos": "verb",
+        "stem": "qal",
+        "tense": null,
+        "voice": "passive",
+        "mood": "participle",
+        "person": null,
+        "number": "singular",
+        "gender": "masculine",
+        "case": "absolute"
+      },
+      "sliceAEligible": true,
+      "sliceAReason": null,
+      "sliceAChangedFields": [
+        "morph_mood"
+      ],
+      "sliceAAfter": {
+        "morph_pos": "verb",
+        "morph_stem": "qal",
+        "morph_tense": null,
+        "morph_voice": "passive",
+        "morph_mood": "passive_participle",
+        "morph_person": null,
+        "morph_number": "singular",
+        "morph_gender": "masculine",
+        "morph_case": "absolute"
+      },
+      "sliceBEligible": false,
+      "sliceBReason": "NOT_IN_SLICE_B",
+      "sliceBAfter": null
+    },
+    {
+      "vk": "24:49:37",
+      "lang": "hebrew",
+      "id": "a636a14d-b68e-4a65-9b60-e148ee5b1998",
+      "arPos": 17,
+      "arWord": "وَرَاءَهُمُ",
+      "strongsId": "H310",
+      "origPos": 18,
+      "origWord": "אַחַר",
+      "origSurface": "אַֽחֲרֵיהֶם֙",
+      "origMorph": "HR/Sp3mp",
+      "axes": {
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      },
+      "currentMorph": {
+        "pos": "preposition",
+        "stem": null,
+        "tense": null,
+        "voice": null,
+        "mood": null,
+        "person": null,
+        "number": null,
+        "gender": null,
+        "case": null
+      },
+      "sliceAEligible": true,
+      "sliceAReason": null,
+      "sliceAChangedFields": [
+        "morph_person",
+        "morph_number",
+        "morph_gender"
+      ],
+      "sliceAAfter": {
+        "morph_pos": "preposition",
+        "morph_stem": null,
+        "morph_tense": null,
+        "morph_voice": null,
+        "morph_mood": null,
+        "morph_person": "3",
+        "morph_number": "plural",
+        "morph_gender": "masculine",
+        "morph_case": null
+      },
+      "sliceBEligible": false,
+      "sliceBReason": "NOT_IN_SLICE_B",
+      "sliceBAfter": null
+    },
+    {
+      "vk": "43:18:5",
+      "lang": "greek",
+      "id": "cd43d880-b0cd-471a-9a0e-001b5f89a83c",
+      "arPos": 2,
+      "arWord": "«يَسُوعَ",
+      "strongsId": "G2424",
+      "origPos": 3,
+      "origWord": "Ἰησοῦς",
+      "origSurface": "Ἰησοῦν",
+      "origMorph": "N- ----ASM-",
+      "axes": {
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      },
+      "currentMorph": {
+        "pos": "proper_noun",
+        "stem": null,
+        "tense": null,
+        "voice": null,
+        "mood": null,
+        "person": null,
+        "number": "singular",
+        "gender": "masculine",
+        "case": "accusative"
+      },
+      "sliceAEligible": false,
+      "sliceAReason": "DEFERRED_NO_DERIVED_MORPH_DELTA",
+      "sliceAChangedFields": [],
+      "sliceAAfter": null,
+      "sliceBEligible": false,
+      "sliceBReason": "NOT_IN_SLICE_B",
+      "sliceBAfter": null
+    },
+    {
+      "vk": "43:18:5",
+      "lang": "greek",
+      "id": "7938363c-4ee9-40f1-84ce-ff33eaa8604b",
+      "arPos": 3,
+      "arWord": "النَّاصِرِيَّ».",
+      "strongsId": "G3480",
+      "origPos": 5,
+      "origWord": "Ναζωραῖος",
+      "origSurface": "Ναζωραῖον",
+      "origMorph": "N- ----ASM-",
+      "axes": {
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      },
+      "currentMorph": {
+        "pos": "proper_noun",
+        "stem": null,
+        "tense": null,
+        "voice": null,
+        "mood": null,
+        "person": null,
+        "number": "singular",
+        "gender": "masculine",
+        "case": "accusative"
+      },
+      "sliceAEligible": false,
+      "sliceAReason": "DEFERRED_NO_DERIVED_MORPH_DELTA",
+      "sliceAChangedFields": [],
+      "sliceAAfter": null,
+      "sliceBEligible": false,
+      "sliceBReason": "NOT_IN_SLICE_B",
+      "sliceBAfter": null
+    },
+    {
+      "vk": "44:9:4",
+      "lang": "greek",
+      "id": "8d0ba175-9420-48a7-aedd-8e7af1cbce96",
+      "arPos": 9,
+      "arWord": "شَاوُلُ!",
+      "strongsId": "G4549",
+      "origPos": 11,
+      "origWord": "Σαούλ",
+      "origSurface": "Σαούλ",
+      "origMorph": "N- ----VSM-",
+      "axes": {
+        "overall": false,
+        "lexical": true,
+        "lemmaSurface": true,
+        "morphology": false,
+        "sourceLocator": true
+      },
+      "currentMorph": {
+        "pos": "proper_noun",
+        "stem": null,
+        "tense": null,
+        "voice": null,
+        "mood": null,
+        "person": null,
+        "number": "singular",
+        "gender": "masculine",
+        "case": "vocative"
+      },
+      "sliceAEligible": false,
+      "sliceAReason": "DEFERRED_REPEATED_STRONGS_IN_SOURCE_VERSE(G4549@w11,otherUnverified=10)",
+      "sliceAChangedFields": [],
+      "sliceAAfter": null,
+      "sliceBEligible": false,
+      "sliceBReason": "NOT_IN_SLICE_B",
+      "sliceBAfter": null
+    }
+  ],
+  "examples": {
+    "accepted10": [
+      {
+        "vk": "1:1:25",
+        "lang": "hebrew",
+        "groupSize": 2,
+        "isContiguous": false,
+        "hasInternalUnblocking": true,
+        "arVerseText": "فَعَمِلَ اللهُ وُحُوشَ الأَرْضِ كَأَجْنَاسِهَا وَالْبَهَائِمَ كَأَجْنَاسِهَا وَجَمِيعَ دَبَّابَاتِ الأَرْضِ كَأَجْنَاسِهَا وَرَأَى اللهُ ذلِكَ أَنَّهُ حَسَنٌ",
+        "sourceTokens": "w1:וַיַּ֣עַשׂ w2:אֱלֹהִים֩ w3:אֶת w4:חַיַּ֨ת w5:הָאָ֜רֶץ w6:לְמִינָ֗הּ w7:וְאֶת w8:הַבְּהֵמָה֙ w9:לְמִינָ֔הּ w10:וְאֵ֛ת w11:כָּל w12:רֶ֥מֶשׂ w13:הָֽאֲדָמָ֖ה w14:לְמִינֵ֑הוּ w15:וַיַּ֥רְא w16:אֱלֹהִ֖ים w17:כִּי w18:טֽוֹב",
+        "moves": [
+          {
+            "arPos": 8,
+            "arWord": "وَجَمِيعَ",
+            "strongsId": "H3605",
+            "origSurface": "כָּל",
+            "origMorph": "HNcmsc",
+            "fromPos": 8,
+            "toPos": 11,
+            "delta": 3,
+            "witnessCount": 524
+          },
+          {
+            "arPos": 11,
+            "arWord": "كَأَجْنَاسِهَا",
+            "strongsId": "H4327",
+            "origSurface": "לְמִינֵ֑הוּ",
+            "origMorph": "HR/Ncmsc/Sp3ms",
+            "fromPos": 11,
+            "toPos": 14,
+            "delta": 3,
+            "witnessCount": 3
+          }
+        ]
+      },
+      {
+        "vk": "1:38:14",
+        "lang": "hebrew",
+        "groupSize": 5,
+        "isContiguous": false,
+        "hasInternalUnblocking": true,
+        "arVerseText": "فَخَلَعَتْ عَنْهَا ثِيَابَ تَرَمُّلِهَا وَتَغَطَّتْ بِبُرْقُعٍ وَتَلَفَّفَتْ وَجَلَسَتْ فِي مَدْخَلِ عَيْنَايِمَ الَّتِي عَلَى طَرِيقِ تِمْنَةَ لأَنَّهَا رَأَتْ أَنَّ شِيلَةَ قَدْ كَبُرَ وَهِيَ لَمْ تُعْطَ لَهُ زَوْجَةً",
+        "sourceTokens": "w1:וַתָּסַר֩ w2:בִּגְדֵ֨י w3:אַלְמְנוּתָ֜הּ w4:מֵֽעָלֶ֗יהָ w5:וַתְּכַ֤ס w6:בַּצָּעִיף֙ w7:וַתִּתְעַלָּ֔ף w8:וַתֵּ֨שֶׁב֙ w9:בְּפֶ֣תַח w10:עֵינַ֔יִם w11:אֲשֶׁ֖ר w12:עַל w13:דֶּ֣רֶךְ w14:תִּמְנָ֑תָה w15:כִּ֤י w16:רָאֲתָה֙ w17:כִּֽי w18:גָדַ֣ל w19:שֵׁלָ֔ה w20:וְהִ֕וא w21:לֹֽא w22:נִתְּנָ֥ה w23:ל֖וֹ w24:לְאִשָּֽׁה",
+        "moves": [
+          {
+            "arPos": 12,
+            "arWord": "الَّتِي",
+            "strongsId": "H834",
+            "origSurface": "אֲשֶׁ֖ר",
+            "origMorph": "HTr",
+            "fromPos": 12,
+            "toPos": 11,
+            "delta": -1,
+            "witnessCount": 499
+          },
+          {
+            "arPos": 13,
+            "arWord": "عَلَى",
+            "strongsId": "H5921",
+            "origSurface": "עַל",
+            "origMorph": "HR",
+            "fromPos": 13,
+            "toPos": 12,
+            "delta": -1,
+            "witnessCount": 1169
+          },
+          {
+            "arPos": 14,
+            "arWord": "طَرِيقِ",
+            "strongsId": "H1870",
+            "origSurface": "דֶּ֣רֶךְ",
+            "origMorph": "HNcbsc",
+            "fromPos": 14,
+            "toPos": 13,
+            "delta": -1,
+            "witnessCount": 75
+          },
+          {
+            "arPos": 15,
+            "arWord": "تِمْنَةَ",
+            "strongsId": "H8553",
+            "origSurface": "תִּמְנָ֑תָה",
+            "origMorph": "HNp/Sd",
+            "fromPos": 15,
+            "toPos": 14,
+            "delta": -1,
+            "witnessCount": 4
+          },
+          {
+            "arPos": 26,
+            "arWord": "زَوْجَةً",
+            "strongsId": "H802",
+            "origSurface": "לְאִשָּֽׁה",
+            "origMorph": "HR/Ncfsa",
+            "fromPos": 26,
+            "toPos": 24,
+            "delta": -2,
+            "witnessCount": 28
+          }
+        ]
+      },
+      {
+        "vk": "1:1:29",
+        "lang": "hebrew",
+        "groupSize": 2,
+        "isContiguous": false,
+        "hasInternalUnblocking": false,
+        "arVerseText": "وَقَالَ اللهُ إِنِّي قَدْ أَعْطَيْتُكُمْ كُلَّ بَقْل يُبْزِرُ بِزْرًا عَلَى وَجْهِ كُلِّ الأَرْضِ وَكُلَّ شَجَرٍ فِيهِ ثَمَرُ شَجَرٍ يُبْزِرُ بِزْرًا لَكُمْ يَكُونُ طَعَامًا",
+        "sourceTokens": "w1:וַיֹּ֣אמֶר w2:אֱלֹהִ֗ים w3:הִנֵּה֩ w4:נָתַ֨תִּי w5:לָכֶ֜ם w6:אֶת w7:כָּל w8:עֵ֣שֶׂב w9:זֹרֵ֣עַ w10:זֶ֗רַע w11:אֲשֶׁר֙ w12:עַל w13:פְּנֵ֣י w14:כָל w15:הָאָ֔רֶץ w16:וְאֶת w17:כָּל w18:הָעֵ֛ץ w19:אֲשֶׁר w20:בּ֥וֹ w21:פְרִי w22:עֵ֖ץ w23:זֹרֵ֣עַ w24:זָ֑רַע w25:לָכֶ֥ם w26:יִֽהְיֶ֖ה w27:לְאָכְלָֽה",
+        "moves": [
+          {
+            "arPos": 5,
+            "arWord": "أَعْطَيْتُكُمْ",
+            "strongsId": "H5414",
+            "origSurface": "נָתַ֨תִּי",
+            "origMorph": "HVqp1cs",
+            "fromPos": 5,
+            "toPos": 4,
+            "delta": -1,
+            "witnessCount": 4
+          },
+          {
+            "arPos": 20,
+            "arWord": "بِزْرًا",
+            "strongsId": "H2233",
+            "origSurface": "זָ֑רַע",
+            "origMorph": "HNcmsa",
+            "fromPos": 20,
+            "toPos": 24,
+            "delta": 4,
+            "witnessCount": 2
+          }
+        ]
+      },
+      {
+        "vk": "1:1:12",
+        "lang": "hebrew",
+        "groupSize": 1,
+        "isContiguous": true,
+        "hasInternalUnblocking": false,
+        "arVerseText": "فَأَخْرَجَتِ الأَرْضُ عُشْبًا وَبَقْلاً يُبْزِرُ بِزْرًا كَجِنْسِهِ وَشَجَرًا يَعْمَلُ ثَمَرًا بِزْرُهُ فِيهِ كَجِنْسِهِ وَرَأَى اللهُ ذلِكَ أَنَّهُ حَسَنٌ",
+        "sourceTokens": "w1:וַתּוֹצֵ֨א w2:הָאָ֜רֶץ w3:דֶּ֠שֶׁא w4:עֵ֣שֶׂב w5:מַזְרִ֤יעַ w6:זֶ֨רַע֙ w7:לְמִינֵ֔הוּ w8:וְעֵ֧ץ w9:עֹֽשֶׂה w10:פְּרִ֛י w11:אֲשֶׁ֥ר w12:זַרְעוֹ w13:ב֖וֹ w14:לְמִינֵ֑הוּ w15:וַיַּ֥רְא w16:אֱלֹהִ֖ים w17:כִּי w18:טֽוֹב",
+        "moves": [
+          {
+            "arPos": 11,
+            "arWord": "بِزْرُهُ",
+            "strongsId": "H2233",
+            "origSurface": "זַרְעוֹ",
+            "origMorph": "HNcmsc/Sp3ms",
+            "fromPos": 11,
+            "toPos": 12,
+            "delta": 1,
+            "witnessCount": 1
+          }
+        ]
+      },
+      {
+        "vk": "1:2:18",
+        "lang": "hebrew",
+        "groupSize": 4,
+        "isContiguous": true,
+        "hasInternalUnblocking": true,
+        "arVerseText": "وَقَالَ الرَّبُّ الإِلهُ لَيْسَ جَيِّدًا أَنْ يَكُونَ آدَمُ وَحْدَهُ فَأَصْنَعَ لَهُ مُعِينًا نَظِيرَهُ",
+        "sourceTokens": "w1:וַיֹּ֨אמֶר֙ w2:יְהוָ֣ה w3:אֱלֹהִ֔ים w4:לֹא w5:ט֛וֹב w6:הֱי֥וֹת w7:הָֽאָדָ֖ם w8:לְבַדּ֑וֹ w9:אֶֽעֱשֶׂהּ w10:לּ֥וֹ w11:עֵ֖זֶר w12:כְּנֶגְדּֽוֹ",
+        "moves": [
+          {
+            "arPos": 7,
+            "arWord": "يَكُونَ",
+            "strongsId": "H1961",
+            "origSurface": "הֱי֥וֹת",
+            "origMorph": "HVqc",
+            "fromPos": 7,
+            "toPos": 6,
+            "delta": -1,
+            "witnessCount": 339
+          },
+          {
+            "arPos": 8,
+            "arWord": "آدَمُ",
+            "strongsId": "H120",
+            "origSurface": "הָֽאָדָ֖ם",
+            "origMorph": "HTd/Ncmsa",
+            "fromPos": 8,
+            "toPos": 7,
+            "delta": -1,
+            "witnessCount": 79
+          },
+          {
+            "arPos": 9,
+            "arWord": "وَحْدَهُ",
+            "strongsId": "H905",
+            "origSurface": "לְבַדּ֑וֹ",
+            "origMorph": "HR/Ncmsc/Sp3ms",
+            "fromPos": 9,
+            "toPos": 8,
+            "delta": -1,
+            "witnessCount": 22
+          },
+          {
+            "arPos": 10,
+            "arWord": "فَأَصْنَعَ",
+            "strongsId": "H6213",
+            "origSurface": "אֶֽעֱשֶׂהּ",
+            "origMorph": "HVqi1cs",
+            "fromPos": 10,
+            "toPos": 9,
+            "delta": -1,
+            "witnessCount": 31
+          }
+        ]
+      },
+      {
+        "vk": "1:1:6",
+        "lang": "hebrew",
+        "groupSize": 3,
+        "isContiguous": true,
+        "hasInternalUnblocking": true,
+        "arVerseText": "وَقَالَ اللهُ لِيَكُنْ جَلَدٌ فِي وَسَطِ الْمِيَاهِ وَلْيَكُنْ فَاصِلاً بَيْنَ مِيَاهٍ وَمِيَاهٍ",
+        "sourceTokens": "w1:וַיֹּ֣אמֶר w2:אֱלֹהִ֔ים w3:יְהִ֥י w4:רָקִ֖יעַ w5:בְּת֣וֹךְ w6:הַמָּ֑יִם w7:וִיהִ֣י w8:מַבְדִּ֔יל w9:בֵּ֥ין w10:מַ֖יִם w11:לָמָֽיִם",
+        "moves": [
+          {
+            "arPos": 6,
+            "arWord": "وَسَطِ",
+            "strongsId": "H8432",
+            "origSurface": "בְּת֣וֹךְ",
+            "origMorph": "HR/Ncmsc",
+            "fromPos": 6,
+            "toPos": 5,
+            "delta": -1,
+            "witnessCount": 62
+          },
+          {
+            "arPos": 7,
+            "arWord": "الْمِيَاهِ",
+            "strongsId": "H4325",
+            "origSurface": "הַמָּ֑יִם",
+            "origMorph": "HTd/Ncmpa",
+            "fromPos": 7,
+            "toPos": 6,
+            "delta": -1,
+            "witnessCount": 69
+          },
+          {
+            "arPos": 8,
+            "arWord": "وَلْيَكُنْ",
+            "strongsId": "H1961",
+            "origSurface": "וִיהִ֣י",
+            "origMorph": "HC/Vqi3ms",
+            "fromPos": 8,
+            "toPos": 7,
+            "delta": -1,
+            "witnessCount": 64
+          }
+        ]
+      },
+      {
+        "vk": "1:1:14",
+        "lang": "hebrew",
+        "groupSize": 2,
+        "isContiguous": true,
+        "hasInternalUnblocking": true,
+        "arVerseText": "وَقَالَ اللهُ لِتَكُنْ أَنْوَارٌ فِي جَلَدِ السَّمَاءِ لِتَفْصِلَ بَيْنَ النَّهَارِ وَاللَّيْلِ وَتَكُونَ لآيَاتٍ وَأَوْقَاتٍ وَأَيَّامٍ وَسِنِينٍ",
+        "sourceTokens": "w1:וַיֹּ֣אמֶר w2:אֱלֹהִ֗ים w3:יְהִ֤י w4:מְאֹרֹת֙ w5:בִּרְקִ֣יעַ w6:הַשָּׁמַ֔יִם w7:לְהַבְדִּ֕יל w8:בֵּ֥ין w9:הַיּ֖וֹם w10:וּבֵ֣ין w11:הַלָּ֑יְלָה w12:וְהָי֤וּ w13:לְאֹתֹת֙ w14:וּלְמ֣וֹעֲדִ֔ים w15:וּלְיָמִ֖ים w16:וְשָׁנִֽים",
+        "moves": [
+          {
+            "arPos": 6,
+            "arWord": "جَلَدِ",
+            "strongsId": "H7549",
+            "origSurface": "בִּרְקִ֣יעַ",
+            "origMorph": "HR/Ncmsc",
+            "fromPos": 6,
+            "toPos": 5,
+            "delta": -1,
+            "witnessCount": 3
+          },
+          {
+            "arPos": 7,
+            "arWord": "السَّمَاءِ",
+            "strongsId": "H8064",
+            "origSurface": "הַשָּׁמַ֔יִם",
+            "origMorph": "HTd/Ncmpa",
+            "fromPos": 7,
+            "toPos": 6,
+            "delta": -1,
+            "witnessCount": 96
+          }
+        ]
+      },
+      {
+        "vk": "1:1:18",
+        "lang": "hebrew",
+        "groupSize": 2,
+        "isContiguous": true,
+        "hasInternalUnblocking": true,
+        "arVerseText": "وَلِتَحْكُمَ عَلَى النَّهَارِ وَاللَّيْلِ وَلِتَفْصِلَ بَيْنَ النُّورِ وَالظُّلْمَةِ وَرَأَى اللهُ ذلِكَ أَنَّهُ حَسَنٌ",
+        "sourceTokens": "w1:וְלִמְשֹׁל֙ w2:בַּיּ֣וֹם w3:וּבַלַּ֔יְלָה w4:וּֽלֲהַבְדִּ֔יל w5:בֵּ֥ין w6:הָא֖וֹר w7:וּבֵ֣ין w8:הַחֹ֑שֶׁךְ w9:וַיַּ֥רְא w10:אֱלֹהִ֖ים w11:כִּי w12:טֽוֹב",
+        "moves": [
+          {
+            "arPos": 3,
+            "arWord": "النَّهَارِ",
+            "strongsId": "H3117",
+            "origSurface": "בַּיּ֣וֹם",
+            "origMorph": "HRd/Ncmsa",
+            "fromPos": 3,
+            "toPos": 2,
+            "delta": -1,
+            "witnessCount": 15
+          },
+          {
+            "arPos": 4,
+            "arWord": "وَاللَّيْلِ",
+            "strongsId": "H3915",
+            "origSurface": "וּבַלַּ֔יְלָה",
+            "origMorph": "HC/Rd/Ncmsa",
+            "fromPos": 4,
+            "toPos": 3,
+            "delta": -1,
+            "witnessCount": 43
+          }
+        ]
+      },
+      {
+        "vk": "1:1:27",
+        "lang": "hebrew",
+        "groupSize": 1,
+        "isContiguous": true,
+        "hasInternalUnblocking": false,
+        "arVerseText": "فَخَلَقَ اللهُ الإِنْسَانَ عَلَى صُورَتِهِ عَلَى صُورَةِ اللهِ خَلَقَهُ ذَكَرًا وَأُنْثَى خَلَقَهُمْ",
+        "sourceTokens": "w1:וַיִּבְרָ֨א w2:אֱלֹהִ֤ים w3:אֶת w4:הָֽאָדָם֙ w5:בְּצַלְמ֔וֹ w6:בְּצֶ֥לֶם w7:אֱלֹהִ֖ים w8:בָּרָ֣א w9:אֹת֑וֹ w10:זָכָ֥ר w11:וּנְקֵבָ֖ה w12:בָּרָ֥א w13:אֹתָֽם",
+        "moves": [
+          {
+            "arPos": 3,
+            "arWord": "الإِنْسَانَ",
+            "strongsId": "H120",
+            "origSurface": "הָֽאָדָם֙",
+            "origMorph": "HTd/Ncmsa",
+            "fromPos": 3,
+            "toPos": 4,
+            "delta": 1,
+            "witnessCount": 65
+          }
+        ]
+      },
+      {
+        "vk": "1:1:28",
+        "lang": "hebrew",
+        "groupSize": 1,
+        "isContiguous": true,
+        "hasInternalUnblocking": false,
+        "arVerseText": "وَبَارَكَهُمُ اللهُ وَقَالَ لَهُمْ أَثْمِرُوا وَاكْثُرُوا وَامْلأُوا الأَرْضَ وَأَخْضِعُوهَا وَتَسَلَّطُوا عَلَى سَمَكِ الْبَحْرِ وَعَلَى طَيْرِ السَّمَاءِ وَعَلَى كُلِّ حَيَوَانٍ يَدِبُّ عَلَى الأَرْضِ",
+        "sourceTokens": "w1:וַיְבָ֣רֶךְ w2:אֹתָם֮ w3:אֱלֹהִים֒ w4:וַיֹּ֨אמֶר w5:לָהֶ֜ם w6:אֱלֹהִ֗ים w7:פְּר֥וּ w8:וּרְב֛וּ w9:וּמִלְא֥וּ w10:אֶת w11:הָאָ֖רֶץ w12:וְכִבְשֻׁ֑הָ w13:וּרְד֞וּ w14:בִּדְגַ֤ת w15:הַיָּם֙ w16:וּבְע֣וֹף w17:הַשָּׁמַ֔יִם w18:וּבְכָל w19:חַיָּ֖ה w20:הָֽרֹמֶ֥שֶׂת w21:עַל w22:הָאָֽרֶץ",
+        "moves": [
+          {
+            "arPos": 3,
+            "arWord": "وَقَالَ",
+            "strongsId": "H559",
+            "origSurface": "וַיֹּ֨אמֶר",
+            "origMorph": "HC/Vqw3ms",
+            "fromPos": 3,
+            "toPos": 4,
+            "delta": 1,
+            "witnessCount": 1863
+          }
+        ]
+      }
+    ],
+    "rejected10": [
+      {
+        "vk": "1:1:11",
+        "lang": "hebrew",
+        "rejectedCount": 2,
+        "primaryReason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#12->w11)",
+        "primaryBucket": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS",
+        "arVerseText": "وَقَالَ اللهُ لِتُنْبِتِ الأَرْضُ عُشْبًا وَبَقْلاً يُبْزِرُ بِزْرًا وَشَجَرًا ذَا ثَمَرٍ يَعْمَلُ ثَمَرًا كَجِنْسِهِ بِزْرُهُ فِيهِ عَلَى الأَرْضِ وَكَانَ كَذلِكَ",
+        "sourceTokens": "w1:וַיֹּ֣אמֶר w2:אֱלֹהִ֗ים w3:תַּֽדְשֵׁ֤א w4:הָאָ֨רֶץ֙ w5:דֶּ֔שֶׁא w6:עֵ֚שֶׂב w7:מַזְרִ֣יעַ w8:זֶ֔רַע w9:עֵ֣ץ w10:פְּרִ֞י w11:עֹ֤שֶׂה w12:פְּרִי֙ w13:לְמִינ֔וֹ w14:אֲשֶׁ֥ר w15:זַרְעוֹ w16:ב֖וֹ w17:עַל w18:הָאָ֑רֶץ w19:וַֽיְהִי w20:כֵֽן",
+        "candidates": [
+          {
+            "arPos": 12,
+            "arWord": "يَعْمَلُ",
+            "strongsId": "H6213",
+            "origSurface": "עֹ֤שֶׂה",
+            "origMorph": "HVqrmsa",
+            "fromPos": 12,
+            "toPos": 11,
+            "delta": -1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#12->w11)"
+          },
+          {
+            "arPos": 14,
+            "arWord": "كَجِنْسِهِ",
+            "strongsId": "H4327",
+            "origSurface": "לְמִינ֔וֹ",
+            "origMorph": "HR/Ncmsc/Sp3ms",
+            "fromPos": 14,
+            "toPos": 13,
+            "delta": -1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#14->w13)"
+          }
+        ]
+      },
+      {
+        "vk": "1:4:25",
+        "lang": "hebrew",
+        "rejectedCount": 12,
+        "primaryReason": "DEFERRED_INTERNAL_CROSSING_IN_GROUP",
+        "primaryBucket": "DEFERRED_INTERNAL_CROSSING_IN_GROUP",
+        "arVerseText": "وَعَرَفَ آدَمُ امْرَأَتَهُ أَيْضًا فَوَلَدَتِ ابْنًا وَدَعَتِ اسْمَهُ شِيثًا قَائِلَةً لأَنَّ اللهَ قَدْ وَضَعَ لِي نَسْلاً آخَرَ عِوَضًا عَنْ هَابِيلَ لأَنَّ قَايِينَ كَانَ قَدْ قَتَلَهُ",
+        "sourceTokens": "w1:וַיֵּ֨דַע w2:אָדָ֥ם w3:עוֹד֙ w4:אֶת w5:אִשְׁתּ֔וֹ w6:וַתֵּ֣לֶד w7:בֵּ֔ן w8:וַתִּקְרָ֥א w9:אֶת w10:שְׁמ֖וֹ w11:שֵׁ֑ת w12:כִּ֣י w13:שָֽׁת w14:לִ֤י w15:אֱלֹהִים֙ w16:זֶ֣רַע w17:אַחֵ֔ר w18:תַּ֣חַת w19:הֶ֔בֶל w20:כִּ֥י w21:הֲרָג֖וֹ w22:קָֽיִן",
+        "candidates": [
+          {
+            "arPos": 3,
+            "arWord": "امْرَأَتَهُ",
+            "strongsId": "H802",
+            "origSurface": "אִשְׁתּ֔וֹ",
+            "origMorph": "HNcfsc/Sp3ms",
+            "fromPos": 3,
+            "toPos": 5,
+            "delta": 2,
+            "reason": "DEFERRED_INTERNAL_CROSSING_IN_GROUP"
+          },
+          {
+            "arPos": 4,
+            "arWord": "أَيْضًا",
+            "strongsId": "H5750",
+            "origSurface": "עוֹד֙",
+            "origMorph": "HD",
+            "fromPos": 4,
+            "toPos": 3,
+            "delta": -1,
+            "reason": "DEFERRED_INTERNAL_CROSSING_IN_GROUP"
+          },
+          {
+            "arPos": 8,
+            "arWord": "اسْمَهُ",
+            "strongsId": "H8034",
+            "origSurface": "שְׁמ֖וֹ",
+            "origMorph": "HNcmsc/Sp3ms",
+            "fromPos": 8,
+            "toPos": 10,
+            "delta": 2,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#8->w10)"
+          },
+          {
+            "arPos": 9,
+            "arWord": "شِيثًا",
+            "strongsId": "H8352",
+            "origSurface": "שֵׁ֑ת",
+            "origMorph": "HNp",
+            "fromPos": 9,
+            "toPos": 11,
+            "delta": 2,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#9->w11)"
+          }
+        ]
+      },
+      {
+        "vk": "1:1:20",
+        "lang": "hebrew",
+        "rejectedCount": 5,
+        "primaryReason": "DEFERRED_CROSSES_OUTSIDE_NEIGHBOR(moved=#10->w8,outside=#9@w9,clean=true)",
+        "primaryBucket": "DEFERRED_CROSSES_OUTSIDE_NEIGHBOR",
+        "arVerseText": "وَقَالَ اللهُ لِتَفِضِ الْمِيَاهُ زَحَّافَاتٍ ذَاتَ نَفْسٍ حَيَّةٍ وَلْيَطِرْ طَيْرٌ فَوْقَ الأَرْضِ عَلَى وَجْهِ جَلَدِ السَّمَاءِ",
+        "sourceTokens": "w1:וַיֹּ֣אמֶר w2:אֱלֹהִ֔ים w3:יִשְׁרְצ֣וּ w4:הַמַּ֔יִם w5:שֶׁ֖רֶץ w6:נֶ֣פֶשׁ w7:חַיָּ֑ה w8:וְעוֹף֙ w9:יְעוֹפֵ֣ף w10:עַל w11:הָאָ֔רֶץ w12:עַל w13:פְּנֵ֖י w14:רְקִ֥יעַ w15:הַשָּׁמָֽיִם",
+        "candidates": [
+          {
+            "arPos": 10,
+            "arWord": "طَيْرٌ",
+            "strongsId": "H5775",
+            "origSurface": "וְעוֹף֙",
+            "origMorph": "HC/Ncmsa",
+            "fromPos": 10,
+            "toPos": 8,
+            "delta": -2,
+            "reason": "DEFERRED_CROSSES_OUTSIDE_NEIGHBOR(moved=#10->w8,outside=#9@w9,clean=true)"
+          },
+          {
+            "arPos": 12,
+            "arWord": "الأَرْضِ",
+            "strongsId": "H776",
+            "origSurface": "הָאָ֔רֶץ",
+            "origMorph": "HTd/Ncbsa",
+            "fromPos": 12,
+            "toPos": 11,
+            "delta": -1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#12->w11)"
+          },
+          {
+            "arPos": 14,
+            "arWord": "وَجْهِ",
+            "strongsId": "H6440",
+            "origSurface": "פְּנֵ֖י",
+            "origMorph": "HNcbpc",
+            "fromPos": 14,
+            "toPos": 13,
+            "delta": -1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#14->w13)"
+          },
+          {
+            "arPos": 15,
+            "arWord": "جَلَدِ",
+            "strongsId": "H7549",
+            "origSurface": "רְקִ֥יעַ",
+            "origMorph": "HNcmsc",
+            "fromPos": 15,
+            "toPos": 14,
+            "delta": -1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#15->w14)"
+          }
+        ]
+      },
+      {
+        "vk": "1:1:7",
+        "lang": "hebrew",
+        "rejectedCount": 4,
+        "primaryReason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS",
+        "primaryBucket": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS",
+        "arVerseText": "فَعَمِلَ اللهُ الْجَلَدَ وَفَصَلَ بَيْنَ الْمِيَاهِ الَّتِي تَحْتَ الْجَلَدِ وَالْمِيَاهِ الَّتِي فَوْقَ الْجَلَدِ وَكَانَ كَذلِكَ",
+        "sourceTokens": "w1:וַיַּ֣עַשׂ w2:אֱלֹהִים֮ w3:אֶת w4:הָרָקִיעַ֒ w5:וַיַּבְדֵּ֗ל w6:בֵּ֤ין w7:הַמַּ֨יִם֙ w8:אֲשֶׁר֙ w9:מִתַּ֣חַת w10:לָרָקִ֔יעַ w11:וּבֵ֣ין w12:הַמַּ֔יִם w13:אֲשֶׁ֖ר w14:מֵעַ֣ל w15:לָרָקִ֑יעַ w16:וַֽיְהִי w17:כֵֽן",
+        "candidates": [
+          {
+            "arPos": 4,
+            "arWord": "وَفَصَلَ",
+            "strongsId": "H914",
+            "origSurface": "וַיַּבְדֵּ֗ל",
+            "origMorph": "HC/Vhw3ms",
+            "fromPos": 4,
+            "toPos": 5,
+            "delta": 1,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 3,
+            "arWord": "الْجَلَدَ",
+            "strongsId": "H7549",
+            "origSurface": "הָרָקִיעַ֒",
+            "origMorph": "HTd/Ncmsa",
+            "fromPos": 3,
+            "toPos": 4,
+            "delta": 1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#3->w4)"
+          },
+          {
+            "arPos": 5,
+            "arWord": "بَيْنَ",
+            "strongsId": "H996",
+            "origSurface": "בֵּין",
+            "origMorph": "HR",
+            "fromPos": 5,
+            "toPos": 6,
+            "delta": 1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#5->w6)"
+          },
+          {
+            "arPos": 8,
+            "arWord": "تَحْتَ",
+            "strongsId": "H8478",
+            "origSurface": "מִתַּ֣חַת",
+            "origMorph": "HR/R",
+            "fromPos": 8,
+            "toPos": 9,
+            "delta": 1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#8->w9)"
+          }
+        ]
+      },
+      {
+        "vk": "1:3:17",
+        "lang": "hebrew",
+        "rejectedCount": 5,
+        "primaryReason": "DEFERRED_TARGET_COLLISION_IN_GROUP",
+        "primaryBucket": "DEFERRED_TARGET_COLLISION_IN_GROUP",
+        "arVerseText": "وَقَالَ لآدَمَ لأَنَّكَ سَمِعْتَ لِقَوْلِ امْرَأَتِكَ وَأَكَلْتَ مِنَ الشَّجَرَةِ الَّتِي أَوْصَيْتُكَ قَائِلاً لاَ تَأْكُلْ مِنْهَا مَلْعُونَةٌ الأَرْضُ بِسَبَبِكَ بِالتَّعَبِ تَأْكُلُ مِنْهَا كُلَّ أَيَّامِ حَيَاتِكَ",
+        "sourceTokens": "w1:וּלְאָדָ֣ם w2:אָמַ֗ר w3:כִּֽי w4:שָׁמַעְתָּ֮ w5:לְק֣וֹל w6:אִשְׁתֶּךָ֒ w7:וַתֹּ֨אכַל֙ w8:מִן w9:הָעֵ֔ץ w10:אֲשֶׁ֤ר w11:צִוִּיתִ֨יךָ֙ w12:לֵאמֹ֔ר w13:לֹ֥א w14:תֹאכַ֖ל w15:מִמֶּ֑נּוּ w16:אֲרוּרָ֤ה w17:הָֽאֲדָמָה֙ w18:בַּֽעֲבוּרֶ֔ךָ w19:בְּעִצָּבוֹן֙ w20:תֹּֽאכֲלֶ֔נָּה w21:כֹּ֖ל w22:יְמֵ֥י w23:חַיֶּֽיךָ",
+        "candidates": [
+          {
+            "arPos": 15,
+            "arWord": "مِنْهَا",
+            "strongsId": "H4480",
+            "origSurface": "מִן",
+            "origMorph": "HR",
+            "fromPos": 15,
+            "toPos": 8,
+            "delta": -7,
+            "reason": "DEFERRED_TARGET_COLLISION_IN_GROUP"
+          },
+          {
+            "arPos": 21,
+            "arWord": "مِنْهَا",
+            "strongsId": "H4480",
+            "origSurface": "מִן",
+            "origMorph": "HR",
+            "fromPos": 21,
+            "toPos": 8,
+            "delta": -13,
+            "reason": "DEFERRED_TARGET_COLLISION_IN_GROUP"
+          },
+          {
+            "arPos": 22,
+            "arWord": "كُلَّ",
+            "strongsId": "H3605",
+            "origSurface": "כֹּ֖ל",
+            "origMorph": "HNcmsc",
+            "fromPos": 22,
+            "toPos": 21,
+            "delta": -1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#22->w21)"
+          },
+          {
+            "arPos": 23,
+            "arWord": "أَيَّامِ",
+            "strongsId": "H3117",
+            "origSurface": "יְמֵ֥י",
+            "origMorph": "HNcmpc",
+            "fromPos": 23,
+            "toPos": 22,
+            "delta": -1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#23->w22)"
+          }
+        ]
+      },
+      {
+        "vk": "1:6:4",
+        "lang": "hebrew",
+        "rejectedCount": 17,
+        "primaryReason": "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE(ar=كان,pos=adverb)",
+        "primaryBucket": "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE",
+        "arVerseText": "كَانَ فِي الأَرْضِ طُغَاةٌ فِي تِلْكَ الأَيَّامِ وَبَعْدَ ذلِكَ أَيْضًا إِذْ دَخَلَ بَنُو اللهِ عَلَى بَنَاتِ النَّاسِ وَوَلَدْنَ لَهُمْ أَوْلاَدًا هؤُلاَءِ هُمُ الْجَبَابِرَةُ الَّذِينَ مُنْذُ الدَّهْرِ ذَوُو اسْمٍ",
+        "sourceTokens": "w1:הַנְּפִלִ֞ים w2:הָי֣וּ w3:בָאָרֶץ֮ w4:בַּיָּמִ֣ים w5:הָהֵם֒ w6:וְגַ֣ם w7:אַֽחֲרֵי w8:כֵ֗ן w9:אֲשֶׁ֨ר w10:יָבֹ֜אוּ w11:בְּנֵ֤י w12:הָֽאֱלֹהִים֙ w13:אֶל w14:בְּנ֣וֹת w15:הָֽאָדָ֔ם w16:וְיָלְד֖וּ w17:לָהֶ֑ם w18:הֵ֧מָּה w19:הַגִּבֹּרִ֛ים w20:אֲשֶׁ֥ר w21:מֵעוֹלָ֖ם w22:אַנְשֵׁ֥י w23:הַשֵּֽׁם",
+        "candidates": [
+          {
+            "arPos": 1,
+            "arWord": "كَانَ",
+            "strongsId": "H3651",
+            "origSurface": "כֵ֗ן",
+            "origMorph": "HD",
+            "fromPos": 1,
+            "toPos": 8,
+            "delta": 7,
+            "reason": "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE(ar=كان,pos=adverb)"
+          },
+          {
+            "arPos": 4,
+            "arWord": "طُغَاةٌ",
+            "strongsId": "H5303",
+            "origSurface": "הַנְּפִלִ֞ים",
+            "origMorph": "HTd/Ncmpa",
+            "fromPos": 4,
+            "toPos": 1,
+            "delta": -3,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 6,
+            "arWord": "تِلْكَ",
+            "strongsId": "H1992",
+            "origSurface": "הָהֵם֒",
+            "origMorph": "HTd/Pp3mp",
+            "fromPos": 6,
+            "toPos": 5,
+            "delta": -1,
+            "reason": "DEFERRED_INTERNAL_CROSSING_IN_GROUP"
+          },
+          {
+            "arPos": 7,
+            "arWord": "الأَيَّامِ",
+            "strongsId": "H3117",
+            "origSurface": "בַּיָּמִ֣ים",
+            "origMorph": "HRd/Ncmpa",
+            "fromPos": 7,
+            "toPos": 4,
+            "delta": -3,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#7->w4)"
+          }
+        ]
+      },
+      {
+        "vk": "1:3:3",
+        "lang": "hebrew",
+        "rejectedCount": 15,
+        "primaryReason": "DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT(ar=3s,src=1p)",
+        "primaryBucket": "DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT",
+        "arVerseText": "وَأَمَّا ثَمَرُ الشَّجَرَةِ الَّتِي فِي وَسَطِ الْجَنَّةِ فَقَالَ اللهُ لاَ تَأْكُلاَ مِنْهُ وَلاَ تَمَسَّاهُ لِئَلاَّ تَمُوتَا",
+        "sourceTokens": "w1:וּמִפְּרִ֣י w2:הָעֵץ֮ w3:אֲשֶׁ֣ר w4:בְּתוֹךְ w5:הַגָּן֒ w6:אָמַ֣ר w7:אֱלֹהִ֗ים w8:לֹ֤א w9:תֹֽאכְלוּ֙ w10:מִמֶּ֔נּוּ w11:וְלֹ֥א w12:תִגְּע֖וּ w13:בּ֑וֹ w14:פֶּן w15:תְּמֻתֽוּן",
+        "candidates": [
+          {
+            "arPos": 12,
+            "arWord": "مِنْهُ",
+            "strongsId": "H4480",
+            "origSurface": "מִמֶּ֔נּוּ",
+            "origMorph": "HR/Sp1cp",
+            "fromPos": 12,
+            "toPos": 10,
+            "delta": -2,
+            "reason": "DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT(ar=3s,src=1p)"
+          },
+          {
+            "arPos": 14,
+            "arWord": "تَمَسَّاهُ",
+            "strongsId": "H5060",
+            "origSurface": "תִגְּע֖וּ",
+            "origMorph": "HVqi2mp",
+            "fromPos": 14,
+            "toPos": 12,
+            "delta": -2,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 16,
+            "arWord": "تَمُوتَا",
+            "strongsId": "H4191",
+            "origSurface": "תְּמֻתֽוּן",
+            "origMorph": "HVqi2mp/Sn",
+            "fromPos": 16,
+            "toPos": 15,
+            "delta": -1,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 1,
+            "arWord": "وَأَمَّا",
+            "strongsId": "H3808",
+            "origSurface": "לֹא",
+            "origMorph": "HTn",
+            "fromPos": 1,
+            "toPos": 8,
+            "delta": 7,
+            "reason": "DEFERRED_TARGET_COLLISION_IN_GROUP"
+          }
+        ]
+      },
+      {
+        "vk": "1:3:11",
+        "lang": "hebrew",
+        "rejectedCount": 5,
+        "primaryReason": "DEFERRED_PURE_CONJ_ON_CONTENT_WORD(ar=لا)",
+        "primaryBucket": "DEFERRED_PURE_CONJ_ON_CONTENT_WORD",
+        "arVerseText": "فَقَالَ مَنْ أَعْلَمَكَ أَنَّكَ عُرْيَانٌ هَلْ أَكَلْتَ مِنَ الشَّجَرَةِ الَّتِي أَوْصَيْتُكَ أَنْ لاَ تَأْكُلَ مِنْهَا",
+        "sourceTokens": "w1:וַיֹּ֕אמֶר w2:מִ֚י w3:הִגִּ֣יד w4:לְךָ֔ w5:כִּ֥י w6:עֵירֹ֖ם w7:אָ֑תָּה w8:הֲמִן w9:הָעֵ֗ץ w10:אֲשֶׁ֧ר w11:צִוִּיתִ֛יךָ w12:לְבִלְתִּ֥י w13:אֲכָל w14:מִמֶּ֖נּוּ w15:אָכָֽלְתָּ",
+        "candidates": [
+          {
+            "arPos": 13,
+            "arWord": "لاَ",
+            "strongsId": "H1115",
+            "origSurface": "לְבִלְתִּי",
+            "origMorph": "HR/C",
+            "fromPos": 13,
+            "toPos": 12,
+            "delta": -1,
+            "reason": "DEFERRED_PURE_CONJ_ON_CONTENT_WORD(ar=لا)"
+          },
+          {
+            "arPos": 5,
+            "arWord": "عُرْيَانٌ",
+            "strongsId": "H5903",
+            "origSurface": "עֵירֹ֖ם",
+            "origMorph": "HAamsa",
+            "fromPos": 5,
+            "toPos": 6,
+            "delta": 1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#5->w6)"
+          },
+          {
+            "arPos": 7,
+            "arWord": "أَكَلْتَ",
+            "strongsId": "H398",
+            "origSurface": "אֲכָל",
+            "origMorph": "HVqc",
+            "fromPos": 7,
+            "toPos": 13,
+            "delta": 6,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#7->w13)"
+          },
+          {
+            "arPos": 14,
+            "arWord": "تَأْكُلَ",
+            "strongsId": "H398",
+            "origSurface": "אָכָֽלְתָּ",
+            "origMorph": "HVqp2ms",
+            "fromPos": 14,
+            "toPos": 15,
+            "delta": 1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#14->w15)"
+          }
+        ]
+      },
+      {
+        "vk": "1:1:21",
+        "lang": "hebrew",
+        "rejectedCount": 8,
+        "primaryReason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS",
+        "primaryBucket": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS",
+        "arVerseText": "فَخَلَقَ اللهُ التَّنَانِينَ الْعِظَامَ وَكُلَّ ذَوَاتِ الأَنْفُسِ الْحيَّةِ الدَّبَّابَةِ الْتِى فَاضَتْ بِهَا الْمِيَاهُ كَأَجْنَاسِهَا وَكُلَّ طَائِرٍ ذِي جَنَاحٍ كَجِنْسِهِ وَرَأَى اللهُ ذلِكَ أَنَّهُ حَسَنٌ",
+        "sourceTokens": "w1:וַיִּבְרָ֣א w2:אֱלֹהִ֔ים w3:אֶת w4:הַתַּנִּינִ֖ם w5:הַגְּדֹלִ֑ים w6:וְאֵ֣ת w7:כָּל w8:נֶ֣פֶשׁ w9:הַֽחַיָּ֣ה w10:הָֽרֹמֶ֡שֶׂת w11:אֲשֶׁר֩ w12:שָׁרְצ֨וּ w13:הַמַּ֜יִם w14:לְמִֽינֵהֶ֗ם w15:וְאֵ֨ת w16:כָּל w17:ע֤וֹף w18:כָּנָף֙ w19:לְמִינֵ֔הוּ w20:וַיַּ֥רְא w21:אֱלֹהִ֖ים w22:כִּי w23:טֽוֹב",
+        "candidates": [
+          {
+            "arPos": 3,
+            "arWord": "التَّنَانِينَ",
+            "strongsId": "H8577",
+            "origSurface": "הַתַּנִּינִ֖ם",
+            "origMorph": "HTd/Ncmpa",
+            "fromPos": 3,
+            "toPos": 4,
+            "delta": 1,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 8,
+            "arWord": "الْحيَّةِ",
+            "strongsId": "H2416",
+            "origSurface": "הַֽחַיָּ֣ה",
+            "origMorph": "HTd/Aafsa",
+            "fromPos": 8,
+            "toPos": 9,
+            "delta": 1,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 9,
+            "arWord": "الدَّبَّابَةِ",
+            "strongsId": "H7430",
+            "origSurface": "הָֽרֹמֶ֡שֶׂת",
+            "origMorph": "HTd/Vqrfsa",
+            "fromPos": 9,
+            "toPos": 10,
+            "delta": 1,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 11,
+            "arWord": "فَاضَتْ",
+            "strongsId": "H8317",
+            "origSurface": "שָׁרְצ֨וּ",
+            "origMorph": "HVqp3cp",
+            "fromPos": 11,
+            "toPos": 12,
+            "delta": 1,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          }
+        ]
+      },
+      {
+        "vk": "1:1:22",
+        "lang": "hebrew",
+        "rejectedCount": 8,
+        "primaryReason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS",
+        "primaryBucket": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS",
+        "arVerseText": "وَبَارَكَهَا اللهُ قَائِلاً أَثْمِرِي وَاكْثُرِي وَامْلإِي الْمِيَاهَ فِي الْبِحَارِ وَلْيَكْثُرِ الطَّيْرُ عَلَى الأَرْضِ",
+        "sourceTokens": "w1:וַיְבָ֧רֶךְ w2:אֹתָ֛ם w3:אֱלֹהִ֖ים w4:לֵאמֹ֑ר w5:פְּר֣וּ w6:וּרְב֗וּ w7:וּמִלְא֤וּ w8:אֶת w9:הַמַּ֨יִם֙ w10:בַּיַּמִּ֔ים w11:וְהָע֖וֹף w12:יִ֥רֶב w13:בָּאָֽרֶץ",
+        "candidates": [
+          {
+            "arPos": 4,
+            "arWord": "أَثْمِرِي",
+            "strongsId": "H6509",
+            "origSurface": "פְּר֣וּ",
+            "origMorph": "HVqv2mp",
+            "fromPos": 4,
+            "toPos": 5,
+            "delta": 1,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 5,
+            "arWord": "وَاكْثُرِي",
+            "strongsId": "H7235",
+            "origSurface": "וּרְב֗וּ",
+            "origMorph": "HC/Vqv2mp",
+            "fromPos": 5,
+            "toPos": 6,
+            "delta": 1,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 6,
+            "arWord": "وَامْلإِي",
+            "strongsId": "H4390",
+            "origSurface": "וּמִלְא֤וּ",
+            "origMorph": "HC/Vqv2mp",
+            "fromPos": 6,
+            "toPos": 7,
+            "delta": 1,
+            "reason": "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS"
+          },
+          {
+            "arPos": 3,
+            "arWord": "قَائِلاً",
+            "strongsId": "H559",
+            "origSurface": "לֵאמֹ֑ר",
+            "origMorph": "HR/Vqc",
+            "fromPos": 3,
+            "toPos": 4,
+            "delta": 1,
+            "reason": "DEFERRED_TARGET_OCCUPIED_BY_OUTSIDE_ROW_OR_WMS(row=#3->w4)"
+          }
+        ]
+      }
+    ]
+  }
+}
