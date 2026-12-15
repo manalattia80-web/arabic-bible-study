@@ -295,11 +295,22 @@ function evaluateVerseCoupledAtomicComponents({
 }
 
 /**
- * Atomically apply a list of component moves to a SQLite DB (1 transaction per component).
- * Uses strict pre-update WHERE matching and verifies exact changes per component;
- * throws on any mismatch (rolling back the entire transaction via ON CONFLICT / explicit ROLLBACK).
+ * Atomically apply a list of coupled component moves to a SQLite DB (1 transaction per component).
+ * STRICT ATOMICITY GUARANTEES (Engine v1.22.1):
+ *   1. Pre-flight component completeness check: every component must have >= 2 rows,
+ *      exact recs.length === r.componentSize for every member, unique row IDs, and
+ *      unique target positions (internal bijection). Rejects partial components BEFORE
+ *      opening any SQLite transaction!
+ *   2. Inside-transaction pre-COMMIT guard: uses `.bail on` + TEMP TABLE _v122_guard(ok CHECK(ok=1))
+ *      and verifies `changes() = 1` IMMEDIATELY after EVERY word_mappings UPDATE and EVERY
+ *      word_mapping_strongs UPDATE BEFORE `COMMIT;`. Any pre-update mismatch yields `changes() = 0`,
+ *      triggers a CHECK constraint abort BEFORE `COMMIT;`, and SQLite rolls back the entire
+ *      transaction with ZERO partial changes persisted!
  */
 function applyCoupledMovesAtomically(dbPath, diffRecords, sqlitePath) {
+  if (!Array.isArray(diffRecords)) {
+    throw new Error('INVALID_DIFF_RECORDS: expected array');
+  }
   const byComp = new Map();
   for (const r of diffRecords) {
     const k = `${r.vk}#c${r.componentIndex}`;
@@ -307,7 +318,38 @@ function applyCoupledMovesAtomically(dbPath, diffRecords, sqlitePath) {
     byComp.get(k).push(r);
   }
 
-  const stmts = ['PRAGMA foreign_keys = ON;'];
+  // 1. Pre-flight completeness & integrity check per component
+  for (const [compKey, recs] of byComp.entries()) {
+    if (recs.length < 2) {
+      throw new Error(`INCOMPLETE_COUPLED_COMPONENT(${compKey}): coupled component requires >= 2 rows, got ${recs.length}`);
+    }
+    const idSet = new Set();
+    const targetSet = new Set();
+    for (const r of recs) {
+      if (typeof r.componentSize !== 'number' || r.componentSize !== recs.length) {
+        throw new Error(`INCOMPLETE_COUPLED_COMPONENT(${compKey}): declared componentSize=${r.componentSize} !== provided rows=${recs.length}`);
+      }
+      if (idSet.has(r.id)) {
+        throw new Error(`DUPLICATE_ROW_IN_COMPONENT(${compKey}): duplicate id ${r.id}`);
+      }
+      idSet.add(r.id);
+      if (targetSet.has(r.after.orig_word_position)) {
+        throw new Error(`DUPLICATE_TARGET_IN_COMPONENT(${compKey}): target pos ${r.after.orig_word_position}`);
+      }
+      targetSet.add(r.after.orig_word_position);
+    }
+  }
+
+  if (diffRecords.length === 0) {
+    return { componentsApplied: 0, sqlChanges: 0 };
+  }
+
+  // 2. Inside-transaction pre-COMMIT guard with .bail on -> automatic ROLLBACK on any 0-row UPDATE
+  const stmts = [
+    '.bail on',
+    'PRAGMA foreign_keys = ON;',
+    'CREATE TEMP TABLE _v122_guard (ok INTEGER NOT NULL CHECK(ok = 1));'
+  ];
   for (const [, recs] of byComp.entries()) {
     stmts.push('BEGIN IMMEDIATE TRANSACTION;');
     for (const r of recs) {
@@ -318,25 +360,37 @@ function applyCoupledMovesAtomically(dbPath, diffRecords, sqlitePath) {
         `UPDATE word_mappings SET orig_word_position = ${r.after.orig_word_position}, verified_locator = '${toLocEsc}' ` +
         `WHERE id = '${idEsc}' AND orig_word_position = ${r.before.orig_word_position} AND verified_locator = '${fromLocEsc}';`
       );
+      stmts.push(`INSERT INTO _v122_guard(ok) VALUES (CASE WHEN changes() = 1 THEN 1 ELSE 0 END);`);
       stmts.push(
         `UPDATE word_mapping_strongs SET orig_word_position = ${r.after.orig_word_position} ` +
         `WHERE rowid = ${r.wmsPrimaryId} AND mapping_id = '${idEsc}' AND link_role = 'primary' AND orig_word_position = ${r.before.orig_word_position};`
       );
+      stmts.push(`INSERT INTO _v122_guard(ok) VALUES (CASE WHEN changes() = 1 THEN 1 ELSE 0 END);`);
     }
     stmts.push('COMMIT;');
   }
-  stmts.push('SELECT total_changes();');
+  stmts.push('SELECT COUNT(*) FROM _v122_guard;');
 
   const tmpSql = dbPath + '.v122_apply.sql';
   fs.writeFileSync(tmpSql, stmts.join('\n') + '\n', 'utf8');
-  const out = execFileSync(sqlitePath, [dbPath], { input: `.read ${tmpSql.replace(/\\/g, '/')}\n`, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
-  try { fs.unlinkSync(tmpSql); } catch (_) {}
-  const actualChanges = parseInt(out.split(/\s+/).pop(), 10);
-  const expectedChanges = diffRecords.length * 2;
-  if (actualChanges !== expectedChanges) {
-    throw new Error(`ATOMIC_APPLY_MISMATCH: expected ${expectedChanges} SQL changes, got ${actualChanges}`);
+  let out;
+  try {
+    out = execFileSync(sqlitePath, [dbPath], {
+      input: `.read ${tmpSql.replace(/\\/g, '/')}\n`,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024
+    }).trim();
+  } catch (err) {
+    throw new Error(`ATOMIC_TRANSACTION_ROLLED_BACK: ${err.stderr ? String(err.stderr).trim() : err.message}`);
+  } finally {
+    try { fs.unlinkSync(tmpSql); } catch (_) {}
   }
-  return { componentsApplied: byComp.size, sqlChanges: actualChanges };
+  const guardRows = parseInt(out.split(/\s+/).pop(), 10);
+  const expectedUpdates = diffRecords.length * 2;
+  if (guardRows !== expectedUpdates) {
+    throw new Error(`ATOMIC_APPLY_MISMATCH: expected ${expectedUpdates} verified SQL updates, got ${guardRows}`);
+  }
+  return { componentsApplied: byComp.size, sqlChanges: guardRows };
 }
 
 function runIsolatedV122() {
@@ -512,7 +566,7 @@ function runIsolatedV122() {
   if (sha256File(BASE_DB) !== baseSha) throw new Error('BASE_DB_MUTATED!');
 
   const summary = {
-    engine: 'Engine v1.22 — Truly Coupled Multi-Row Atomic Shift Components (|C| >= 2)',
+    engine: 'Engine v1.22.1 — Truly Coupled Multi-Row Atomic Shift Components (|C| >= 2, Hardened In-Tx Rollback)',
     generatedAt: new Date().toISOString(),
     elapsedMs: Date.now() - t0,
     baseDb: 'scratch/v401_approved_backup.db',

@@ -3269,7 +3269,7 @@ try {
   // =========================================================================
   // GATE 129 & 130: Engine v1.22 Truly Coupled Multi-Row Components + Atomic Rollback
   // =========================================================================
-  const { evaluateVerseCoupledAtomicComponents } = require('./engine_v1_22_coupled_groups.cjs');
+  const { evaluateVerseCoupledAtomicComponents, applyCoupledMovesAtomically } = require('./engine_v1_22_coupled_groups.cjs');
   const gate129Witness = buildGate125RealWitnessIndex([
     'H3372', 'H559', 'G4143', 'G1519', 'H3390', 'H576', 'H1868', 'H5414', 'H2233', 'H802', 'H5750', 'H8034', 'H5775', 'H776', 'H6440'
   ]);
@@ -3311,39 +3311,57 @@ try {
     tokens: oshbByBook[15].get('Ezra.6.12'), rows: ezra6_12_rows, isProtected: false, witnessIdx: gate129Witness
   });
 
-  // Gate 129b: Real SQLite Partial-Failure & Full Transaction Rollback Verification
+  // Gate 129b: Real SQLite Partial-Failure Rollback & Completeness Guard via ACTUAL applyCoupledMovesAtomically!
   const g129Db = path.join(rootV20, 'scratch/_tmp_gate129_rollback.db');
-  const g129Sql = path.join(rootV20, 'scratch/_tmp_gate129_rollback.sql');
   fs.copyFileSync(prodDb, g129Db);
-  const firstMove = v22PosHeb.moves[0];
-  const prePos = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mappings WHERE id='${firstMove.id}';`], { encoding: 'utf8' }).trim();
-  const preWmsPos = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=${firstMove.wmsPrimaryId};`], { encoding: 'utf8' }).trim();
-  fs.writeFileSync(g129Sql, [
-    '.bail on',
-    'BEGIN IMMEDIATE TRANSACTION;',
-    `UPDATE word_mappings SET orig_word_position = 999, verified_locator = 'OSHB:B2.C2.V14.w999' WHERE id = '${firstMove.id}';`,
-    `UPDATE word_mapping_strongs SET orig_word_position = 999 WHERE rowid = ${firstMove.wmsPrimaryId};`,
-    // Simulate mid-component partial failure (primary key collision / constraint abort)
-    `INSERT INTO verses (id, book_id, chapter_num, verse_num, text_ar) VALUES ((SELECT id FROM verses LIMIT 1), 1, 1, 1, 'ROLLBACK_TRIGGER');`,
-    'COMMIT;'
-  ].join('\n') + '\n', 'utf8');
+  // Build real diff records matching g129Db's current state for Exod 2:14 (2-row coupled component)
+  const exodRealRows = loadVerseRowsForV20Gate(2, 2, 14).filter(r => r.arPos === 13 || r.arPos === 15);
+  const g129ValidDiff = exodRealRows.map((r, idx) => ({
+    vk: '2:2:14', componentIndex: 0, componentSize: 2, id: r.id, wmsPrimaryId: r.wms[0].id,
+    before: { orig_word_position: r.origPos, verified_locator: r.locator },
+    after: { orig_word_position: idx === 0 ? 15 : 17, verified_locator: idx === 0 ? 'OSHB:B2.C2.V14.w15' : 'OSHB:B2.C2.V14.w17' }
+  }));
+  const prePos0 = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g129ValidDiff[0].id}';`], { encoding: 'utf8' }).trim();
+  const preWms0 = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=${g129ValidDiff[0].wmsPrimaryId};`], { encoding: 'utf8' }).trim();
+
+  // Test 1: Incomplete component (only 1 of 2 members) -> MUST reject with INCOMPLETE_COUPLED_COMPONENT
+  let incompleteRejected = false;
+  try {
+    applyCoupledMovesAtomically(g129Db, [g129ValidDiff[0]], sqlitePath);
+  } catch (e) {
+    incompleteRejected = String(e.message).includes('INCOMPLETE_COUPLED_COMPONENT');
+  }
+  const afterIncompPos0 = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g129ValidDiff[0].id}';`], { encoding: 'utf8' }).trim();
+
+  // Test 2: Pre-update mismatch on member #2 -> MUST roll back member #1 inside transaction BEFORE COMMIT!
+  const g129BadSecond = [
+    g129ValidDiff[0],
+    { ...g129ValidDiff[1], before: { orig_word_position: 999, verified_locator: 'OSHB:B2.C2.V14.w999' } }
+  ];
   let rollbackTriggered = false;
   try {
-    execFileSync(sqlitePath, [g129Db], { input: `.read ${g129Sql.replace(/\\/g, '/')}\n`, encoding: 'utf8', stdio: 'pipe' });
-  } catch (_) {
-    rollbackTriggered = true;
+    applyCoupledMovesAtomically(g129Db, g129BadSecond, sqlitePath);
+  } catch (e) {
+    rollbackTriggered = String(e.message).includes('ATOMIC_TRANSACTION_ROLLED_BACK');
   }
-  const postPos = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mappings WHERE id='${firstMove.id}';`], { encoding: 'utf8' }).trim();
-  const postWmsPos = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=${firstMove.wmsPrimaryId};`], { encoding: 'utf8' }).trim();
-  try { fs.unlinkSync(g129Db); fs.unlinkSync(g129Sql); } catch (_) {}
+  const postRollbackPos0 = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g129ValidDiff[0].id}';`], { encoding: 'utf8' }).trim();
+  const postRollbackWms0 = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=${g129ValidDiff[0].wmsPrimaryId};`], { encoding: 'utf8' }).trim();
+
+  // Test 3: Valid complete 2-row component -> MUST commit both rows + both primary WMS atomically
+  const okApply = applyCoupledMovesAtomically(g129Db, g129ValidDiff, sqlitePath);
+  const postCommitPos0 = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g129ValidDiff[0].id}';`], { encoding: 'utf8' }).trim();
+  const postCommitPos1 = execFileSync(sqlitePath, [g129Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g129ValidDiff[1].id}';`], { encoding: 'utf8' }).trim();
+  try { fs.unlinkSync(g129Db); } catch (_) {}
 
   assert(
     v22PosHeb.coupledComponents.length === 1 && v22PosHeb.moves.length === 2 &&
     v22PosGrk.coupledComponents.length === 1 && v22PosGrk.moves.length === 2 &&
     v22PosAra.coupledComponents.length === 1 && v22PosAra.moves.length === 3 &&
-    rollbackTriggered && prePos === postPos && preWmsPos === postWmsPos,
-    'Gate 129 (Engine v1.22 Positive Multilingual Coupled Components + Atomic Rollback): Hebrew Exod 2:14, Greek Mark 5:21, & Aramaic Ezra 6:12 accepted; simulated partial failure rolled back 100% atomically',
-    JSON.stringify({ heb: v22PosHeb.moves.length, grk: v22PosGrk.moves.length, ara: v22PosAra.moves.length, rollbackTriggered, prePos, postPos, preWmsPos, postWmsPos })
+    incompleteRejected && afterIncompPos0 === prePos0 &&
+    rollbackTriggered && postRollbackPos0 === prePos0 && postRollbackWms0 === preWms0 &&
+    okApply.componentsApplied === 1 && okApply.sqlChanges === 4 && postCommitPos0 === '15' && postCommitPos1 === '17',
+    'Gate 129 (Engine v1.22.1 Multilingual Coupled Components + Direct applyCoupledMovesAtomically Rollback & Completeness): Exod 2:14, Mark 5:21, Ezra 6:12 accepted; incomplete component & pre-update mismatch rolled back 100% atomically via actual applier',
+    JSON.stringify({ heb: v22PosHeb.moves.length, grk: v22PosGrk.moves.length, ara: v22PosAra.moves.length, incompleteRejected, rollbackTriggered, prePos0, postRollbackPos0, preWms0, postRollbackWms0, okApply, postCommitPos0, postCommitPos1 })
   );
 
   // Gate 130 (Engine v1.22 Negative Guards):

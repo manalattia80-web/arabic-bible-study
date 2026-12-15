@@ -1,7 +1,7 @@
 {
-  "engine": "Engine v1.22 — Truly Coupled Multi-Row Atomic Shift Components (|C| >= 2)",
-  "generatedAt": "2026-12-15T10:29:17.398Z",
-  "elapsedMs": 24226,
+  "engine": "Engine v1.22.1 — Truly Coupled Multi-Row Atomic Shift Components (|C| >= 2, Hardened In-Tx Rollback)",
+  "generatedAt": "2026-12-15T11:17:28.399Z",
+  "elapsedMs": 31229,
   "baseDb": "scratch/v401_approved_backup.db",
   "baseDbSha256": "72589b083f716c72ea4fac03d3998a4e6db43e1f57a7e39edd05df3cffc3e262",
   "isolatedOutDb": "scratch/isolated_v1_22_coupled_groups.db",
