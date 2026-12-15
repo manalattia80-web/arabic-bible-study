@@ -3414,6 +3414,185 @@ try {
       nullWit: neg130_nullWit.rejectedCandidates.map(x => x.reason).slice(0, 2)
     })
   );
+
+  // =========================================================================
+  // GATE 131 & 132: Engine v1.23 Independent Singletons + Direct applySingletonMovesAtomically Rollback
+  // =========================================================================
+  const { evaluateVerseIndependentSingletons, applySingletonMovesAtomically } = require('./engine_v1_23_independent_singletons.cjs');
+  const gate131Witness = buildGate125RealWitnessIndex(['H8574', 'G2316', 'H3390', 'H5612', 'G3588']);
+
+  // Gate 131a: Positive Multilingual Independent Singletons (Hebrew Lev 2:4, Greek John 1:1, Aramaic Ezra 5:2)
+  const lev2_4_rows = loadVerseRowsForV20Gate(3, 2, 4);
+  for (const r of lev2_4_rows) {
+    if (r.arPos === 7) {
+      r.origPos = 7; r.locator = 'OSHB:B3.C2.V4.w7'; r.wms = r.wms.map(w => ({ ...w, origPos: 7 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v23PosHeb = evaluateVerseIndependentSingletons({
+    book: 3, ch: 2, vs: 4, bhsCh: 2, bhsVs: 4, lang: 'hebrew',
+    tokens: oshbByBook[3].get('Lev.2.4'), rows: lev2_4_rows, isProtected: false, witnessIdx: gate131Witness
+  });
+
+  const john1_1_rows = loadVerseRowsForV20Gate(43, 1, 1);
+  for (const r of john1_1_rows) {
+    if (r.arPos === 11) {
+      r.origPos = 11; r.locator = 'SBLGNT:B43.C1.V1.w11'; r.wms = r.wms.map(w => ({ ...w, origPos: 11 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v23PosGrk = evaluateVerseIndependentSingletons({
+    book: 43, ch: 1, vs: 1, bhsCh: 1, bhsVs: 1, lang: 'greek',
+    tokens: sblByBook[43].get('1:1'), rows: john1_1_rows, isProtected: false, witnessIdx: gate131Witness
+  });
+
+  const ezra5_2_rows = loadVerseRowsForV20Gate(15, 5, 2);
+  for (const r of ezra5_2_rows) {
+    if (r.arPos === 15) {
+      r.origPos = 15; r.locator = 'OSHB:B15.C5.V2.w15'; r.wms = r.wms.map(w => ({ ...w, origPos: 15 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const v23PosAra = evaluateVerseIndependentSingletons({
+    book: 15, ch: 5, vs: 2, bhsCh: 5, bhsVs: 2, lang: 'aramaic',
+    tokens: oshbByBook[15].get('Ezra.5.2'), rows: ezra5_2_rows, isProtected: false, witnessIdx: gate131Witness
+  });
+
+  // Gate 131b: Direct applySingletonMovesAtomically Rollback & Commit Verification on Real Temp DB
+  const g131Db = path.join(rootV20, 'scratch/_tmp_gate131_rollback.db');
+  fs.copyFileSync(prodDb, g131Db);
+  const levRealRow = loadVerseRowsForV20Gate(3, 2, 4).find(r => r.arPos === 7);
+  const targetTestPos = levRealRow.origPos === 6 ? 7 : 6; // idempotent before & after v403 promotion!
+  const g131ValidRec = {
+    vk: '3:2:4', id: levRealRow.id, wmsPrimaryId: levRealRow.wms[0].id,
+    before: { orig_word_position: levRealRow.origPos, verified_locator: levRealRow.locator },
+    after: { orig_word_position: targetTestPos, verified_locator: `OSHB:B3.C2.V4.w${targetTestPos}` }
+  };
+  const pre131Pos = execFileSync(sqlitePath, [g131Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g131ValidRec.id}';`], { encoding: 'utf8' }).trim();
+  const pre131Wms = execFileSync(sqlitePath, [g131Db, `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=${g131ValidRec.wmsPrimaryId};`], { encoding: 'utf8' }).trim();
+
+  // Test 1: Primary WMS mismatch (wrong rowid) while word_mappings matches -> MUST roll back word_mappings!
+  let wmsFailRolledBack = false;
+  try {
+    applySingletonMovesAtomically(g131Db, [{ ...g131ValidRec, wmsPrimaryId: 999999999 }], sqlitePath);
+  } catch (e) {
+    wmsFailRolledBack = String(e.message).includes('ATOMIC_TRANSACTION_ROLLED_BACK');
+  }
+  const postWmsFailPos = execFileSync(sqlitePath, [g131Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g131ValidRec.id}';`], { encoding: 'utf8' }).trim();
+
+  // Test 2: Zero-shift pre-flight rejection
+  let zeroShiftRejected = false;
+  try {
+    applySingletonMovesAtomically(g131Db, [{ ...g131ValidRec, after: { ...g131ValidRec.before } }], sqlitePath);
+  } catch (e) {
+    zeroShiftRejected = String(e.message).includes('ZERO_SHIFT_SINGLETON');
+  }
+
+  // Test 3: Valid singleton commit -> BOTH word_mappings & primary word_mapping_strongs updated atomically
+  const ok131 = applySingletonMovesAtomically(g131Db, [g131ValidRec], sqlitePath);
+  const postOkPos = execFileSync(sqlitePath, [g131Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g131ValidRec.id}';`], { encoding: 'utf8' }).trim();
+  const postOkWms = execFileSync(sqlitePath, [g131Db, `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=${g131ValidRec.wmsPrimaryId};`], { encoding: 'utf8' }).trim();
+  try { fs.unlinkSync(g131Db); } catch (_) {}
+
+  assert(
+    v23PosHeb.moves.length === 1 && v23PosHeb.moves[0].toPos === 6 &&
+    v23PosGrk.moves.length === 1 && v23PosGrk.moves[0].toPos === 14 &&
+    v23PosAra.moves.length === 1 && v23PosAra.moves[0].toPos === 14 &&
+    wmsFailRolledBack && postWmsFailPos === pre131Pos &&
+    zeroShiftRejected &&
+    ok131.singletonsApplied === 1 && ok131.sqlChanges === 2 &&
+    postOkPos === String(targetTestPos) && postOkWms === String(targetTestPos),
+    'Gate 131 (Engine v1.23 Positive Multilingual Singletons + Direct applySingletonMovesAtomically Rollback): Lev 2:4, John 1:1, & Ezra 5:2 accepted; WMS failure rolled back word_mappings 100% atomically',
+    JSON.stringify({ heb: v23PosHeb.moves.length, grk: v23PosGrk.moves.length, ara: v23PosAra.moves.length, wmsFailRolledBack, pre131Pos, postWmsFailPos, zeroShiftRejected, ok131, postOkPos, postOkWms })
+  );
+
+  // Gate 132 (Engine v1.23 Negative Guards):
+  //   1. Target occupied by alerted neighbor -> REJECTED
+  //   2. Target occupied by real WMS on AR_SYNTACTIC -> REJECTED
+  //   3. Crossing outside neighbor -> REJECTED
+  //   4. Missing witnessIdx (null) -> REJECTED
+  const neg132_occRows = lev2_4_rows.map(r => ({ ...r, wms: r.wms.map(w => ({ ...w })) }));
+  neg132_occRows.push({
+    id: 'fake-occ-alerted', book: 3, ch: 2, vs: 4, arPos: 8, arWord: 'فَطِيرًا',
+    origPos: 6, strongsId: 'H4682', origSurface: 'מַצּוֹת', origMorph: 'HNcfpa',
+    morphPos: 'noun', locator: 'OSHB:B3.C2.V4.w6', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc',
+    relType: 'direct', wms: [{ id: 888881, strongsId: 'H4682', origPos: 6, role: 'primary', linkOrder: 1 }],
+    st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+  });
+  const neg132_1 = evaluateVerseIndependentSingletons({
+    book: 3, ch: 2, vs: 4, bhsCh: 2, bhsVs: 4, lang: 'hebrew',
+    tokens: oshbByBook[3].get('Lev.2.4'), rows: neg132_occRows, isProtected: false, witnessIdx: gate131Witness
+  });
+
+  const neg132_syntRows = lev2_4_rows.map(r => ({ ...r, wms: r.wms.map(w => ({ ...w })) }));
+  neg132_syntRows.push({
+    id: 'fake-synt-wms', book: 3, ch: 2, vs: 4, arPos: 6, arWord: 'فِي',
+    origPos: 6, strongsId: null, origSurface: null, origMorph: null,
+    morphPos: 'syntactic_ar', locator: 'AR_SYNTACTIC:B3.C2.V4.w6', morphSource: null, verifiedSource: null,
+    relType: null, wms: [{ id: 888882, strongsId: 'H8574', origPos: 6, role: 'primary', linkOrder: 1 }],
+    st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+  });
+  const neg132_2 = evaluateVerseIndependentSingletons({
+    book: 3, ch: 2, vs: 4, bhsCh: 2, bhsVs: 4, lang: 'hebrew',
+    tokens: oshbByBook[3].get('Lev.2.4'), rows: neg132_syntRows, isProtected: false, witnessIdx: gate131Witness
+  });
+
+  const neg132_crossRows = lev2_4_rows.map(r => (
+    r.arPos === 5 ? { ...r, origPos: 8, locator: 'OSHB:B3.C2.V4.w8', wms: r.wms.map(w => ({ ...w, origPos: 8 })) } : { ...r, wms: r.wms.map(w => ({ ...w })) }
+  ));
+  const neg132_3 = evaluateVerseIndependentSingletons({
+    book: 3, ch: 2, vs: 4, bhsCh: 2, bhsVs: 4, lang: 'hebrew',
+    tokens: oshbByBook[3].get('Lev.2.4'), rows: neg132_crossRows, isProtected: false, witnessIdx: gate131Witness
+  });
+
+  const neg132_4 = evaluateVerseIndependentSingletons({
+    book: 3, ch: 2, vs: 4, bhsCh: 2, bhsVs: 4, lang: 'hebrew',
+    tokens: oshbByBook[3].get('Lev.2.4'), rows: lev2_4_rows, isProtected: false, witnessIdx: null
+  });
+
+  // 5. 2 Sam 11:15 #1 (وَكَتَبَ -> H5612 בַּסֵּפֶר HRd/Ncmsa): explicitly diacritized 3ms verb كَتَبَ on source noun -> REJECTED
+  const sam2_11_15_rows = loadVerseRowsForV20Gate(10, 11, 15);
+  for (const r of sam2_11_15_rows) {
+    if (r.arPos === 1) {
+      r.origPos = 1; r.locator = 'OSHB:B10.C11.V15.w1'; r.wms = r.wms.map(w => ({ ...w, origPos: 1 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const neg132_5 = evaluateVerseIndependentSingletons({
+    book: 10, ch: 11, vs: 15, bhsCh: 11, bhsVs: 15, lang: 'hebrew',
+    tokens: oshbByBook[10].get('2Sam.11.15'), rows: sam2_11_15_rows, isProtected: false, witnessIdx: gate131Witness
+  });
+
+  // 6. 1 John 3:11 #3 (هُوَ -> G3588 ἡ RA ----NSF-): Arabic nominative pronoun on Greek definite article -> REJECTED
+  const john1_3_11_rows = loadVerseRowsForV20Gate(62, 3, 11);
+  for (const r of john1_3_11_rows) {
+    if (r.arPos === 3) {
+      r.origPos = 3; r.locator = 'SBLGNT:B62.C3.V11.w3'; r.wms = r.wms.map(w => ({ ...w, origPos: 3 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const neg132_6 = evaluateVerseIndependentSingletons({
+    book: 62, ch: 3, vs: 11, bhsCh: 3, bhsVs: 11, lang: 'greek',
+    tokens: sblByBook[62].get('3:11'), rows: john1_3_11_rows, isProtected: false, witnessIdx: gate131Witness
+  });
+
+  assert(
+    neg132_1.moves.length === 0 && neg132_1.rejectedCandidates.some(x => x.reason.startsWith('DEFERRED_TARGET_OCCUPIED_BY_OTHER_ROW_OR_WMS')) &&
+    neg132_2.moves.length === 0 && neg132_2.rejectedCandidates.some(x => x.reason.startsWith('DEFERRED_TARGET_OCCUPIED_BY_OTHER_ROW_OR_WMS')) &&
+    neg132_3.moves.length === 0 && neg132_3.rejectedCandidates.some(x => x.reason.startsWith('DEFERRED_CROSSES_OUTSIDE_NEIGHBOR')) &&
+    neg132_4.moves.length === 0 && neg132_4.rejectedCandidates.some(x => x.reason === 'DEFERRED_MISSING_WITNESS_INDEX') &&
+    neg132_5.moves.length === 0 && neg132_5.rejectedCandidates.some(x => x.reason.startsWith('DEFERRED_DIACRITIZED_VERB_KATABA_ON_NOUN')) &&
+    neg132_6.moves.length === 0 && neg132_6.rejectedCandidates.some(x => x.reason.startsWith('DEFERRED_ARABIC_NOMINATIVE_PRON_ON_GREEK_ARTICLE')),
+    'Gate 132 (Engine v1.23 Negative Guards): Occupied by alerted neighbor, AR_SYNTACTIC real WMS, crossing, null witnessIdx, 2 Sam 11:15 (وَكَتَبَ->noun), & 1 John 3:11 (هُوَ->RA) ALL strictly REJECTED',
+    JSON.stringify({
+      occ: neg132_1.rejectedCandidates.map(x => x.reason),
+      syntWms: neg132_2.rejectedCandidates.map(x => x.reason),
+      cross: neg132_3.rejectedCandidates.map(x => x.reason),
+      nullWit: neg132_4.rejectedCandidates.map(x => x.reason),
+      katabaNoun: neg132_5.rejectedCandidates.map(x => x.reason),
+      pronOnRA: neg132_6.rejectedCandidates.map(x => x.reason)
+    })
+  );
 }
 
 console.log('\n================================================================================');

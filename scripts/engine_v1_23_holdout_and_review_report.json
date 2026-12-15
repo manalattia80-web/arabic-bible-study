@@ -1,0 +1,474 @@
+{
+  "engineVersion": "Engine v1.23",
+  "generatedAt": "2026-12-15T21:42:20.037Z",
+  "seed": "engine-v1.23-independent-singletons-holdout-v2-2026-12-15",
+  "exclusionRegistryCount": 3827,
+  "overlapWithExclusionRegistry": 0,
+  "eligiblePools": {
+    "hebrewSingletons": 2236,
+    "greekSingletons": 671,
+    "aramaicSingletons": 12,
+    "deferredAlerted": 20302
+  },
+  "totals": {
+    "verses": 20,
+    "records": 323,
+    "baseClean": 144,
+    "afterClean": 161,
+    "delta": 17,
+    "pa": 0
+  },
+  "sampleVerses": [
+    {
+      "vk": "4:19:7",
+      "stratum": "hebrew_singleton",
+      "totalWords": 16,
+      "baseClean": 3,
+      "afterClean": 4,
+      "pa": 0,
+      "arVerseText": "ثُمَّ يَغْسِلُ الْكَاهِنُ ثِيَابَهُ وَيَرْحَضُ جَسَدَهُ بِمَاءٍ وَبَعْدَ ذلِكَ يَدْخُلُ الْمَحَلَّةَ وَيَكُونُ الْكَاهِنُ نَجِسًا إِلَى الْمَسَاءِ",
+      "modifiedRows": [
+        {
+          "arPos": 2,
+          "arWord": "يَغْسِلُ",
+          "strongsId": "H3526",
+          "origSurface": "וְכִבֶּ֨ס",
+          "origMorph": "HC/Vpq3ms",
+          "fromPos": 2,
+          "toPos": 1,
+          "delta": -1,
+          "outsideWitnessCount": 6,
+          "targetSourceSurface": "וְכִבֶּ֨ס",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "23:52:8",
+      "stratum": "hebrew_singleton",
+      "totalWords": 15,
+      "baseClean": 8,
+      "afterClean": 9,
+      "pa": 0,
+      "arVerseText": "صَوْتُ مُرَاقِبِيكِ يَرْفَعُونَ صَوْتَهُمْ يَتَرَنَّمُونَ مَعًا لأَنَّهُمْ يُبْصِرُونَ عَيْنًا لِعَيْنٍ عِنْدَ رُجُوعِ الرَّبِّ إِلَى صِهْيَوْنَ",
+      "modifiedRows": [
+        {
+          "arPos": 6,
+          "arWord": "مَعًا",
+          "strongsId": "H3162",
+          "origSurface": "יַחְדָּ֣ו",
+          "origMorph": "HD",
+          "fromPos": 6,
+          "toPos": 5,
+          "delta": -1,
+          "outsideWitnessCount": 47,
+          "targetSourceSurface": "יַחְדָּ֣ו",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "18:6:6",
+      "stratum": "hebrew_singleton",
+      "totalWords": 11,
+      "baseClean": 2,
+      "afterClean": 3,
+      "pa": 0,
+      "arVerseText": "هَلْ يُؤْكَلُ الْمَسِيخُ بِلاَ مِلْحٍ أَوْ يُوجَدُ طَعْمٌ فِي مَرَقِ الْبَقْلَةِ",
+      "modifiedRows": [
+        {
+          "arPos": 7,
+          "arWord": "يُوجَدُ",
+          "strongsId": "H3426",
+          "origSurface": "יֶשׁ",
+          "origMorph": "HTm",
+          "fromPos": 7,
+          "toPos": 6,
+          "delta": -1,
+          "outsideWitnessCount": 22,
+          "targetSourceSurface": "יֶשׁ",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "5:8:18",
+      "stratum": "hebrew_singleton",
+      "totalWords": 21,
+      "baseClean": 14,
+      "afterClean": 15,
+      "pa": 0,
+      "arVerseText": "بَلِ اذْكُرِ الرَّبَّ إِلهَكَ، أَنَّهُ هُوَ الَّذِي يُعْطِيكَ قُوَّةً لاصْطِنَاعِ الثَّرْوَةِ، لِكَيْ يَفِيَ بِعَهْدِهِ الَّذِي أَقْسَمَ لآبَائِكَ كَمَا فِي هذَا الْيَوْمِ.",
+      "modifiedRows": [
+        {
+          "arPos": 20,
+          "arWord": "هذَا",
+          "strongsId": "H2088",
+          "origSurface": "הַזֶּֽה",
+          "origMorph": "HTd/Pdxms",
+          "fromPos": 21,
+          "toPos": 20,
+          "delta": -1,
+          "outsideWitnessCount": 428,
+          "targetSourceSurface": "הַזֶּֽה",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "11:16:34",
+      "stratum": "hebrew_singleton",
+      "totalWords": 25,
+      "baseClean": 10,
+      "afterClean": 11,
+      "pa": 0,
+      "arVerseText": "فِي أَيَّامِهِ بَنَى حِيئِيلُ الْبَيْتَئِيلِيُّ أَرِيحَا بِأَبِيرَامَ بِكْرِهِ وَضَعَ أَسَاسَهَا وَبِسَجُوبَ صَغِيرِهِ نَصَبَ أَبْوَابَهَا حَسَبَ كَلاَمِ الرَّبِّ الَّذِي تَكَلَّمَ بِهِ عَنْ يَدِ يَشُوعَ بْنِ نُونٍ",
+      "modifiedRows": [
+        {
+          "arPos": 6,
+          "arWord": "أَرِيحَا",
+          "strongsId": "H3405",
+          "origSurface": "יְרִיחֹ֑ה",
+          "origMorph": "HNp",
+          "fromPos": 6,
+          "toPos": 7,
+          "delta": 1,
+          "outsideWitnessCount": 20,
+          "targetSourceSurface": "יְרִיחֹ֑ה",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "10:2:17",
+      "stratum": "hebrew_singleton",
+      "totalWords": 14,
+      "baseClean": 11,
+      "afterClean": 12,
+      "pa": 0,
+      "arVerseText": "وَكَانَ الْقِتَالُ شَدِيدًا جِدًّا فِي ذلِكَ الْيَوْمِ وَانْكَسَرَ أَبْنَيْرُ وَرِجَالُ إِسْرَائِيلَ أَمَامَ عَبِيدِ دَاوُدَ",
+      "modifiedRows": [
+        {
+          "arPos": 4,
+          "arWord": "جِدًّا",
+          "strongsId": "H3966",
+          "origSurface": "מְאֹ֖ד",
+          "origMorph": "HD",
+          "fromPos": 4,
+          "toPos": 5,
+          "delta": 1,
+          "outsideWitnessCount": 127,
+          "targetSourceSurface": "מְאֹ֖ד",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "30:2:16",
+      "stratum": "hebrew_singleton",
+      "totalWords": 11,
+      "baseClean": 5,
+      "afterClean": 7,
+      "pa": 0,
+      "arVerseText": "وَالْقَوِيُّ الْقَلْبِ بَيْنَ الأَبْطَالِ يَهْرُبُ عُرْيَانًا فِي ذلِكَ الْيَوْمِ يَقُولُ الرَّبُّ",
+      "modifiedRows": [
+        {
+          "arPos": 4,
+          "arWord": "الأَبْطَالِ",
+          "strongsId": "H1368",
+          "origSurface": "בַּגִּבּוֹרִ֑ים",
+          "origMorph": "HRd/Aampa",
+          "fromPos": 4,
+          "toPos": 3,
+          "delta": -1,
+          "outsideWitnessCount": 8,
+          "targetSourceSurface": "בַּגִּבּוֹרִ֑ים",
+          "afterClean": true
+        },
+        {
+          "arPos": 8,
+          "arWord": "ذلِكَ",
+          "strongsId": "H1931",
+          "origSurface": "הַה֖וּא",
+          "origMorph": "HTd/Pp3ms",
+          "fromPos": 8,
+          "toPos": 7,
+          "delta": -1,
+          "outsideWitnessCount": 235,
+          "targetSourceSurface": "הַה֖וּא",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "12:23:16",
+      "stratum": "hebrew_singleton",
+      "totalWords": 29,
+      "baseClean": 10,
+      "afterClean": 11,
+      "pa": 0,
+      "arVerseText": "وَالْتَفَتَ يُوشِيَّا فَرَأَى الْقُبُورَ الَّتِي هُنَاكَ فِي الْجَبَلِ فَأَرْسَلَ وَأَخَذَ الْعِظَامَ مِنَ الْقُبُورِ وَأَحْرَقَهَا عَلَى الْمَذْبَحِ وَنَجَّسَهُ حَسَبَ كَلاَمِ الرَّبِّ الَّذِي نَادَى بِهِ رَجُلُ اللهِ الَّذِي نَادَى بِهذَا الْكَلاَمِ",
+      "modifiedRows": [
+        {
+          "arPos": 6,
+          "arWord": "هُنَاكَ",
+          "strongsId": "H8033",
+          "origSurface": "שָׁם֙",
+          "origMorph": "HD",
+          "fromPos": 6,
+          "toPos": 7,
+          "delta": 1,
+          "outsideWitnessCount": 246,
+          "targetSourceSurface": "שָׁם֙",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "13:18:9",
+      "stratum": "hebrew_singleton",
+      "totalWords": 14,
+      "baseClean": 11,
+      "afterClean": 12,
+      "pa": 0,
+      "arVerseText": "وَسَمِعَ تُوعُو مَلِكُ حَمَاةَ أَنَّ دَاوُدَ قَدْ ضَرَبَ كُلَّ جَيْشِ هَدَدَ عَزَرَ مَلِكِ صُوبَةَ،",
+      "modifiedRows": [
+        {
+          "arPos": 6,
+          "arWord": "دَاوُدَ",
+          "strongsId": "H1732",
+          "origSurface": "דָוִ֔יד",
+          "origMorph": "HNp",
+          "fromPos": 6,
+          "toPos": 7,
+          "delta": 1,
+          "outsideWitnessCount": 694,
+          "targetSourceSurface": "דָוִ֔יד",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "7:4:4",
+      "stratum": "hebrew_singleton",
+      "totalWords": 11,
+      "baseClean": 7,
+      "afterClean": 8,
+      "pa": 0,
+      "arVerseText": "وَدَبُورَةُ امْرَأَةٌ نَبِيَّةٌ زَوْجَةُ لَفِيدُوتَ هِيَ قَاضِيَةُ إِسْرَائِيلَ فِي ذلِكَ الْوَقْتِ",
+      "modifiedRows": [
+        {
+          "arPos": 8,
+          "arWord": "إِسْرَائِيلَ",
+          "strongsId": "H3478",
+          "origSurface": "יִשְׂרָאֵ֖ל",
+          "origMorph": "HNp",
+          "fromPos": 8,
+          "toPos": 9,
+          "delta": 1,
+          "outsideWitnessCount": 1218,
+          "targetSourceSurface": "יִשְׂרָאֵ֖ל",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "42:15:17",
+      "stratum": "greek_singleton",
+      "totalWords": 14,
+      "baseClean": 4,
+      "afterClean": 5,
+      "pa": 0,
+      "arVerseText": "فَرَجَعَ إِلَى نَفْسِهِ وَقَالَ كَمْ مِنْ أَجِيرٍ لأَبِي يَفْضُلُ عَنْهُ الْخُبْزُ وَأَنَا أَهْلِكُ جُوعًا",
+      "modifiedRows": [
+        {
+          "arPos": 5,
+          "arWord": "كَمْ",
+          "strongsId": "G4214",
+          "origSurface": "Πόσοι",
+          "origMorph": "RI ----NPM-",
+          "fromPos": 5,
+          "toPos": 6,
+          "delta": 1,
+          "outsideWitnessCount": 20,
+          "targetSourceSurface": "Πόσοι",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "41:10:51",
+      "stratum": "greek_singleton",
+      "totalWords": 16,
+      "baseClean": 12,
+      "afterClean": 13,
+      "pa": 0,
+      "arVerseText": "فَأَجَابَ يَسُوعُ وَقَالَ لَهُ: «مَاذَا تُرِيدُ أَنْ أَفْعَلَ بِكَ؟» فَقَالَ لَهُ الأَعْمَى: «يَا سَيِّدِي، أَنْ أُبْصِرَ!».",
+      "modifiedRows": [
+        {
+          "arPos": 15,
+          "arWord": "أَنْ",
+          "strongsId": "G2443",
+          "origSurface": "ἵνα",
+          "origMorph": "C- --------",
+          "fromPos": 15,
+          "toPos": 17,
+          "delta": 2,
+          "outsideWitnessCount": 57,
+          "targetSourceSurface": "ἵνα",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "44:2:3",
+      "stratum": "greek_singleton",
+      "totalWords": 12,
+      "baseClean": 3,
+      "afterClean": 4,
+      "pa": 0,
+      "arVerseText": "وَظَهَرَتْ لَهُمْ أَلْسِنَةٌ مُنْقَسِمَةٌ كَأَنَّهَا مِنْ نَارٍ وَاسْتَقَرَّتْ عَلَى كُلِّ وَاحِدٍ مِنْهُمْ",
+      "modifiedRows": [
+        {
+          "arPos": 12,
+          "arWord": "مِنْهُمْ",
+          "strongsId": "G846",
+          "origSurface": "αὐτῶν",
+          "origMorph": "RP ----GPM-",
+          "fromPos": 12,
+          "toPos": 13,
+          "delta": 1,
+          "outsideWitnessCount": 4,
+          "targetSourceSurface": "αὐτῶν",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "44:8:27",
+      "stratum": "greek_singleton",
+      "totalWords": 21,
+      "baseClean": 3,
+      "afterClean": 4,
+      "pa": 0,
+      "arVerseText": "فَقَامَ وَذَهَبَ. وَإِذَا رَجُلٌ حَبَشِيٌّ خَصِيٌّ، وَزِيرٌ لِكَنْدَاكَةَ مَلِكَةِ الْحَبَشَةِ، كَانَ عَلَى جَمِيعِ خَزَائِنِهَا. فَهذَا كَانَ قَدْ جَاءَ إِلَى أُورُشَلِيمَ لِيَسْجُدَ.",
+      "modifiedRows": [
+        {
+          "arPos": 18,
+          "arWord": "جَاءَ",
+          "strongsId": "G2064",
+          "origSurface": "ἐληλύθει",
+          "origMorph": "V- 3YAI-S--",
+          "fromPos": 17,
+          "toPos": 21,
+          "delta": 4,
+          "outsideWitnessCount": 87,
+          "targetSourceSurface": "ἐληλύθει",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "43:9:41",
+      "stratum": "greek_singleton",
+      "totalWords": 17,
+      "baseClean": 10,
+      "afterClean": 11,
+      "pa": 0,
+      "arVerseText": "قَالَ لَهُمْ يَسُوعُ: «لَوْ كُنْتُمْ عُمْيَانًا لَمَا كَانَتْ لَكُمْ خَطِيَّةٌ. وَلكِنِ الآنَ تَقُولُونَ إِنَّنَا نُبْصِرُ، فَخَطِيَّتُكُمْ بَاقِيَةٌ.",
+      "modifiedRows": [
+        {
+          "arPos": 13,
+          "arWord": "تَقُولُونَ",
+          "strongsId": "G3004",
+          "origSurface": "λέγετε",
+          "origMorph": "V- 2PAI-P--",
+          "fromPos": 13,
+          "toPos": 14,
+          "delta": 1,
+          "outsideWitnessCount": 16,
+          "targetSourceSurface": "λέγετε",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "27:5:29",
+      "stratum": "aramaic_singleton",
+      "totalWords": 20,
+      "baseClean": 9,
+      "afterClean": 9,
+      "pa": 0,
+      "arVerseText": "حِينَئِذٍ أَمَرَ بَيْلْشَاصَّرُ أَنْ يُلْبِسُوا دَانِيآلَ الأَرْجُوانَ وَقِلاَدَةً مِنْ ذَهَبٍ فِي عُنُقِهِ وَيُنَادُوا عَلَيْهِ أَنَّهُ يَكُونُ مُتَسَلِّطًا ثَالِثًا فِي الْمَمْلَكَةِ",
+      "modifiedRows": [
+        {
+          "arPos": 20,
+          "arWord": "الْمَمْلَكَةِ",
+          "strongsId": "H4437",
+          "origSurface": "בְּמַלְכוּתָֽא",
+          "origMorph": "AR/Ncfsd/Td",
+          "fromPos": 20,
+          "toPos": 19,
+          "delta": -1,
+          "outsideWitnessCount": 5,
+          "targetSourceSurface": "בְּמַלְכוּתָֽא",
+          "afterClean": false
+        }
+      ]
+    },
+    {
+      "vk": "15:7:16",
+      "stratum": "aramaic_singleton",
+      "totalWords": 19,
+      "baseClean": 6,
+      "afterClean": 7,
+      "pa": 0,
+      "arVerseText": "وَكُلُّ الْفِضَّةِ وَالذَّهَبِ الَّتِي تَجِدُ فِي كُلِّ بِلاَدِ بَابِلَ مَعَ تَبَرُّعَاتِ الشَّعْبِ وَالْكَهَنَةِ الْمُتَبَرِّعِينَ لِبَيْتِ إِلهِهِمِ الَّذِي فِي أُورُشَلِيمَ",
+      "modifiedRows": [
+        {
+          "arPos": 7,
+          "arWord": "كُلِّ",
+          "strongsId": "H3606",
+          "origSurface": "בְּכֹ֖ל",
+          "origMorph": "AR/Ncmsc",
+          "fromPos": 7,
+          "toPos": 6,
+          "delta": -1,
+          "outsideWitnessCount": 11,
+          "targetSourceSurface": "בְּכֹ֖ל",
+          "afterClean": true
+        }
+      ]
+    },
+    {
+      "vk": "47:5:2",
+      "stratum": "deferred_unmodified",
+      "totalWords": 14,
+      "baseClean": 2,
+      "afterClean": 2,
+      "pa": 0,
+      "arVerseText": "فَإِنَّنَا فِي هذِهِ أَيْضًا نَئِنُّ مُشْتَاقِينَ إِلَى أَنْ نَلْبَسَ فَوْقَهَا مَسْكَنَنَا الَّذِي مِنَ السَّمَاءِ",
+      "modifiedRows": []
+    },
+    {
+      "vk": "4:34:11",
+      "stratum": "deferred_unmodified",
+      "totalWords": 17,
+      "baseClean": 10,
+      "afterClean": 10,
+      "pa": 0,
+      "arVerseText": "وَيَنْحَدِرُ التَّخْمُ مِنْ شَفَامَ إِلَى رَبْلَةَ شَرْقِيَّ عَيْنٍ ثُمَّ يَنْحَدِرُ التَّخْمُ وَيَمَسُّ جَانِبَ بَحْرِ كِنَّارَةَ إِلَى الشَّرْقِ",
+      "modifiedRows": []
+    },
+    {
+      "vk": "47:11:11",
+      "stratum": "deferred_unmodified",
+      "totalWords": 6,
+      "baseClean": 4,
+      "afterClean": 4,
+      "pa": 0,
+      "arVerseText": "لِمَاذَا أَلأَنِّي لاَ أُحِبُّكُمْ اَللهُ يَعْلَمُ",
+      "modifiedRows": []
+    }
+  ]
+}

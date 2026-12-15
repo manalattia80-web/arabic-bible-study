@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-12-15T21:41:37.368Z",
+  "elapsedMs": 206181,
+  "baseDb": "scratch/v402_approved_backup.db",
+  "baseDbSha256": "a0c7cfe6a718f613edaf77dcc7d7e0788a3dbc3047c7214cc327172ac2c308a2",
+  "isolatedDbSha256": "cbf435d4167cbfeed0342c4e96dc3aefa5e8363084e6b4b1cef42ed9e0ad13ee",
+  "frozenDiffCount": 3694,
+  "frozenDiffSha256": "47b0f94f8db5441dd7355a030da16eaccac7d35e24d6d857c3e26e74aa9ee54b",
+  "protectedFingerprints": {
+    "identical": true,
+    "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+    "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+  },
+  "automatedAuditZeroFailures": true,
+  "totalRecords": 434351,
+  "baseCleanRecords": 193500,
+  "candCleanRecords": 197086,
+  "deltaCleanRecords": 3586,
+  "baseCleanPct": 44.5492,
+  "candCleanPct": 45.3748,
+  "baseCompleteVerses": 2409,
+  "candCompleteVerses": 2451,
+  "deltaCompleteVerses": 42,
+  "modifiedRowCount": 3694,
+  "modifiedGainOverall": 3585,
+  "modifiedRemainedAlerted": 109,
+  "unmodifiedStatusChanged": 10,
+  "unmodifiedChangedSamples": [
+    {
+      "id": "180986b3-62ef-44cf-9690-07790ab909ed",
+      "ref": "2:14:11#19",
+      "arWord": "مِصْرَ؟",
+      "diffs": [
+        "sourceLocator:0->1"
+      ]
+    },
+    {
+      "id": "acb87725-47fc-4f08-b83b-11c936a36535",
+      "ref": "2:34:1#21",
+      "arWord": "الأَوَّلَيْنِ",
+      "diffs": [
+        "sourceLocator:0->1"
+      ]
+    },
+    {
+      "id": "88f9fdca-6d00-4edd-97fd-508dab39ac17",
+      "ref": "3:11:10#18",
+      "arWord": "كُلِّ",
+      "diffs": [
+        "sourceLocator:0->1"
+      ]
+    },
+    {
+      "id": "5dde48b8-1930-4320-854c-11c3f33d32e6",
+      "ref": "3:25:9#10",
+      "arWord": "الشَّهْرِ.",
+      "diffs": [
+        "sourceLocator:0->1"
+      ]
+    },
+    {
+      "id": "b53c3fe5-8cbe-4e5f-8680-e75315dde08c",
+      "ref": "9:18:27#18",
+      "arWord": "الْمَلِكِ",
+      "diffs": [
+        "overall:0->1",
+        "sourceLocator:0->1"
+      ]
+    },
+    {
+      "id": "e5829777-8fba-4c7a-a090-c6f3242ccb86",
+      "ref": "9:26:6#23",
+      "arWord": "مَعَكَ",
+      "diffs": [
+        "sourceLocator:0->1"
+      ]
+    },
+    {
+      "id": "4d061069-869b-4f1a-b11e-2ee566490814",
+      "ref": "12:3:1#12",
+      "arWord": "عَشَرَةَ",
+      "diffs": [
+        "sourceLocator:0->1"
+      ]
+    },
+    {
+      "id": "61688eb1-bfc6-4e41-b4ed-639407b6e2dd",
+      "ref": "14:30:15#5",
+      "arWord": "عَشَرَ",
+      "diffs": [
+        "sourceLocator:0->1"
+      ]
+    },
+    {
+      "id": "cad18162-22b3-4c37-baad-6abff1d8d71f",
+      "ref": "38:1:7#8",
+      "arWord": "عَشَرَ",
+      "diffs": [
+        "sourceLocator:0->1"
+      ]
+    },
+    {
+      "id": "5dfbe7ca-0f40-4607-be60-eca932cac330",
+      "ref": "44:15:7#22",
+      "arWord": "أَنَّهُ",
+      "diffs": [
+        "sourceLocator:0->1"
+      ]
+    }
+  ],
+  "matrix": {
+    "overall": {
+      "pp": 193500,
+      "pa": 0,
+      "ap": 3586,
+      "aa": 237265
+    },
+    "lexical": {
+      "pp": 207086,
+      "pa": 0,
+      "ap": 3630,
+      "aa": 223635
+    },
+    "lemmaSurface": {
+      "pp": 200698,
+      "pa": 0,
+      "ap": 3673,
+      "aa": 229980
+    },
+    "morphology": {
+      "pp": 204992,
+      "pa": 0,
+      "ap": 3518,
+      "aa": 225841
+    },
+    "sourceLocator": {
+      "pp": 386154,
+      "pa": 0,
+      "ap": 343,
+      "aa": 47854
+    }
+  },
+  "paSamples": []
+}

@@ -1,0 +1,339 @@
+{
+  "engine": "Engine v1.23 — Independent Displaced Exact-Triple Singletons onto Free Target Positions",
+  "generatedAt": "2026-12-15T21:37:59.722Z",
+  "elapsedMs": 62919,
+  "baseDb": "scratch/v402_approved_backup.db",
+  "baseDbSha256": "a0c7cfe6a718f613edaf77dcc7d7e0788a3dbc3047c7214cc327172ac2c308a2",
+  "isolatedOutDb": "scratch/isolated_v1_23_singletons.db",
+  "isolatedOutDbSha256": "cbf435d4167cbfeed0342c4e96dc3aefa5e8363084e6b4b1cef42ed9e0ad13ee",
+  "frozenDiffPath": "scripts/engine_v1_23_frozen_diff.jsonl",
+  "frozenDiffSha256": "47b0f94f8db5441dd7355a030da16eaccac7d35e24d6d857c3e26e74aa9ee54b",
+  "applyInfo": {
+    "singletonsApplied": 3694,
+    "sqlChanges": 7388
+  },
+  "protectedFingerprints": {
+    "identical": true,
+    "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+    "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+  },
+  "stats": {
+    "acceptedRows": 3694,
+    "acceptedVerses": 3500,
+    "rejectedCandidatesTotal": 134468,
+    "byLang": {
+      "hebrew": {
+        "rows": 2900,
+        "verses": 2727
+      },
+      "aramaic": {
+        "rows": 21,
+        "verses": 21
+      },
+      "greek": {
+        "rows": 773,
+        "verses": 752
+      }
+    },
+    "acceptedByDelta": {
+      "+1": 1141,
+      "-1": 1720,
+      "+4": 77,
+      "+2": 271,
+      "-2": 138,
+      "+3": 153,
+      "-4": 1,
+      "-3": 5,
+      "+7": 32,
+      "+6": 38,
+      "+13": 4,
+      "+5": 52,
+      "+8": 15,
+      "+10": 9,
+      "+21": 2,
+      "+14": 6,
+      "+18": 4,
+      "-9": 1,
+      "+16": 3,
+      "+9": 10,
+      "+11": 5,
+      "+25": 1,
+      "+22": 1,
+      "+17": 1,
+      "+15": 1,
+      "+12": 3
+    },
+    "deferredReasons": {
+      "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS": 1132,
+      "DEFERRED_TARGET_OCCUPIED_BY_OTHER_ROW_OR_WMS": 124175,
+      "DEFERRED_CROSSES_OUTSIDE_NEIGHBOR": 8938,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH": 10,
+      "DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE": 21,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH": 45,
+      "DEFERRED_COMPETING_SINGLETON_TARGET": 10,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 30,
+      "DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT": 12,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE": 17,
+      "DEFERRED_PURE_CONJ_ON_CONTENT_WORD": 20,
+      "DEFERRED_ARABIC_2S_GENDER_CONFLICT": 2,
+      "DEFERRED_DIACRITIZED_VERB_KATABA_ON_NOUN": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_COMPLEMENTIZER_MISMATCH": 7,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PREP_PRONOUN_ON_CONJUNCTION": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_VOCATIVE_SOURCE_MISMATCH": 7,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PURE_CONJ_ON_VERB": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_GREEK_PREP_PRONOUN_INCOMPLETE": 29,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PRONOUN_VERB_PERSON_NUMBER_MISMATCH": 2,
+      "DEFERRED_ARABIC_NOMINATIVE_PRON_ON_OBLIQUE_GREEK_RP": 4,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PREP_SOURCE_MISMATCH": 2,
+      "DEFERRED_ARABIC_NOMINATIVE_PRON_ON_GREEK_ARTICLE": 2
+    }
+  },
+  "multilingualExamples": {
+    "hebrew": [
+      {
+        "vk": "1:1:12",
+        "book": 1,
+        "lang": "hebrew",
+        "arVerseText": "فَأَخْرَجَتِ الأَرْضُ عُشْبًا وَبَقْلاً يُبْزِرُ بِزْرًا كَجِنْسِهِ وَشَجَرًا يَعْمَلُ ثَمَرًا بِزْرُهُ فِيهِ كَجِنْسِهِ وَرَأَى اللهُ ذلِكَ أَنَّهُ حَسَنٌ",
+        "sourceTokens": "w1:וַתּוֹצֵ֨א w2:הָאָ֜רֶץ w3:דֶּ֠שֶׁא w4:עֵ֣שֶׂב w5:מַזְרִ֤יעַ w6:זֶ֨רַע֙ w7:לְמִינֵ֔הוּ w8:וְעֵ֧ץ w9:עֹֽשֶׂה w10:פְּרִ֛י w11:אֲשֶׁ֥ר w12:זַרְעוֹ w13:ב֖וֹ w14:לְמִינֵ֑הוּ w15:וַיַּ֥רְא w16:אֱלֹהִ֖ים w17:כִּי w18:טֽוֹב",
+        "moves": [
+          {
+            "arPos": 11,
+            "arWord": "بِزْرُهُ",
+            "strongsId": "H2233",
+            "origSurface": "זַרְעוֹ",
+            "origMorph": "HNcmsc/Sp3ms",
+            "fromPos": 11,
+            "toPos": 12,
+            "delta": 1,
+            "witnessCount": 1
+          }
+        ]
+      },
+      {
+        "vk": "2:1:14",
+        "book": 2,
+        "lang": "hebrew",
+        "arVerseText": "وَمَرَّرُوا حَيَاتَهُمْ بِعُبُودِيَّةٍ قَاسِيَةٍ فِي الطِّينِ وَاللِّبْنِ وَفِي كُلِّ عَمَل فِي الْحَقْلِ. كُلِّ عَمَلِهِمِ الَّذِي عَمِلُوهُ بِوَاسِطَتِهِمْ عُنْفًا.",
+        "sourceTokens": "w1:וַיְמָרְר֨וּ w2:אֶת w3:חַיֵּיהֶ֜ם w4:בַּעֲבֹדָ֣ה w5:קָשָׁ֗ה w6:בְּחֹ֨מֶר֙ w7:וּבִלְבֵנִ֔ים w8:וּבְכָל w9:עֲבֹדָ֖ה w10:בַּשָּׂדֶ֑ה w11:אֵ֚ת w12:כָּל w13:עֲבֹ֣דָתָ֔ם w14:אֲשֶׁר w15:עָבְד֥וּ w16:בָהֶ֖ם w17:בְּפָֽרֶךְ",
+        "moves": [
+          {
+            "arPos": 4,
+            "arWord": "قَاسِيَةٍ",
+            "strongsId": "H7186",
+            "origSurface": "קָשָׁ֗ה",
+            "origMorph": "HAafsa",
+            "fromPos": 4,
+            "toPos": 5,
+            "delta": 1,
+            "witnessCount": 1
+          }
+        ]
+      },
+      {
+        "vk": "3:2:4",
+        "book": 3,
+        "lang": "hebrew",
+        "arVerseText": "«وَإِذَا قَرَّبْتَ قُرْبَانَ تَقْدِمَةٍ مَخْبُوزَةٍ فِي تَنُّورٍ، تَكُونُ أَقْرَاصًا مِنْ دَقِيق، فَطِيرًا مَلْتُوتَةً بِزَيْتٍ، وَرِقَاقًا فَطِيرًا مَدْهُونَةً بِزَيْتٍ.",
+        "sourceTokens": "w1:וְכִ֥י w2:תַקְרִ֛ב w3:קָרְבַּ֥ן w4:מִנְחָ֖ה w5:מַאֲפֵ֣ה w6:תַנּ֑וּר w7:סֹ֣לֶת w8:חַלּ֤וֹת w9:מַצֹּת֙ w10:בְּלוּלֹ֣ת w11:בַּשֶּׁ֔מֶן w12:וּרְקִיקֵ֥י w13:מַצּ֖וֹת w14:מְשֻׁחִ֥ים w15:בַּשָּֽׁמֶן",
+        "moves": [
+          {
+            "arPos": 7,
+            "arWord": "تَنُّورٍ،",
+            "strongsId": "H8574",
+            "origSurface": "תַנּ֑וּר",
+            "origMorph": "HNcmsa",
+            "fromPos": 7,
+            "toPos": 6,
+            "delta": -1,
+            "witnessCount": 3
+          }
+        ]
+      },
+      {
+        "vk": "4:1:50",
+        "book": 4,
+        "lang": "hebrew",
+        "arVerseText": "بَلْ وَكِّلِ اللاَّوِيِّينَ عَلَى مَسْكَنِ الشَّهَادَةِ وَعَلَى جَمِيعِ أَمْتِعَتِهِ وَعَلَى كُلِّ مَا لَهُ هُمْ يَحْمِلُونَ الْمَسْكَنَ وَكُلَّ أَمْتِعَتِهِ وَهُمْ يَخْدِمُونَهُ وَحَوْلَ الْمَسْكَنِ يَنْزِلُونَ",
+        "sourceTokens": "w1:וְאַתָּ֡ה w2:הַפְקֵ֣ד w3:אֶת w4:הַלְוִיִּם֩ w5:עַל w6:מִשְׁכַּ֨ן w7:הָעֵדֻ֜ת w8:וְעַ֣ל w9:כָּל w10:כֵּלָיו֮ w11:וְעַ֣ל w12:כָּל w13:אֲשֶׁר w14:לוֹ֒ w15:הֵ֜מָּה w16:יִשְׂא֤וּ w17:אֶת w18:הַמִּשְׁכָּן֙ w19:וְאֶת w20:כָּל w21:כֵּלָ֔יו w22:וְהֵ֖ם w23:יְשָׁרְתֻ֑הוּ w24:וְסָבִ֥יב w25:לַמִּשְׁכָּ֖ן w26:יַחֲנֽוּ",
+        "moves": [
+          {
+            "arPos": 21,
+            "arWord": "وَحَوْلَ",
+            "strongsId": "H5439",
+            "origSurface": "וְסָבִיב",
+            "origMorph": "HC/Ncbsa",
+            "fromPos": 21,
+            "toPos": 24,
+            "delta": 3,
+            "witnessCount": 16
+          }
+        ]
+      },
+      {
+        "vk": "5:1:20",
+        "book": 5,
+        "lang": "hebrew",
+        "arVerseText": "فَقُلْتُ لَكُمْ قَدْ جِئْتُمْ إِلَى جَبَلِ الأَمُورِيِّينَ الَّذِي أَعْطَانَا الرَّبُّ إِلهُنَا",
+        "sourceTokens": "w1:וָאֹמַ֖ר w2:אֲלֵכֶ֑ם w3:בָּאתֶם֙ w4:עַד w5:הַ֣ר w6:הָאֱמֹרִ֔י w7:אֲשֶׁר w8:יְהוָ֥ה w9:אֱלֹהֵ֖ינוּ w10:נֹתֵ֥ן w11:לָֽנוּ",
+        "moves": [
+          {
+            "arPos": 4,
+            "arWord": "جِئْتُمْ",
+            "strongsId": "H935",
+            "origSurface": "בָּאתֶם֙",
+            "origMorph": "HVqp2mp",
+            "fromPos": 4,
+            "toPos": 3,
+            "delta": -1,
+            "witnessCount": 5
+          }
+        ]
+      }
+    ],
+    "aramaic": [
+      {
+        "vk": "15:4:10",
+        "book": 15,
+        "lang": "aramaic",
+        "arVerseText": "وَسَائِرِ الأُمَمِ الَّذِينَ سَبَاهُمْ أُسْنَفَّرُ الْعَظِيمُ الشَّرِيفُ وَأَسْكَنَهُمْ مُدُنَ السَّامِرَةِ وَسَائِرِ الَّذِينَ فِي عَبْرِ النَّهْرِ وَإِلَى آخِرِهِ",
+        "sourceTokens": "w1:וּשְׁאָ֣ר w2:אֻמַּיָּ֗א w3:דִּ֤י w4:הַגְלִי֙ w5:אָסְנַפַּר֙ w6:רַבָּ֣א w7:וְיַקִּירָ֔א w8:וְהוֹתֵ֣ב w9:הִמּ֔וֹ w10:בְּקִרְיָ֖ה w11:דִּ֣י w12:שָׁמְרָ֑יִן w13:וּשְׁאָ֥ר w14:עֲבַֽר w15:נַהֲרָ֖ה w16:וּכְעֶֽנֶת",
+        "moves": [
+          {
+            "arPos": 17,
+            "arWord": "آخِرِهِ",
+            "strongsId": "H3706",
+            "origSurface": "וּכְעֶֽנֶת",
+            "origMorph": "AC/D",
+            "fromPos": 17,
+            "toPos": 16,
+            "delta": -1,
+            "witnessCount": 1
+          }
+        ]
+      },
+      {
+        "vk": "15:4:15",
+        "book": 15,
+        "lang": "aramaic",
+        "arVerseText": "لِكَيْ يُفَتَّشَ فِي سِفْرِ أَخْبَارِ آبَائِكَ فَتَجِدَ فِي سِفْرِ الأَخْبَارِ وَتَعْلَمَ أَنَّ هذِهِ الْمَدِينَةَ مَدِينَةٌ عَاصِيَةٌ وَمُضِرَّةٌ لِلْمُلُوكِ وَالْبِلاَدِ وَقَدْ عَمِلُوا عِصْيَانًا فِي وَسَطِهَا مُنْذُ الأَيَّامِ الْقَدِيمَةِ لِذلِكَ أُخْرِبَتْ هذِهِ الْمَدِينَةُ",
+        "sourceTokens": "w1:דִּ֡י w2:יְבַקַּר֩ w3:בִּֽסְפַר w4:דָּכְרָ֨נַיָּ֜א w5:דִּ֣י w6:אֲבָהָתָ֗ךְ w7:וּ֠תְהַשְׁכַּח w8:בִּסְפַ֣ר w9:דָּכְרָנַיָּא֮ w10:וְתִנְדַּע֒ w11:דִּי֩ w12:קִרְיְתָ֨א w13:דָ֜ךְ w14:קִרְיָ֣א w15:מָֽרָדָ֗א w16:וּֽמְהַנְזְקַ֤ת w17:מַלְכִין֙ w18:וּמְדִנָ֔ן w19:וְאֶשְׁתַּדּוּר֙ w20:עָבְדִ֣ין w21:בְּגַוַּ֔הּ w22:מִן w23:יוֹמָ֖ת w24:עָלְמָ֑א w25:עַ֨ל w26:דְּנָ֔ה w27:קִרְיְתָ֥א w28:דָ֖ךְ w29:הָֽחָרְבַֽת",
+        "moves": [
+          {
+            "arPos": 21,
+            "arWord": "عَمِلُوا",
+            "strongsId": "H5648",
+            "origSurface": "עָבְדִ֣ין",
+            "origMorph": "AVqrmsa",
+            "fromPos": 21,
+            "toPos": 20,
+            "delta": -1,
+            "witnessCount": 1
+          }
+        ]
+      },
+      {
+        "vk": "15:5:2",
+        "book": 15,
+        "lang": "aramaic",
+        "arVerseText": "حِينَئِذٍ قَامَ زَرُبَّابَِلُ بْنُ شَأَلْتِئِيلَ وَيَشُوعُ بْنُ يُوصَادَاقَ وَشَرَعَا بِبُنْيَانِ بَيْتِ اللهِ الَّذِي فِي أُورُشَلِيمَ وَمَعَهُمَا أَنْبِيَاءُ اللهِ يُسَاعِدُونَهُمَا",
+        "sourceTokens": "w1:בֵּאדַ֡יִן w2:קָ֠מוּ w3:זְרֻבָּבֶ֤ל w4:בַּר w5:שְׁאַלְתִּיאֵל֙ w6:וְיֵשׁ֣וּעַ w7:בַּר w8:יֽוֹצָדָ֔ק w9:וְשָׁרִ֣יו w10:לְמִבְנֵ֔א w11:בֵּ֥ית w12:אֱלָהָ֖א w13:דִּ֣י w14:בִירֽוּשְׁלֶ֑ם w15:וְעִמְּה֛וֹן w16:נביאיא w17:נְבִיַּיָּ֥א w18:דִֽי w19:אֱלָהָ֖א w20:מְסָעֲדִ֥ין w21:לְהֽוֹן",
+        "moves": [
+          {
+            "arPos": 15,
+            "arWord": "أُورُشَلِيمَ",
+            "strongsId": "H3390",
+            "origSurface": "בִירֽוּשְׁלֶ֑ם",
+            "origMorph": "AR/Np",
+            "fromPos": 15,
+            "toPos": 14,
+            "delta": -1,
+            "witnessCount": 11
+          }
+        ]
+      }
+    ],
+    "greek": [
+      {
+        "vk": "40:1:18",
+        "book": 40,
+        "lang": "greek",
+        "arVerseText": "أَمَّا وِلاَدَةُ يَسُوعَ الْمَسِيحِ فَكَانَتْ هكَذَا لَمَّا كَانَتْ مَرْيَمُ أُمُّهُ مَخْطُوبَةً لِيُوسُفَ قَبْلَ أَنْ يَجْتَمِعَا وُجِدَتْ حُبْلَى مِنَ الرُّوحِ الْقُدُسِ",
+        "sourceTokens": "w1:Τοῦ w2:δὲ w3:Ἰησοῦ w4:χριστοῦ w5:ἡ w6:γένεσις w7:οὕτως w8:ἦν w9:μνηστευθείσης w10:τῆς w11:μητρὸς w12:αὐτοῦ w13:Μαρίας w14:τῷ w15:Ἰωσήφ w16:πρὶν w17:ἢ w18:συνελθεῖν w19:αὐτοὺς w20:εὑρέθη w21:ἐν w22:γαστρὶ w23:ἔχουσα w24:ἐκ w25:πνεύματος w26:ἁγίου",
+        "moves": [
+          {
+            "arPos": 14,
+            "arWord": "أَنْ",
+            "strongsId": "G2228",
+            "origSurface": "ἢ",
+            "origMorph": "C- --------",
+            "fromPos": 14,
+            "toPos": 17,
+            "delta": 3,
+            "witnessCount": 1
+          }
+        ]
+      },
+      {
+        "vk": "41:1:19",
+        "book": 41,
+        "lang": "greek",
+        "arVerseText": "ثُمَّ اجْتَازَ مِنْ هُنَاكَ قَلِيلاً فَرَأَى يَعْقُوبَ بْنَ زَبْدِي وَيُوحَنَّا أَخَاهُ وَهُمَا فِي السَّفِينَةِ يُصْلِحَانِ الشِّبَاكَ",
+        "sourceTokens": "w1:καὶ w2:προβὰς w3:ὀλίγον w4:εἶδεν w5:Ἰάκωβον w6:τὸν w7:τοῦ w8:Ζεβεδαίου w9:καὶ w10:Ἰωάννην w11:τὸν w12:ἀδελφὸν w13:αὐτοῦ w14:καὶ w15:αὐτοὺς w16:ἐν w17:τῷ w18:πλοίῳ w19:καταρτίζοντας w20:τὰ w21:δίκτυα",
+        "moves": [
+          {
+            "arPos": 13,
+            "arWord": "فِي",
+            "strongsId": "G1722",
+            "origSurface": "ἐν",
+            "origMorph": "P- --------",
+            "fromPos": 13,
+            "toPos": 16,
+            "delta": 3,
+            "witnessCount": 790
+          }
+        ]
+      },
+      {
+        "vk": "42:1:5",
+        "book": 42,
+        "lang": "greek",
+        "arVerseText": "كَانَ فِي أَيَّامِ هِيرُودُسَ مَلِكِ الْيَهُودِيَّةِ كَاهِنٌ اسْمُهُ زَكَرِيَّا مِنْ فِرْقَةِ أَبِيَّا وَامْرَأَتُهُ مِنْ بَنَاتِ هارُونَ وَاسْمُهَا أَلِيصَابَاتُ",
+        "sourceTokens": "w1:Ἐγένετο w2:ἐν w3:ταῖς w4:ἡμέραις w5:Ἡρῴδου w6:βασιλέως w7:τῆς w8:Ἰουδαίας w9:ἱερεύς w10:τις w11:ὀνόματι w12:Ζαχαρίας w13:ἐξ w14:ἐφημερίας w15:Ἀβιά w16:καὶ w17:γυνὴ w18:αὐτῷ w19:ἐκ w20:τῶν w21:θυγατέρων w22:Ἀαρών w23:καὶ w24:τὸ w25:ὄνομα w26:αὐτῆς w27:Ἐλισάβετ",
+        "moves": [
+          {
+            "arPos": 14,
+            "arWord": "مِنْ",
+            "strongsId": "G1537",
+            "origSurface": "ἐκ",
+            "origMorph": "P- --------",
+            "fromPos": 14,
+            "toPos": 19,
+            "delta": 5,
+            "witnessCount": 284
+          }
+        ]
+      },
+      {
+        "vk": "43:1:1",
+        "book": 43,
+        "lang": "greek",
+        "arVerseText": "فِي الْبَدْءِ كَانَ الْكَلِمَةُ وَالْكَلِمَةُ كَانَ عِنْدَ اللهِ وَكَانَ الْكَلِمَةُ اللهَ",
+        "sourceTokens": "w1:Ἐν w2:ἀρχῇ w3:ἦν w4:ὁ w5:λόγος w6:καὶ w7:ὁ w8:λόγος w9:ἦν w10:πρὸς w11:τὸν w12:θεόν w13:καὶ w14:θεὸς w15:ἦν w16:ὁ w17:λόγος",
+        "moves": [
+          {
+            "arPos": 11,
+            "arWord": "اللهَ",
+            "strongsId": "G2316",
+            "origSurface": "θεὸς",
+            "origMorph": "N- ----NSM-",
+            "fromPos": 11,
+            "toPos": 14,
+            "delta": 3,
+            "witnessCount": 701
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -192,6 +192,25 @@ function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) 
       };
     }
   }
+  // v1.23 Guard 1: Standalone Arabic nominative personal pronoun (e.g. هُوَ / وَهُوَ) cannot map to Greek definite article (RA, e.g. 1 John 3:11 #3 ἡ, Philemon 1:12 #5 τὰ)
+  if (isGreek && /^RA\b/.test(targetTok.morph || '') && AR_NOMINATIVE_INDEP_PRON_RE.test(arCleanRel)) {
+    return {
+      ok: false,
+      reason: `DEFERRED_ARABIC_NOMINATIVE_PRON_ON_GREEK_ARTICLE(ar=${arCleanRel},morph=${targetTok.morph})`,
+      derived,
+      witnessCount: 0
+    };
+  }
+  // v1.23 Guard 2: Explicitly diacritized 3ms perfect Arabic verb كَتَبَ ("wrote") cannot map to a source noun (e.g. 2 Sam 11:15 #1 وَكَتَبَ -> H5612 בַּסֵּפֶר)
+  const arDiacClean = (r.arWord || '').replace(/[^\u0621-\u065F\u0670]/g, '');
+  if (/(?:^|[وف][\u064E\u064F\u0650]?)كَتَبَ$/.test(arDiacClean) && derived.morphPos === 'noun') {
+    return {
+      ok: false,
+      reason: `DEFERRED_DIACRITIZED_VERB_KATABA_ON_NOUN(ar=${arDiacClean},src=${targetTok.morph})`,
+      derived,
+      witnessCount: 0
+    };
+  }
   // v1.19.1 + v1.19.2 HR/Sp* / AR/Sp* pronominal suffix guards
   if (!isGreek && r.origMorph && /\/Sp\d/.test(r.origMorph) && derived.morphPos === 'preposition') {
     const arPn = parseArabicPrepSuffixPersonNumber(r.arWord);
