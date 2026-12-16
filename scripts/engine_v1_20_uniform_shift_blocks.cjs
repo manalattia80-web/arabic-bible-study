@@ -207,6 +207,18 @@ function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) 
       witnessCount: 0
     };
   }
+  // v1.25 Guard: Greek definite article RA (G3588) cannot map to an arbitrary Arabic content noun (e.g. Eph 6:21 #11 "شَيْءٍ" -> ὁ); only substantival relative/demonstrative forms allowed
+  if (isGreek && /^RA\b/.test(targetTok.morph || '')) {
+    const AR_SUBSTANTIVAL_ARTICLE_RE = /^(?:[وفلبك])?(?:الذي|التي|الذين|اللذين|اللتين|اللاتي|اللواتي|الذان|اللتان|هذا|هذه|هؤلاء|ذلك|تلك|اولئك|من|ما)$/;
+    if (!AR_SUBSTANTIVAL_ARTICLE_RE.test(arCleanRel)) {
+      return {
+        ok: false,
+        reason: `DEFERRED_CONTENT_WORD_ON_GREEK_ARTICLE(ar=${arCleanRel},morph=${targetTok.morph})`,
+        derived,
+        witnessCount: 0
+      };
+    }
+  }
   // v1.23 Guard 2: Explicitly diacritized 3ms perfect Arabic verb كَتَبَ ("wrote") cannot map to a source noun (e.g. 2 Sam 11:15 #1 وَكَتَبَ -> H5612 בַּסֵּפֶר)
   const arDiacClean = (r.arWord || '').replace(/[^\u0621-\u065F\u0670]/g, '');
   if (/(?:^|[وف][\u064E\u064F\u0650]?)كَتَبَ$/.test(arDiacClean) && derived.morphPos === 'noun') {

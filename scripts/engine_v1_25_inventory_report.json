@@ -1,0 +1,633 @@
+{
+  "generatedAt": "2026-12-16T10:31:37.549Z",
+  "elapsedMs": 40846,
+  "baselineV404": {
+    "dbSha256": "7c5fdd0653daeb9c66d0abf9993002a1ba1af1dea2335377ee6ad07888ed6b88",
+    "totalRows": 434351,
+    "cleanRows": 197355,
+    "alertedRows": 236996,
+    "alertedByLang": {
+      "hebrew": 178489,
+      "aramaic": 3394,
+      "greek": 55113
+    },
+    "alertedByAxes": {
+      "1000": 1340,
+      "1001": 4827,
+      "1010": 201,
+      "1011": 1501,
+      "1100": 1021,
+      "1101": 1054,
+      "1110": 3506,
+      "0001": 175145,
+      "0000": 41324,
+      "0011": 5301,
+      "0101": 656,
+      "0100": 224,
+      "0010": 232,
+      "0111": 659,
+      "0110": 5
+    }
+  },
+  "posPatterns": {
+    "P1_v123_singletons": {
+      "rows": 28,
+      "verses": 28
+    },
+    "P1b_v122_coupled": {
+      "rows": 6,
+      "comps": 1,
+      "verses": 1
+    },
+    "P2_adjacent_exact_triple_swap": {
+      "pairs": 194,
+      "rows": 388,
+      "byLang": {
+        "hebrew": 282,
+        "aramaic": 4,
+        "greek": 102
+      },
+      "samples": [
+        {
+          "vk": "1:9:19",
+          "lang": "hebrew",
+          "a": {
+            "arPos": 1,
+            "arWord": "هؤُلاَءِ",
+            "strongsId": "H428",
+            "from": 1,
+            "to": 2
+          },
+          "b": {
+            "arPos": 2,
+            "arWord": "الثَّلاَثَةُ",
+            "strongsId": "H7969",
+            "from": 2,
+            "to": 1
+          },
+          "arVerseText": "هؤُلاَءِ الثَّلاَثَةُ هُمْ بَنُو نُوحٍ وَمِنْ هؤُلاَءِ تَشَعَّبَتْ كُلُّ الأَرْضِ"
+        },
+        {
+          "vk": "1:20:16",
+          "lang": "hebrew",
+          "a": {
+            "arPos": 6,
+            "arWord": "أَخَاكِ",
+            "strongsId": "H251",
+            "from": 6,
+            "to": 7
+          },
+          "b": {
+            "arPos": 7,
+            "arWord": "أَلْفًا",
+            "strongsId": "H505",
+            "from": 7,
+            "to": 5
+          },
+          "arVerseText": "وَقَالَ لِسَارَةَ إِنِّي قَدْ أَعْطَيْتُ أَخَاكِ أَلْفًا مِنَ الْفِضَّةِ هَا هُوَ لَكِ غِطَاءُ عَيْنٍ مِنْ جِهَةِ كُلِّ مَا عِنْدَكِ وَعِنْدَ كُلِّ وَاحِدٍ فَأُنْصِفْتِ"
+        },
+        {
+          "vk": "1:21:1",
+          "lang": "hebrew",
+          "a": {
+            "arPos": 1,
+            "arWord": "وَافْتَقَدَ",
+            "strongsId": "H6485",
+            "from": 1,
+            "to": 2
+          },
+          "b": {
+            "arPos": 2,
+            "arWord": "الرَّبُّ",
+            "strongsId": "H3068",
+            "from": 2,
+            "to": 1
+          },
+          "arVerseText": "وَافْتَقَدَ الرَّبُّ سَارَةَ كَمَا قَالَ وَفَعَلَ الرَّبُّ لِسَارَةَ كَمَا تَكَلَّمَ"
+        },
+        {
+          "vk": "1:24:1",
+          "lang": "hebrew",
+          "a": {
+            "arPos": 1,
+            "arWord": "وَشَاخَ",
+            "strongsId": "H2204",
+            "from": 1,
+            "to": 2
+          },
+          "b": {
+            "arPos": 2,
+            "arWord": "إِبْرَاهِيمُ",
+            "strongsId": "H85",
+            "from": 2,
+            "to": 1
+          },
+          "arVerseText": "وَشَاخَ إِبْرَاهِيمُ وَتَقَدَّمَ فِي الأَيَّامِ وَبَارَكَ الرَّبُّ إِبْرَاهِيمَ فِي كُلِّ شَيْءٍ"
+        },
+        {
+          "vk": "1:24:46",
+          "lang": "hebrew",
+          "a": {
+            "arPos": 8,
+            "arWord": "أَسْقِي",
+            "strongsId": "H8248",
+            "from": 8,
+            "to": 9
+          },
+          "b": {
+            "arPos": 9,
+            "arWord": "جِمَالَكَ",
+            "strongsId": "H1581",
+            "from": 9,
+            "to": 8
+          },
+          "arVerseText": "فَأَسْرَعَتْ وَأَنْزَلَتْ جَرَّتَهَا عَنْهَا وَقَالَتِ اشْرَبْ وَأَنَا أَسْقِي جِمَالَكَ أَيْضًا فَشَرِبْتُ وَسَقَتِ الْجِمَالَ أَيْضًا"
+        },
+        {
+          "vk": "1:24:46",
+          "lang": "hebrew",
+          "a": {
+            "arPos": 12,
+            "arWord": "وَسَقَتِ",
+            "strongsId": "H8248",
+            "from": 12,
+            "to": 13
+          },
+          "b": {
+            "arPos": 13,
+            "arWord": "الْجِمَالَ",
+            "strongsId": "H1581",
+            "from": 13,
+            "to": 12
+          },
+          "arVerseText": "فَأَسْرَعَتْ وَأَنْزَلَتْ جَرَّتَهَا عَنْهَا وَقَالَتِ اشْرَبْ وَأَنَا أَسْقِي جِمَالَكَ أَيْضًا فَشَرِبْتُ وَسَقَتِ الْجِمَالَ أَيْضًا"
+        },
+        {
+          "vk": "1:27:23",
+          "lang": "hebrew",
+          "a": {
+            "arPos": 4,
+            "arWord": "يَدَيْهِ",
+            "strongsId": "H3027",
+            "from": 4,
+            "to": 5
+          },
+          "b": {
+            "arPos": 5,
+            "arWord": "كَانَتَا",
+            "strongsId": "H1961",
+            "from": 5,
+            "to": 4
+          },
+          "arVerseText": "وَلَمْ يَعْرِفْهُ لأَنَّ يَدَيْهِ كَانَتَا مُشْعِرَتَيْنِ كَيَدَيْ عِيسُو أَخِيهِ فَبَارَكَهُ"
+        },
+        {
+          "vk": "1:28:17",
+          "lang": "hebrew",
+          "a": {
+            "arPos": 5,
+            "arWord": "هذَا",
+            "strongsId": "H2088",
+            "from": 5,
+            "to": 6
+          },
+          "b": {
+            "arPos": 6,
+            "arWord": "الْمَكَانَ",
+            "strongsId": "H4725",
+            "from": 6,
+            "to": 5
+          },
+          "arVerseText": "وَخَافَ وَقَالَ مَا أَرْهَبَ هذَا الْمَكَانَ مَا هذَا إِلاَّ بَيْتُ اللهِ وَهذَا بَابُ السَّمَاءِ"
+        }
+      ]
+    },
+    "P3_unique_strongs_surface_free_mono": {
+      "rows": 274,
+      "byLang": {
+        "hebrew": 233,
+        "aramaic": 4,
+        "greek": 37
+      },
+      "samples": [
+        {
+          "vk": "1:5:6",
+          "lang": "hebrew",
+          "arPos": 5,
+          "arWord": "سِنِينَ",
+          "strongsId": "H8141",
+          "origMorph": null,
+          "tokMorph": "HNcfsa",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "vk": "1:5:15",
+          "lang": "hebrew",
+          "arPos": 5,
+          "arWord": "سَنَةً",
+          "strongsId": "H8141",
+          "origMorph": null,
+          "tokMorph": "HNcfsa",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "vk": "1:9:3",
+          "lang": "hebrew",
+          "arPos": 11,
+          "arWord": "الْجَمِيعَ",
+          "strongsId": "H3605",
+          "origMorph": null,
+          "tokMorph": "HNcmsa",
+          "from": 11,
+          "to": 14
+        },
+        {
+          "vk": "1:18:18",
+          "lang": "hebrew",
+          "arPos": 2,
+          "arWord": "يَكُونُ",
+          "strongsId": "H1961",
+          "origMorph": null,
+          "tokMorph": "HVqi3ms",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "vk": "1:32:22",
+          "lang": "hebrew",
+          "arPos": 4,
+          "arWord": "تِلْكَ",
+          "strongsId": "H1931",
+          "origMorph": "HC/Pp3ms",
+          "tokMorph": "HPp3ms",
+          "from": 4,
+          "to": 3
+        },
+        {
+          "vk": "1:32:26",
+          "lang": "hebrew",
+          "arPos": 5,
+          "arWord": "طَلَعَ",
+          "strongsId": "H5927",
+          "origMorph": null,
+          "tokMorph": "HVqp3ms",
+          "from": 5,
+          "to": 4
+        },
+        {
+          "vk": "1:37:23",
+          "lang": "hebrew",
+          "arPos": 12,
+          "arWord": "الْقَمِيصَ",
+          "strongsId": "H3801",
+          "origMorph": "HNcfsc/Sp3ms",
+          "tokMorph": "HNcfsc",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "vk": "1:41:13",
+          "lang": "hebrew",
+          "arPos": 5,
+          "arWord": "حَدَثَ",
+          "strongsId": "H1961",
+          "origMorph": null,
+          "tokMorph": "HVqp3ms",
+          "from": 5,
+          "to": 6
+        }
+      ]
+    },
+    "P4_non_mono_exact_triple_free_target": {
+      "total": 5171,
+      "cross1": 3085,
+      "cross2Plus": 2086,
+      "cross1AlertedOnly": 2314,
+      "cross1Clean": 771,
+      "byLang": {
+        "hebrew": 4068,
+        "aramaic": 30,
+        "greek": 1073
+      },
+      "samplesCross1": [
+        {
+          "vk": "1:1:20",
+          "lang": "hebrew",
+          "arPos": 10,
+          "arWord": "طَيْرٌ",
+          "strongsId": "H5775",
+          "fromPos": 10,
+          "toPos": 8,
+          "crossClean": 1,
+          "crossAlerted": 0,
+          "arVerseText": "وَقَالَ اللهُ لِتَفِضِ الْمِيَاهُ زَحَّافَاتٍ ذَاتَ نَفْسٍ حَيَّةٍ وَلْيَطِرْ طَيْرٌ فَوْقَ الأَرْضِ عَلَى وَجْهِ جَلَدِ السَّمَاءِ"
+        },
+        {
+          "vk": "1:1:22",
+          "lang": "hebrew",
+          "arPos": 10,
+          "arWord": "وَلْيَكْثُرِ",
+          "strongsId": "H7235",
+          "fromPos": 10,
+          "toPos": 12,
+          "crossClean": 1,
+          "crossAlerted": 0,
+          "arVerseText": "وَبَارَكَهَا اللهُ قَائِلاً أَثْمِرِي وَاكْثُرِي وَامْلإِي الْمِيَاهَ فِي الْبِحَارِ وَلْيَكْثُرِ الطَّيْرُ عَلَى الأَرْضِ"
+        },
+        {
+          "vk": "1:1:25",
+          "lang": "hebrew",
+          "arPos": 6,
+          "arWord": "وَالْبَهَائِمَ",
+          "strongsId": "H929",
+          "fromPos": 6,
+          "toPos": 8,
+          "crossClean": 0,
+          "crossAlerted": 1,
+          "arVerseText": "فَعَمِلَ اللهُ وُحُوشَ الأَرْضِ كَأَجْنَاسِهَا وَالْبَهَائِمَ كَأَجْنَاسِهَا وَجَمِيعَ دَبَّابَاتِ الأَرْضِ كَأَجْنَاسِهَا وَرَأَى اللهُ ذلِكَ أَنَّهُ حَسَنٌ"
+        },
+        {
+          "vk": "1:1:26",
+          "lang": "hebrew",
+          "arPos": 11,
+          "arWord": "الْبَحْرِ",
+          "strongsId": "H3220",
+          "fromPos": 11,
+          "toPos": 9,
+          "crossClean": 0,
+          "crossAlerted": 1,
+          "arVerseText": "وَقَالَ اللهُ نَعْمَلُ الإِنْسَانَ عَلَى صُورَتِنَا كَشَبَهِنَا فَيَتَسَلَّطُونَ عَلَى سَمَكِ الْبَحْرِ وَعَلَى طَيْرِ السَّمَاءِ وَعَلَى الْبَهَائِمِ وَعَلَى كُلِّ الأَرْضِ وَعَلَى جَمِيعِ الدَّبَّابَاتِ الَّتِي تَدِبُّ عَلَى الأَرْضِ"
+        },
+        {
+          "vk": "1:2:5",
+          "lang": "hebrew",
+          "arPos": 9,
+          "arWord": "وَكُلُّ",
+          "strongsId": "H3605",
+          "fromPos": 9,
+          "toPos": 7,
+          "crossClean": 0,
+          "crossAlerted": 1,
+          "arVerseText": "كُلُّ شَجَرِ الْبَرِّيَّةِ لَمْ يَكُنْ بَعْدُ فِي الأَرْضِ وَكُلُّ عُشْبِ الْبَرِّيَّةِ لَمْ يَنْبُتْ بَعْدُ لأَنَّ الرَّبَّ الإِلهَ لَمْ يَكُنْ قَدْ أَمْطَرَ عَلَى الأَرْضِ وَلاَ كَانَ إِنْسَانٌ لِيَعْمَلَ الأَرْضَ"
+        },
+        {
+          "vk": "1:2:19",
+          "lang": "hebrew",
+          "arPos": 19,
+          "arWord": "مَا",
+          "strongsId": "H834",
+          "fromPos": 19,
+          "toPos": 21,
+          "crossClean": 0,
+          "crossAlerted": 1,
+          "arVerseText": "وَجَبَلَ الرَّبُّ الإِلهُ مِنَ الأَرْضِ كُلَّ حَيَوَانَاتِ الْبَرِّيَّةِ وَكُلَّ طُيُورِ السَّمَاءِ فَأَحْضَرَهَا إِلَى آدَمَ لِيَرَى مَاذَا يَدْعُوهَا وَكُلُّ مَا دَعَا بِهِ آدَمُ ذَاتَ نَفْسٍ حَيَّةٍ فَهُوَ اسْمُهَا"
+        },
+        {
+          "vk": "1:3:3",
+          "lang": "hebrew",
+          "arPos": 7,
+          "arWord": "الْجَنَّةِ",
+          "strongsId": "H1588",
+          "fromPos": 7,
+          "toPos": 5,
+          "crossClean": 0,
+          "crossAlerted": 1,
+          "arVerseText": "وَأَمَّا ثَمَرُ الشَّجَرَةِ الَّتِي فِي وَسَطِ الْجَنَّةِ فَقَالَ اللهُ لاَ تَأْكُلاَ مِنْهُ وَلاَ تَمَسَّاهُ لِئَلاَّ تَمُوتَا"
+        },
+        {
+          "vk": "1:4:1",
+          "lang": "hebrew",
+          "arPos": 10,
+          "arWord": "رَجُلاً",
+          "strongsId": "H376",
+          "fromPos": 10,
+          "toPos": 12,
+          "crossClean": 0,
+          "crossAlerted": 1,
+          "arVerseText": "وَعَرَفَ آدَمُ حَوَّاءَ امْرَأَتَهُ فَحَبِلَتْ وَوَلَدَتْ قَايِينَ وَقَالَتِ اقْتَنَيْتُ رَجُلاً مِنْ عِنْدِ الرَّبِّ"
+        }
+      ]
+    },
+    "P5_unique_strongs_morph_free_mono": {
+      "rows": 31,
+      "byLang": {
+        "hebrew": 30,
+        "aramaic": 1,
+        "greek": 0
+      },
+      "samples": [
+        {
+          "vk": "1:6:13",
+          "lang": "hebrew",
+          "arPos": 9,
+          "arWord": "أَمَامِي",
+          "strongsId": "H6440",
+          "origSurf": "פָּנִים",
+          "tokSurf": "לְפָנַ֔י",
+          "from": 9,
+          "to": 8
+        },
+        {
+          "vk": "1:32:28",
+          "lang": "hebrew",
+          "arPos": 4,
+          "arWord": "اسْمُكَ",
+          "strongsId": "H8034",
+          "origSurf": "שְּׁמֶ֑ךָ",
+          "tokSurf": "שִׁמְךָ֔",
+          "from": 4,
+          "to": 6
+        },
+        {
+          "vk": "1:37:23",
+          "lang": "hebrew",
+          "arPos": 12,
+          "arWord": "الْقَمِيصَ",
+          "strongsId": "H3801",
+          "origSurf": "כְּתֹנֶת",
+          "tokSurf": "כֻּתָּנְתּ֔וֹ",
+          "from": 12,
+          "to": 11
+        },
+        {
+          "vk": "1:37:30",
+          "lang": "hebrew",
+          "arPos": 9,
+          "arWord": "وَأَنَا",
+          "strongsId": "H589",
+          "origSurf": "אֲנִי",
+          "tokSurf": "וַאֲנִ֖י",
+          "from": 9,
+          "to": 7
+        },
+        {
+          "vk": "4:15:33",
+          "lang": "hebrew",
+          "arPos": 6,
+          "arWord": "إِلَى",
+          "strongsId": "H413",
+          "origSurf": "אֵל",
+          "tokSurf": "אֶל",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "vk": "4:21:34",
+          "lang": "hebrew",
+          "arPos": 18,
+          "arWord": "كَمَا",
+          "strongsId": "H834",
+          "origSurf": "אֲשֶׁר",
+          "tokSurf": "כַּאֲשֶׁ֣ר",
+          "from": 18,
+          "to": 19
+        },
+        {
+          "vk": "4:30:5",
+          "lang": "hebrew",
+          "arPos": 6,
+          "arWord": "فَكُلُّ",
+          "strongsId": "H3605",
+          "origSurf": "כֹּל",
+          "tokSurf": "כָּל",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "vk": "4:32:33",
+          "lang": "hebrew",
+          "arPos": 25,
+          "arWord": "مُدُنِ",
+          "strongsId": "H5892",
+          "origSurf": "עִיר",
+          "tokSurf": "לְעָרֶ֨יהָ֙",
+          "from": 25,
+          "to": 24
+        }
+      ]
+    }
+  },
+  "morphDiag": {
+    "totalMorphOnly": 949,
+    "byLang": {
+      "hebrew": 533,
+      "aramaic": 25,
+      "greek": 391
+    },
+    "rejectReasons": {
+      "DEFERRED_ORIG_MORPH_LOCKED_MISMATCH": 449,
+      "DEFERRED_REPEATED_STRONGS_IN_SOURCE_VERSE": 178,
+      "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS": 30,
+      "DEFERRED_CROSSES_CLEAN_ANCHOR": 86,
+      "DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT": 20,
+      "DEFERRED_DIRECTIONAL_HE_CASE_CONFLICT": 21,
+      "DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE": 7,
+      "DEFERRED_ARABIC_2S_GENDER_CONFLICT": 1,
+      "DEFERRED_EDITION_MISMATCH": 1,
+      "ACCEPTED": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH": 4,
+      "DEFERRED_EDITION_TR_EXCLUDED": 112,
+      "DEFERRED_NO_DERIVED_MORPH_DELTA": 28,
+      "DEFERRED_MULTI_OR_NON_PRIMARY_WMS": 2,
+      "DEFERRED_COMPOUND_EXCLUDED": 7,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH": 1,
+      "DEFERRED_PLURAL_ARABIC_REL_ON_SINGULAR_SOURCE": 1
+    },
+    "wmsMorphEmptyOrMismatchWithExactOrigMorph": {
+      "total": 0,
+      "byLang": {
+        "hebrew": 0,
+        "aramaic": 0,
+        "greek": 0
+      },
+      "samples": []
+    },
+    "greekProperNounOnN": 49,
+    "origMorphEmptyWithExactSurface": 509
+  },
+  "lemmaDiag": {
+    "totalSurfOnly": 1497,
+    "byLang": {
+      "hebrew": 1334,
+      "aramaic": 16,
+      "greek": 147
+    },
+    "rejectReasons": {
+      "DEFERRED_ORIG_MORPH_LOCKED_MISMATCH": 223,
+      "DEFERRED_ORIG_SURFACE_LOCKED_MISMATCH": 848,
+      "DEFERRED_ZERO_CLEAN_ARABIC_WITNESS": 151,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH": 20,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 86,
+      "DEFERRED_CROSSES_CLEAN_ANCHOR": 114,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH": 2,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_COMPLEMENTIZER_MISMATCH": 3,
+      "DEFERRED_WMS_SURFACE_LOCKED_MISMATCH": 12,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_VOCATIVE_SOURCE_MISMATCH": 19,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PREP_SOURCE_MISMATCH": 5,
+      "DEFERRED_PLURAL_ARABIC_REL_ON_SINGULAR_SOURCE": 3,
+      "DEFERRED_COMPOUND_EXCLUDED": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COMPLEMENTIZER_SOURCE_MISMATCH": 2,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_GREEK_PREP_PRONOUN_INCOMPLETE": 4,
+      "DEFERRED_PURE_CONJ_ON_CONTENT_WORD": 2,
+      "DEFERRED_G5100_INDEFINITE_ON_INTERROGATIVE_ARABIC": 1
+    },
+    "wmsSurfEmptyOrMismatchWithExactOrigSurf": {
+      "total": 12,
+      "byLang": {
+        "hebrew": 12,
+        "aramaic": 0,
+        "greek": 0
+      },
+      "samples": [
+        {
+          "vk": "4:15:18",
+          "lang": "hebrew",
+          "arPos": 13,
+          "arWord": "إِلَيْهَا",
+          "strongsId": "H8033",
+          "origSurface": "שָֽׁמָּה׃",
+          "wmsComp": "אֵל"
+        },
+        {
+          "vk": "4:25:18",
+          "lang": "hebrew",
+          "arPos": 20,
+          "arWord": "بِسَبَبِ",
+          "strongsId": "H5921",
+          "origSurface": "עַל",
+          "wmsComp": "מִן"
+        },
+        {
+          "vk": "10:17:9",
+          "lang": "hebrew",
+          "arPos": 27,
+          "arWord": "وَرَاءَ",
+          "strongsId": "H310",
+          "origSurface": "אַחֲרֵ֥י",
+          "wmsComp": null
+        },
+        {
+          "vk": "14:35:26",
+          "lang": "hebrew",
+          "arPos": 9,
+          "arWord": "نَامُوسِ",
+          "strongsId": "H8451",
+          "origSurface": "בְּתוֹרַ֥ת",
+          "wmsComp": null
+        },
+        {
+          "vk": "18:22:5",
+          "lang": "hebrew",
+          "arPos": 5,
+          "arWord": "لاَ",
+          "strongsId": "H369",
+          "origSurface": "וְאֵֽין",
+          "wmsComp": "הֲלֹ֣א"
+        }
+      ]
+    }
+  }
+}

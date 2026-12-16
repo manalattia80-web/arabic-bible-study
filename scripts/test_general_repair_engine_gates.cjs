@@ -3791,6 +3791,148 @@ try {
       matt12_29_sliceB: { accepted: matt12_29_sliceB.accepted, reason: matt12_29_sliceB.reason }
     })
   );
+
+  // =========================================================================
+  // GATE 136 & 137: Engine v1.25 Adjacent Exact-Triple Swaps (1B), Adjacent-Clean Inversions (1C),
+  //                 Direct applyAdjacentSwapPairsAtomically Rollback, & Negative Guards
+  // =========================================================================
+  const { evaluateVerseV125Positions, applyAdjacentSwapPairsAtomically } = require('./engine_v1_25_combined_slices.cjs');
+  const gate136Witness = buildGate125RealWitnessIndex(['H428', 'H7969', 'H5775', 'G4102', 'G3588']);
+
+  // Positive 1B: Gen 9:19 #1-#2 (هؤُلاَءِ H428: 1->2 <-> الثَّلاَثَةُ H7969: 2->1)
+  const gen9_19_rows = loadVerseRowsForV20Gate(1, 9, 19);
+  for (const r of gen9_19_rows) {
+    if (r.arPos === 1 || r.arPos === 2) {
+      r.origPos = r.arPos; r.locator = `OSHB:B1.C9.V19.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const g136_1B = evaluateVerseV125Positions({
+    book: 1, ch: 9, vs: 19, bhsCh: 9, bhsVs: 19, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.9.19'), rows: gen9_19_rows, isProtected: false, witnessIdx: gate136Witness
+  });
+
+  // Positive 1C: Gen 1:20 #10 (طَيْرٌ H5775: 10->8 crossing ONLY adjacent clean anchor #9@w9)
+  const g136_gen1_20_rows = loadVerseRowsForV20Gate(1, 1, 20);
+  for (const r of g136_gen1_20_rows) {
+    if (r.arPos === 10) {
+      r.origPos = 10; r.locator = 'OSHB:B1.C1.V20.w10'; r.wms = r.wms.map(w => ({ ...w, origPos: 10 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else if (r.arPos === 9) {
+      r.origPos = 9; r.locator = 'OSHB:B1.C1.V20.w9'; r.wms = r.wms.map(w => ({ ...w, origPos: 9 }));
+      r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const g136_1C = evaluateVerseV125Positions({
+    book: 1, ch: 1, vs: 20, bhsCh: 1, bhsVs: 20, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.1.20'), rows: g136_gen1_20_rows, isProtected: false, witnessIdx: gate136Witness
+  });
+
+  // Direct applyAdjacentSwapPairsAtomically rollback test on real temp DB
+  const g136Db = path.join(rootV20, 'scratch/_tmp_gate136_pair.db');
+  fs.copyFileSync(prodDb, g136Db);
+  const g9r1 = loadVerseRowsForV20Gate(1, 9, 19).find(r => r.arPos === 1);
+  const g9r2 = loadVerseRowsForV20Gate(1, 9, 19).find(r => r.arPos === 2);
+  const tPos1 = g9r1.origPos === 2 ? 1 : 2;
+  const tPos2 = g9r2.origPos === 1 ? 2 : 1;
+  const pairRec1 = {
+    id: g9r1.id, wmsPrimaryId: g9r1.wms[0].id,
+    before: { orig_word_position: g9r1.origPos, verified_locator: g9r1.locator },
+    after: { orig_word_position: tPos1, verified_locator: `OSHB:B1.C9.V19.w${tPos1}` }
+  };
+  const pairRec2 = {
+    id: g9r2.id, wmsPrimaryId: g9r2.wms[0].id,
+    before: { orig_word_position: g9r2.origPos, verified_locator: g9r2.locator },
+    after: { orig_word_position: tPos2, verified_locator: `OSHB:B1.C9.V19.w${tPos2}` }
+  };
+
+  // Inject WMS failure on member 2 -> MUST roll back BOTH member 1 AND member 2!
+  let pairRollbackOk = false;
+  try {
+    applyAdjacentSwapPairsAtomically(g136Db, new Map([['1:9:19#1-2', [pairRec1, { ...pairRec2, wmsPrimaryId: 999999999 }]]]), sqlitePath);
+  } catch (e) {
+    pairRollbackOk = String(e.message).includes('ATOMIC_PAIR_TRANSACTION_ROLLED_BACK');
+  }
+  const postFailR1Pos = execFileSync(sqlitePath, [g136Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g9r1.id}';`], { encoding: 'utf8' }).trim();
+  const postFailR1Wms = execFileSync(sqlitePath, [g136Db, `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=${g9r1.wms[0].id};`], { encoding: 'utf8' }).trim();
+
+  // Valid pair commit -> ALL 4 SQL changes applied atomically
+  const okPair = applyAdjacentSwapPairsAtomically(g136Db, new Map([['1:9:19#1-2', [pairRec1, pairRec2]]]), sqlitePath);
+  const postOkR1Pos = execFileSync(sqlitePath, [g136Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g9r1.id}';`], { encoding: 'utf8' }).trim();
+  const postOkR2Pos = execFileSync(sqlitePath, [g136Db, `SELECT orig_word_position FROM word_mappings WHERE id='${g9r2.id}';`], { encoding: 'utf8' }).trim();
+  try { fs.unlinkSync(g136Db); } catch (_) {}
+
+  assert(
+    g136_1B.pairs.length === 1 && g136_1B.moves.length === 2 &&
+    g136_1C.moves.length === 1 && g136_1C.moves[0].subSlice === '1C_adjacent_clean_inversion_singleton' && g136_1C.moves[0].toPos === 8 &&
+    pairRollbackOk && postFailR1Pos === String(g9r1.origPos) && postFailR1Wms === String(g9r1.origPos) &&
+    okPair.pairsApplied === 1 && okPair.sqlChanges === 4 &&
+    postOkR1Pos === String(tPos1) && postOkR2Pos === String(tPos2),
+    'Gate 136 (Engine v1.25 Positive 1B Swap & 1C Adjacent-Clean Inversion + Direct Pair Rollback): Gen 9:19 #1-#2 & Gen 1:20 #10 accepted; member-2 WMS failure rolled back BOTH members atomically',
+    JSON.stringify({ p1B: g136_1B.pairs.length, p1C: g136_1C.moves.length, pairRollbackOk, postFailR1Pos, okPair, postOkR1Pos, postOkR2Pos })
+  );
+
+  // Gate 137 (Engine v1.25 Negative Guards):
+  //   1. Incomplete swap pair (1 member) rejected pre-flight
+  //   2. 1C crossing an UNCLEAN (alerted) adjacent neighbor strictly rejected
+  //   3. 1C crossing a non-adjacent clean neighbor (|arPos - o.arPos| > 1) strictly rejected
+  //   4. Null witnessIdx strictly rejected
+  let incompletePairRejected = false;
+  try {
+    applyAdjacentSwapPairsAtomically(prodDb, new Map([['bad-pair', [pairRec1]]]), sqlitePath);
+  } catch (e) {
+    incompletePairRejected = String(e.message).includes('INCOMPLETE_SWAP_PAIR');
+  }
+  const gen1_20_uncleanAdj = g136_gen1_20_rows.map(r => (
+    r.arPos === 9 ? { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false } } : r
+  ));
+  const neg137_unclean = evaluateVerseV125Positions({
+    book: 1, ch: 1, vs: 20, bhsCh: 1, bhsVs: 20, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.1.20'), rows: gen1_20_uncleanAdj, isProtected: false, witnessIdx: gate136Witness
+  });
+  const neg137_nullWit = evaluateVerseV125Positions({
+    book: 1, ch: 9, vs: 19, bhsCh: 9, bhsVs: 19, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.9.19'), rows: gen9_19_rows, isProtected: false, witnessIdx: null
+  });
+
+  // 5. Gal 1:23 #12/#13 (بِالإِيمَانِ / الَّذِي -> πίστιν / τὴν RA): Greek article in 1B swap strictly REJECTED
+  const gal1_23_rows = loadVerseRowsForV20Gate(48, 1, 23);
+  for (const r of gal1_23_rows) {
+    if (r.arPos === 12 || r.arPos === 13) {
+      r.origPos = r.arPos; r.locator = `SBLGNT:B48.C1.V23.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const neg137_gal = evaluateVerseV125Positions({
+    book: 48, ch: 1, vs: 23, bhsCh: 1, bhsVs: 23, lang: 'greek',
+    tokens: sblByBook[48].get('1:23'), rows: gal1_23_rows, isProtected: false, witnessIdx: gate136Witness
+  });
+
+  // 6. Eph 6:21 #11 (شَيْءٍ -> G3588 ὁ RA): content word on Greek article / RA in 1C inversion strictly REJECTED
+  const eph6_21_rows = loadVerseRowsForV20Gate(49, 6, 21);
+  for (const r of eph6_21_rows) {
+    if (r.arPos === 11) {
+      r.origPos = 11; r.locator = 'SBLGNT:B49.C6.V21.w11'; r.wms = r.wms.map(w => ({ ...w, origPos: 11 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const neg137_eph = evaluateVerseV125Positions({
+    book: 49, ch: 6, vs: 21, bhsCh: 6, bhsVs: 21, lang: 'greek',
+    tokens: sblByBook[49].get('6:21'), rows: eph6_21_rows, isProtected: false, witnessIdx: gate136Witness
+  });
+
+  assert(
+    incompletePairRejected &&
+    neg137_unclean.moves.length === 0 &&
+    neg137_nullWit.moves.length === 0 && neg137_nullWit.pairs.length === 0 &&
+    neg137_gal.pairs.length === 0 && neg137_gal.moves.length === 0 &&
+    neg137_eph.moves.length === 0,
+    'Gate 137 (Engine v1.25 Negative Guards): Incomplete swap pair, 1C crossing alerted neighbor, null witnessIdx, Gal 1:23 (RA swap), & Eph 6:21 (شَيْءٍ->ὁ RA) ALL strictly REJECTED',
+    JSON.stringify({
+      incompletePairRejected, uncleanMoves: neg137_unclean.moves.length, nullWitMoves: neg137_nullWit.moves.length,
+      galRejected: neg137_gal.rejected.map(x => x.reason), ephRejected: neg137_eph.rejected.map(x => x.reason)
+    })
+  );
 }
 
 console.log('\n================================================================================');
