@@ -316,6 +316,10 @@ function evaluateRowSliceAMorph({ r, tok, tokens, lang, book, ch, vs, bhsCh, bhs
     }
   }
 
+  // v1.24.1 G5100/G5101 guard
+  const g5100ErrA = (lang === 'greek') ? checkGreekG5100G5101Guard(r, tok) : null;
+  if (g5100ErrA) return { accepted: false, reason: g5100ErrA, inSlicePool: true };
+
   // v1.19.2 Guard A2: Reject repeated Strong's in source verse when another occurrence is unverified (e.g. Isa 48:11 #2)
   const repErr = checkRepeatedStrongsInSourceVerse(r, tokens, verseCleanAnchors);
   if (repErr) return { accepted: false, reason: repErr, inSlicePool: true };
@@ -360,6 +364,33 @@ function evaluateRowSliceAMorph({ r, tok, tokens, lang, book, ch, vs, bhsCh, bhs
 }
 
 /**
+ * v1.24.1 Guard: Distinguish Greek G5100 (indefinite τις "someone/أَحَدٌ") vs G5101 (interrogative τίς "who/what/مَا/مَنْ").
+ * Rejects G5100 on Arabic interrogatives or accented interrogative surfaces (e.g. John 2:25 #12 "مَا" -> τί),
+ * and rejects G5101 on indefinite Arabic words (e.g. "أَحَدٌ"), while preserving valid G5100 "أَحَدٌ" -> τις.
+ */
+const AR_INTERROGATIVE_G5101_RE = /^(?:[وفلبك])?(?:ما|ماذا|من|اي|اية|لماذا|بماذا|فيم|بم|لم)$/;
+const AR_INDEFINITE_G5100_RE = /^(?:[وفلبك])?(?:احد|احدا|احدهم|احدكم|احدنا|بعض|بعضهم|بعضكم|شيء|شيئا|انسان|انسانا|رجل|واحد|واحدا|قليل|نوع)$/;
+
+function checkGreekG5100G5101Guard(r, tok) {
+  if (!r || (r.strongsId !== 'G5100' && r.strongsId !== 'G5101')) return null;
+  const arC = canonArabicWord(r.arWord || '');
+  const surf = String((tok && (tok.surfaceClean || tok.surfaceNorm || tok.surface)) || r.origSurface || '').normalize('NFC').trim();
+  if (r.strongsId === 'G5100') {
+    if (AR_INTERROGATIVE_G5101_RE.test(arC)) {
+      return `DEFERRED_G5100_INDEFINITE_ON_INTERROGATIVE_ARABIC(ar=${arC},surf=${surf})`;
+    }
+    if (/^τ[ίὶ]/i.test(surf) && !AR_INDEFINITE_G5100_RE.test(arC)) {
+      return `DEFERRED_G5100_INDEFINITE_ON_ACCENTED_INTERROGATIVE_SURFACE(ar=${arC},surf=${surf})`;
+    }
+  } else if (r.strongsId === 'G5101') {
+    if (AR_INDEFINITE_G5100_RE.test(arC)) {
+      return `DEFERRED_G5101_INTERROGATIVE_ON_INDEFINITE_ARABIC(ar=${arC},surf=${surf})`;
+    }
+  }
+  return null;
+}
+
+/**
  * Pure evaluator for Slice B (Lexical Lemma orig_word Only).
  */
 function evaluateRowSliceBLemma({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, hebLexMap, verseCleanAnchors }) {
@@ -370,6 +401,8 @@ function evaluateRowSliceBLemma({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isPr
   const derived = tok ? deriveStrictSliceAMorph(lang, tok.morph, r) : null;
   const err = checkSharedGuards({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, derived, verseCleanAnchors });
   if (err) return { accepted: false, reason: err, inSlicePool: true };
+  const g5100Err = isGreek ? checkGreekG5100G5101Guard(r, tok) : null;
+  if (g5100Err) return { accepted: false, reason: g5100Err, inSlicePool: true };
 
   // Strict lock on orig_surface AND wms.orig_component: BOTH must ALREADY match the source token!
   if (isGreek) {
@@ -674,6 +707,7 @@ module.exports = {
   deriveStrictSliceAMorph,
   parseArabicPrepSuffixPersonNumber,
   checkVerseCleanAnchorCrossing,
+  checkGreekG5100G5101Guard,
   evaluateRowSliceAMorph,
   evaluateRowSliceBLemma
 };

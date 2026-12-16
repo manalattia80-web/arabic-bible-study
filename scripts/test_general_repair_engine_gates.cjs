@@ -3702,6 +3702,95 @@ try {
     'Gate 134 (Engine v1.24 Negative Guards): Missing locks, unknown slice, & protected verse ALL strictly rejected pre-flight',
     JSON.stringify({ g134MissingLocksRejected, g134UnknownSliceRejected, protReason: g134ProtRes.verseReason })
   );
+
+  // =========================================================================
+  // GATE 135: Engine v1.24.1 Competing-Claims Pre-Guard & G5100/G5101 Guard
+  //   Neg 1: 1 John 3:12 #15 (وَأَعْمَالَ -> G2041@w20) rejected by pre-guard competing claims (#12 vs #15)
+  //   Neg 2: Rev 7:12 #9 (وَالْقُوَّةُ -> G1411@w19) rejected by pre-guard competing claims (#8 vs #9)
+  //   Neg 3: John 2:25 #12 (مَا -> G5100 τί RI) rejected by G5100/G5101 guard in Slice B
+  //   Pos 4: Matt 12:29 #4 (أَحَدٌ -> G5100 τις RI) ACCEPTED by G5100/G5101 guard
+  // =========================================================================
+  const { checkGreekG5100G5101Guard, evaluateRowSliceBLemma: evalSliceB135 } = require('./engine_v1_19_verified_link_morph_and_lemma.cjs');
+  const gate135Witness = buildGate125RealWitnessIndex(['G2041', 'G1411', 'G5100']);
+
+  const john1_3_12_rows = loadVerseRowsForV20Gate(62, 3, 12);
+  for (const r of john1_3_12_rows) {
+    if (r.arPos === 12 || r.arPos === 15) {
+      r.origPos = r.arPos;
+      r.locator = `SBLGNT:B62.C3.V12.w${r.arPos}`;
+      r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else {
+      r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    }
+  }
+  const g135_1john = evaluateVerseIndependentSingletons({
+    book: 62, ch: 3, vs: 12, bhsCh: 3, bhsVs: 12, lang: 'greek',
+    tokens: sblByBook[62].get('3:12'), rows: john1_3_12_rows, isProtected: false, witnessIdx: gate135Witness
+  });
+
+  const rev7_12_rows = loadVerseRowsForV20Gate(66, 7, 12);
+  for (const r of rev7_12_rows) {
+    if (r.arPos === 8 || r.arPos === 9) {
+      r.origPos = r.arPos;
+      r.locator = `SBLGNT:B66.C7.V12.w${r.arPos}`;
+      r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else {
+      r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    }
+  }
+  const g135_rev = evaluateVerseIndependentSingletons({
+    book: 66, ch: 7, vs: 12, bhsCh: 7, bhsVs: 12, lang: 'greek',
+    tokens: sblByBook[66].get('7:12'), rows: rev7_12_rows, isProtected: false, witnessIdx: gate135Witness
+  });
+
+  // Neg 3: John 2:25 #12 (مَا, G5100, τί, RI ----NSN-)
+  const john2_25_r12 = loadVerseRowsForV20Gate(43, 2, 25).find(r => r.arPos === 12);
+  const john2_25_tok = sblByBook[43].get('2:25').find(t => t.index === 15);
+  const g135_john225_guard = checkGreekG5100G5101Guard(john2_25_r12, john2_25_tok);
+  const john2_25_sliceB = evalSliceB135({
+    r: {
+      ...john2_25_r12,
+      origWord: 'τις',
+      wms: john2_25_r12.wms.map(w => ({ ...w, origComponent: john2_25_r12.origSurface, origMorph: john2_25_r12.origMorph })),
+      st: { overall: false, lexical: true, sourceLocator: true, morphology: true, lemmaSurface: false }
+    },
+    tok: john2_25_tok, lang: 'greek', book: 43, ch: 2, vs: 25, bhsCh: 2, bhsVs: 25,
+    isProtected: false, isCompound: false, witnessIdx: gate135Witness, verseCleanAnchors: []
+  });
+
+  // Pos 4: Matt 12:29 #4 (أَحَدٌ, G5100, τις, RI ----NSM-) MUST be preserved/accepted!
+  const matt12_29_r4 = loadVerseRowsForV20Gate(40, 12, 29).find(r => r.arPos === 4);
+  const matt12_29_tok = sblByBook[40].get('12:29').find(t => t.index === matt12_29_r4.origPos);
+  const g135_matt1229_guard = checkGreekG5100G5101Guard(matt12_29_r4, matt12_29_tok);
+  const matt12_29_sliceB = evalSliceB135({
+    r: {
+      ...matt12_29_r4,
+      origWord: 'τι',
+      wms: matt12_29_r4.wms.map(w => ({ ...w, origComponent: matt12_29_r4.origSurface, origMorph: matt12_29_r4.origMorph })),
+      st: { overall: false, lexical: true, sourceLocator: true, morphology: true, lemmaSurface: false }
+    },
+    tok: matt12_29_tok, lang: 'greek', book: 40, ch: 12, vs: 29, bhsCh: 12, bhsVs: 29,
+    isProtected: false, isCompound: false, witnessIdx: gate135Witness, verseCleanAnchors: []
+  });
+
+  assert(
+    g135_1john.moves.length === 0 && g135_1john.rejectedCandidates.some(x => x.reason.startsWith('DEFERRED_COMPETING_ARABIC_CLAIMS_ON_SAME_TRIPLE')) &&
+    g135_rev.moves.length === 0 && g135_rev.rejectedCandidates.some(x => x.reason.startsWith('DEFERRED_COMPETING_ARABIC_CLAIMS_ON_SAME_TRIPLE')) &&
+    g135_john225_guard && g135_john225_guard.startsWith('DEFERRED_G5100_INDEFINITE_ON_INTERROGATIVE_ARABIC') &&
+    !john2_25_sliceB.accepted && String(john2_25_sliceB.reason).startsWith('DEFERRED_G5100_INDEFINITE_ON_INTERROGATIVE_ARABIC') &&
+    g135_matt1229_guard === null && matt12_29_sliceB.accepted,
+    'Gate 135 (Engine v1.24.1 Competing-Claims & G5100/G5101 Guards): 1 John 3:12 #15, Rev 7:12 #9, & John 2:25 #12 (مَا->G5100) ALL strictly REJECTED; valid Matt 12:29 #4 (أَحَدٌ->G5100 τις) ACCEPTED',
+    JSON.stringify({
+      john1_3_12: g135_1john.rejectedCandidates.map(x => x.reason),
+      rev7_12: g135_rev.rejectedCandidates.map(x => x.reason),
+      john2_25_guard: g135_john225_guard,
+      john2_25_sliceB: john2_25_sliceB.reason,
+      matt12_29_guard: g135_matt1229_guard,
+      matt12_29_sliceB: { accepted: matt12_29_sliceB.accepted, reason: matt12_29_sliceB.reason }
+    })
+  );
 }
 
 console.log('\n================================================================================');

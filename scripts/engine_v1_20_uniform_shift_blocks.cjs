@@ -61,7 +61,8 @@ const {
 } = require('./engine_v1_18_strict_monotonic_exact_triple.cjs');
 const {
   deriveStrictSliceAMorph,
-  parseArabicPrepSuffixPersonNumber
+  parseArabicPrepSuffixPersonNumber,
+  checkGreekG5100G5101Guard
 } = require('./engine_v1_19_verified_link_morph_and_lemma.cjs');
 
 const AR_VALID_CONJ_RE = /^(?:[وف])?(?:و|ف|ثم|او|ام|بل|لكن|اما|ايضا|كي|لكي|لئلا|حت[ىي]|اذا|اذ|لو|لولا|كما|بينما|لما|انما|حيث|الا|(?:ل|ب)?ان(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?|لكن(?:ي|ني|ك|كم|كن|كما|ه|ها|هم|هن|هما|نا)?)$/;
@@ -191,6 +192,11 @@ function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) 
         witnessCount: 0
       };
     }
+  }
+  // v1.24.1 Guard: Greek G5100 (indefinite τις) vs G5101 (interrogative τίς)
+  if (isGreek) {
+    const g5100Err = checkGreekG5100G5101Guard(r, targetTok);
+    if (g5100Err) return { ok: false, reason: g5100Err, derived, witnessCount: 0 };
   }
   // v1.23 Guard 1: Standalone Arabic nominative personal pronoun (e.g. هُوَ / وَهُوَ) cannot map to Greek definite article (RA, e.g. 1 John 3:11 #3 ἡ, Philemon 1:12 #5 τὰ)
   if (isGreek && /^RA\b/.test(targetTok.morph || '') && AR_NOMINATIVE_INDEP_PRON_RE.test(arCleanRel)) {

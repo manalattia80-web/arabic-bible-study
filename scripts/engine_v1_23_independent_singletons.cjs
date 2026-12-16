@@ -111,6 +111,13 @@ function evaluateVerseIndependentSingletons({
   const candidates = [];
   const rejected = [];
 
+  // Pass 1 (v1.24.1 Pre-Guard Competing Claims Check):
+  // Collect ALL alerted non-syntactic rows in the verse that match a unique source exact-triple
+  // BEFORE filtering by occupancy/crossing/contextual guards, so a rejected rival (which may be
+  // the true counterpart, e.g. 1 John 3:12 #12 vs #15, Rev 7:12 #8 vs #9) blocks the remaining claimant!
+  const matchedRows = [];
+  const claimCountByTargetPos = new Map();
+
   for (const r of nonSynt) {
     if (r.st && r.st.overall) continue;
     if ((r.locator && r.locator.startsWith('TR:')) || r.morphSource === 'morphgnt_tr' || r.verifiedSource === 'morphgnt_tr') continue;
@@ -137,8 +144,24 @@ function evaluateVerseIndependentSingletons({
     }
     if (matches.length !== 1) continue;
     const targetTok = matches[0];
-    const delta = targetTok.index - r.origPos;
+    claimCountByTargetPos.set(targetTok.index, (claimCountByTargetPos.get(targetTok.index) || 0) + 1);
+    matchedRows.push({ r, targetTok, delta: targetTok.index - r.origPos });
+  }
+
+  // Pass 2: Evaluate each displaced unique-triple candidate against competing claims, occupancy, crossing, and contextual guards
+  for (const { r, targetTok, delta } of matchedRows) {
     if (delta === 0) continue;
+
+    const totalClaimants = claimCountByTargetPos.get(targetTok.index) || 0;
+    if (totalClaimants > 1) {
+      rejected.push({
+        row: r,
+        targetPos: targetTok.index,
+        delta,
+        reason: `DEFERRED_COMPETING_ARABIC_CLAIMS_ON_SAME_TRIPLE(row=#${r.arPos}->w${targetTok.index},claimants=${totalClaimants})`
+      });
+      continue;
+    }
 
     // 1. Target MUST be 100% FREE against EVERY other row in the verse (clean, alerted, or AR_SYNTACTIC real WMS)
     let occupiedByOther = false;
