@@ -188,6 +188,13 @@ function evaluateVerseV125Positions({
       rejected.push({ arPos: a.arPos, reason: 'DEFERRED_GREEK_ARTICLE_IN_NON_MONOTONIC_SWAP' });
       continue;
     }
+    // v1.25.1 Guard: Bare preposition (#a) cannot invert AFTER an adjacent noun/adj (#b) in 1B swap (e.g. Ezek 32:4 #2 عَلَى -> עַל after #3 الأَرْضِ -> בָאָרֶץ)
+    const aIsBarePrep = isGreek ? /^P-\b/.test(ta.morph || '') : /^(?:[HA]C\/)?[HA]R$/.test(ta.morph || '');
+    const bIsNominal = isGreek ? /^[NA]-\b/.test(tb.morph || '') : /(?:^|\/)[HA]?[NA]/.test(tb.morph || '');
+    if (aIsBarePrep && bIsNominal) {
+      rejected.push({ arPos: a.arPos, reason: 'DEFERRED_BARE_PREP_INVERTED_AFTER_NOUN_IN_SWAP' });
+      continue;
+    }
 
     // Must not collide with or cross ANY outside row in the verse
     const pairIds = new Set([a.id, b.id]);
@@ -528,8 +535,8 @@ function runIsolatedV125() {
           });
         }
       } else if (r.st.lexical && r.st.sourceLocator && r.st.morphology && !r.st.lemmaSurface) {
-        // Exact triple already matches unique source token at locked position -> canonical orig_word fix is safe even in local order inversion
-        const resB = evaluateRowSliceBLemma({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, hebLexMap: strongsLexicon, verseCleanAnchors: [] });
+        // v1.25.1: ALWAYS enforce verseCleanAnchors in Slice 3 so anchor-crossing links (e.g. Mark 2:21 #7, Matt 3:4 #11, Luke 8:29 #10) are strictly rejected!
+        const resB = evaluateRowSliceBLemma({ r, tok, lang, book, ch, vs, bhsCh, bhsVs, isProtected, isCompound, witnessIdx, hebLexMap: strongsLexicon, verseCleanAnchors });
         if (resB.accepted) {
           slice3Recs.push({
             slice: 'slice3_canonical_lemma',

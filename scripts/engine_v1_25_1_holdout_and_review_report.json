@@ -1,0 +1,908 @@
+{
+  "generatedAt": "2026-12-16T11:26:54.002Z",
+  "seed": "engine-v1.25.1-multilingual-holdout-v2-2026-12-16",
+  "exclusionRegistryCount": 3932,
+  "overlapWithExclusionRegistry": 0,
+  "eligiblePoolCountsAfterExclusions": {
+    "s1B_greek": 32,
+    "s1B_hebrew": 103,
+    "s1C_greek": 63,
+    "s1C_hebrew": 373,
+    "s2_aramaic": 0,
+    "s2_hebrew": 71,
+    "s3_any": 0
+  },
+  "sampleVerseCount": 20,
+  "sampleByLanguage": {
+    "hebrew": 13,
+    "greek": 7,
+    "aramaic": 0
+  },
+  "totalRecords": 299,
+  "baseClean": 117,
+  "outClean": 142,
+  "deltaClean": 25,
+  "pa": 0,
+  "sampleVerses": [
+    {
+      "vk": "44:5:7",
+      "stratum": "slice1B_swap_greek",
+      "lang": "greek",
+      "totalRecords": 15,
+      "baseClean": 2,
+      "outClean": 4,
+      "deltaClean": 2,
+      "pa": 0,
+      "arVerseText": "ثُمَّ حَدَثَ بَعْدَ مُدَّةِ نَحْوِ ثَلاَثِ سَاعَاتٍ أَنَّ امْرَأَتَهُ دَخَلَتْ وَلَيْسَ لَهَا خَبَرُ مَا جَرَى",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "greek",
+          "arPos": 1,
+          "arWord": "ثُمَّ",
+          "strongsId": "G1161",
+          "origSurface": "δὲ",
+          "origMorph": "C- --------",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 1,
+            "verified_locator": "SBLGNT:B44.C5.V7.w1"
+          },
+          "after": {
+            "orig_word_position": 2,
+            "verified_locator": "SBLGNT:B44.C5.V7.w2"
+          },
+          "sourceTokenAtPos": "δὲ",
+          "cleanAfter": true
+        },
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "greek",
+          "arPos": 2,
+          "arWord": "حَدَثَ",
+          "strongsId": "G1096",
+          "origSurface": "Ἐγένετο",
+          "origMorph": "V- 3AMI-S--",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 2,
+            "verified_locator": "SBLGNT:B44.C5.V7.w2"
+          },
+          "after": {
+            "orig_word_position": 1,
+            "verified_locator": "SBLGNT:B44.C5.V7.w1"
+          },
+          "sourceTokenAtPos": "Ἐγένετο",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "50:1:15",
+      "stratum": "slice1B_swap_greek",
+      "lang": "greek",
+      "totalRecords": 11,
+      "baseClean": 6,
+      "outClean": 8,
+      "deltaClean": 2,
+      "pa": 0,
+      "arVerseText": "أَمَّا قَوْمٌ فَعَنْ حَسَدٍ وَخِصَامٍ يَكْرِزُونَ بِالْمَسِيحِ وَأَمَّا قَوْمٌ فَعَنْ مَسَرَّةٍ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "greek",
+          "arPos": 1,
+          "arWord": "أَمَّا",
+          "strongsId": "G3303",
+          "origSurface": "μὲν",
+          "origMorph": "C- --------",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 1,
+            "verified_locator": "SBLGNT:B50.C1.V15.w1"
+          },
+          "after": {
+            "orig_word_position": 2,
+            "verified_locator": "SBLGNT:B50.C1.V15.w2"
+          },
+          "sourceTokenAtPos": "μὲν",
+          "cleanAfter": true
+        },
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "greek",
+          "arPos": 2,
+          "arWord": "قَوْمٌ",
+          "strongsId": "G5100",
+          "origSurface": "Τινὲς",
+          "origMorph": "RI ----NPM-",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 2,
+            "verified_locator": "SBLGNT:B50.C1.V15.w2"
+          },
+          "after": {
+            "orig_word_position": 1,
+            "verified_locator": "SBLGNT:B50.C1.V15.w1"
+          },
+          "sourceTokenAtPos": "Τινὲς",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "42:6:34",
+      "stratum": "slice1B_swap_greek",
+      "lang": "greek",
+      "totalRecords": 19,
+      "baseClean": 6,
+      "outClean": 8,
+      "deltaClean": 2,
+      "pa": 0,
+      "arVerseText": "وَإِنْ أَقْرَضْتُمُ الَّذِينَ تَرْجُونَ أَنْ تَسْتَرِدُّوا مِنْهُمْ فَأَيُّ فَضْل لَكُمْ فَإِنَّ الْخُطَاةَ أَيْضًا يُقْرِضُونَ الْخُطَاةَ لِكَيْ يَسْتَرِدُّوا مِنْهُمُ الْمِثْلَ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "greek",
+          "arPos": 12,
+          "arWord": "الْخُطَاةَ",
+          "strongsId": "G268",
+          "origSurface": "ἁμαρτωλοὶ",
+          "origMorph": "A- ----NPM-",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 12,
+            "verified_locator": "SBLGNT:B42.C6.V34.w12"
+          },
+          "after": {
+            "orig_word_position": 13,
+            "verified_locator": "SBLGNT:B42.C6.V34.w13"
+          },
+          "sourceTokenAtPos": "ἁμαρτωλοὶ",
+          "cleanAfter": true
+        },
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "greek",
+          "arPos": 13,
+          "arWord": "أَيْضًا",
+          "strongsId": "G2532",
+          "origSurface": "καὶ",
+          "origMorph": "D- --------",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 13,
+            "verified_locator": "SBLGNT:B42.C6.V34.w13"
+          },
+          "after": {
+            "orig_word_position": 12,
+            "verified_locator": "SBLGNT:B42.C6.V34.w12"
+          },
+          "sourceTokenAtPos": "καὶ",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "2:3:15",
+      "stratum": "slice1B_swap_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 28,
+      "baseClean": 2,
+      "outClean": 4,
+      "deltaClean": 2,
+      "pa": 0,
+      "arVerseText": "وَقَالَ اللهُ أَيْضًا لِمُوسَى: «هكَذَا تَقُولُ لِبَنِي إِسْرَائِيلَ: يَهْوَهْ إِلهُ آبَائِكُمْ، إِلهُ إِبْرَاهِيمَ وَإِلهُ إِسْحَاقَ وَإِلهُ يَعْقُوبَ أَرْسَلَنِي إِلَيْكُمْ. هذَا اسْمِي إِلَى الأَبَدِ وَهذَا ذِكْرِي إِلَى دَوْرٍ فَدَوْرٍ.",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "hebrew",
+          "arPos": 2,
+          "arWord": "اللهُ",
+          "strongsId": "H430",
+          "origSurface": "אֱלֹהִ֜ים",
+          "origMorph": "HNcmpa",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 2,
+            "verified_locator": "OSHB:B2.C3.V15.w2"
+          },
+          "after": {
+            "orig_word_position": 3,
+            "verified_locator": "OSHB:B2.C3.V15.w3"
+          },
+          "sourceTokenAtPos": "אֱלֹהִ֜ים",
+          "cleanAfter": true
+        },
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "hebrew",
+          "arPos": 3,
+          "arWord": "أَيْضًا",
+          "strongsId": "H5750",
+          "origSurface": "ע֨וֹד",
+          "origMorph": "HD",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 3,
+            "verified_locator": "OSHB:B2.C3.V15.w3"
+          },
+          "after": {
+            "orig_word_position": 2,
+            "verified_locator": "OSHB:B2.C3.V15.w2"
+          },
+          "sourceTokenAtPos": "ע֨וֹד",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "21:3:4",
+      "stratum": "slice1B_swap_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 8,
+      "baseClean": 0,
+      "outClean": 2,
+      "deltaClean": 2,
+      "pa": 0,
+      "arVerseText": "لِلْبُكَاءِ وَقْتٌ وَلِلضَّحْكِ وَقْتٌ لِلنَّوْحِ وَقْتٌ وَلِلرَّقْصِ وَقْتٌ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "hebrew",
+          "arPos": 1,
+          "arWord": "لِلْبُكَاءِ",
+          "strongsId": "H1058",
+          "origSurface": "לִבְכּוֹת֙",
+          "origMorph": "HR/Vqc",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 1,
+            "verified_locator": "OSHB:B21.C3.V4.w1"
+          },
+          "after": {
+            "orig_word_position": 2,
+            "verified_locator": "OSHB:B21.C3.V4.w2"
+          },
+          "sourceTokenAtPos": "לִבְכּוֹת֙",
+          "cleanAfter": true
+        },
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "hebrew",
+          "arPos": 2,
+          "arWord": "وَقْتٌ",
+          "strongsId": "H6256",
+          "origSurface": "עֵ֤ת",
+          "origMorph": "HNcbsa",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 2,
+            "verified_locator": "OSHB:B21.C3.V4.w2"
+          },
+          "after": {
+            "orig_word_position": 1,
+            "verified_locator": "OSHB:B21.C3.V4.w1"
+          },
+          "sourceTokenAtPos": "עֵ֤ת",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "5:19:2",
+      "stratum": "slice1B_swap_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 12,
+      "baseClean": 7,
+      "outClean": 9,
+      "deltaClean": 2,
+      "pa": 0,
+      "arVerseText": "تَفْرِزُ لِنَفْسِكَ ثَلاَثَ مُدُنٍ فِي وَسَطِ أَرْضِكَ الَّتِي يُعْطِيكَ الرَّبُّ إِلهُكَ لِتَمْتَلِكَهَا",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "hebrew",
+          "arPos": 9,
+          "arWord": "يُعْطِيكَ",
+          "strongsId": "H5414",
+          "origSurface": "נֹתֵ֥ן",
+          "origMorph": "HVqrmsa",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 9,
+            "verified_locator": "OSHB:B5.C19.V2.w9"
+          },
+          "after": {
+            "orig_word_position": 10,
+            "verified_locator": "OSHB:B5.C19.V2.w10"
+          },
+          "sourceTokenAtPos": "נֹתֵ֥ן",
+          "cleanAfter": true
+        },
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1B_adjacent_exact_triple_swap",
+          "lang": "hebrew",
+          "arPos": 10,
+          "arWord": "الرَّبُّ",
+          "strongsId": "H3068",
+          "origSurface": "יְהוָ֣ה",
+          "origMorph": "HNp",
+          "reason": "1B_ADJACENT_EXACT_TRIPLE_SWAP",
+          "before": {
+            "orig_word_position": 10,
+            "verified_locator": "OSHB:B5.C19.V2.w10"
+          },
+          "after": {
+            "orig_word_position": 8,
+            "verified_locator": "OSHB:B5.C19.V2.w8"
+          },
+          "sourceTokenAtPos": "יְהוָ֣ה",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "62:5:3",
+      "stratum": "slice1C_inv_greek",
+      "lang": "greek",
+      "totalRecords": 11,
+      "baseClean": 9,
+      "outClean": 10,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "فَإِنَّ هذِهِ هِيَ مَحَبَّةُ اللهِ أَنْ نَحْفَظَ وَصَايَاهُ وَوَصَايَاهُ لَيْسَتْ ثَقِيلَةً",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1C_adjacent_clean_inversion_singleton",
+          "lang": "greek",
+          "arPos": 8,
+          "arWord": "وَصَايَاهُ",
+          "strongsId": "G1785",
+          "origSurface": "ἐντολὰς",
+          "origMorph": "N- ----APF-",
+          "reason": "1C_ADJACENT_CLEAN_INVERSION_SINGLETON",
+          "before": {
+            "orig_word_position": 8,
+            "verified_locator": "SBLGNT:B62.C5.V3.w8"
+          },
+          "after": {
+            "orig_word_position": 10,
+            "verified_locator": "SBLGNT:B62.C5.V3.w10"
+          },
+          "sourceTokenAtPos": "ἐντολὰς",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "42:23:28",
+      "stratum": "slice1C_inv_greek",
+      "lang": "greek",
+      "totalRecords": 16,
+      "baseClean": 7,
+      "outClean": 8,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "فَالْتَفَتَ إِلَيْهِنَّ يَسُوعُ وَقَالَ: «يَا بَنَاتِ أُورُشَلِيمَ، لاَ تَبْكِينَ عَلَيَّ بَلِ ابْكِينَ عَلَى أَنْفُسِكُنَّ وَعَلَى أَوْلاَدِكُنَّ،",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1C_adjacent_clean_inversion_singleton",
+          "lang": "greek",
+          "arPos": 11,
+          "arWord": "بَلِ",
+          "strongsId": "G4133",
+          "origSurface": "πλὴν",
+          "origMorph": "C- --------",
+          "reason": "1C_ADJACENT_CLEAN_INVERSION_SINGLETON",
+          "before": {
+            "orig_word_position": 10,
+            "verified_locator": "SBLGNT:B42.C23.V28.w10"
+          },
+          "after": {
+            "orig_word_position": 14,
+            "verified_locator": "SBLGNT:B42.C23.V28.w14"
+          },
+          "sourceTokenAtPos": "πλὴν",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "44:16:26",
+      "stratum": "slice1C_inv_greek",
+      "lang": "greek",
+      "totalRecords": 16,
+      "baseClean": 3,
+      "outClean": 4,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "فَحَدَثَ بَغْتَةً زَلْزَلَةٌ عَظِيمَةٌ حَتَّى تَزَعْزَعَتْ أَسَاسَاتُ السِّجْنِ فَانْفَتَحَتْ فِي الْحَالِ الأَبْوَابُ كُلُّهَا وَانْفَكَّتْ قُيُودُ الْجَمِيعِ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1C_adjacent_clean_inversion_singleton",
+          "lang": "greek",
+          "arPos": 16,
+          "arWord": "الْجَمِيعِ",
+          "strongsId": "G3956",
+          "origSurface": "πάντων",
+          "origMorph": "A- ----GPM-",
+          "reason": "1C_ADJACENT_CLEAN_INVERSION_SINGLETON",
+          "before": {
+            "orig_word_position": 16,
+            "verified_locator": "SBLGNT:B44.C16.V26.w16"
+          },
+          "after": {
+            "orig_word_position": 19,
+            "verified_locator": "SBLGNT:B44.C16.V26.w19"
+          },
+          "sourceTokenAtPos": "πάντων",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "23:11:11",
+      "stratum": "slice1C_inv_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 31,
+      "baseClean": 3,
+      "outClean": 4,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "وَيَكُونُ فِي ذلِكَ الْيَوْمِ أَنَّ السَّيِّدَ يُعِيدُ يَدَهُ ثَانِيَةً لِيَقْتَنِيَ بَقِيَّةَ شَعْبِهِ الَّتِي بَقِيَتْ مِنْ أَشُّورَ وَمِنْ مِصْرَ وَمِنْ فَتْرُوسَ وَمِنْ كُوشَ وَمِنْ عِيلاَمَ وَمِنْ شِنْعَارَ وَمِنْ حَمَاةَ وَمِنْ جَزَائِرِ الْبَحْرِ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1C_adjacent_clean_inversion_singleton",
+          "lang": "hebrew",
+          "arPos": 4,
+          "arWord": "الْيَوْمِ",
+          "strongsId": "H3117",
+          "origSurface": "בַּיּ֣וֹם",
+          "origMorph": "HRd/Ncmsa",
+          "reason": "1C_ADJACENT_CLEAN_INVERSION_SINGLETON",
+          "before": {
+            "orig_word_position": 4,
+            "verified_locator": "OSHB:B23.C11.V11.w4"
+          },
+          "after": {
+            "orig_word_position": 2,
+            "verified_locator": "OSHB:B23.C11.V11.w2"
+          },
+          "sourceTokenAtPos": "בַּיּ֣וֹם",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "24:11:5",
+      "stratum": "slice1C_inv_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 18,
+      "baseClean": 8,
+      "outClean": 9,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "لأُقِيمَ الْحَلْفَ الَّذِي حَلَفْتُ لآبَائِكُمْ أَنْ أُعْطِيَهُمْ أَرْضًا تَفِيضُ لَبَنًا وَعَسَلاً كَهذَا الْيَوْمِ فَأَجَبْتُ وَقُلْتُ آمِينَ يَا رَبُّ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1C_adjacent_clean_inversion_singleton",
+          "lang": "hebrew",
+          "arPos": 12,
+          "arWord": "كَهذَا",
+          "strongsId": "H2088",
+          "origSurface": "הַזֶּ֑ה",
+          "origMorph": "HTd/Pdxms",
+          "reason": "1C_ADJACENT_CLEAN_INVERSION_SINGLETON",
+          "before": {
+            "orig_word_position": 12,
+            "verified_locator": "OSHB:B24.C11.V5.w12"
+          },
+          "after": {
+            "orig_word_position": 15,
+            "verified_locator": "OSHB:B24.C11.V5.w15"
+          },
+          "sourceTokenAtPos": "הַזֶּ֑ה",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "23:7:20",
+      "stratum": "slice1C_inv_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 18,
+      "baseClean": 4,
+      "outClean": 5,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "فِي ذلِكَ الْيَوْمِ يَحْلِقُ السَّيِّدُ بِمُوسَى مُسْتَأْجَرَةٍ فِي عَبْرِ النَّهْرِ بِمَلِكِ أَشُّورَ الرَّأْسَ وَشَعْرَ الرِّجْلَيْنِ وَتَنْزِعُ اللِّحْيَةَ أَيْضًا",
+      "modifiedRows": [
+        {
+          "slice": "slice1_positions",
+          "subSlice": "1C_adjacent_clean_inversion_singleton",
+          "lang": "hebrew",
+          "arPos": 3,
+          "arWord": "الْيَوْمِ",
+          "strongsId": "H3117",
+          "origSurface": "בַּיּ֣וֹם",
+          "origMorph": "HRd/Ncmsa",
+          "reason": "1C_ADJACENT_CLEAN_INVERSION_SINGLETON",
+          "before": {
+            "orig_word_position": 3,
+            "verified_locator": "OSHB:B23.C7.V20.w3"
+          },
+          "after": {
+            "orig_word_position": 1,
+            "verified_locator": "OSHB:B23.C7.V20.w1"
+          },
+          "sourceTokenAtPos": "בַּיּ֣וֹם",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "24:42:9",
+      "stratum": "slice2_morph_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 14,
+      "baseClean": 10,
+      "outClean": 11,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "وَقَالَ لَهُمْ هكَذَا قَالَ الرَّبُّ إِلهُ إِسْرَائِيلَ الَّذِي أَرْسَلْتُمُونِي إِلَيْهِ لِكَيْ أُلْقِيَ تَضَرُّعَكُمْ أَمَامَهُ",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "subSlice": null,
+          "lang": "hebrew",
+          "arPos": 2,
+          "arWord": "لَهُمْ",
+          "strongsId": "H413",
+          "origSurface": "אֲלֵיהֶ֔ם",
+          "origMorph": "HR/Sp3mp",
+          "reason": "UNIQUE_TRIPLE_DERIVED_MORPH(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אֲלֵיהֶ֔ם",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "19:132:11",
+      "stratum": "slice2_morph_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 13,
+      "baseClean": 7,
+      "outClean": 8,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "أَقْسَمَ الرَّبُّ لِدَاوُدَ بِالْحَقِّ لاَ يَرْجعُ عَنْهُ مِنْ ثَمَرَةِ بَطْنِكَ أَجْعَلُ عَلَى كُرْسِيِّكَ",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "subSlice": null,
+          "lang": "hebrew",
+          "arPos": 7,
+          "arWord": "عَنْهُ",
+          "strongsId": "H4480",
+          "origSurface": "מִ֫מֶּ֥נָּה",
+          "origMorph": "HR/Sp3fs",
+          "reason": "UNIQUE_TRIPLE_DERIVED_MORPH(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "feminine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "מִ֫מֶּ֥נָּה",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "18:27:23",
+      "stratum": "slice2_morph_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 7,
+      "baseClean": 2,
+      "outClean": 4,
+      "deltaClean": 2,
+      "pa": 0,
+      "arVerseText": "يَصْفِقُونَ عَلَيْهِ بِأَيْدِيهِمْ وَيَصْفِرُونَ عَلَيْهِ مِنْ مَكَانِهِ",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "subSlice": null,
+          "lang": "hebrew",
+          "arPos": 2,
+          "arWord": "عَلَيْهِ",
+          "strongsId": "H5921",
+          "origSurface": "עָלֵ֣ימוֹ",
+          "origMorph": "HR/Sp3ms",
+          "reason": "UNIQUE_TRIPLE_DERIVED_MORPH(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "עָלֵ֣ימוֹ",
+          "cleanAfter": true
+        },
+        {
+          "slice": "slice2_derived_morph",
+          "subSlice": null,
+          "lang": "hebrew",
+          "arPos": 5,
+          "arWord": "عَلَيْهِ",
+          "strongsId": "H5921",
+          "origSurface": "עָ֝לָ֗יו",
+          "origMorph": "HR/Sp3ms",
+          "reason": "UNIQUE_TRIPLE_DERIVED_MORPH(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "עָ֝לָ֗יו",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "24:26:4",
+      "stratum": "slice2_morph_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 15,
+      "baseClean": 12,
+      "outClean": 14,
+      "deltaClean": 2,
+      "pa": 0,
+      "arVerseText": "وَتَقُولُ لَهُمْ هكَذَا قَالَ الرَّبُّ إِنْ لَمْ تَسْمَعُوا لِي لِتَسْلُكُوا فِي شَرِيعَتِي الَّتِي جَعَلْتُهَا أَمَامَكُمْ",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "subSlice": null,
+          "lang": "hebrew",
+          "arPos": 2,
+          "arWord": "لَهُمْ",
+          "strongsId": "H413",
+          "origSurface": "אֲלֵיהֶ֔ם",
+          "origMorph": "HR/Sp3mp",
+          "reason": "UNIQUE_TRIPLE_DERIVED_MORPH(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אֲלֵיהֶ֔ם",
+          "cleanAfter": true
+        },
+        {
+          "slice": "slice2_derived_morph",
+          "subSlice": null,
+          "lang": "hebrew",
+          "arPos": 9,
+          "arWord": "لِي",
+          "strongsId": "H413",
+          "origSurface": "אֵלַ֔י",
+          "origMorph": "HR/Sp1cs",
+          "reason": "UNIQUE_TRIPLE_DERIVED_MORPH(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אֵלַ֔י",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "1:37:22",
+      "stratum": "slice2_morph_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 24,
+      "baseClean": 17,
+      "outClean": 18,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "وَقَالَ لَهُمْ رَأُوبَيْنُ لاَ تَسْفِكُوا دَمًا اِطْرَحُوهُ فِي هذِهِ الْبِئْرِ الَّتِي فِي الْبَرِّيَّةِ وَلاَ تَمُدُّوا إِلَيْهِ يَدًا لِكَيْ يُنْقِذَهُ مِنْ أَيْدِيهِمْ لِيَرُدَّهُ إِلَى أَبِيهِ",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "subSlice": null,
+          "lang": "hebrew",
+          "arPos": 2,
+          "arWord": "لَهُمْ",
+          "strongsId": "H413",
+          "origSurface": "אֲלֵהֶ֣ם",
+          "origMorph": "HR/Sp3mp",
+          "reason": "UNIQUE_TRIPLE_DERIVED_MORPH(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אֲלֵהֶ֣ם",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "44:10:46",
+      "stratum": "deferred_unmodified_greek",
+      "lang": "greek",
+      "totalRecords": 10,
+      "baseClean": 7,
+      "outClean": 7,
+      "deltaClean": 0,
+      "pa": 0,
+      "arVerseText": "لأَنَّهُمْ كَانُوا يَسْمَعُونَهُمْ يَتَكَلَّمُونَ بِأَلْسِنَةٍ وَيُعَظِّمُونَ اللهَ حِينَئِذٍ أَجَابَ بُطْرُسُ",
+      "modifiedRows": []
+    },
+    {
+      "vk": "20:8:30",
+      "stratum": "deferred_unmodified_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 10,
+      "baseClean": 4,
+      "outClean": 4,
+      "deltaClean": 0,
+      "pa": 0,
+      "arVerseText": "كُنْتُ عِنْدَهُ صَانِعًا وَكُنْتُ كُلَّ يَوْمٍ لَذَّتَهُ فَرِحَةً دَائِمًا قُدَّامَهُ",
+      "modifiedRows": []
+    },
+    {
+      "vk": "13:1:16",
+      "stratum": "deferred_unmodified_hebrew",
+      "lang": "hebrew",
+      "totalRecords": 3,
+      "baseClean": 1,
+      "outClean": 1,
+      "deltaClean": 0,
+      "pa": 0,
+      "arVerseText": "وَالأَرْوَادِيَّ وَالصَّمَّارِيَّ وَالْحَمَاثِيَّ",
+      "modifiedRows": []
+    }
+  ]
+}

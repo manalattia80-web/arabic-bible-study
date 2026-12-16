@@ -3933,6 +3933,78 @@ try {
       galRejected: neg137_gal.rejected.map(x => x.reason), ephRejected: neg137_eph.rejected.map(x => x.reason)
     })
   );
+
+  // =========================================================================
+  // GATE 138: Engine v1.25.1 Negative Guards for All 5 Independent-Audit Findings
+  //   1. Matt 28:9 #11 (لَكُمَا 2d -> G846 αὐτοῦ 3s RP)
+  //   2. 2 Cor 9:11 #4/#5 (شَيْءٍ -> G3956 πᾶσαν & لِكُلِّ -> G1519 εἰς)
+  //   3. Mark 2:21 #7 (جَدِيدَةٍ -> G2537 καινὸν@w18 crossing clean anchors in Slice 3)
+  //   4. Matt 3:4 #11 (مِنْ -> G575 ἀπὸ@w9 crossing clean anchors in Slice 3)
+  //   5. Luke 8:29 #10 (مُنْذُ -> G575 ἀπὸ@w8 crossing clean anchors in Slice 3)
+  // =========================================================================
+  const gate138Witness = buildGate125RealWitnessIndex(['G846', 'G3956', 'G1519', 'G2537', 'G575']);
+
+  // 1. Matt 28:9 #11 (لَكُمَا -> G846 αὐτοῦ RP ----GSM-)
+  const matt28_9_rows = loadVerseRowsForV20Gate(40, 28, 9);
+  for (const r of matt28_9_rows) {
+    if (r.arPos === 11) {
+      r.origPos = 11; r.locator = 'SBLGNT:B40.C28.V9.w11'; r.wms = r.wms.map(w => ({ ...w, origPos: 11 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const neg138_matt28 = evaluateVerseV125Positions({
+    book: 40, ch: 28, vs: 9, bhsCh: 28, bhsVs: 9, lang: 'greek',
+    tokens: sblByBook[40].get('28:9'), rows: matt28_9_rows, isProtected: false, witnessIdx: gate138Witness
+  });
+
+  // 2. 2 Cor 9:11 #4/#5 (شَيْءٍ -> πᾶσαν & لِكُلِّ -> εἰς)
+  const cor2_9_11_rows = loadVerseRowsForV20Gate(47, 9, 11);
+  for (const r of cor2_9_11_rows) {
+    if (r.arPos === 4 || r.arPos === 5) {
+      r.origPos = r.arPos; r.locator = `SBLGNT:B47.C9.V11.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else { r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }; }
+  }
+  const neg138_2cor9 = evaluateVerseV125Positions({
+    book: 47, ch: 9, vs: 11, bhsCh: 9, bhsVs: 11, lang: 'greek',
+    tokens: sblByBook[47].get('9:11'), rows: cor2_9_11_rows, isProtected: false, witnessIdx: gate138Witness
+  });
+
+  // 3-5. Slice 3 with real verseCleanAnchors rejects Mark 2:21 #7, Matt 3:4 #11, & Luke 8:29 #10
+  function testSlice3AnchorReject(book, ch, vs, targetArPos) {
+    const rows = loadVerseRowsForV20Gate(book, ch, vs);
+    const r = rows.find(x => x.arPos === targetArPos);
+    const tok = sblByBook[book].get(`${ch}:${vs}`).find(t => t.index === r.origPos);
+    const anchors = rows.filter(x => x.arPos !== targetArPos && x.origPos).map(x => ({ id: x.id, arPos: x.arPos, minPos: x.origPos, maxPos: x.origPos }));
+    return evalSliceB135({
+      r: {
+        ...r,
+        wms: r.wms.map(w => ({ ...w, origComponent: r.origSurface, origMorph: r.origMorph })),
+        st: { overall: false, lexical: true, sourceLocator: true, morphology: true, lemmaSurface: false }
+      },
+      tok, lang: 'greek', book, ch, vs, bhsCh: ch, bhsVs: vs,
+      isProtected: false, isCompound: false, witnessIdx: gate138Witness, verseCleanAnchors: anchors
+    });
+  }
+  const neg138_mark2 = testSlice3AnchorReject(41, 2, 21, 7);
+  const neg138_matt3 = testSlice3AnchorReject(40, 3, 4, 11);
+  const neg138_luke8 = testSlice3AnchorReject(42, 8, 29, 10);
+
+  assert(
+    neg138_matt28.moves.length === 0 && neg138_matt28.rejected.some(x => String(x.reason).startsWith('DEFERRED_ARABIC_GREEK_RP_PERSON_NUMBER_CONFLICT')) &&
+    neg138_2cor9.moves.length === 0 && neg138_2cor9.pairs.length === 0 &&
+    !neg138_mark2.accepted && String(neg138_mark2.reason).startsWith('DEFERRED_CROSSES_CLEAN_ANCHOR') &&
+    !neg138_matt3.accepted && String(neg138_matt3.reason).startsWith('DEFERRED_CROSSES_CLEAN_ANCHOR') &&
+    !neg138_luke8.accepted && String(neg138_luke8.reason).startsWith('DEFERRED_CROSSES_CLEAN_ANCHOR'),
+    'Gate 138 (Engine v1.25.1 All 5 Independent-Audit Negative Cases): Matt 28:9 #11 (RP 2d/3s), 2 Cor 9:11 #4/#5 (شَيْءٍ/لِكُلِّ), Mark 2:21 #7, Matt 3:4 #11, & Luke 8:29 #10 ALL strictly REJECTED',
+    JSON.stringify({
+      matt28: neg138_matt28.rejected.map(x => x.reason),
+      cor2_9: neg138_2cor9.rejected.map(x => x.reason),
+      mark2: neg138_mark2.reason,
+      matt3: neg138_matt3.reason,
+      luke8: neg138_luke8.reason
+    })
+  );
 }
 
 console.log('\n================================================================================');

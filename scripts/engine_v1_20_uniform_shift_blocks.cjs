@@ -219,6 +219,47 @@ function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) 
       };
     }
   }
+  // v1.25.1 Guard 1: Arabic prep+pronominal-suffix person/number MUST agree with Greek personal pronoun RP (e.g. Matt 28:9 #11 "لَكُمَا" 2d vs G846 αὐτοῦ 3s)
+  if (isGreek && /^RP\b/.test(targetTok.morph || '')) {
+    const arPnGrk = parseArabicPrepSuffixPersonNumber(r.arWord);
+    if (arPnGrk) {
+      let grkPerson = null;
+      if (['G1473', 'G3427', 'G3450', 'G1698', 'G1700', 'G2248', 'G2249', 'G2254', 'G2257'].includes(r.strongsId)) grkPerson = '1';
+      else if (['G4771', 'G4671', 'G4674', 'G4675', 'G5209', 'G5210', 'G5213', 'G5216'].includes(r.strongsId)) grkPerson = '2';
+      else if (['G846', 'G1438'].includes(r.strongsId)) grkPerson = '3';
+      const grkNum = derived.morphNumber || null;
+      if ((grkPerson && arPnGrk.person !== grkPerson) ||
+          (grkNum === 'singular' && (arPnGrk.number === 'plural' || arPnGrk.number === 'dual')) ||
+          (grkNum === 'plural' && arPnGrk.number === 'singular')) {
+        return {
+          ok: false,
+          reason: `DEFERRED_ARABIC_GREEK_RP_PERSON_NUMBER_CONFLICT(ar=${arPnGrk.person}${arPnGrk.number[0]},grk=${grkPerson || '?'}${(grkNum || '?')[0]})`,
+          derived,
+          witnessCount: 0
+        };
+      }
+    }
+  }
+  // v1.25.1 Guard 2: Compound Arabic prep+quantifier (e.g. لِكُلِّ / بِكُلِّ) cannot map to a bare preposition (e.g. 2 Cor 9:11 #5 لِكُلِّ -> G1519 εἰς)
+  if (derived.morphPos === 'preposition' && !(r.origMorph && /\/Sp\d/.test(r.origMorph))) {
+    if (/^(?:[وف])?[بلك]كل$/.test(arCleanRel)) {
+      return {
+        ok: false,
+        reason: `DEFERRED_COMPOUND_ARABIC_PREP_QUANTIFIER_ON_BARE_PREP(ar=${arCleanRel},src=${r.strongsId})`,
+        derived,
+        witnessCount: 0
+      };
+    }
+  }
+  // v1.25.1 Guard 3: Arabic "شَيْءٍ/شَيْئًا" ("thing") cannot map standalone to universal quantifier G3956 (πᾶς) / H3605 (כֹּל) (e.g. 2 Cor 9:11 #4 شَيْءٍ -> πᾶσαν)
+  if ((r.strongsId === 'G3956' || r.strongsId === 'H3605') && /^(?:[وفبلك])?شيءا?$/.test(arCleanRel)) {
+    return {
+      ok: false,
+      reason: `DEFERRED_ARABIC_SHAY_ON_UNIVERSAL_QUANTIFIER(ar=${arCleanRel},src=${r.strongsId})`,
+      derived,
+      witnessCount: 0
+    };
+  }
   // v1.23 Guard 2: Explicitly diacritized 3ms perfect Arabic verb كَتَبَ ("wrote") cannot map to a source noun (e.g. 2 Sam 11:15 #1 وَكَتَبَ -> H5612 בַּסֵּפֶר)
   const arDiacClean = (r.arWord || '').replace(/[^\u0621-\u065F\u0670]/g, '');
   if (/(?:^|[وف][\u064E\u064F\u0650]?)كَتَبَ$/.test(arDiacClean) && derived.morphPos === 'noun') {
@@ -229,8 +270,8 @@ function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) 
       witnessCount: 0
     };
   }
-  // v1.19.1 + v1.19.2 HR/Sp* / AR/Sp* pronominal suffix guards
-  if (!isGreek && r.origMorph && /\/Sp\d/.test(r.origMorph) && derived.morphPos === 'preposition') {
+  // v1.19.1 + v1.19.2 + v1.25.1 HR/Sp*, AR/Sp*, and HTo/Sp* pronominal suffix guards (e.g. Gen 40:8 #9 لَهُمَا 3d vs HTo/Sp3ms 3s)
+  if (!isGreek && r.origMorph && /\/Sp\d/.test(r.origMorph) && (derived.morphPos === 'preposition' || /^HTo\/Sp\d/.test(r.origMorph))) {
     const arPn = parseArabicPrepSuffixPersonNumber(r.arWord);
     if (!arPn) {
       return {
@@ -240,7 +281,11 @@ function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) 
         witnessCount: 0
       };
     }
-    if (arPn.person !== derived.morphPerson || arPn.number !== derived.morphNumber) {
+    const numConflict =
+      (arPn.number === 'singular' && derived.morphNumber === 'plural') ||
+      ((arPn.number === 'plural' || arPn.number === 'dual') && derived.morphNumber === 'singular') ||
+      (arPn.number !== 'dual' && arPn.number !== derived.morphNumber);
+    if (arPn.person !== derived.morphPerson || numConflict) {
       return {
         ok: false,
         reason: `DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT(ar=${arPn.person}${arPn.number[0]},src=${derived.morphPerson}${(derived.morphNumber || '?')[0]})`,
