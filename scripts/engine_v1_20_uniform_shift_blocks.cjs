@@ -270,6 +270,15 @@ function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) 
       witnessCount: 0
     };
   }
+  // v1.25.2 Guard: Bare Hebrew direct-object marker H853 (HTo / HC/To, without pronominal suffix /Sp) has no standalone Arabic lexical counterpart (e.g. Gen 30:13 #6, Gen 36:35 #11, Gen 40:23 #7, Lev 8:18 #1, 1Sam 30:18 #4, 1Chr 16:24 #5)
+  if (!isGreek && (r.strongsId === 'H853' || /^(?:HC\/)?H?To$/.test(targetTok.morph || '')) && /^(?:HC\/)?H?To$/.test(targetTok.morph || '')) {
+    return {
+      ok: false,
+      reason: `DEFERRED_BARE_HEBREW_DIRECT_OBJECT_MARKER_H853(ar=${arCleanRel},morph=${targetTok.morph})`,
+      derived,
+      witnessCount: 0
+    };
+  }
   // v1.19.1 + v1.19.2 + v1.25.1 HR/Sp*, AR/Sp*, and HTo/Sp* pronominal suffix guards (e.g. Gen 40:8 #9 لَهُمَا 3d vs HTo/Sp3ms 3s)
   if (!isGreek && r.origMorph && /\/Sp\d/.test(r.origMorph) && (derived.morphPos === 'preposition' || /^HTo\/Sp\d/.test(r.origMorph))) {
     const arPn = parseArabicPrepSuffixPersonNumber(r.arWord);

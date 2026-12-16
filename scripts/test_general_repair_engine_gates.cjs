@@ -4005,6 +4005,72 @@ try {
       luke8: neg138_luke8.reason
     })
   );
+
+  // =========================================================================
+  // GATE 139: Engine v1.25.2 Bare Hebrew H853/HTo Guard (All 6 Cases) & Greek P-/N- Swap Guard
+  // =========================================================================
+  const gate139Witness = buildGate125RealWitnessIndex(['H853', 'G1519', 'G4102']);
+  const htoCases = [
+    { b: 1, c: 30, v: 13, arPos: 6, osKey: 'Gen.30.13' },
+    { b: 1, c: 36, v: 35, arPos: 11, osKey: 'Gen.36.35' },
+    { b: 1, c: 40, v: 23, arPos: 7, osKey: 'Gen.40.23' },
+    { b: 3, c: 8, v: 18, arPos: 1, osKey: 'Lev.8.18' },
+    { b: 9, c: 30, v: 18, arPos: 4, osKey: '1Sam.30.18' },
+    { b: 13, c: 16, v: 24, arPos: 5, osKey: '1Chr.16.24' }
+  ];
+  const htoResults = [];
+  for (const hc of htoCases) {
+    const rows = loadVerseRowsForV20Gate(hc.b, hc.c, hc.v);
+    for (const r of rows) {
+      if (r.arPos === hc.arPos) {
+        r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+      } else {
+        r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+      }
+    }
+    const res = evaluateVerseV125Positions({
+      book: hc.b, ch: hc.c, vs: hc.v, bhsCh: hc.c, bhsVs: hc.v, lang: 'hebrew',
+      tokens: oshbByBook[hc.b].get(hc.osKey), rows, isProtected: false, witnessIdx: gate139Witness
+    });
+    const targetMoved = res.moves.some(m => m.arPos === hc.arPos);
+    const rejectedHto = res.rejected.some(x => x.arPos === hc.arPos && String(x.reason).startsWith('DEFERRED_BARE_HEBREW_DIRECT_OBJECT_MARKER_H853'));
+    htoResults.push({ key: `${hc.osKey}#${hc.arPos}`, targetMoved, rejectedHto, reasons: res.rejected.filter(x => x.arPos === hc.arPos).map(x => x.reason) });
+  }
+
+  // Explicit Greek P- -------- inverted after N- ----ASF- swap test (verifies posTag split fix!)
+  const grkSwapTokens = [
+    { index: 1, lemma: 'πίστις', surfaceClean: 'πίστιν', morph: 'N- ----ASF-' },
+    { index: 2, lemma: 'εἰς', surfaceClean: 'εἰς', morph: 'P- --------' }
+  ];
+  const grkSwapRows = [
+    {
+      id: 'g139-prep', book: 48, ch: 1, vs: 1, arPos: 1, arWord: 'إِلَى',
+      origPos: 1, strongsId: 'G1519', origSurface: 'εἰς', origMorph: 'P- --------',
+      morphPos: 'preposition', locator: 'SBLGNT:B48.C1.V1.w1', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt',
+      relType: 'direct', wms: [{ id: 1, strongsId: 'G1519', origPos: 1, role: 'primary', linkOrder: 1 }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    },
+    {
+      id: 'g139-noun', book: 48, ch: 1, vs: 1, arPos: 2, arWord: 'الإِيمَانِ',
+      origPos: 2, strongsId: 'G4102', origSurface: 'πίστιν', origMorph: 'N- ----ASF-',
+      morphPos: 'noun', locator: 'SBLGNT:B48.C1.V1.w2', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt',
+      relType: 'direct', wms: [{ id: 2, strongsId: 'G4102', origPos: 2, role: 'primary', linkOrder: 1 }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    }
+  ];
+  const neg139_grkPrepSwap = evaluateVerseV125Positions({
+    book: 48, ch: 1, vs: 1, bhsCh: 1, bhsVs: 1, lang: 'greek',
+    tokens: grkSwapTokens, rows: grkSwapRows, isProtected: false, witnessIdx: gate139Witness
+  });
+
+  assert(
+    htoResults.every(x => !x.targetMoved) &&
+    htoResults.filter(x => x.rejectedHto).length >= 5 &&
+    neg139_grkPrepSwap.pairs.length === 0 &&
+    neg139_grkPrepSwap.rejected.some(x => x.reason === 'DEFERRED_BARE_PREP_INVERTED_AFTER_NOUN_IN_SWAP'),
+    'Gate 139 (Engine v1.25.2 Bare H853/HTo & Greek P-/N- Swap Guards): All 6 bare HTo cases & Greek P- -------- inverted after N- ----ASF- strictly REJECTED',
+    JSON.stringify({ htoResults, grkPrepSwap: neg139_grkPrepSwap.rejected })
+  );
 }
 
 console.log('\n================================================================================');

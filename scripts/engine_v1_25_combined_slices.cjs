@@ -188,9 +188,11 @@ function evaluateVerseV125Positions({
       rejected.push({ arPos: a.arPos, reason: 'DEFERRED_GREEK_ARTICLE_IN_NON_MONOTONIC_SWAP' });
       continue;
     }
-    // v1.25.1 Guard: Bare preposition (#a) cannot invert AFTER an adjacent noun/adj (#b) in 1B swap (e.g. Ezek 32:4 #2 عَلَى -> עַל after #3 الأَرْضِ -> בָאָרֶץ)
-    const aIsBarePrep = isGreek ? /^P-\b/.test(ta.morph || '') : /^(?:[HA]C\/)?[HA]R$/.test(ta.morph || '');
-    const bIsNominal = isGreek ? /^[NA]-\b/.test(tb.morph || '') : /(?:^|\/)[HA]?[NA]/.test(tb.morph || '');
+    // v1.25.1 / v1.25.2 Guard: Bare preposition (#a) cannot invert AFTER an adjacent noun/adj (#b) in 1B swap (e.g. Ezek 32:4 #2 عَلَى -> עַל after #3 الأَرْضِ -> בָאָרֶץ, and Greek P- -------- after N-/A-)
+    const taPosTag = (ta.morph || '').trim().split(/\s+/)[0];
+    const tbPosTag = (tb.morph || '').trim().split(/\s+/)[0];
+    const aIsBarePrep = isGreek ? (taPosTag === 'P-') : /^(?:[HA]C\/)?[HA]R$/.test(ta.morph || '');
+    const bIsNominal = isGreek ? (tbPosTag === 'N-' || tbPosTag === 'A-') : /(?:^|\/)[HA]?[NA]/.test(tb.morph || '');
     if (aIsBarePrep && bIsNominal) {
       rejected.push({ arPos: a.arPos, reason: 'DEFERRED_BARE_PREP_INVERTED_AFTER_NOUN_IN_SWAP' });
       continue;

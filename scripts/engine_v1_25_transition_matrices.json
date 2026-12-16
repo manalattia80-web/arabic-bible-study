@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T11:26:48.530Z",
-  "elapsedMs": 152310,
+  "generatedAt": "2026-12-16T12:00:46.690Z",
+  "elapsedMs": 149112,
   "baseDb": "scratch/v404_approved_backup.db",
   "baseDbSha256": "7c5fdd0653daeb9c66d0abf9993002a1ba1af1dea2335377ee6ad07888ed6b88",
   "protectedFingerprints": {
@@ -12,21 +12,21 @@
   "automatedAuditZeroFailures": true,
   "results": {
     "slice1_positions": {
-      "isolatedDbSha256": "a72028628a51ed0568f085308c6120eec1b2ee84d72d168cbf965e128006447e",
-      "diffSha256": "c9fc0fe30204410c13237239e60901a3b96a97b92a74abf61267967cc3f2b03a",
+      "isolatedDbSha256": "55957593f78447d7827309047d6b4ec6e181d59acc9a3190e5d3dd51763454bc",
+      "diffSha256": "e5af59f88d34e53b42dbc930e31a0195706daed4bbdae26e0a397f05e830506f",
       "protectedIdentical": true,
       "label": "slice1_positions",
       "totalRecords": 434351,
       "baseCleanRecords": 197355,
-      "candCleanRecords": 198265,
-      "deltaCleanRecords": 910,
+      "candCleanRecords": 198258,
+      "deltaCleanRecords": 903,
       "baseCleanPct": 45.4368,
-      "candCleanPct": 45.6463,
+      "candCleanPct": 45.6447,
       "baseCompleteVerses": 2455,
-      "candCompleteVerses": 2490,
-      "deltaCompleteVerses": 35,
-      "modifiedRowCount": 922,
-      "modifiedGainOverall": 910,
+      "candCompleteVerses": 2489,
+      "deltaCompleteVerses": 34,
+      "modifiedRowCount": 915,
+      "modifiedGainOverall": 903,
       "modifiedRemainedAlerted": 12,
       "unmodifiedStatusChanged": 0,
       "unmodifiedChangedSamples": [],
@@ -34,26 +34,26 @@
         "overall": {
           "pp": 197355,
           "pa": 0,
-          "ap": 910,
-          "aa": 236086
+          "ap": 903,
+          "aa": 236093
         },
         "lexical": {
           "pp": 210805,
           "pa": 0,
-          "ap": 910,
-          "aa": 222636
+          "ap": 903,
+          "aa": 222643
         },
         "lemmaSurface": {
           "pp": 204480,
           "pa": 0,
-          "ap": 919,
-          "aa": 228952
+          "ap": 912,
+          "aa": 228959
         },
         "morphology": {
           "pp": 208760,
           "pa": 0,
-          "ap": 899,
-          "aa": 224692
+          "ap": 892,
+          "aa": 224699
         },
         "sourceLocator": {
           "pp": 386498,
@@ -171,21 +171,21 @@
       "paSamples": []
     },
     "union_all_three": {
-      "isolatedDbSha256": "9f0f21d107c4bff20c161316b71201a45a056ca924ee8165b8728cf61eed533f",
-      "diffSha256": "119d78887ca53c79b7e96b57bd87942ff62793437ef8502d956c8cc09f4be8d8",
+      "isolatedDbSha256": "11372736a245fc3288d795035d7f2c43fc7b946d54d55f2f71bf96f1f8e05fa6",
+      "diffSha256": "e0efb603791525dbf1f5a3a690f9dd09322c0bb0e53c988f1ff9200afdd0ea0c",
       "protectedIdentical": true,
       "label": "union_all_three",
       "totalRecords": 434351,
       "baseCleanRecords": 197355,
-      "candCleanRecords": 198394,
-      "deltaCleanRecords": 1039,
+      "candCleanRecords": 198387,
+      "deltaCleanRecords": 1032,
       "baseCleanPct": 45.4368,
-      "candCleanPct": 45.676,
+      "candCleanPct": 45.6744,
       "baseCompleteVerses": 2455,
-      "candCompleteVerses": 2493,
-      "deltaCompleteVerses": 38,
-      "modifiedRowCount": 1051,
-      "modifiedGainOverall": 1039,
+      "candCompleteVerses": 2492,
+      "deltaCompleteVerses": 37,
+      "modifiedRowCount": 1044,
+      "modifiedGainOverall": 1032,
       "modifiedRemainedAlerted": 12,
       "unmodifiedStatusChanged": 0,
       "unmodifiedChangedSamples": [],
@@ -193,26 +193,26 @@
         "overall": {
           "pp": 197355,
           "pa": 0,
-          "ap": 1039,
-          "aa": 235957
+          "ap": 1032,
+          "aa": 235964
         },
         "lexical": {
           "pp": 210805,
           "pa": 0,
-          "ap": 910,
-          "aa": 222636
+          "ap": 903,
+          "aa": 222643
         },
         "lemmaSurface": {
           "pp": 204480,
           "pa": 0,
-          "ap": 919,
-          "aa": 228952
+          "ap": 912,
+          "aa": 228959
         },
         "morphology": {
           "pp": 208760,
           "pa": 0,
-          "ap": 1028,
-          "aa": 224563
+          "ap": 1021,
+          "aa": 224570
         },
         "sourceLocator": {
           "pp": 386498,
