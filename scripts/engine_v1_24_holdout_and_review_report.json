@@ -1,0 +1,666 @@
+{
+  "generatedAt": "2026-12-16T08:49:36.517Z",
+  "seed": "engine-v1.24-combined-slices-holdout-2026-12-16",
+  "exclusionRegistryCount": 3863,
+  "overlapWithExclusionRegistry": 0,
+  "sampleVerseCount": 20,
+  "totalRecords": 326,
+  "baseClean": 148,
+  "outClean": 165,
+  "deltaClean": 17,
+  "pa": 0,
+  "sampleVerses": [
+    {
+      "vk": "24:44:21",
+      "stratum": "slice1_positions",
+      "totalRecords": 23,
+      "baseClean": 10,
+      "outClean": 11,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "أَلَيْسَ الْبَخُورُ الَّذِي بَخَّرْتُمُوهُ فِي مُدُنِ يَهُوذَا وَفِي شَوَارِعِ أُورُشَلِيمَ أَنْتُمْ وَآبَاؤُكُمْ وَمُلُوكُكُمْ وَرُؤَسَاؤُكُمْ وَشَعْبُ الأَرْضِ هُوَ الَّذِي ذَكَرَهُ الرَّبُّ وَصَعِدَ عَلَى قَلْبِهِ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_v123_positions",
+          "arPos": 16,
+          "arWord": "الأَرْضِ",
+          "strongsId": "H776",
+          "origSurface": "הָאָ֑רֶץ",
+          "origMorph": "HTd/Ncbsa",
+          "reason": "RE_EVAL_V123_FREE_TARGET_EXACT_TRIPLE_SINGLETON",
+          "before": {
+            "orig_word_position": 16,
+            "verified_locator": "OSHB:B24.C44.V21.w16"
+          },
+          "after": {
+            "orig_word_position": 15,
+            "verified_locator": "OSHB:B24.C44.V21.w15"
+          },
+          "sourceTokenAtPos": "הָאָ֑רֶץ",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "20:6:1",
+      "stratum": "slice1_positions",
+      "totalRecords": 9,
+      "baseClean": 2,
+      "outClean": 3,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "يَا ابْنِي إِنْ ضَمِنْتَ صَاحِبَكَ إِنْ صَفَّقْتَ كَفَّكَ لِغَرِيبٍ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_v123_positions",
+          "arPos": 3,
+          "arWord": "إِنْ",
+          "strongsId": "H518",
+          "origSurface": "אִם",
+          "origMorph": "HC",
+          "reason": "RE_EVAL_V123_FREE_TARGET_EXACT_TRIPLE_SINGLETON",
+          "before": {
+            "orig_word_position": 3,
+            "verified_locator": "OSHB:B20.C6.V1.w3"
+          },
+          "after": {
+            "orig_word_position": 2,
+            "verified_locator": "OSHB:B20.C6.V1.w2"
+          },
+          "sourceTokenAtPos": "אִם",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "18:24:18",
+      "stratum": "slice1_positions",
+      "totalRecords": 14,
+      "baseClean": 7,
+      "outClean": 8,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "خَفِيفٌ هُوَ عَلَى وَجْهِ الْمِيَاهِ مَلْعُونٌ نَصِيبُهُمْ فِي الأَرْضِ لاَ يَتَوَجَّهُ إِلَى طَرِيقِ الْكُرُومِ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_v123_positions",
+          "arPos": 10,
+          "arWord": "لاَ",
+          "strongsId": "H3808",
+          "origSurface": "לֹֽא",
+          "origMorph": "HTn",
+          "reason": "RE_EVAL_V123_FREE_TARGET_EXACT_TRIPLE_SINGLETON",
+          "before": {
+            "orig_word_position": 10,
+            "verified_locator": "OSHB:B18.C24.V18.w10"
+          },
+          "after": {
+            "orig_word_position": 9,
+            "verified_locator": "OSHB:B18.C24.V18.w9"
+          },
+          "sourceTokenAtPos": "לֹֽא",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "16:6:16",
+      "stratum": "slice1_positions",
+      "totalRecords": 22,
+      "baseClean": 4,
+      "outClean": 5,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "وَلَمَّا سَمِعَ كُلُّ أَعْدَائِنَا وَرَأَى جَمِيعُ الأُمَمِ الَّذِينَ حَوَالَيْنَا سَقَطُوا كَثِيرًا فِي أَعْيُنِ أَنْفُسِهِمْ وَعَلِمُوا أَنَّهُ مِنْ قِبَلِ إِلهِنَا عُمِلَ هذَا الْعَمَلُ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_v123_positions",
+          "arPos": 10,
+          "arWord": "سَقَطُوا",
+          "strongsId": "H5307",
+          "origSurface": "וַיִּפְּל֥וּ",
+          "origMorph": "HC/Vqw3mp",
+          "reason": "RE_EVAL_V123_FREE_TARGET_EXACT_TRIPLE_SINGLETON",
+          "before": {
+            "orig_word_position": 10,
+            "verified_locator": "OSHB:B16.C6.V16.w10"
+          },
+          "after": {
+            "orig_word_position": 11,
+            "verified_locator": "OSHB:B16.C6.V16.w11"
+          },
+          "sourceTokenAtPos": "וַיִּפְּל֥וּ",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "5:24:5",
+      "stratum": "slice1_positions",
+      "totalRecords": 24,
+      "baseClean": 10,
+      "outClean": 11,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "إِذَا اتَّخَذَ رَجُلٌ امْرَأَةً جَدِيدَةً فَلاَ يَخْرُجْ فِي الْجُنْدِ وَلاَ يُحْمَلْ عَلَيْهِ أَمْرٌ مَّا حُرًّا يَكُونُ فِي بَيْتِهِ سَنَةً وَاحِدَةً وَيَسُرُّ امْرَأَتَهُ الَّتِي أَخَذَهَا",
+      "modifiedRows": [
+        {
+          "slice": "slice1_v123_positions",
+          "arPos": 10,
+          "arWord": "وَلاَ",
+          "strongsId": "H3808",
+          "origSurface": "וְלֹא",
+          "origMorph": "HC/Tn",
+          "reason": "RE_EVAL_V123_FREE_TARGET_EXACT_TRIPLE_SINGLETON",
+          "before": {
+            "orig_word_position": 10,
+            "verified_locator": "OSHB:B5.C24.V5.w10"
+          },
+          "after": {
+            "orig_word_position": 9,
+            "verified_locator": "OSHB:B5.C24.V5.w9"
+          },
+          "sourceTokenAtPos": "וְלֹא",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "39:2:15",
+      "stratum": "slice1_positions",
+      "totalRecords": 18,
+      "baseClean": 10,
+      "outClean": 11,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "أَفَلَمْ يَفْعَلْ وَاحِدٌ وَلَهُ بَقِيَّةُ الرُّوحِ وَلِمَاذَا الْوَاحِدُ طَالِبًا زَرْعَ اللهِ فَاحْذَرُوا لِرُوحِكُمْ وَلاَ يَغْدُرْ أَحَدٌ بِامْرَأَةِ شَبَابِهِ",
+      "modifiedRows": [
+        {
+          "slice": "slice1_v123_positions",
+          "arPos": 6,
+          "arWord": "الرُّوحِ",
+          "strongsId": "H7307",
+          "origSurface": "ר֨וּחַ֙",
+          "origMorph": "HNcbsa",
+          "reason": "RE_EVAL_V123_FREE_TARGET_EXACT_TRIPLE_SINGLETON",
+          "before": {
+            "orig_word_position": 6,
+            "verified_locator": "OSHB:B39.C2.V15.w6"
+          },
+          "after": {
+            "orig_word_position": 5,
+            "verified_locator": "OSHB:B39.C2.V15.w5"
+          },
+          "sourceTokenAtPos": "ר֨וּחַ֙",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "5:31:25",
+      "stratum": "slice1_positions",
+      "totalRecords": 8,
+      "baseClean": 4,
+      "outClean": 5,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "أَمَرَ مُوسَى اللاَّوِيِّينَ حَامِلِي تَابُوتِ عَهْدِ الرَّبِّ قَائِلاً:",
+      "modifiedRows": [
+        {
+          "slice": "slice1_v123_positions",
+          "arPos": 6,
+          "arWord": "عَهْدِ",
+          "strongsId": "H1285",
+          "origSurface": "בְּרִית",
+          "origMorph": "HNcfsc",
+          "reason": "RE_EVAL_V123_FREE_TARGET_EXACT_TRIPLE_SINGLETON",
+          "before": {
+            "orig_word_position": 5,
+            "verified_locator": "OSHB:B5.C31.V25.w5"
+          },
+          "after": {
+            "orig_word_position": 7,
+            "verified_locator": "OSHB:B5.C31.V25.w7"
+          },
+          "sourceTokenAtPos": "בְּרִית",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "2:20:26",
+      "stratum": "slice2_derived_morph",
+      "totalRecords": 9,
+      "baseClean": 7,
+      "outClean": 8,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "وَلاَ تَصْعَدْ بِدَرَجٍ إِلَى مَذْبَحِي كَيْلاَ تَنْكَشِفَ عَوْرَتُكَ عَلَيْهِ",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "arPos": 9,
+          "arWord": "عَلَيْهِ",
+          "strongsId": "H5921",
+          "origSurface": "עָלָֽיו",
+          "origMorph": "HR/Sp3ms",
+          "reason": "DERIVED_MORPH_COMPLETION(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "עָלָֽיו",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "12:6:28",
+      "stratum": "slice2_derived_morph",
+      "totalRecords": 21,
+      "baseClean": 16,
+      "outClean": 17,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "ثُمَّ قَالَ لَهَا الْمَلِكُ: «مَا لَكِ؟» فَقَالَتْ: «إِنَّ هذِهِ الْمَرْأَةُ قَدْ قَالَتْ لِي: هَاتِي ابْنَكِ فَنَأْكُلَهُ الْيَوْمَ ثُمَّ، نَأْكُلَ ابْنِي غَدًا.",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "arPos": 13,
+          "arWord": "لِي:",
+          "strongsId": "H413",
+          "origSurface": "אֵלַ֗י",
+          "origMorph": "HR/Sp1cs",
+          "reason": "DERIVED_MORPH_COMPLETION(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "1",
+            "morph_number": "singular",
+            "morph_gender": "common",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אֵלַ֗י",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "11:2:16",
+      "stratum": "slice2_derived_morph",
+      "totalRecords": 10,
+      "baseClean": 2,
+      "outClean": 3,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "وَالآنَ أَسْأَلُكِ سُؤَالاً وَاحِدًا فَلاَ تَرُدِّينِي فِيهِ فَقَالَتْ لَهُ تَكَلَّمْ",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "arPos": 9,
+          "arWord": "لَهُ",
+          "strongsId": "H413",
+          "origSurface": "אֵלָ֖יו",
+          "origMorph": "HR/Sp3ms",
+          "reason": "DERIVED_MORPH_COMPLETION(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אֵלָ֖יו",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "16:2:17",
+      "stratum": "slice2_derived_morph",
+      "totalRecords": 25,
+      "baseClean": 6,
+      "outClean": 7,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "ثُمَّ قُلْتُ لَهُمْ أَنْتُمْ تَرَوْنَ الشَّرَّ الَّذِي نَحْنُ فِيهِ كَيْفَ أَنَّ أُورُشَلِيمَ خَرِبَةٌ وَأَبْوَابَهَا قَدْ أُحْرِقَتْ بِالنَّارِ هَلُمَّ فَنَبْنِيَ سُورَ أُورُشَلِيمَ وَلاَ نَكُونُ بَعْدُ عَارًا",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "arPos": 3,
+          "arWord": "لَهُمْ",
+          "strongsId": "H413",
+          "origSurface": "אֲלֵהֶ֗ם",
+          "origMorph": "HR/Sp3mp",
+          "reason": "DERIVED_MORPH_COMPLETION(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אֲלֵהֶ֗ם",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "2:14:28",
+      "stratum": "slice2_derived_morph",
+      "totalRecords": 18,
+      "baseClean": 8,
+      "outClean": 9,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "فَرَجَعَ الْمَاءُ وَغَطَّى مَرْكَبَاتِ وَفُرْسَانَ جَمِيعِ جَيْشِ فِرْعَوْنَ الَّذِي دَخَلَ وَرَاءَهُمْ فِي الْبَحْرِ لَمْ يَبْقَ مِنْهُمْ وَلاَ وَاحِدٌ",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "arPos": 11,
+          "arWord": "وَرَاءَهُمْ",
+          "strongsId": "H310",
+          "origSurface": "אַחֲרֵיהֶ֖ם",
+          "origMorph": "HR/Sp3mp",
+          "reason": "DERIVED_MORPH_COMPLETION(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אַחֲרֵיהֶ֖ם",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "24:42:11",
+      "stratum": "slice2_derived_morph",
+      "totalRecords": 18,
+      "baseClean": 11,
+      "outClean": 12,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "لاَ تَخَافُوا مَلِكَ بَابِلَ الَّذِي أَنْتُمْ خَائِفُوهُ لاَ تَخَافُوهُ يَقُولُ الرَّبُّ لأَنِّي أَنَا مَعَكُمْ لأُخَلِّصَكُمْ وَأُنْقِذَكُمْ مِنْ يَدِهِ",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "arPos": 14,
+          "arWord": "مَعَكُمْ",
+          "strongsId": "H854",
+          "origSurface": "אִתְּכֶ֣ם",
+          "origMorph": "HR/Sp2mp",
+          "reason": "DERIVED_MORPH_COMPLETION(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "2",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אִתְּכֶ֣ם",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "4:11:25",
+      "stratum": "slice2_derived_morph",
+      "totalRecords": 24,
+      "baseClean": 6,
+      "outClean": 7,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "فَنَزَلَ الرَّبُّ فِي سَحَابَةٍ وَتَكَلَّمَ مَعَهُ وَأَخَذَ مِنَ الرُّوحِ الَّذِي عَلَيْهِ وَجَعَلَ عَلَى السَّبْعِينَ رَجُلاً الشُّيُوخَ فَلَمَّا حَلَّتْ عَلَيْهِمِ الرُّوحُ تَنَبَّأُوا وَلكِنَّهُمْ لَمْ يَزِيدُوا",
+      "modifiedRows": [
+        {
+          "slice": "slice2_derived_morph",
+          "arPos": 6,
+          "arWord": "مَعَهُ",
+          "strongsId": "H413",
+          "origSurface": "אֵלָיו֒",
+          "origMorph": "HR/Sp3ms",
+          "reason": "DERIVED_MORPH_COMPLETION(morph_person,morph_number,morph_gender)",
+          "before": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "morph_pos": "preposition",
+            "morph_stem": null,
+            "morph_tense": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "masculine",
+            "morph_case": null
+          },
+          "sourceTokenAtPos": "אֵלָיו֒",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "2:14:31",
+      "stratum": "slice3_canonical_lemma",
+      "totalRecords": 15,
+      "baseClean": 13,
+      "outClean": 14,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "وَرَأَى إِسْرَائِيلُ الْفَِعْلَ الْعَظِيمَ الَّذِي صَنَعَهُ الرَّبُّ بِالْمِصْرِيِّينَ فَخَافَ الشَّعْبُ الرَّبَّ وَآمَنُوا بِالرَّبِّ وَبِعَبْدِهِ مُوسَى",
+      "modifiedRows": [
+        {
+          "slice": "slice3_canonical_lemma",
+          "arPos": 4,
+          "arWord": "الْعَظِيمَ",
+          "strongsId": "H1419",
+          "origSurface": "הַגְּדֹלָ֗ה",
+          "origMorph": "HTd/Aafsa",
+          "reason": "CANONICAL_LEXICON_ORIG_WORD_COMPLETION",
+          "before": {
+            "orig_word": "גָּדַל"
+          },
+          "after": {
+            "orig_word": "גָּדוֹל"
+          },
+          "sourceTokenAtPos": "הַגְּדֹלָ֗ה",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "2:32:21",
+      "stratum": "slice3_canonical_lemma",
+      "totalRecords": 13,
+      "baseClean": 3,
+      "outClean": 4,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "وَقَالَ مُوسَى لِهَارُونَ مَاذَا صَنَعَ بِكَ هذَا الشَّعْبُ حَتَّى جَلَبْتَ عَلَيْهِ خَطِيَّةً عَظِيمَةً",
+      "modifiedRows": [
+        {
+          "slice": "slice3_canonical_lemma",
+          "arPos": 13,
+          "arWord": "عَظِيمَةً",
+          "strongsId": "H1419",
+          "origSurface": "גְדֹלָֽה",
+          "origMorph": "HAafsa",
+          "reason": "CANONICAL_LEXICON_ORIG_WORD_COMPLETION",
+          "before": {
+            "orig_word": "גָּדַל"
+          },
+          "after": {
+            "orig_word": "גָּדוֹל"
+          },
+          "sourceTokenAtPos": "גְדֹלָֽה",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "39:3:3",
+      "stratum": "slice3_canonical_lemma",
+      "totalRecords": 15,
+      "baseClean": 10,
+      "outClean": 11,
+      "deltaClean": 1,
+      "pa": 0,
+      "arVerseText": "فَيَجْلِسُ مُمَحِّصًا وَمُنَقِّيًا لِلْفِضَّةِ فَيُنَقِّي بَنِي لاَوِي وَيُصَفِّيهِمْ كَالذَّهَبِ وَالْفِضَّةِ لِيَكُونُوا مُقَرَّبِينَ لِلرَّبِّ تَقْدِمَةً بِالْبِرِّ",
+      "modifiedRows": [
+        {
+          "slice": "slice3_canonical_lemma",
+          "arPos": 15,
+          "arWord": "بِالْبِرِّ",
+          "strongsId": "H6666",
+          "origSurface": "בִּצְדָקָֽה",
+          "origMorph": "HR/Ncfsa",
+          "reason": "CANONICAL_LEXICON_ORIG_WORD_COMPLETION",
+          "before": {
+            "orig_word": "צֶדֶק"
+          },
+          "after": {
+            "orig_word": "צְדָקָה"
+          },
+          "sourceTokenAtPos": "בִּצְדָקָֽה",
+          "cleanAfter": true
+        }
+      ]
+    },
+    {
+      "vk": "6:10:8",
+      "stratum": "deferred_unmodified",
+      "totalRecords": 14,
+      "baseClean": 4,
+      "outClean": 4,
+      "deltaClean": 0,
+      "pa": 0,
+      "arVerseText": "فَقَالَ الرَّبُّ لِيَشُوعَ لاَ تَخَفْهُمْ لأَنِّي بِيَدِكَ قَدْ أَسْلَمْتُهُمْ لاَ يَقِفُ رَجُلٌ مِنْهُمْ بِوَجْهِكَ",
+      "modifiedRows": []
+    },
+    {
+      "vk": "20:13:22",
+      "stratum": "deferred_unmodified",
+      "totalRecords": 8,
+      "baseClean": 6,
+      "outClean": 6,
+      "deltaClean": 0,
+      "pa": 0,
+      "arVerseText": "اَلصَّالِحُ يُورِثُ بَنِي الْبَنِينَ وَثَرْوَةُ الْخَاطِئِ تُذْخَرُ لِلصِّدِّيقِ",
+      "modifiedRows": []
+    },
+    {
+      "vk": "2:9:9",
+      "stratum": "deferred_unmodified",
+      "totalRecords": 18,
+      "baseClean": 9,
+      "outClean": 9,
+      "deltaClean": 0,
+      "pa": 0,
+      "arVerseText": "لِيَصِيرَ غُبَارًا عَلَى كُلِّ أَرْضِ مِصْرَ. فَيَصِيرَ عَلَى النَّاسِ وَعَلَى الْبَهَائِمِ دَمَامِلَ طَالِعَةً بِبُثُورٍ فِي كُلِّ أَرْضِ مِصْرَ».",
+      "modifiedRows": []
+    }
+  ]
+}

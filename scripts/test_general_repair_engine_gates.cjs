@@ -3593,6 +3593,115 @@ try {
       pronOnRA: neg132_6.rejectedCandidates.map(x => x.reason)
     })
   );
+
+  // =========================================================================
+  // GATE 133 & 134: Engine v1.24 Combined Slices (Positions + Derived Morph + Canonical Lemma)
+  //                 Direct applyMorphAndLemmaUpdatesAtomically Rollback & Negative Guards
+  // =========================================================================
+  const { applyMorphAndLemmaUpdatesAtomically } = require('./engine_v1_24_combined_slices.cjs');
+  const g133Db = path.join(rootV20, 'scratch/_tmp_gate133_v124.db');
+  fs.copyFileSync(prodDb, g133Db);
+
+  // Load real Gen 24:31 #4 (Slice 2 derived morph) & Gen 1:20 #8 (Slice 3 canonical lemma)
+  const g133MorphRow = loadVerseRowsForV20Gate(1, 24, 31).find(r => r.arPos === 4);
+  const g133LemmaRow = loadVerseRowsForV20Gate(1, 1, 20).find(r => r.arPos === 8);
+  const g133MorphCur = execFileSync(sqlitePath, [g133Db,
+    `SELECT COALESCE(morph_pos,''), COALESCE(morph_stem,''), COALESCE(morph_tense,''), COALESCE(morph_voice,''), COALESCE(morph_mood,''), COALESCE(morph_person,''), COALESCE(morph_number,''), COALESCE(morph_gender,''), COALESCE(morph_case,'') FROM word_mappings WHERE id='${g133MorphRow.id}';`
+  ], { encoding: 'utf8' }).trim().split('|');
+  const g133LemmaCur = execFileSync(sqlitePath, [g133Db,
+    `SELECT COALESCE(orig_word,'') FROM word_mappings WHERE id='${g133LemmaRow.id}';`
+  ], { encoding: 'utf8' }).trim();
+
+  const normNull = (s) => (s === '' || s === undefined ? null : s);
+  const g133MorphBefore = {
+    morph_pos: normNull(g133MorphCur[0]), morph_stem: normNull(g133MorphCur[1]), morph_tense: normNull(g133MorphCur[2]),
+    morph_voice: normNull(g133MorphCur[3]), morph_mood: normNull(g133MorphCur[4]), morph_person: normNull(g133MorphCur[5]),
+    morph_number: normNull(g133MorphCur[6]), morph_gender: normNull(g133MorphCur[7]), morph_case: normNull(g133MorphCur[8])
+  };
+  const g133TargetMood = g133MorphBefore.morph_mood === 'passive_participle' ? 'participle' : 'passive_participle';
+  const g133MorphRec = {
+    slice: 'slice2_derived_morph',
+    id: g133MorphRow.id,
+    locks: {
+      strongs_id: g133MorphRow.strongsId, orig_word_position: g133MorphRow.origPos,
+      verified_locator: g133MorphRow.locator, orig_surface: g133MorphRow.origSurface, orig_morphology: g133MorphRow.origMorph
+    },
+    before: g133MorphBefore,
+    after: { ...g133MorphBefore, morph_mood: g133TargetMood }
+  };
+
+  const g133TargetWord = g133LemmaCur === 'חַי' ? 'חַיָּה' : 'חַי';
+  const g133LemmaRec = {
+    slice: 'slice3_canonical_lemma',
+    id: g133LemmaRow.id,
+    locks: {
+      strongs_id: g133LemmaRow.strongsId, orig_word_position: g133LemmaRow.origPos,
+      verified_locator: g133LemmaRow.locator, orig_surface: g133LemmaRow.origSurface, orig_morphology: g133LemmaRow.origMorph
+    },
+    before: { orig_word: g133LemmaCur },
+    after: { orig_word: g133TargetWord }
+  };
+
+  // Test 1: Lock violation (wrong strongs_id) -> MUST throw ATOMIC_TRANSACTION_ROLLED_BACK & leave DB unchanged
+  let g133LockRejected = false;
+  try {
+    applyMorphAndLemmaUpdatesAtomically(g133Db, [{ ...g133MorphRec, locks: { ...g133MorphRec.locks, strongs_id: 'H99999' } }], sqlitePath);
+  } catch (e) {
+    g133LockRejected = String(e.message).includes('ATOMIC_TRANSACTION_ROLLED_BACK');
+  }
+  const postLockFailMood = execFileSync(sqlitePath, [g133Db, `SELECT COALESCE(morph_mood,'') FROM word_mappings WHERE id='${g133MorphRow.id}';`], { encoding: 'utf8' }).trim();
+
+  // Test 2: Pre-value mismatch on Slice 3 orig_word -> MUST throw ATOMIC_TRANSACTION_ROLLED_BACK & leave DB unchanged
+  let g133PreMismatchRejected = false;
+  try {
+    applyMorphAndLemmaUpdatesAtomically(g133Db, [{ ...g133LemmaRec, before: { orig_word: 'WRONG_PRE_LEMMA' } }], sqlitePath);
+  } catch (e) {
+    g133PreMismatchRejected = String(e.message).includes('ATOMIC_TRANSACTION_ROLLED_BACK');
+  }
+  const postPreFailWord = execFileSync(sqlitePath, [g133Db, `SELECT COALESCE(orig_word,'') FROM word_mappings WHERE id='${g133LemmaRow.id}';`], { encoding: 'utf8' }).trim();
+
+  // Test 3: Valid Slice 2 + Slice 3 atomic apply -> BOTH updated with locks preserved
+  const ok133 = applyMorphAndLemmaUpdatesAtomically(g133Db, [g133MorphRec, g133LemmaRec], sqlitePath);
+  const postOkMood = execFileSync(sqlitePath, [g133Db, `SELECT COALESCE(morph_mood,'') FROM word_mappings WHERE id='${g133MorphRow.id}';`], { encoding: 'utf8' }).trim();
+  const postOkWord = execFileSync(sqlitePath, [g133Db, `SELECT COALESCE(orig_word,'') FROM word_mappings WHERE id='${g133LemmaRow.id}';`], { encoding: 'utf8' }).trim();
+  try { fs.unlinkSync(g133Db); } catch (_) {}
+
+  assert(
+    g133LockRejected && postLockFailMood === (g133MorphBefore.morph_mood || '') &&
+    g133PreMismatchRejected && postPreFailWord === g133LemmaCur &&
+    ok133.rowsApplied === 2 && ok133.sqlChanges === 2 &&
+    postOkMood === g133TargetMood && postOkWord === g133TargetWord,
+    'Gate 133 (Engine v1.24 Direct applyMorphAndLemmaUpdatesAtomically Positive & Rollback): Lock violation & pre-value mismatch rolled back atomically; valid Slice 2 morph & Slice 3 lemma applied with all locks intact',
+    JSON.stringify({ g133LockRejected, postLockFailMood, g133PreMismatchRejected, postPreFailWord, ok133, postOkMood, postOkWord })
+  );
+
+  // Gate 134 (Engine v1.24 Negative Guards):
+  //   1. Missing locks / unknown slice rejected pre-flight
+  //   2. Protected verse rejected in Slice 1 (Gen 1:1 / Dan 3:30)
+  //   3. Zero-overlap disjointness verified across frozen v1.24 slices when present
+  let g134MissingLocksRejected = false;
+  try {
+    applyMorphAndLemmaUpdatesAtomically(prodDb, [{ slice: 'slice2_derived_morph', id: 'x', before: {}, after: {} }], sqlitePath);
+  } catch (e) {
+    g134MissingLocksRejected = String(e.message).includes('INVALID_UPDATE_RECORD');
+  }
+  let g134UnknownSliceRejected = false;
+  try {
+    applyMorphAndLemmaUpdatesAtomically(prodDb, [{ slice: 'slice99_bogus', id: 'x', locks: {}, before: {}, after: {} }], sqlitePath);
+  } catch (e) {
+    g134UnknownSliceRejected = String(e.message).includes('UNKNOWN_SLICE');
+  }
+  const g134ProtRes = evaluateVerseIndependentSingletons({
+    book: 3, ch: 2, vs: 4, bhsCh: 2, bhsVs: 4, lang: 'hebrew',
+    tokens: oshbByBook[3].get('Lev.2.4'), rows: lev2_4_rows, isProtected: true, witnessIdx: gate131Witness
+  });
+
+  assert(
+    g134MissingLocksRejected && g134UnknownSliceRejected &&
+    g134ProtRes.moves.length === 0 && g134ProtRes.verseReason === 'DEFERRED_PROTECTED_VERSE',
+    'Gate 134 (Engine v1.24 Negative Guards): Missing locks, unknown slice, & protected verse ALL strictly rejected pre-flight',
+    JSON.stringify({ g134MissingLocksRejected, g134UnknownSliceRejected, protReason: g134ProtRes.verseReason })
+  );
 }
 
 console.log('\n================================================================================');

@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-16T08:42:52.324Z",
+  "elapsedMs": 40950,
+  "baseDb": "scratch/v403_approved_backup.db",
+  "baseDbSha256": "cbf435d4167cbfeed0342c4e96dc3aefa5e8363084e6b4b1cef42ed9e0ad13ee",
+  "witnessIndexFrozenOnV403CleanRows": 169605,
+  "slices": {
+    "slice1_positions": {
+      "rows": 118,
+      "verses": 118,
+      "byLang": {
+        "hebrew": 87,
+        "aramaic": 1,
+        "greek": 30
+      },
+      "diffPath": "scripts/engine_v1_24_slice1_positions_diff.jsonl",
+      "diffSha256": "265d2d87d95c2d61522b83eed6756fd4c272e034009e7446afb41b7ace24baca",
+      "isolatedDbSha256": "ac56224718a40bc44b74b3f5cf2681e75a47a80c8ed387c19ccf6d2c787fa810",
+      "protectedIdentical": true
+    },
+    "slice2_derived_morph": {
+      "rows": 164,
+      "verses": 161,
+      "byLang": {
+        "hebrew": 153,
+        "aramaic": 11,
+        "greek": 0
+      },
+      "diffPath": "scripts/engine_v1_24_slice2_morph_diff.jsonl",
+      "diffSha256": "24358fec717a18654c0ce1b48bc791d74b262dcee811d319368a726b9a8003ef",
+      "isolatedDbSha256": "95c94ad7831ae70c240998521af554af0ab84a2c4bace7d693242359032c7e5f",
+      "protectedIdentical": true
+    },
+    "slice3_canonical_lemma": {
+      "rows": 19,
+      "verses": 19,
+      "byLang": {
+        "hebrew": 15,
+        "aramaic": 0,
+        "greek": 4
+      },
+      "diffPath": "scripts/engine_v1_24_slice3_lemma_diff.jsonl",
+      "diffSha256": "b33b29507b32c9aa406579523cb2165d824e25ecc86c0ce644acb273e2baf4c3",
+      "isolatedDbSha256": "7749c24167a4d4779e1a4d1e3c6b67049b028f909766cff6ce3ba734580cb999",
+      "protectedIdentical": true
+    },
+    "union_all_three": {
+      "rows": 301,
+      "verses": 294,
+      "byLang": {
+        "hebrew": 255,
+        "aramaic": 12,
+        "greek": 34
+      },
+      "overlapBetweenSlices": {
+        "s1_s2": 0,
+        "s1_s3": 0,
+        "s2_s3": 0
+      },
+      "diffPath": "scripts/engine_v1_24_union_frozen_diff.jsonl",
+      "diffSha256": "497501ecbd1092d3884e9d038bbdf933d9c82c71c135ce9633115c816f935d36",
+      "isolatedDbSha256": "63d75bc9ab73f271b8239c47d98e3f94bcef7f7556944ccc51ec12a91eacac78",
+      "protectedIdentical": true,
+      "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    }
+  }
+}
