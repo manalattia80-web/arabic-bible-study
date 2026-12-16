@@ -3236,7 +3236,12 @@ try {
 
   const gen1_22_rows = loadVerseRowsForV20Gate(1, 1, 22);
   for (const r of gen1_22_rows) {
-    if (r.arPos === 11) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    if (r.arPos === 10) {
+      r.origPos = 10; r.locator = 'OSHB:B1.C1.V22.w10'; r.wms = r.wms.map(w => ({ ...w, origPos: 10 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else if (r.arPos === 11) {
+      r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    }
   }
   const neg128_crossing = evaluateVerseVariableShiftBlocks({
     book: 1, ch: 1, vs: 22, bhsCh: 1, bhsVs: 22, lang: 'hebrew',
@@ -3382,6 +3387,12 @@ try {
   });
 
   const gen4_25_rows = loadVerseRowsForV20Gate(1, 4, 25);
+  for (const r of gen4_25_rows) {
+    if (r.arPos === 3 || r.arPos === 4) {
+      r.origPos = r.arPos; r.locator = `OSHB:B1.C4.V25.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    }
+  }
   const neg130_crossInt = evaluateVerseCoupledAtomicComponents({
     book: 1, ch: 4, vs: 25, bhsCh: 4, bhsVs: 25, lang: 'hebrew',
     tokens: oshbByBook[1].get('Gen.4.25'), rows: gen4_25_rows, isProtected: false, witnessIdx: gate129Witness
@@ -3389,7 +3400,12 @@ try {
 
   const gen1_20_rows = loadVerseRowsForV20Gate(1, 1, 20);
   for (const r of gen1_20_rows) {
-    if (r.arPos === 9) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    if (r.arPos === 10) {
+      r.origPos = 10; r.locator = 'OSHB:B1.C1.V20.w10'; r.wms = r.wms.map(w => ({ ...w, origPos: 10 }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    } else if (r.arPos === 9) {
+      r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    }
   }
   const neg130_crossOut = evaluateVerseCoupledAtomicComponents({
     book: 1, ch: 1, vs: 20, bhsCh: 1, bhsVs: 20, lang: 'hebrew',
