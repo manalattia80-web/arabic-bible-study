@@ -3236,8 +3236,8 @@ try {
 
   const gen1_22_rows = loadVerseRowsForV20Gate(1, 1, 22);
   for (const r of gen1_22_rows) {
-    if (r.arPos === 10) {
-      r.origPos = 10; r.locator = 'OSHB:B1.C1.V22.w10'; r.wms = r.wms.map(w => ({ ...w, origPos: 10 }));
+    if (r.arPos === 7 || r.arPos === 9 || r.arPos === 10) {
+      r.origPos = r.arPos; r.locator = `OSHB:B1.C1.V22.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
       r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
     } else if (r.arPos === 11) {
       r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
