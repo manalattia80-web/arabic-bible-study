@@ -4515,15 +4515,68 @@ try {
     book: 66, ch: 3, vs: 17, bhsCh: 3, bhsVs: 17, lang: 'greek',
     tokens: rev3_17_toks, rows: rev3_17_rows, isProtected: false, witnessIdx: gate144RevWit
   });
+  const { checkV120ContextualGuards: checkV120G144 } = require('./engine_v1_20_uniform_shift_blocks.cjs');
+  const rev3_17_row10 = rev3_17_rows.find(r => r.arPos === 10);
+  const rev3_17_w17 = rev3_17_toks.find(t => t.index === 17);
+  const neg144_rev3_17_ctx = checkV120G144(rev3_17_row10, rev3_17_w17, 'greek', '66:3:17', gate144RevWit);
 
   assert(
     neg144_funcWord &&
     neg144_coll.moves.length === 0 &&
     ambigT2.moves.length === 0 && ambigT2.rejected.some(x => x.reason === 'DEFERRED_BRACKET_AMBIGUOUS(2)') &&
     !neg144_rev3_17.moves.some(m => m.arPos === 10) &&
-    neg144_rev3_17.rejected.some(x => x.arPos === 10 && String(x.reason).startsWith('DEFERRED_ARABIC_PREP_PRONOUN_ON_VERB')),
+    neg144_rev3_17.rejected.some(x => x.arPos === 10 && (String(x.reason).startsWith('DEFERRED_ARABIC_PREP_PRONOUN_ON_VERB') || String(x.reason).startsWith('DEFERRED_COPULA_CROSSES_'))) &&
+    !neg144_rev3_17_ctx.ok && String(neg144_rev3_17_ctx.reason).startsWith('DEFERRED_ARABIC_PREP_PRONOUN_ON_VERB'),
     'Gate 144 (Engine v1.27 Negative Guards): Function words excluded from Track 1, outside collision prunes entire cycle, ambiguous bracket rejected in Track 2, & Rev 3:17 #10 (لِي->εἶ) strictly REJECTED',
-    JSON.stringify({ neg144_funcWord, collMoves: neg144_coll.moves.length, ambigT2: ambigT2.rejected, rev3_17: neg144_rev3_17.rejected })
+    JSON.stringify({ neg144_funcWord, collMoves: neg144_coll.moves.length, ambigT2: ambigT2.rejected, rev3_17: neg144_rev3_17.rejected, rev3_17_ctx: neg144_rev3_17_ctx })
+  );
+
+  // =========================================================================
+  // GATE 145: Engine v1.27.1 Guards (Cross-Clause/Anchor Copula Rejection on
+  //           1 Cor 3:17 #2, Rom 8:9 #17, Acts 20:16 #18 + Track 3 Real Clean
+  //           Anchor Enforcement — Alerted Moved Rows Must Not Act as Anchors)
+  // =========================================================================
+  const gate145Wit = buildGate125RealWitnessIndex(['G1510', 'G1096', 'H1961']);
+  function testCopulaVerseRejected(book, ch, vs, targetArPos) {
+    const toks = sblByBook[book].get(`${ch}:${vs}`);
+    const rows = loadVerseRowsForV20Gate(book, ch, vs).map(r => {
+      if (r.arPos === targetArPos) {
+        return { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } };
+      }
+      return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+    });
+    const res = evaluateVerseTrack1ContentClosedSets({
+      book, ch, vs, bhsCh: ch, bhsVs: vs, lang: 'greek',
+      tokens: toks, rows, isProtected: false, witnessIdx: gate145Wit
+    });
+    const accepted = res.moves.some(m => m.arPos === targetArPos);
+    const rej = res.rejected.find(x => x.arPos === targetArPos);
+    const reason = rej ? String(rej.reason) : '';
+    const isCopulaRej = reason.startsWith('DEFERRED_COPULA_CROSSES_CLEAN_ANCHOR') || reason.startsWith('DEFERRED_COPULA_CROSSES_CLAUSE_BOUNDARY');
+    return { accepted, reason, isCopulaRej };
+  }
+  const cop1Cor3_17 = testCopulaVerseRejected(46, 3, 17, 2);
+  const copRom8_9 = testCopulaVerseRejected(45, 8, 9, 17);
+  const copActs20_16 = testCopulaVerseRejected(44, 20, 16, 18);
+
+  // Real clean anchor check: in Track 2/3, if the left bounding anchor was moved but STILL alerted
+  // (st.overall === false), it MUST NOT bracket the repeated word!
+  const t2AlertedAnchorRows = t2Rows.map(r =>
+    r.id === 't2-a1' ? { ...r, st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } } : r
+  );
+  const neg145_alertedAnchor = evaluateVerseTrack2BracketedRepeated({
+    book: 1, ch: 1, vs: 1, bhsCh: 1, bhsVs: 1, lang: 'hebrew',
+    tokens: t2Tokens, rows: t2AlertedAnchorRows, isProtected: false, witnessIdx: gate143Witness
+  });
+
+  assert(
+    !cop1Cor3_17.accepted && cop1Cor3_17.isCopulaRej &&
+    !copRom8_9.accepted && copRom8_9.isCopulaRej &&
+    !copActs20_16.accepted && copActs20_16.isCopulaRej &&
+    neg145_alertedAnchor.moves.length === 0 &&
+    neg145_alertedAnchor.rejected.some(x => x.reason === 'DEFERRED_BRACKET_AMBIGUOUS(2)'),
+    'Gate 145 (Engine v1.27.1 Copula & Real-Anchor Guards): 1 Cor 3:17 #2, Rom 8:9 #17, Acts 20:16 #18 strictly REJECTED; alerted moved rows NEVER act as clean anchors in Track 2/3',
+    JSON.stringify({ cop1Cor3_17, copRom8_9, copActs20_16, neg145_alertedAnchor: neg145_alertedAnchor.rejected })
   );
 }
 

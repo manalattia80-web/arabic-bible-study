@@ -55,6 +55,7 @@ const {
   buildOutsideVerseCleanWitnessIndex,
   checkV120ContextualGuards
 } = require('./engine_v1_20_uniform_shift_blocks.cjs');
+const { canonArabicWord } = require('./whole_verse_general_repair_engine.cjs');
 const {
   evaluateVerseCoupledAtomicComponents,
   applyCoupledMovesAtomically
@@ -106,6 +107,25 @@ function isContentWordMorph(isGreek, morph) {
   return false;
 }
 
+const AR_COPULA_VERB_RE = /^(?:[وف])?(?:كان|كانت|كانا|كانوا|كنت|كنتم|كنا|يكون|تكون|اكون|نكون|يكونوا|يكن|تكن|صار|صارت|صاروا|يصير|تصير|ليس|ليست|ليسوا|لست|لستم|لسنا)$/;
+const COPULA_STRONGS_IDS = new Set(['G1510', 'G1096', 'H1961', 'H1934']);
+
+function isCopulaOrAuxRow(r) {
+  if (COPULA_STRONGS_IDS.has(r.strongsId)) return true;
+  const arC = canonArabicWord(r.arWord || '');
+  return Boolean(arC && AR_COPULA_VERB_RE.test(arC));
+}
+
+function isClauseBoundaryToken(isGreek, tok) {
+  if (!tok || !tok.morph) return false;
+  const m = tok.morph.trim();
+  if (isGreek) {
+    const tag = m.split(/\s+/)[0];
+    return tag === 'C-' || tag === 'RR';
+  }
+  return /^(?:HC|AC|HTr|ATr)$/.test(m);
+}
+
 /**
  * Pure, testable verse-level evaluator for Track 1:
  * Closed Collision-Free Content-Word Exact-Triple Verse Sets.
@@ -123,6 +143,13 @@ function evaluateVerseTrack1ContentClosedSets({
   const expectedEdPrefix = isGreek ? 'SBLGNT:' : 'OSHB:';
   const normSurf = (s) => isGreek ? normGreekWord(s || '') : canonHebSurface(s || '');
   const mkLoc = (pos) => isGreek ? `SBLGNT:B${book}.C${ch}.V${vs}.w${pos}` : `OSHB:B${book}.C${bhsCh}.V${bhsVs}.w${pos}`;
+
+  const cleanAnchors = rows
+    .filter(r => r.st && r.st.overall && !(r.morphPos === 'syntactic_ar' || (r.locator && r.locator.startsWith('AR_SYNTACTIC'))) && r.origPos > 0)
+    .map(r => {
+      const ps = getRealOutsidePositions(r);
+      return { id: r.id, arPos: r.arPos, minPos: ps[0] || r.origPos, maxPos: ps[ps.length - 1] || r.origPos };
+    });
 
   const rejected = [];
 
@@ -173,6 +200,29 @@ function evaluateVerseTrack1ContentClosedSets({
     if (!isContentWordMorph(isGreek, tok.morph)) {
       rejected.push({ arPos: r.arPos, reason: 'DEFERRED_NON_CONTENT_WORD_IN_TRACK1' });
       continue;
+    }
+    // v1.27.1 Guard: Copula / auxiliary verbs (G1510, G1096, H1961, H1934, كَانَ/يَكُونُ/صَارَ/لَيْسَ)
+    // MUST NOT cross any clean anchor OR any clause-boundary conjunction/relative token (C-/RR/HC/HTr)
+    // (blocks cross-clause jumps like 1 Cor 3:17 #2, Rom 8:9 #17, and Acts 20:16 #18!)
+    if (isCopulaOrAuxRow(r)) {
+      let crossesClean = false;
+      for (const a of cleanAnchors) {
+        if (a.id === r.id) continue;
+        if ((a.arPos < r.arPos && a.maxPos >= tok.index) || (a.arPos > r.arPos && a.minPos <= tok.index)) {
+          crossesClean = true; break;
+        }
+      }
+      if (crossesClean) {
+        rejected.push({ arPos: r.arPos, reason: 'DEFERRED_COPULA_CROSSES_CLEAN_ANCHOR' });
+        continue;
+      }
+      const lo = Math.min(r.origPos, tok.index);
+      const hi = Math.max(r.origPos, tok.index);
+      const crossesClause = tokens.some(t => t.index > lo && t.index < hi && isClauseBoundaryToken(isGreek, t));
+      if (crossesClause) {
+        rejected.push({ arPos: r.arPos, reason: 'DEFERRED_COPULA_CROSSES_CLAUSE_BOUNDARY' });
+        continue;
+      }
     }
     const g = checkV120ContextualGuards(r, tok, lang, vk, witnessIdx);
     if (!g.ok) {
@@ -508,6 +558,8 @@ function runIsolatedV127() {
   const track3Recs = [];
   const track3SubCounts = {};
 
+  // Pass 1: Track 1 (Content Closed Sets) & Track 2 (Bracketed Repeated) on untouched v406
+  const t1t2UsedRowIds = new Set();
   for (const [vk, vObj] of rowsByVerse.entries()) {
     const { book, ch, vs, rows } = vObj;
     const lang = book >= 40 ? 'greek' : (isBiblicalAramaicVerse(book, ch, vs) ? 'aramaic' : 'hebrew');
@@ -519,128 +571,166 @@ function runIsolatedV127() {
     const isProtected = protectedSet.has(vk);
     if (isProtected || !tokens.length) continue;
 
-    // 1) Track 1: Closed Collision-Free Content-Word Exact-Triple Verse Sets
     const res1 = evaluateVerseTrack1ContentClosedSets({ book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected, witnessIdx });
     const t1Ids = new Set(res1.moves.map(m => m.id));
     const t1Targets = new Set(res1.moves.map(m => m.toPos));
-    for (const m of res1.moves) track1Recs.push(m);
+    for (const m of res1.moves) { track1Recs.push(m); t1t2UsedRowIds.add(m.id); }
 
-    // 2) Track 2 (independently evaluated on v406, strictly disjoint from Track 1 rows & targets)
     const res2 = evaluateVerseTrack2BracketedRepeated({ book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected, witnessIdx, excludeRowIds: t1Ids });
     const t2Moves = res2.moves.filter(m => !t1Targets.has(m.toPos));
-    const t2Ids = new Set(t2Moves.map(m => m.id));
-    for (const m of t2Moves) track2Recs.push(m);
+    for (const m of t2Moves) { track2Recs.push(m); t1t2UsedRowIds.add(m.id); }
+  }
 
-    // 3) Track 3: Unlocked cascade on post-(Track 1 + Track 2) verse state (using FROZEN v406 witnessIdx!)
-    if (res1.moves.length > 0 || t2Moves.length > 0) {
-      const movedById = new Map();
-      for (const m of [...res1.moves, ...t2Moves]) movedById.set(m.id, m);
+  // Apply Track 1 alone, Track 2 alone, AND Track 1+2 combined to isolated DBs
+  const dbT1 = path.join(ROOT, 'scratch/isolated_v1_27_track1.db');
+  const dbT2 = path.join(ROOT, 'scratch/isolated_v1_27_track2.db');
+  const dbT12 = path.join(ROOT, 'scratch/isolated_v1_27_t1_t2.db');
+  const dbUn = path.join(ROOT, 'scratch/isolated_v1_27_union.db');
+  for (const d of [dbT1, dbT2, dbT12]) fs.copyFileSync(srcDb, d);
 
-      const updatedRows = rows.map(r => {
-        const m = movedById.get(r.id);
-        if (!m) return r;
-        return {
-          ...r,
-          origPos: m.toPos,
-          locator: m.toLocator,
-          wms: r.wms.map(w => w.role === 'primary' ? { ...w, origPos: m.toPos } : w),
-          st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true, lex: true, surf: true, morph: true, loc: true }
-        };
-      });
+  applyVerseClosedSetAtomically(dbT1, track1Recs, sqlitePath);
+  applySingletonMovesAtomically(dbT2, track2Recs, sqlitePath);
 
-      const usedIn3 = new Set([...t1Ids, ...t2Ids]);
-      const targetsIn3 = new Set();
+  applyVerseClosedSetAtomically(dbT12, track1Recs, sqlitePath);
+  applySingletonMovesAtomically(dbT12, track2Recs, sqlitePath);
 
-      // 3A: Newly unlocked Track 2 bracketed repeated exact-triples
-      const res3A = evaluateVerseTrack2BracketedRepeated({ book, ch, vs, bhsCh, bhsVs, lang, tokens, rows: updatedRows, isProtected, witnessIdx, excludeRowIds: usedIn3 });
-      for (const m of res3A.moves) {
-        usedIn3.add(m.id);
-        targetsIn3.add(m.toPos);
-        track3SubCounts['3A_unlocked_bracketed_repeated'] = (track3SubCounts['3A_unlocked_bracketed_repeated'] || 0) + 1;
-        track3Recs.push({ ...m, track: 'track3_unlocked_cascade', subTrack: '3A_unlocked_bracketed_repeated' });
+  // v1.27.1 Fix 2: Run the ACTUAL frozen 4-axis auditor on isolated_v1_27_t1_t2.db so Track 3
+  // uses ONLY REAL audited clean anchors (ZERO optimistic overall=true assumptions!).
+  const t12StatusTsv = path.join(ROOT, 'scratch/v1_27_t1_t2_status.tsv');
+  console.log('Running real frozen 4-axis auditor on isolated_v1_27_t1_t2.db for Track 3 real anchor status...');
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/audit_full_66_books_readonly.cjs'), '--dump-status', t12StatusTsv], {
+    cwd: ROOT,
+    env: { ...process.env, AUDIT_DB_PATH: dbT12 },
+    maxBuffer: 64 * 1024 * 1024
+  });
+  const t12StatusMap = new Map();
+  for (const line of fs.readFileSync(t12StatusTsv, 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    const [id, , , overall, lex, surf, morph, loc] = line.split('\t');
+    t12StatusMap.set(id, {
+      overall: overall === '1',
+      lexical: lex === '1', lemmaSurface: surf === '1', morphology: morph === '1', sourceLocator: loc === '1',
+      lex: lex === '1', surf: surf === '1', morph: morph === '1', loc: loc === '1'
+    });
+  }
+
+  // Build post-(Track 1 + Track 2) verse state with REAL audited status from t12StatusMap
+  const movedT12ById = new Map();
+  const movedT12Verses = new Set();
+  for (const m of [...track1Recs, ...track2Recs]) {
+    movedT12ById.set(m.id, m);
+    movedT12Verses.add(m.vk);
+  }
+
+  // Pass 2: Track 3 evaluated strictly on REAL audited post-(Track 1 + Track 2) status
+  // (using FROZEN v406 witnessIdx, and ZERO optimistic status promotion between 3A and 3B!)
+  for (const vk of movedT12Verses) {
+    const vObj = rowsByVerse.get(vk);
+    if (!vObj) continue;
+    const { book, ch, vs, rows } = vObj;
+    const lang = book >= 40 ? 'greek' : (isBiblicalAramaicVerse(book, ch, vs) ? 'aramaic' : 'hebrew');
+    const isGreek = lang === 'greek';
+    const [bhsCh, bhsVs] = isGreek ? [ch, vs] : getBhsChapterVerse(book, ch, vs);
+    const tokens = isGreek
+      ? (sblByBook[book].get(`${ch}:${vs}`) || [])
+      : (oshbByBook[book].get(`${OT_BOOK_MAP[book]}.${bhsCh}.${bhsVs}`) || []);
+    const isProtected = protectedSet.has(vk);
+    if (isProtected || !tokens.length) continue;
+
+    const realUpdatedRows = rows.map(r => {
+      const m = movedT12ById.get(r.id);
+      const realSt = t12StatusMap.get(r.id);
+      if (!m) return { ...r, st: realSt };
+      return {
+        ...r,
+        origPos: m.toPos,
+        locator: m.toLocator,
+        wms: r.wms.map(w => w.role === 'primary' ? { ...w, origPos: m.toPos } : w),
+        st: realSt
+      };
+    });
+
+    const usedIn3 = new Set(t1t2UsedRowIds);
+    const targetsIn3 = new Set();
+
+    // 3A: Newly unlocked Track 2 bracketed repeated exact-triples (strictly real audited anchors)
+    const res3A = evaluateVerseTrack2BracketedRepeated({ book, ch, vs, bhsCh, bhsVs, lang, tokens, rows: realUpdatedRows, isProtected, witnessIdx, excludeRowIds: usedIn3 });
+    for (const m of res3A.moves) {
+      usedIn3.add(m.id);
+      targetsIn3.add(m.toPos);
+      track3SubCounts['3A_unlocked_bracketed_repeated'] = (track3SubCounts['3A_unlocked_bracketed_repeated'] || 0) + 1;
+      track3Recs.push({ ...m, track: 'track3_unlocked_cascade', subTrack: '3A_unlocked_bracketed_repeated' });
+    }
+
+    // 3B: Newly unlocked v1.22 coupled components (1D) + v1.25.2/v1.26.1 positions (1A/1B/1C)
+    //     evaluated strictly on realUpdatedRows (NO optimistic promotion of 3A rows!)
+    const cg = evaluateVerseCoupledAtomicComponents({ book, ch, vs, bhsCh, bhsVs, lang, tokens, rows: realUpdatedRows, isProtected, witnessIdx });
+    const t3DMoves = [];
+    if (cg.moves && cg.moves.length > 0) {
+      const byComp = new Map();
+      for (const m of cg.moves) {
+        if (!byComp.has(m.componentIndex)) byComp.set(m.componentIndex, []);
+        byComp.get(m.componentIndex).push(m);
       }
-
-      // 3B: Newly unlocked v1.22 coupled components (1D) + v1.25.2/v1.26.1 positions (1A/1B/1C)
-      const updatedRows2 = updatedRows.map(r => {
-        const m = res3A.moves.find(x => x.id === r.id);
-        if (!m) return r;
-        return {
-          ...r,
-          origPos: m.toPos,
-          locator: m.toLocator,
-          wms: r.wms.map(w => w.role === 'primary' ? { ...w, origPos: m.toPos } : w),
-          st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true, lex: true, surf: true, morph: true, loc: true }
-        };
-      });
-
-      const cg = evaluateVerseCoupledAtomicComponents({ book, ch, vs, bhsCh, bhsVs, lang, tokens, rows: updatedRows2, isProtected, witnessIdx });
-      const t3DMoves = [];
-      if (cg.moves && cg.moves.length > 0) {
-        const byComp = new Map();
-        for (const m of cg.moves) {
-          if (!byComp.has(m.componentIndex)) byComp.set(m.componentIndex, []);
-          byComp.get(m.componentIndex).push(m);
-        }
-        for (const [compIdx, members] of byComp.entries()) {
-          if (members.length < 2) continue;
-          if (members.some(m => usedIn3.has(m.id) || targetsIn3.has(m.toPos))) continue;
-          for (const m of members) {
-            usedIn3.add(m.id);
-            targetsIn3.add(m.toPos);
-            t3DMoves.push({ arPos: m.arPos, toPos: m.toPos });
-            track3SubCounts['3B_unlocked_coupled_1D'] = (track3SubCounts['3B_unlocked_coupled_1D'] || 0) + 1;
-            track3Recs.push({
-              track: 'track3_unlocked_cascade',
-              subTrack: '3B_unlocked_coupled_1D',
-              componentId: `${vk}#3C${compIdx}`,
-              componentIndex: compIdx,
-              componentSize: members.length,
-              vk, lang, id: m.id, arPos: m.arPos, arWord: m.arWord,
-              strongsId: m.strongsId, origSurface: m.origSurface, origMorph: m.origMorph,
-              wmsPrimaryId: m.wmsPrimaryId, delta: m.delta,
-              witnessCount: m.outsideVerseCleanWitnessCount,
-              before: { orig_word_position: m.fromPos, verified_locator: m.fromLocator },
-              after: { orig_word_position: m.toPos, verified_locator: m.toLocator }
-            });
-          }
+      for (const [compIdx, members] of byComp.entries()) {
+        if (members.length < 2) continue;
+        if (members.some(m => usedIn3.has(m.id) || targetsIn3.has(m.toPos))) continue;
+        for (const m of members) {
+          usedIn3.add(m.id);
+          targetsIn3.add(m.toPos);
+          t3DMoves.push({ arPos: m.arPos, toPos: m.toPos });
+          track3SubCounts['3B_unlocked_coupled_1D'] = (track3SubCounts['3B_unlocked_coupled_1D'] || 0) + 1;
+          track3Recs.push({
+            track: 'track3_unlocked_cascade',
+            subTrack: '3B_unlocked_coupled_1D',
+            componentId: `${vk}#3C${compIdx}`,
+            componentIndex: compIdx,
+            componentSize: members.length,
+            vk, lang, id: m.id, arPos: m.arPos, arWord: m.arWord,
+            strongsId: m.strongsId, origSurface: m.origSurface, origMorph: m.origMorph,
+            wmsPrimaryId: m.wmsPrimaryId, delta: m.delta,
+            witnessCount: m.outsideVerseCleanWitnessCount,
+            before: { orig_word_position: m.fromPos, verified_locator: m.fromLocator },
+            after: { orig_word_position: m.toPos, verified_locator: m.toLocator }
+          });
         }
       }
+    }
 
-      const r125 = evaluateVerseV125Positions({ book, ch, vs, bhsCh, bhsVs, lang, tokens, rows: updatedRows2, isProtected, witnessIdx });
-      const skipPairs = new Set();
-      for (const m of r125.moves) {
-        if (!m.pairId) continue;
-        let bad = usedIn3.has(m.id) || targetsIn3.has(m.toPos);
-        if (!bad) {
-          for (const pm of t3DMoves) {
-            if ((pm.arPos < m.arPos && pm.toPos >= m.toPos) || (pm.arPos > m.arPos && pm.toPos <= m.toPos)) { bad = true; break; }
-          }
-        }
-        if (bad) skipPairs.add(m.pairId);
-      }
-      for (const m of r125.moves) {
-        if (m.pairId && skipPairs.has(m.pairId)) continue;
-        if (usedIn3.has(m.id) || targetsIn3.has(m.toPos)) continue;
-        let bad = false;
+    const r125 = evaluateVerseV125Positions({ book, ch, vs, bhsCh, bhsVs, lang, tokens, rows: realUpdatedRows, isProtected, witnessIdx });
+    const skipPairs = new Set();
+    for (const m of r125.moves) {
+      if (!m.pairId) continue;
+      let bad = usedIn3.has(m.id) || targetsIn3.has(m.toPos);
+      if (!bad) {
         for (const pm of t3DMoves) {
           if ((pm.arPos < m.arPos && pm.toPos >= m.toPos) || (pm.arPos > m.arPos && pm.toPos <= m.toPos)) { bad = true; break; }
         }
-        if (bad) continue;
-        usedIn3.add(m.id);
-        targetsIn3.add(m.toPos);
-        const sub = `3B_unlocked_${m.subSlice}`;
-        track3SubCounts[sub] = (track3SubCounts[sub] || 0) + 1;
-        track3Recs.push({
-          track: 'track3_unlocked_cascade',
-          subTrack: sub,
-          pairId: m.pairId || null,
-          vk, lang, id: m.id, arPos: m.arPos, arWord: m.arWord,
-          strongsId: m.strongsId, origSurface: m.origSurface, origMorph: m.origMorph,
-          wmsPrimaryId: m.wmsPrimaryId, delta: m.delta, witnessCount: m.witnessCount,
-          before: { orig_word_position: m.fromPos, verified_locator: m.fromLocator },
-          after: { orig_word_position: m.toPos, verified_locator: m.toLocator }
-        });
       }
+      if (bad) skipPairs.add(m.pairId);
+    }
+    for (const m of r125.moves) {
+      if (m.pairId && skipPairs.has(m.pairId)) continue;
+      if (usedIn3.has(m.id) || targetsIn3.has(m.toPos)) continue;
+      let bad = false;
+      for (const pm of t3DMoves) {
+        if ((pm.arPos < m.arPos && pm.toPos >= m.toPos) || (pm.arPos > m.arPos && pm.toPos <= m.toPos)) { bad = true; break; }
+      }
+      if (bad) continue;
+      usedIn3.add(m.id);
+      targetsIn3.add(m.toPos);
+      const sub = `3B_unlocked_${m.subSlice}`;
+      track3SubCounts[sub] = (track3SubCounts[sub] || 0) + 1;
+      track3Recs.push({
+        track: 'track3_unlocked_cascade',
+        subTrack: sub,
+        pairId: m.pairId || null,
+        vk, lang, id: m.id, arPos: m.arPos, arWord: m.arWord,
+        strongsId: m.strongsId, origSurface: m.origSurface, origMorph: m.origMorph,
+        wmsPrimaryId: m.wmsPrimaryId, delta: m.delta, witnessCount: m.witnessCount,
+        before: { orig_word_position: m.fromPos, verified_locator: m.fromLocator },
+        after: { orig_word_position: m.toPos, verified_locator: m.toLocator }
+      });
     }
   }
 
@@ -680,17 +770,8 @@ function runIsolatedV127() {
     if (t3Comps.length) applyCoupledMovesAtomically(targetDb, t3Comps, sqlitePath);
   };
 
-  // Apply to 3 isolated DBs (Track 1 alone, Track 2 alone, Union 1+2+3)
-  const dbT1 = path.join(ROOT, 'scratch/isolated_v1_27_track1.db');
-  const dbT2 = path.join(ROOT, 'scratch/isolated_v1_27_track2.db');
-  const dbUn = path.join(ROOT, 'scratch/isolated_v1_27_union.db');
-  for (const d of [dbT1, dbT2, dbUn]) fs.copyFileSync(srcDb, d);
-
-  applyVerseClosedSetAtomically(dbT1, track1Recs, sqlitePath);
-  applySingletonMovesAtomically(dbT2, track2Recs, sqlitePath);
-
-  applyVerseClosedSetAtomically(dbUn, track1Recs, sqlitePath);
-  applySingletonMovesAtomically(dbUn, track2Recs, sqlitePath);
+  // Copy isolated_v1_27_t1_t2.db -> isolated_v1_27_union.db and apply Track 3
+  fs.copyFileSync(dbT12, dbUn);
   applyTrack3To(dbUn);
 
   const fpT1 = verifyProtectedFingerprintsEqual(baselineProtFp, computeProtectedRegistryFingerprint(dbT1, protectedSet), 'v1.27_track1');
@@ -705,7 +786,7 @@ function runIsolatedV127() {
   };
 
   const summary = {
-    engine: 'Engine v1.27',
+    engine: 'Engine v1.27.1',
     baselineDbSha256: srcSha,
     elapsedMs: Date.now() - t0,
     tracks: {
