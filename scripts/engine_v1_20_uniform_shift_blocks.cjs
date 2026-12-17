@@ -219,6 +219,15 @@ function checkV120ContextualGuards(r, targetTok, lang, candidateVk, witnessIdx) 
       };
     }
   }
+  // v1.27 Guard: Pure Arabic preposition+pronominal-suffix (e.g. لِي / لَكَ / فِيهِ / إِلَيْهِ) cannot map to a source VERB (e.g. Rev 3:17 #10 "لِي" -> G1510 εἶ V- 2PAI-S--)
+  if (derived.morphPos === 'verb' && parseArabicPrepSuffixPersonNumber(r.arWord)) {
+    return {
+      ok: false,
+      reason: `DEFERRED_ARABIC_PREP_PRONOUN_ON_VERB(ar=${arCleanRel},morph=${targetTok.morph})`,
+      derived,
+      witnessCount: 0
+    };
+  }
   // v1.25.1 Guard 1: Arabic prep+pronominal-suffix person/number MUST agree with Greek personal pronoun RP (e.g. Matt 28:9 #11 "لَكُمَا" 2d vs G846 αὐτοῦ 3s)
   if (isGreek && /^RP\b/.test(targetTok.morph || '')) {
     const arPnGrk = parseArabicPrepSuffixPersonNumber(r.arWord);

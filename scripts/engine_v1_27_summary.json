@@ -1,0 +1,71 @@
+{
+  "engine": "Engine v1.27",
+  "baselineDbSha256": "c25d9459bf4d725c5a1de427ba26709e5cb5acf04fcec1d0ccaf007bbec3087b",
+  "elapsedMs": 346211,
+  "tracks": {
+    "track1_content_closed_sets": {
+      "rows": 6014,
+      "verses": 3479,
+      "byLang": {
+        "hebrew": 5092,
+        "aramaic": 28,
+        "greek": 894
+      },
+      "diffPath": "scripts/engine_v1_27_track1_content_closed_diff.jsonl",
+      "diffSha256": "e7fe86479ea9b22d39dc70f02418739cc40f3492eac4c0e66f8ed92775b942f2",
+      "isolatedDbSha256": "5a8f11bd208e9322523ff9f9ff339557290942ebbf77b219bf0466483c2cc016",
+      "protectedIdentical": true
+    },
+    "track2_bracketed_repeated": {
+      "rows": 2173,
+      "verses": 1666,
+      "byLang": {
+        "hebrew": 1274,
+        "aramaic": 10,
+        "greek": 889
+      },
+      "diffPath": "scripts/engine_v1_27_track2_bracketed_repeated_diff.jsonl",
+      "diffSha256": "89f2947fa16ef3025ef01f6e236fe881770461f9d81e7651f90163a28f4ce314",
+      "isolatedDbSha256": "1d59f8f815b3becaf5c45c3092c91c3e08ea8661e8ce93b8e727549fa7c473e6",
+      "protectedIdentical": true
+    },
+    "track3_unlocked_cascade": {
+      "rows": 1409,
+      "verses": 863,
+      "subTracks": {
+        "3A_unlocked_bracketed_repeated": 448,
+        "3B_unlocked_coupled_1D": 529,
+        "3B_unlocked_1A_v123_monotonic_singleton": 377,
+        "3B_unlocked_1C_adjacent_clean_inversion_singleton": 53,
+        "3B_unlocked_1B_adjacent_exact_triple_swap": 2
+      },
+      "byLang": {
+        "hebrew": 1110,
+        "aramaic": 12,
+        "greek": 287
+      },
+      "diffPath": "scripts/engine_v1_27_track3_unlocked_cascade_diff.jsonl",
+      "diffSha256": "a9a654fd907ea4e83e6fdf86c094de41f014d5910c40537af52f2847f5d68f06"
+    },
+    "union_all_three": {
+      "rows": 9596,
+      "verses": 4937,
+      "byLang": {
+        "hebrew": 7476,
+        "aramaic": 50,
+        "greek": 2070
+      },
+      "overlapBetweenTracks": {
+        "t1_t2": 0,
+        "t1_t3": 0,
+        "t2_t3": 0
+      },
+      "diffPath": "scripts/engine_v1_27_union_frozen_diff.jsonl",
+      "diffSha256": "41d33f9ca53fb435dc0db57b097cd842d0ea958bf0aca71836a04dcb92870673",
+      "isolatedDbSha256": "1e64e45899996b3ae2d2fb02c937b0a1cd29e72f8ef750f810e02097eec0445b",
+      "protectedIdentical": true,
+      "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    }
+  }
+}

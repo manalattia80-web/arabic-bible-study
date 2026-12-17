@@ -4358,6 +4358,173 @@ try {
       wmsOnlyWmMismatchThrew, wmsOnlyIntact, locOnlyWmsMismatchThrew, locOnlyIntact
     })
   );
+
+  // =========================================================================
+  // GATE 143: Engine v1.27 Positive Track 1 (Content Closed Set) + Track 2
+  //           (Bracketed Repeated) + Direct applyVerseClosedSetAtomically Rollback
+  // =========================================================================
+  const {
+    isContentWordMorph,
+    evaluateVerseTrack1ContentClosedSets,
+    evaluateVerseTrack2BracketedRepeated,
+    applyVerseClosedSetAtomically
+  } = require('./engine_v1_27_high_impact_tracks.cjs');
+  const gate143Witness = buildGate125RealWitnessIndex(['H430', 'H1254', 'H776', 'G2316']);
+
+  // Track 1 positive synthetic closed 2-word content swap (verb + noun reordered across verse)
+  const t1Tokens = [
+    { index: 1, lemma: '1254 a', text: 'בָּרָא', morph: 'HVqp3ms' },
+    { index: 2, lemma: '430', text: 'אֱלֹהִים', morph: 'HNcmpa' },
+    { index: 3, lemma: '776', text: 'אֶרֶץ', morph: 'HNcbsa' }
+  ];
+  const t1Rows = [
+    {
+      id: 't1-r1', book: 1, ch: 1, vs: 1, arPos: 1, arWord: 'اللهُ',
+      origPos: 1, strongsId: 'H430', origSurface: 'אֱלֹהִים', origMorph: 'HNcmpa',
+      morphPos: 'noun', locator: 'OSHB:B1.C1.V1.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc',
+      relType: 'direct', wms: [{ id: 1, strongsId: 'H430', origPos: 1, role: 'primary', order: 1 }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true }
+    },
+    {
+      id: 't1-r2', book: 1, ch: 1, vs: 1, arPos: 2, arWord: 'خَلَقَ',
+      origPos: 2, strongsId: 'H1254', origSurface: 'בָּרָא', origMorph: 'HVqp3ms',
+      morphPos: 'verb', locator: 'OSHB:B1.C1.V1.w2', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc',
+      relType: 'direct', wms: [{ id: 2, strongsId: 'H1254', origPos: 2, role: 'primary', order: 1 }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true }
+    }
+  ];
+  const pos143_t1 = evaluateVerseTrack1ContentClosedSets({
+    book: 1, ch: 1, vs: 1, bhsCh: 1, bhsVs: 1, lang: 'hebrew',
+    tokens: t1Tokens, rows: t1Rows, isProtected: false, witnessIdx: gate143Witness
+  });
+
+  // Track 2 positive synthetic anchor-bracketed repeated exact-triple
+  const t2Tokens = [
+    { index: 1, lemma: '1254 a', text: 'בָּרָא', morph: 'HVqp3ms' },
+    { index: 2, lemma: '430', text: 'אֱלֹהִים', morph: 'HNcmpa' },
+    { index: 3, lemma: '776', text: 'אֶרֶץ', morph: 'HNcbsa' },
+    { index: 4, lemma: '430', text: 'אֱלֹהִים', morph: 'HNcmpa' }
+  ];
+  const t2Rows = [
+    {
+      id: 't2-a1', book: 1, ch: 1, vs: 1, arPos: 1, arWord: 'الأَرْضَ',
+      origPos: 3, strongsId: 'H776', origSurface: 'אֶרֶץ', origMorph: 'HNcbsa',
+      morphPos: 'noun', locator: 'OSHB:B1.C1.V1.w3', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc',
+      relType: 'direct', wms: [{ id: 10, strongsId: 'H776', origPos: 3, role: 'primary', order: 1 }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 't2-r2', book: 1, ch: 1, vs: 1, arPos: 2, arWord: 'اللهُ',
+      origPos: 1, strongsId: 'H430', origSurface: 'אֱלֹהִים', origMorph: 'HNcmpa',
+      morphPos: 'noun', locator: 'OSHB:B1.C1.V1.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc',
+      relType: 'direct', wms: [{ id: 11, strongsId: 'H430', origPos: 1, role: 'primary', order: 1 }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true }
+    }
+  ];
+  const pos143_t2 = evaluateVerseTrack2BracketedRepeated({
+    book: 1, ch: 1, vs: 1, bhsCh: 1, bhsVs: 1, lang: 'hebrew',
+    tokens: t2Tokens, rows: t2Rows, isProtected: false, witnessIdx: gate143Witness
+  });
+
+  // Direct applyVerseClosedSetAtomically positive + rollback + incomplete-set test on real temp DB
+  const tmpV127Db = path.join(repoRoot, 'scratch/test_v127_closed_set_ci.db');
+  let v127IncompleteThrew = false;
+  let v127RollbackThrew = false;
+  let v127RollbackIntact = false;
+  let v127ApplyOk = false;
+  try {
+    try { fs.unlinkSync(tmpV127Db); } catch (_) {}
+    execFileSync(sqlitePath, [tmpV127Db], {
+      input: `
+        CREATE TABLE word_mappings (id TEXT PRIMARY KEY, strongs_id TEXT, orig_word_position INTEGER, orig_surface TEXT, orig_morphology TEXT, verified_locator TEXT);
+        CREATE TABLE word_mapping_strongs (mapping_id TEXT, strongs_id TEXT, link_role TEXT, orig_word_position INTEGER);
+        INSERT INTO word_mappings VALUES ('t1-r1', 'H430', 1, 'אֱלֹהִים', 'HNcmpa', 'OSHB:B1.C1.V1.w1');
+        INSERT INTO word_mappings VALUES ('t1-r2', 'H1254', 2, 'בָּרָא', 'HVqp3ms', 'OSHB:B1.C1.V1.w2');
+        INSERT INTO word_mapping_strongs VALUES ('t1-r1', 'H430', 'primary', 1);
+        INSERT INTO word_mapping_strongs VALUES ('t1-r2', 'H1254', 'primary', 99);
+      `,
+      encoding: 'utf8'
+    });
+    // 1) Incomplete set (only 1 of 2 members) -> MUST throw pre-flight!
+    try { applyVerseClosedSetAtomically(tmpV127Db, [pos143_t1.moves[0]], sqlitePath); } catch (e) {
+      v127IncompleteThrew = String(e.message).includes('INCOMPLETE_CLOSED_SET');
+    }
+    // 2) Member 2 WMS mismatch (99 != 2) -> MUST throw AND roll back member 1!
+    try { applyVerseClosedSetAtomically(tmpV127Db, pos143_t1.moves, sqlitePath); } catch (_) {
+      v127RollbackThrew = true;
+    }
+    const r1PosAfterRb = execFileSync(sqlitePath, [tmpV127Db], { input: `SELECT orig_word_position FROM word_mappings WHERE id='t1-r1';\n`, encoding: 'utf8' }).trim();
+    v127RollbackIntact = r1PosAfterRb === '1';
+
+    // 3) Fix member 2 WMS to 2 -> atomic apply succeeds for BOTH rows!
+    execFileSync(sqlitePath, [tmpV127Db], { input: `UPDATE word_mapping_strongs SET orig_word_position=2 WHERE rowid=2;\n`, encoding: 'utf8' });
+    applyVerseClosedSetAtomically(tmpV127Db, pos143_t1.moves, sqlitePath);
+    const postBoth = execFileSync(sqlitePath, [tmpV127Db], { input: `SELECT id, orig_word_position FROM word_mappings ORDER BY id;\n`, encoding: 'utf8' }).replace(/\r/g, '').trim();
+    v127ApplyOk = postBoth === 't1-r1|2\nt1-r2|1';
+  } finally {
+    try { fs.unlinkSync(tmpV127Db); } catch (_) {}
+  }
+
+  assert(
+    pos143_t1.moves.length === 2 &&
+    pos143_t2.moves.length === 1 && pos143_t2.moves[0].toPos === 4 &&
+    v127IncompleteThrew && v127RollbackThrew && v127RollbackIntact && v127ApplyOk,
+    'Gate 143 (Engine v1.27 Positive Track 1 + Track 2 + Atomic Rollback): Content closed set & bracketed repeated accepted; incomplete set & WMS failure rolled back 100% atomically',
+    JSON.stringify({ t1: pos143_t1.moves.length, t2: pos143_t2.moves.map(m => m.toPos), v127IncompleteThrew, v127RollbackThrew, v127RollbackIntact, v127ApplyOk })
+  );
+
+  // =========================================================================
+  // GATE 144: Engine v1.27 Negative Guards (Non-Content Word in Track 1,
+  //           Competing Claims, Outside Collision, & Ambiguous Bracket in Track 2)
+  // =========================================================================
+  const neg144_funcWord = isContentWordMorph(false, 'HR') === false &&
+    isContentWordMorph(false, 'HC') === false &&
+    isContentWordMorph(false, 'HTo') === false &&
+    isContentWordMorph(true, 'RA ----NSM-') === false &&
+    isContentWordMorph(true, 'P- --------') === false &&
+    isContentWordMorph(true, 'N- ----NSM-') === true &&
+    isContentWordMorph(false, 'HC/Vqw3ms') === true;
+
+  // Outside collision: third outside row occupies w2 -> blocks t1-r1, which in turn blocks t1-r2!
+  const collRows = [...t1Rows, {
+    id: 't1-out', book: 1, ch: 1, vs: 1, arPos: 3, arWord: 'الأَرْضَ',
+    origPos: 2, strongsId: 'H776', origSurface: 'אֶרֶץ', origMorph: 'HNcbsa',
+    morphPos: 'noun', locator: 'OSHB:B1.C1.V1.w2', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc',
+    relType: 'direct', wms: [{ id: 3, strongsId: 'H776', origPos: 2, role: 'primary', order: 1 }],
+    st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+  }];
+  const neg144_coll = evaluateVerseTrack1ContentClosedSets({
+    book: 1, ch: 1, vs: 1, bhsCh: 1, bhsVs: 1, lang: 'hebrew',
+    tokens: t1Tokens, rows: collRows, isProtected: false, witnessIdx: gate143Witness
+  });
+
+  // Track 2 ambiguous bracket (2 matches inside bracket -> MUST reject!)
+  const ambigT2 = evaluateVerseTrack2BracketedRepeated({
+    book: 1, ch: 1, vs: 1, bhsCh: 1, bhsVs: 1, lang: 'hebrew',
+    tokens: t2Tokens, rows: [t2Rows[1]], isProtected: false, witnessIdx: gate143Witness
+  });
+
+  // v1.27 Guard: Rev 3:17 #10 ("لِي" -> G1510 εἶ V- 2PAI-S--) strictly REJECTED!
+  const gate144RevWit = buildGate125RealWitnessIndex(['G1510', 'G5532']);
+  const rev3_17_toks = sblByBook[66].get('3:17');
+  const rev3_17_rows = loadVerseRowsForV20Gate(66, 3, 17).map(r => {
+    if (r.arPos === 10) return { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } };
+    return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+  });
+  const neg144_rev3_17 = evaluateVerseTrack1ContentClosedSets({
+    book: 66, ch: 3, vs: 17, bhsCh: 3, bhsVs: 17, lang: 'greek',
+    tokens: rev3_17_toks, rows: rev3_17_rows, isProtected: false, witnessIdx: gate144RevWit
+  });
+
+  assert(
+    neg144_funcWord &&
+    neg144_coll.moves.length === 0 &&
+    ambigT2.moves.length === 0 && ambigT2.rejected.some(x => x.reason === 'DEFERRED_BRACKET_AMBIGUOUS(2)') &&
+    !neg144_rev3_17.moves.some(m => m.arPos === 10) &&
+    neg144_rev3_17.rejected.some(x => x.arPos === 10 && String(x.reason).startsWith('DEFERRED_ARABIC_PREP_PRONOUN_ON_VERB')),
+    'Gate 144 (Engine v1.27 Negative Guards): Function words excluded from Track 1, outside collision prunes entire cycle, ambiguous bracket rejected in Track 2, & Rev 3:17 #10 (لِي->εἶ) strictly REJECTED',
+    JSON.stringify({ neg144_funcWord, collMoves: neg144_coll.moves.length, ambigT2: ambigT2.rejected, rev3_17: neg144_rev3_17.rejected })
+  );
 }
 
 console.log('\n================================================================================');

@@ -1,0 +1,664 @@
+{
+  "engine": "Engine v1.27",
+  "baselineDbSha256": "c25d9459bf4d725c5a1de427ba26709e5cb5acf04fcec1d0ccaf007bbec3087b",
+  "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+  "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
+  "b20Pass": true,
+  "automatedDatabaseAuditPass": true,
+  "elapsedMs": 167910,
+  "tracks": {
+    "track1_content_closed_sets": {
+      "isolatedDbSha256": "5a8f11bd208e9322523ff9f9ff339557290942ebbf77b219bf0466483c2cc016",
+      "diffSha256": "e7fe86479ea9b22d39dc70f02418739cc40f3492eac4c0e66f8ed92775b942f2",
+      "protectedIdentical": true,
+      "label": "track1_content_closed_sets",
+      "totalRecords": 434351,
+      "baseCleanRecords": 198842,
+      "candCleanRecords": 204735,
+      "deltaCleanRecords": 5893,
+      "baseCleanPct": 45.7791,
+      "candCleanPct": 47.1358,
+      "baseCompleteVerses": 2517,
+      "candCompleteVerses": 2573,
+      "deltaCompleteVerses": 56,
+      "modifiedRowCount": 6014,
+      "modifiedGainOverall": 5883,
+      "modifiedRemainedAlerted": 131,
+      "unmodifiedStatusChanged": 28,
+      "unmodifiedChangedSamples": [
+        {
+          "id": "e65b6696-1d33-41c3-a84d-caa3884d4865",
+          "ref": "1:7:11#14",
+          "arWord": "عَشَرَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "c06b1f26-da51-47ec-b66c-d3e88663d626",
+          "ref": "2:16:1#15",
+          "arWord": "إِيلِيمَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "767fb664-e0c2-46ce-8e61-f12f50501b26",
+          "ref": "2:25:33#12",
+          "arWord": "ثَلاَثُ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "f6478599-e54b-4fea-8103-d194a0c00be4",
+          "ref": "2:26:5#12",
+          "arWord": "الشُّقَّةِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "f65175d3-922a-4596-a30a-55f30e7485be",
+          "ref": "2:29:21#17",
+          "arWord": "بَنِيهِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "ca5c6b9e-7a35-4e0b-aac0-bef95ccbc097",
+          "ref": "3:2:4#18",
+          "arWord": "بِزَيْتٍ.",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "516765fb-02b1-4bc8-9d8a-e0fb813425e5",
+          "ref": "3:11:10#22",
+          "arWord": "الْمِيَاهِ،",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "6537ee7c-5544-475f-84bc-b38e5a9896a2",
+          "ref": "3:25:29#18",
+          "arWord": "فِكَاكُهُ.",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "b239ba49-1644-465e-a974-cf6d7f2ce1e2",
+          "ref": "4:9:3#4",
+          "arWord": "عَشَرَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "726b096b-c908-4a9b-a900-b05a37fa0c56",
+          "ref": "9:17:13#11",
+          "arWord": "بَنِيهِ",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "a87d4eb6-c14c-49f9-ab66-b18e1b441944",
+          "ref": "9:19:10#17",
+          "arWord": "الْحَائِطِ",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "e03de830-0451-4018-a36c-2cec802736d2",
+          "ref": "9:19:24#15",
+          "arWord": "وَكُلَّ",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "5c7a9b12-1797-4533-b51b-266394a25133",
+          "ref": "9:23:7#20",
+          "arWord": "بِالدُّخُولِ",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "6be692c1-b4ad-420e-8938-21c147de85b0",
+          "ref": "9:23:26#27",
+          "arWord": "دَاوُدَ",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "d4625c59-7d32-48d8-ae72-582e8f697312",
+          "ref": "9:25:2#22",
+          "arWord": "غَنَمَهُ",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "5fe26f47-3e01-4a29-a48c-61aa7e55d97c",
+          "ref": "9:26:17#15",
+          "arWord": "صَوْتِي",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "2480a302-d0d3-4fe0-a7f7-44d9fcd48eee",
+          "ref": "9:29:6#30",
+          "arWord": "الْيَوْمِ",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "9836e001-a755-4878-ac6d-6b0ad3bd0e67",
+          "ref": "9:29:6#36",
+          "arWord": "بِصَالِحٍ",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "84f6017b-bfe3-4544-a634-af72009fb052",
+          "ref": "9:31:7#25",
+          "arWord": "وَهَرَبُوا",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "87d47e55-c47b-42b7-a3d5-157d825afe39",
+          "ref": "10:17:9#25",
+          "arWord": "الشَّعْبِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        }
+      ],
+      "matrix": {
+        "overall": {
+          "pp": 198842,
+          "pa": 0,
+          "ap": 5893,
+          "aa": 229616
+        },
+        "lexical": {
+          "pp": 212071,
+          "pa": 0,
+          "ap": 5919,
+          "aa": 216361
+        },
+        "lemmaSurface": {
+          "pp": 205755,
+          "pa": 0,
+          "ap": 5997,
+          "aa": 222599
+        },
+        "morphology": {
+          "pp": 210129,
+          "pa": 0,
+          "ap": 5682,
+          "aa": 218540
+        },
+        "sourceLocator": {
+          "pp": 386666,
+          "pa": 0,
+          "ap": 1311,
+          "aa": 46374
+        }
+      },
+      "paSamples": []
+    },
+    "track2_bracketed_repeated": {
+      "isolatedDbSha256": "1d59f8f815b3becaf5c45c3092c91c3e08ea8661e8ce93b8e727549fa7c473e6",
+      "diffSha256": "89f2947fa16ef3025ef01f6e236fe881770461f9d81e7651f90163a28f4ce314",
+      "protectedIdentical": true,
+      "label": "track2_bracketed_repeated",
+      "totalRecords": 434351,
+      "baseCleanRecords": 198842,
+      "candCleanRecords": 200988,
+      "deltaCleanRecords": 2146,
+      "baseCleanPct": 45.7791,
+      "candCleanPct": 46.2732,
+      "baseCompleteVerses": 2517,
+      "candCompleteVerses": 2557,
+      "deltaCompleteVerses": 40,
+      "modifiedRowCount": 2173,
+      "modifiedGainOverall": 2145,
+      "modifiedRemainedAlerted": 28,
+      "unmodifiedStatusChanged": 25,
+      "unmodifiedChangedSamples": [
+        {
+          "id": "d7addd27-17cf-481b-aed1-d9dfda4e0fbd",
+          "ref": "2:7:20#24",
+          "arWord": "الَّذِي",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "a99e29a1-a2e9-4d41-88aa-91508d32080c",
+          "ref": "2:9:13#15",
+          "arWord": "الرَّبُّ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "0abc29ac-052a-4369-a05d-c4310b0e2833",
+          "ref": "2:17:11#14",
+          "arWord": "يَغْلِبُ.",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "a1fabc5a-9832-4a7b-b874-5eaa396a8ef2",
+          "ref": "2:23:27#11",
+          "arWord": "جَمِيعَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "95049b8a-9a1a-4fec-b906-8c4a59d1345e",
+          "ref": "2:30:16#13",
+          "arWord": "إِسْرَائِيلَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "4d069198-919a-47b0-9262-757c8f09233c",
+          "ref": "2:31:6#17",
+          "arWord": "جَعَلْتُ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "4a029915-b033-4082-82a6-5556a3069b8c",
+          "ref": "2:33:13#15",
+          "arWord": "نِعْمَةً",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "f9bc8b73-1dd7-4db6-b43a-b66e15faf0b7",
+          "ref": "3:10:19#21",
+          "arWord": "الْيَوْمَ،",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "3d50277e-ab83-4229-a5e8-f08feae8e687",
+          "ref": "3:13:2#14",
+          "arWord": "جِلْدِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "942c3ab4-da2a-4a40-b923-5b9bbaf28588",
+          "ref": "3:13:5#19",
+          "arWord": "الْكَاهِنُ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "2ee3d511-d68c-4514-b55e-15d64b24da71",
+          "ref": "24:28:12#18",
+          "arWord": "قَائِلاً:",
+          "diffs": [
+            "overall:0->1",
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "95938914-2e15-4abc-abc4-23fb7157c700",
+          "ref": "24:52:21#15",
+          "arWord": "بِهِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "47059773-13cb-4199-a0b4-d7aafcb41911",
+          "ref": "40:5:19#20",
+          "arWord": "يُدْعَى",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "c46160fe-862e-4839-8e68-89bbff8783f5",
+          "ref": "40:7:3#11",
+          "arWord": "فِي",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "591cd408-bb77-46ba-b195-afc72acde85a",
+          "ref": "40:18:8#15",
+          "arWord": "أَوْ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "4aa3726b-3d86-45bb-865f-9d77aff0d40e",
+          "ref": "41:2:8#15",
+          "arWord": "فِي",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "4dd962f8-8909-4385-9e4c-d2ab31531a55",
+          "ref": "44:1:11#18",
+          "arWord": "السَّمَاءِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "c5618a4a-ac5e-4d31-b6d5-136266275fe6",
+          "ref": "44:5:38#18",
+          "arWord": "النَّاسِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "6e05e37b-2c41-4b70-9a4d-db8d0e5dcfe0",
+          "ref": "44:14:1#16",
+          "arWord": "الْيَهُودِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "b1dc35d1-95bb-4b12-b7c2-3fe7baa7f56f",
+          "ref": "44:20:6#20",
+          "arWord": "أَيَّامٍ.",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        }
+      ],
+      "matrix": {
+        "overall": {
+          "pp": 198842,
+          "pa": 0,
+          "ap": 2146,
+          "aa": 233363
+        },
+        "lexical": {
+          "pp": 212071,
+          "pa": 0,
+          "ap": 1988,
+          "aa": 220292
+        },
+        "lemmaSurface": {
+          "pp": 205755,
+          "pa": 0,
+          "ap": 1996,
+          "aa": 226600
+        },
+        "morphology": {
+          "pp": 210129,
+          "pa": 0,
+          "ap": 1915,
+          "aa": 222307
+        },
+        "sourceLocator": {
+          "pp": 386666,
+          "pa": 0,
+          "ap": 532,
+          "aa": 47153
+        }
+      },
+      "paSamples": []
+    },
+    "union_all_three": {
+      "isolatedDbSha256": "1e64e45899996b3ae2d2fb02c937b0a1cd29e72f8ef750f810e02097eec0445b",
+      "diffSha256": "41d33f9ca53fb435dc0db57b097cd842d0ea958bf0aca71836a04dcb92870673",
+      "protectedIdentical": true,
+      "label": "union_all_three",
+      "totalRecords": 434351,
+      "baseCleanRecords": 198842,
+      "candCleanRecords": 208250,
+      "deltaCleanRecords": 9408,
+      "baseCleanPct": 45.7791,
+      "candCleanPct": 47.9451,
+      "baseCompleteVerses": 2517,
+      "candCompleteVerses": 2666,
+      "deltaCompleteVerses": 149,
+      "modifiedRowCount": 9596,
+      "modifiedGainOverall": 9397,
+      "modifiedRemainedAlerted": 199,
+      "unmodifiedStatusChanged": 56,
+      "unmodifiedChangedSamples": [
+        {
+          "id": "e65b6696-1d33-41c3-a84d-caa3884d4865",
+          "ref": "1:7:11#14",
+          "arWord": "عَشَرَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "d7addd27-17cf-481b-aed1-d9dfda4e0fbd",
+          "ref": "2:7:20#24",
+          "arWord": "الَّذِي",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "a99e29a1-a2e9-4d41-88aa-91508d32080c",
+          "ref": "2:9:13#15",
+          "arWord": "الرَّبُّ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "c06b1f26-da51-47ec-b66c-d3e88663d626",
+          "ref": "2:16:1#15",
+          "arWord": "إِيلِيمَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "0abc29ac-052a-4369-a05d-c4310b0e2833",
+          "ref": "2:17:11#14",
+          "arWord": "يَغْلِبُ.",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "a1fabc5a-9832-4a7b-b874-5eaa396a8ef2",
+          "ref": "2:23:27#11",
+          "arWord": "جَمِيعَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "767fb664-e0c2-46ce-8e61-f12f50501b26",
+          "ref": "2:25:33#12",
+          "arWord": "ثَلاَثُ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "f6478599-e54b-4fea-8103-d194a0c00be4",
+          "ref": "2:26:5#12",
+          "arWord": "الشُّقَّةِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "f65175d3-922a-4596-a30a-55f30e7485be",
+          "ref": "2:29:21#17",
+          "arWord": "بَنِيهِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "95049b8a-9a1a-4fec-b906-8c4a59d1345e",
+          "ref": "2:30:16#13",
+          "arWord": "إِسْرَائِيلَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "4d069198-919a-47b0-9262-757c8f09233c",
+          "ref": "2:31:6#17",
+          "arWord": "جَعَلْتُ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "4a029915-b033-4082-82a6-5556a3069b8c",
+          "ref": "2:33:13#15",
+          "arWord": "نِعْمَةً",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "37785e44-562f-4716-9ae8-fa1ecc9a0371",
+          "ref": "2:34:3#15",
+          "arWord": "لاَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "58002abe-2f8c-4c7f-b7c5-524c782b38f3",
+          "ref": "2:39:14#18",
+          "arWord": "عَشَرَ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "ca5c6b9e-7a35-4e0b-aac0-bef95ccbc097",
+          "ref": "3:2:4#18",
+          "arWord": "بِزَيْتٍ.",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "04f19583-ad41-4f74-b6aa-5786955cf2e3",
+          "ref": "3:8:30#13",
+          "arWord": "عَلَى",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "f9bc8b73-1dd7-4db6-b43a-b66e15faf0b7",
+          "ref": "3:10:19#21",
+          "arWord": "الْيَوْمَ،",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "516765fb-02b1-4bc8-9d8a-e0fb813425e5",
+          "ref": "3:11:10#22",
+          "arWord": "الْمِيَاهِ،",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "3d50277e-ab83-4229-a5e8-f08feae8e687",
+          "ref": "3:13:2#14",
+          "arWord": "جِلْدِ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
+          "id": "942c3ab4-da2a-4a40-b923-5b9bbaf28588",
+          "ref": "3:13:5#19",
+          "arWord": "الْكَاهِنُ",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        }
+      ],
+      "matrix": {
+        "overall": {
+          "pp": 198842,
+          "pa": 0,
+          "ap": 9408,
+          "aa": 226101
+        },
+        "lexical": {
+          "pp": 212071,
+          "pa": 0,
+          "ap": 9290,
+          "aa": 212990
+        },
+        "lemmaSurface": {
+          "pp": 205755,
+          "pa": 0,
+          "ap": 9389,
+          "aa": 219207
+        },
+        "morphology": {
+          "pp": 210129,
+          "pa": 0,
+          "ap": 8920,
+          "aa": 215302
+        },
+        "sourceLocator": {
+          "pp": 386666,
+          "pa": 0,
+          "ap": 1997,
+          "aa": 45688
+        }
+      },
+      "paSamples": []
+    }
+  }
+}

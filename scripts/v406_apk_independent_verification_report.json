@@ -1,0 +1,59 @@
+{
+  "verifiedAt": "2026-12-17T10:53:48.664Z",
+  "releaseTag": "v1.0.406",
+  "commitSha": "f56911577e499ec5c5b6a475b873b25679b096d3",
+  "apkBytes": 175131959,
+  "apkSha256": "bc72de3556f7d350423d20c337e56ca5270b35935baf852dc491ea1489779a64",
+  "signingCertificate": {
+    "tool": "node_apk_signing_block_v2_v3_x509",
+    "schemesPresent": [
+      "v2"
+    ],
+    "certSha256": "ba860e2c9726b1fb3e5980aadee58143eaaf5eb566eef8908d0575c41c70e600",
+    "subject": "C=EG\nST=Giza\nL=Giza\nO=Berea seminary School\nOU=Berea\nCN=Manal Attia",
+    "issuer": "C=EG\nST=Giza\nL=Giza\nO=Berea seminary School\nOU=Berea\nCN=Manal Attia",
+    "validFrom": "Nov 24 17:02:09 2026 GMT",
+    "validTo": "Apr 11 17:02:09 2054 GMT"
+  },
+  "partsExtracted": 70,
+  "reassembledDbBytes": 366153728,
+  "reassembledDbSha256": "c25d9459bf4d725c5a1de427ba26709e5cb5acf04fcec1d0ccaf007bbec3087b",
+  "matchesPromotedDbBitwise": true,
+  "sqliteIntegrityCheck": "ok",
+  "frozenDiffSha256": "0d8f26b6ec8f86f9840dce45ef9d211a8a0f55dab41d6b21d70758b903667489",
+  "frozenDiffRowCount": 463,
+  "protectedRegistryIdentical": true,
+  "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+  "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
+  "tableCount": 7,
+  "tableDiffsVsV405": {
+    "books": {
+      "rowsInV406NotInV405": 0,
+      "rowsInV405NotInV406": 0
+    },
+    "strongs_ar_translations": {
+      "rowsInV406NotInV405": 0,
+      "rowsInV405NotInV406": 0
+    },
+    "strongs_entries": {
+      "rowsInV406NotInV405": 0,
+      "rowsInV405NotInV406": 0
+    },
+    "verse_review_queue": {
+      "rowsInV406NotInV405": 0,
+      "rowsInV405NotInV406": 0
+    },
+    "verses": {
+      "rowsInV406NotInV405": 0,
+      "rowsInV405NotInV406": 0
+    },
+    "word_mapping_strongs": {
+      "rowsInV406NotInV405": 364,
+      "rowsInV405NotInV406": 364
+    },
+    "word_mappings": {
+      "rowsInV406NotInV405": 463,
+      "rowsInV405NotInV406": 463
+    }
+  }
+}
