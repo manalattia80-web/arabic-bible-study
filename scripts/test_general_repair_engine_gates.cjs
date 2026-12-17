@@ -4578,6 +4578,42 @@ try {
     'Gate 145 (Engine v1.27.1 Copula & Real-Anchor Guards): 1 Cor 3:17 #2, Rom 8:9 #17, Acts 20:16 #18 strictly REJECTED; alerted moved rows NEVER act as clean anchors in Track 2/3',
     JSON.stringify({ cop1Cor3_17, copRom8_9, copActs20_16, neg145_alertedAnchor: neg145_alertedAnchor.rejected })
   );
+
+  // =========================================================================
+  // GATE 146: Engine v1.27.2 Clause-Order Anchor Inversion Guard in Track 2/3A
+  //           (John 19:10 #10 "سُلْطَانًا" strictly REJECTED due to TR/SBLGNT
+  //            inversion #12 أَصْلِبَكَ@w19 vs #15 أُطْلِقَكَ@w14 + Left Inversion)
+  // =========================================================================
+  const gate146Wit = buildGate125RealWitnessIndex(['G1849', 'G4717', 'G630']);
+  const jn19_10_toks = sblByBook[43].get('19:10');
+  const jn19_10_realClean = new Set([1, 3, 5, 8, 11, 12, 14, 15]);
+  const jn19_10_rows = loadVerseRowsForV20Gate(43, 19, 10).map(r => {
+    const isClean = jn19_10_realClean.has(r.arPos);
+    return { ...r, st: { overall: isClean, lexical: isClean, lemmaSurface: isClean, morphology: isClean, sourceLocator: true } };
+  });
+  const neg146_jn19_10 = evaluateVerseTrack2BracketedRepeated({
+    book: 43, ch: 19, vs: 10, bhsCh: 19, bhsVs: 10, lang: 'greek',
+    tokens: jn19_10_toks, rows: jn19_10_rows, isProtected: false, witnessIdx: gate146Wit
+  });
+  const jn19_10_rej10 = neg146_jn19_10.rejected.find(x => x.arPos === 10);
+
+  // Left-anchor inversion check: if #9 (origPos=9 < #8's origPos=11) were clean, #10 triggers LEFT inversion!
+  const jn19_10_leftInvRows = jn19_10_rows.map(r =>
+    r.arPos === 9 ? { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } } : r
+  );
+  const neg146_leftInv = evaluateVerseTrack2BracketedRepeated({
+    book: 43, ch: 19, vs: 10, bhsCh: 19, bhsVs: 10, lang: 'greek',
+    tokens: jn19_10_toks, rows: jn19_10_leftInvRows, isProtected: false, witnessIdx: gate146Wit
+  });
+
+  assert(
+    !neg146_jn19_10.moves.some(m => m.arPos === 10) &&
+    jn19_10_rej10 && jn19_10_rej10.reason === 'DEFERRED_BRACKET_RIGHT_ANCHOR_INVERSION' &&
+    !neg146_leftInv.moves.some(m => m.arPos === 10) &&
+    neg146_leftInv.rejected.some(x => x.arPos === 10 && x.reason === 'DEFERRED_BRACKET_LEFT_ANCHOR_INVERSION'),
+    'Gate 146 (Engine v1.27.2 Clause-Order Anchor Inversion Guard): John 19:10 #10 (سُلْطَانًا) strictly REJECTED for both right-anchor (#12@w19 vs #15@w14) and left-anchor inversions in Track 2/3A',
+    JSON.stringify({ jn19_10_moves: neg146_jn19_10.moves.map(m => m.arPos), jn19_10_rej10, leftInv: neg146_leftInv.rejected })
+  );
 }
 
 console.log('\n================================================================================');

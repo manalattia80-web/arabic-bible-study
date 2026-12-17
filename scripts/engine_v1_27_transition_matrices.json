@@ -1,11 +1,11 @@
 {
-  "engine": "Engine v1.27.1",
+  "engine": "Engine v1.27.2",
   "baselineDbSha256": "c25d9459bf4d725c5a1de427ba26709e5cb5acf04fcec1d0ccaf007bbec3087b",
   "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
   "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
   "b20Pass": true,
   "automatedDatabaseAuditPass": true,
-  "elapsedMs": 132477,
+  "elapsedMs": 137555,
   "tracks": {
     "track1_content_closed_sets": {
       "isolatedDbSha256": "a2673f587c47c4d552a8462f497262faff80281f0018f0eee92be509e4b1c3d3",
@@ -232,23 +232,23 @@
       "paSamples": []
     },
     "track2_bracketed_repeated": {
-      "isolatedDbSha256": "1d59f8f815b3becaf5c45c3092c91c3e08ea8661e8ce93b8e727549fa7c473e6",
-      "diffSha256": "89f2947fa16ef3025ef01f6e236fe881770461f9d81e7651f90163a28f4ce314",
+      "isolatedDbSha256": "06890ca44be120cdba719fd9324f3a54b6b9477542da724ae2a56aade7240507",
+      "diffSha256": "3c672d0c8aa06d2976d6ddd64b521dfbacb524ba5f85f1bb385740392e6990c1",
       "protectedIdentical": true,
       "label": "track2_bracketed_repeated",
       "totalRecords": 434351,
       "baseCleanRecords": 198842,
-      "candCleanRecords": 200988,
-      "deltaCleanRecords": 2146,
+      "candCleanRecords": 200835,
+      "deltaCleanRecords": 1993,
       "baseCleanPct": 45.7791,
-      "candCleanPct": 46.2732,
+      "candCleanPct": 46.238,
       "baseCompleteVerses": 2517,
-      "candCompleteVerses": 2557,
-      "deltaCompleteVerses": 40,
-      "modifiedRowCount": 2173,
-      "modifiedGainOverall": 2145,
-      "modifiedRemainedAlerted": 28,
-      "unmodifiedStatusChanged": 25,
+      "candCompleteVerses": 2555,
+      "deltaCompleteVerses": 38,
+      "modifiedRowCount": 2019,
+      "modifiedGainOverall": 1992,
+      "modifiedRemainedAlerted": 27,
+      "unmodifiedStatusChanged": 24,
       "unmodifiedChangedSamples": [
         {
           "id": "d7addd27-17cf-481b-aed1-d9dfda4e0fbd",
@@ -286,14 +286,6 @@
           "id": "95049b8a-9a1a-4fec-b906-8c4a59d1345e",
           "ref": "2:30:16#13",
           "arWord": "إِسْرَائِيلَ",
-          "diffs": [
-            "sourceLocator:0->1"
-          ]
-        },
-        {
-          "id": "4d069198-919a-47b0-9262-757c8f09233c",
-          "ref": "2:31:6#17",
-          "arWord": "جَعَلْتُ",
           "diffs": [
             "sourceLocator:0->1"
           ]
@@ -364,6 +356,14 @@
           ]
         },
         {
+          "id": "c72a6d60-2d29-4434-9aca-9de726d2363c",
+          "ref": "40:10:13#12",
+          "arWord": "مُسْتَحِقًّا",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
+        },
+        {
           "id": "591cd408-bb77-46ba-b195-afc72acde85a",
           "ref": "40:18:8#15",
           "arWord": "أَوْ",
@@ -416,54 +416,54 @@
         "overall": {
           "pp": 198842,
           "pa": 0,
-          "ap": 2146,
-          "aa": 233363
+          "ap": 1993,
+          "aa": 233516
         },
         "lexical": {
           "pp": 212071,
           "pa": 0,
-          "ap": 1988,
-          "aa": 220292
+          "ap": 1844,
+          "aa": 220436
         },
         "lemmaSurface": {
           "pp": 205755,
           "pa": 0,
-          "ap": 1996,
-          "aa": 226600
+          "ap": 1851,
+          "aa": 226745
         },
         "morphology": {
           "pp": 210129,
           "pa": 0,
-          "ap": 1915,
-          "aa": 222307
+          "ap": 1775,
+          "aa": 222447
         },
         "sourceLocator": {
           "pp": 386666,
           "pa": 0,
-          "ap": 532,
-          "aa": 47153
+          "ap": 508,
+          "aa": 47177
         }
       },
       "paSamples": []
     },
     "union_all_three": {
-      "isolatedDbSha256": "a860990b8c4d1f78714fe01294a83b4c028726e935eac39714b56104c94ef99f",
-      "diffSha256": "cf0e15aae7093549a53ed80ab7e5c1e455dbbdf557a22df410b4ba55ee298bca",
+      "isolatedDbSha256": "f103e808383645272ba3208c33753fb1000026d6d9a99746165e18d5975a521d",
+      "diffSha256": "e877b5e09ea0fee19859f2da8d8d2800806153b163944e1b87e890c84bd87c45",
       "protectedIdentical": true,
       "label": "union_all_three",
       "totalRecords": 434351,
       "baseCleanRecords": 198842,
-      "candCleanRecords": 208051,
-      "deltaCleanRecords": 9209,
+      "candCleanRecords": 207836,
+      "deltaCleanRecords": 8994,
       "baseCleanPct": 45.7791,
-      "candCleanPct": 47.8993,
+      "candCleanPct": 47.8498,
       "baseCompleteVerses": 2517,
-      "candCompleteVerses": 2657,
-      "deltaCompleteVerses": 140,
-      "modifiedRowCount": 9390,
-      "modifiedGainOverall": 9198,
-      "modifiedRemainedAlerted": 192,
-      "unmodifiedStatusChanged": 56,
+      "candCompleteVerses": 2654,
+      "deltaCompleteVerses": 137,
+      "modifiedRowCount": 9172,
+      "modifiedGainOverall": 8983,
+      "modifiedRemainedAlerted": 189,
+      "unmodifiedStatusChanged": 55,
       "unmodifiedChangedSamples": [
         {
           "id": "e65b6696-1d33-41c3-a84d-caa3884d4865",
@@ -546,14 +546,6 @@
           ]
         },
         {
-          "id": "4d069198-919a-47b0-9262-757c8f09233c",
-          "ref": "2:31:6#17",
-          "arWord": "جَعَلْتُ",
-          "diffs": [
-            "sourceLocator:0->1"
-          ]
-        },
-        {
           "id": "4a029915-b033-4082-82a6-5556a3069b8c",
           "ref": "2:33:13#15",
           "arWord": "نِعْمَةً",
@@ -624,38 +616,46 @@
           "diffs": [
             "sourceLocator:0->1"
           ]
+        },
+        {
+          "id": "6537ee7c-5544-475f-84bc-b38e5a9896a2",
+          "ref": "3:25:29#18",
+          "arWord": "فِكَاكُهُ.",
+          "diffs": [
+            "sourceLocator:0->1"
+          ]
         }
       ],
       "matrix": {
         "overall": {
           "pp": 198842,
           "pa": 0,
-          "ap": 9209,
-          "aa": 226300
+          "ap": 8994,
+          "aa": 226515
         },
         "lexical": {
           "pp": 212071,
           "pa": 0,
-          "ap": 9087,
-          "aa": 213193
+          "ap": 8880,
+          "aa": 213400
         },
         "lemmaSurface": {
           "pp": 205755,
           "pa": 0,
-          "ap": 9184,
-          "aa": 219412
+          "ap": 8976,
+          "aa": 219620
         },
         "morphology": {
           "pp": 210129,
           "pa": 0,
-          "ap": 8723,
-          "aa": 215499
+          "ap": 8523,
+          "aa": 215699
         },
         "sourceLocator": {
           "pp": 386666,
           "pa": 0,
-          "ap": 1984,
-          "aa": 45701
+          "ap": 1959,
+          "aa": 45726
         }
       },
       "paSamples": []

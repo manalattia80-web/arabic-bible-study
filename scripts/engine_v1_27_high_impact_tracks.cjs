@@ -341,11 +341,32 @@ function evaluateVerseTrack2BracketedRepeated({
     }
     if (matches.length < 2) continue;
 
-    // Strict clean-anchor bracketing: leftPos < tok.index < rightPos must have EXACTLY 1 match
+    // Strict clean-anchor bracketing + v1.27.2 clause-order inversion guard:
+    // 1) Compute BOTH global monotonic bounds (leftPos/rightPos) AND immediate nearest clean anchors.
+    // 2) Reject if nearestLeft is inverted with an earlier clean anchor (nearestLeft.maxPos < leftPos)
+    //    OR nearestRight is inverted with a later clean anchor (nearestRight.minPos > rightPos — e.g.
+    //    John 19:10 #10 "سُلْطَانًا" where #12 أَصْلِبَكَ@w19 is followed by #15 أُطْلِقَكَ@w14 in SBLGNT vs TR).
+    // 3) Reject if the chosen occurrence lies inside ANY clean-anchor inversion zone [b.minPos, a.maxPos]
+    //    (where a.arPos < b.arPos and a.minPos > b.maxPos) in the verse.
     let leftPos = 0, rightPos = Infinity;
+    let nearestLeft = null, nearestRight = null;
     for (const a of cleanAnchors) {
-      if (a.arPos < r.arPos && a.maxPos > leftPos) leftPos = a.maxPos;
-      if (a.arPos > r.arPos && a.minPos < rightPos) rightPos = a.minPos;
+      if (a.arPos < r.arPos) {
+        if (a.maxPos > leftPos) leftPos = a.maxPos;
+        nearestLeft = a;
+      }
+      if (a.arPos > r.arPos) {
+        if (a.minPos < rightPos) rightPos = a.minPos;
+        if (!nearestRight) nearestRight = a;
+      }
+    }
+    if (nearestLeft && nearestLeft.maxPos < leftPos) {
+      rejected.push({ arPos: r.arPos, reason: 'DEFERRED_BRACKET_LEFT_ANCHOR_INVERSION' });
+      continue;
+    }
+    if (nearestRight && nearestRight.minPos > rightPos) {
+      rejected.push({ arPos: r.arPos, reason: 'DEFERRED_BRACKET_RIGHT_ANCHOR_INVERSION' });
+      continue;
     }
     if (leftPos >= rightPos) {
       rejected.push({ arPos: r.arPos, reason: 'DEFERRED_INVERTED_OR_EMPTY_BRACKET' });
@@ -357,6 +378,20 @@ function evaluateVerseTrack2BracketedRepeated({
       continue;
     }
     const tok = inBracket[0];
+    let inInversionZone = false;
+    for (let i = 0; i < cleanAnchors.length && !inInversionZone; i++) {
+      for (let j = i + 1; j < cleanAnchors.length; j++) {
+        const a = cleanAnchors[i], b = cleanAnchors[j];
+        if (a.minPos > b.maxPos && tok.index >= b.minPos && tok.index <= a.maxPos) {
+          inInversionZone = true;
+          break;
+        }
+      }
+    }
+    if (inInversionZone) {
+      rejected.push({ arPos: r.arPos, reason: 'DEFERRED_BRACKET_IN_INVERSION_ZONE' });
+      continue;
+    }
     if (tok.index === r.origPos) continue;
     if (allOccupied.has(tok.index)) {
       rejected.push({ arPos: r.arPos, reason: 'DEFERRED_BRACKET_TARGET_OCCUPIED' });
@@ -786,7 +821,7 @@ function runIsolatedV127() {
   };
 
   const summary = {
-    engine: 'Engine v1.27.1',
+    engine: 'Engine v1.27.2',
     baselineDbSha256: srcSha,
     elapsedMs: Date.now() - t0,
     tracks: {

@@ -171,7 +171,7 @@ function main() {
   if (!autoPass) throw new Error(`AUTO_AUDIT_FAILED:\n${autoOut}`);
 
   const out = {
-    engine: 'Engine v1.27.1',
+    engine: 'Engine v1.27.2',
     baselineDbSha256: sha256File(BASE_DB),
     protectedWordMappingsSha256: baseProtectedFp.wordMappingsSha256,
     protectedWordMappingStrongsSha256: baseProtectedFp.wordMappingStrongsSha256,

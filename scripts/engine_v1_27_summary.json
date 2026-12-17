@@ -1,7 +1,7 @@
 {
-  "engine": "Engine v1.27.1",
+  "engine": "Engine v1.27.2",
   "baselineDbSha256": "c25d9459bf4d725c5a1de427ba26709e5cb5acf04fcec1d0ccaf007bbec3087b",
-  "elapsedMs": 284802,
+  "elapsedMs": 268272,
   "tracks": {
     "track1_content_closed_sets": {
       "rows": 5956,
@@ -17,43 +17,43 @@
       "protectedIdentical": true
     },
     "track2_bracketed_repeated": {
-      "rows": 2173,
-      "verses": 1666,
+      "rows": 2019,
+      "verses": 1550,
       "byLang": {
-        "hebrew": 1274,
+        "hebrew": 1216,
         "aramaic": 10,
-        "greek": 889
+        "greek": 793
       },
       "diffPath": "scripts/engine_v1_27_track2_bracketed_repeated_diff.jsonl",
-      "diffSha256": "89f2947fa16ef3025ef01f6e236fe881770461f9d81e7651f90163a28f4ce314",
-      "isolatedDbSha256": "1d59f8f815b3becaf5c45c3092c91c3e08ea8661e8ce93b8e727549fa7c473e6",
+      "diffSha256": "3c672d0c8aa06d2976d6ddd64b521dfbacb524ba5f85f1bb385740392e6990c1",
+      "isolatedDbSha256": "06890ca44be120cdba719fd9324f3a54b6b9477542da724ae2a56aade7240507",
       "protectedIdentical": true
     },
     "track3_unlocked_cascade": {
-      "rows": 1261,
-      "verses": 859,
+      "rows": 1197,
+      "verses": 815,
       "subTracks": {
-        "3A_unlocked_bracketed_repeated": 439,
-        "3B_unlocked_1A_v123_monotonic_singleton": 320,
-        "3B_unlocked_coupled_1D": 451,
-        "3B_unlocked_1C_adjacent_clean_inversion_singleton": 49,
+        "3A_unlocked_bracketed_repeated": 419,
+        "3B_unlocked_1A_v123_monotonic_singleton": 304,
+        "3B_unlocked_coupled_1D": 427,
+        "3B_unlocked_1C_adjacent_clean_inversion_singleton": 45,
         "3B_unlocked_1B_adjacent_exact_triple_swap": 2
       },
       "byLang": {
-        "hebrew": 981,
+        "hebrew": 941,
         "aramaic": 9,
-        "greek": 271
+        "greek": 247
       },
       "diffPath": "scripts/engine_v1_27_track3_unlocked_cascade_diff.jsonl",
-      "diffSha256": "adeeec0ebadab741a8bb5590ed379d48678c82186ec3bf87c4185975c000a560"
+      "diffSha256": "b4f530964442a41d7d1f9d551d474b2281b98fe97578539f58f2db0b1c581fe5"
     },
     "union_all_three": {
-      "rows": 9390,
-      "verses": 4909,
+      "rows": 9172,
+      "verses": 4807,
       "byLang": {
-        "hebrew": 7339,
+        "hebrew": 7241,
         "aramaic": 46,
-        "greek": 2005
+        "greek": 1885
       },
       "overlapBetweenTracks": {
         "t1_t2": 0,
@@ -61,8 +61,8 @@
         "t2_t3": 0
       },
       "diffPath": "scripts/engine_v1_27_union_frozen_diff.jsonl",
-      "diffSha256": "cf0e15aae7093549a53ed80ab7e5c1e455dbbdf557a22df410b4ba55ee298bca",
-      "isolatedDbSha256": "a860990b8c4d1f78714fe01294a83b4c028726e935eac39714b56104c94ef99f",
+      "diffSha256": "e877b5e09ea0fee19859f2da8d8d2800806153b163944e1b87e890c84bd87c45",
+      "isolatedDbSha256": "f103e808383645272ba3208c33753fb1000026d6d9a99746165e18d5975a521d",
       "protectedIdentical": true,
       "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
       "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
