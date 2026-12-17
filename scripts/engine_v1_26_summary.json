@@ -1,0 +1,78 @@
+{
+  "engine": "Engine v1.26",
+  "baselineDbSha256": "11372736a245fc3288d795035d7f2c43fc7b946d54d55f2f71bf96f1f8e05fa6",
+  "elapsedMs": 86372,
+  "slices": {
+    "slice1_positions": {
+      "rows": 366,
+      "verses": 190,
+      "subSlices": {
+        "1D_v122_coupled_component": 245,
+        "1A_v123_monotonic_singleton": 102,
+        "1B_adjacent_exact_triple_swap": 8,
+        "1C_adjacent_clean_inversion_singleton": 11
+      },
+      "swapPairs": 4,
+      "coupledComponents": 73,
+      "byLang": {
+        "hebrew": 348,
+        "aramaic": 0,
+        "greek": 18
+      },
+      "diffPath": "scripts/engine_v1_26_slice1_positions_diff.jsonl",
+      "diffSha256": "11af7e451ae03c90e1566a392a8c9fb113591404fc6b1c986f2d73924f34061a",
+      "isolatedDbSha256": "451fb34d90ef38f860118bcee5341660812a0a20240b8ffa587a4663fd61114e",
+      "protectedIdentical": true
+    },
+    "slice2_derived_morph": {
+      "rows": 0,
+      "verses": 0,
+      "subSlices": {},
+      "byLang": {
+        "hebrew": 0,
+        "aramaic": 0,
+        "greek": 0
+      },
+      "diffPath": "scripts/engine_v1_26_slice2_morph_diff.jsonl",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolatedDbSha256": "11372736a245fc3288d795035d7f2c43fc7b946d54d55f2f71bf96f1f8e05fa6",
+      "protectedIdentical": true
+    },
+    "slice3_locator_sync": {
+      "rows": 99,
+      "verses": 78,
+      "subSlices": {
+        "LOCATOR_NORMALIZE": 99
+      },
+      "byLang": {
+        "hebrew": 96,
+        "aramaic": 3,
+        "greek": 0
+      },
+      "diffPath": "scripts/engine_v1_26_slice3_locator_sync_diff.jsonl",
+      "diffSha256": "f2e00ee524a1f6cf61d032f2613ee2ffd431d4a0f653fcaf9beabaca7201e0cc",
+      "isolatedDbSha256": "560887c1d414b98af752b4e4b8f24bbab8f8941d6b14b5716c264b835c9acfef",
+      "protectedIdentical": true
+    },
+    "union_all_three": {
+      "rows": 465,
+      "verses": 268,
+      "byLang": {
+        "hebrew": 444,
+        "aramaic": 3,
+        "greek": 18
+      },
+      "overlapBetweenSlices": {
+        "s1_s2": 0,
+        "s1_s3": 0,
+        "s2_s3": 0
+      },
+      "diffPath": "scripts/engine_v1_26_union_frozen_diff.jsonl",
+      "diffSha256": "2e714f37c32d7a579bc25256fc309109b2e539128c6882d53712f65a14400768",
+      "isolatedDbSha256": "0f3df0c01e32087a091d42ce825fd2d48ff719d85d0e56869e1d8cd610d325f7",
+      "protectedIdentical": true,
+      "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    }
+  }
+}

@@ -4087,6 +4087,153 @@ try {
     'Gate 139 (Engine v1.25.2 Bare H853/HTo & Greek P-/N- Swap Guards): All 6 bare HTo cases & Greek P- -------- inverted after N- ----ASF- strictly REJECTED',
     JSON.stringify({ htoResults, grkPrepSwap: neg139_grkPrepSwap.rejected })
   );
+
+  // =========================================================================
+  // GATE 140: Engine v1.26 Positive Slice 3 Locator Normalization + Direct Atomic Rollback
+  // =========================================================================
+  const {
+    evaluateRowV126LocatorAndWmsSync,
+    evaluateRowAramaicTdDerivedMorph,
+    applyLocatorAndWmsSyncAtomically
+  } = require('./engine_v1_26_combined_slices.cjs');
+  const gate140Witness = buildGate125RealWitnessIndex(['H559', 'H4430']);
+  const gen32_9_toks = oshbByBook[1].get('Gen.32.10');
+  const gen32_9_rows = loadVerseRowsForV20Gate(1, 32, 9);
+  const g140RowRaw = gen32_9_rows.find(r => r.arPos === 1);
+  // Explicit idempotent reset so Gate 140 passes both before and after v406 promotion
+  const g140Row = {
+    ...g140RowRaw,
+    origPos: 1,
+    locator: 'OSHB:B1.C32.V9.w1',
+    morphSource: 'oshb_wlc',
+    verifiedSource: 'oshb_wlc',
+    wms: [{ id: 1, strongsId: g140RowRaw.strongsId, role: 'primary', order: 1, origPos: 1, morphSource: 'oshb_wlc' }]
+  };
+  const g140Claimers = new Map([[1, new Set([g140Row.id])]]);
+  const pos140 = evaluateRowV126LocatorAndWmsSync({
+    r: g140Row, tokens: gen32_9_toks, rows: [g140Row],
+    book: 1, ch: 32, vs: 9, bhsCh: 32, bhsVs: 10, lang: 'hebrew',
+    isProtected: false, witnessIdx: gate140Witness, verseCleanAnchors: [], posClaimers: g140Claimers
+  });
+
+  // Real temp DB test: positive apply + injected WMS pre-value mismatch rollback!
+  const tmpV126Db = path.join(repoRoot, 'scratch/test_v126_loc_atomic_ci.db');
+  let v126PosAppliedOk = false;
+  let v126RollbackThrew = false;
+  let v126RollbackIntact = false;
+  try {
+    try { fs.unlinkSync(tmpV126Db); } catch (_) {}
+    execFileSync(sqlitePath, [tmpV126Db], {
+      input: `
+        CREATE TABLE word_mappings (id TEXT PRIMARY KEY, strongs_id TEXT, orig_word_position INTEGER, orig_surface TEXT, orig_morphology TEXT, verified_locator TEXT);
+        CREATE TABLE word_mapping_strongs (mapping_id TEXT, strongs_id TEXT, link_role TEXT, orig_word_position INTEGER);
+        INSERT INTO word_mappings VALUES ('m1', 'H559', 1, 'וַיֹּאמֶר', 'HC/Vqw3ms', 'OSHB:B1.C32.V9.w1');
+        INSERT INTO word_mapping_strongs VALUES ('m1', 'H559', 'primary', 1);
+      `,
+      encoding: 'utf8'
+    });
+    // 1) Positive locator normalization
+    applyLocatorAndWmsSyncAtomically(tmpV126Db, [{
+      id: 'm1',
+      wmsPrimaryRowid: 1,
+      locks: { strongs_id: 'H559', orig_word_position: 1, orig_surface: 'וַיֹּאמֶר', orig_morphology: 'HC/Vqw3ms' },
+      before: { verified_locator: 'OSHB:B1.C32.V9.w1', wms_orig_word_position: 1 },
+      after: { verified_locator: 'OSHB:B1.C32.V10.w1', wms_orig_word_position: 1 }
+    }], sqlitePath);
+    const afterPosLoc = execFileSync(sqlitePath, [tmpV126Db], {
+      input: `SELECT verified_locator FROM word_mappings WHERE id='m1';\n`,
+      encoding: 'utf8'
+    }).trim();
+    v126PosAppliedOk = afterPosLoc === 'OSHB:B1.C32.V10.w1';
+
+    // 2) Injected WMS pre-value mismatch: word_mappings UPDATE succeeds, WMS UPDATE gets 0 rows -> MUST roll back word_mappings!
+    try {
+      applyLocatorAndWmsSyncAtomically(tmpV126Db, [{
+        id: 'm1',
+        wmsPrimaryRowid: 1,
+        locks: { strongs_id: 'H559', orig_word_position: 1, orig_surface: 'וַיֹּאמֶר', orig_morphology: 'HC/Vqw3ms' },
+        before: { verified_locator: 'OSHB:B1.C32.V10.w1', wms_orig_word_position: 999 },
+        after: { verified_locator: 'OSHB:B1.C32.V10.w2', wms_orig_word_position: 1 }
+      }], sqlitePath);
+    } catch (_) {
+      v126RollbackThrew = true;
+    }
+    const afterRbLoc = execFileSync(sqlitePath, [tmpV126Db], {
+      input: `SELECT verified_locator FROM word_mappings WHERE id='m1';\n`,
+      encoding: 'utf8'
+    }).trim();
+    v126RollbackIntact = afterRbLoc === 'OSHB:B1.C32.V10.w1';
+  } finally {
+    try { fs.unlinkSync(tmpV126Db); } catch (_) {}
+  }
+
+  assert(
+    pos140.accepted && pos140.after.verified_locator === 'OSHB:B1.C32.V10.w1' &&
+    v126PosAppliedOk && v126RollbackThrew && v126RollbackIntact,
+    'Gate 140 (Engine v1.26 Positive Slice 3 + Atomic Rollback): Gen 32:9 #1 OSHB versification normalization accepted & applied, and injected WMS mismatch rolls back word_mappings atomically',
+    JSON.stringify({ pos140: pos140.accepted, toLoc: pos140.after && pos140.after.verified_locator, v126PosAppliedOk, v126RollbackThrew, v126RollbackIntact })
+  );
+
+  // =========================================================================
+  // GATE 141: Engine v1.26 Negative Slice 3 Guards & Aramaic /Td Guard
+  // =========================================================================
+  const neg141_collision = evaluateRowV126LocatorAndWmsSync({
+    r: g140Row, tokens: gen32_9_toks, rows: [g140Row],
+    book: 1, ch: 32, vs: 9, bhsCh: 32, bhsVs: 10, lang: 'hebrew',
+    isProtected: false, witnessIdx: gate140Witness, verseCleanAnchors: [],
+    posClaimers: new Map([[1, new Set([g140Row.id, 'other-row'])]])
+  });
+  const neg141_anchor = evaluateRowV126LocatorAndWmsSync({
+    r: { ...g140Row, arPos: 2 }, tokens: gen32_9_toks, rows: [g140Row],
+    book: 1, ch: 32, vs: 9, bhsCh: 32, bhsVs: 10, lang: 'hebrew',
+    isProtected: false, witnessIdx: gate140Witness,
+    verseCleanAnchors: [{ id: 'clean1', arPos: 1, origPos: 3, minPos: 3, maxPos: 3 }],
+    posClaimers: g140Claimers
+  });
+  const neg141_tr = evaluateRowV126LocatorAndWmsSync({
+    r: { ...g140Row, locator: 'TR:B40.C1.V1.w1', morphSource: 'morphgnt_tr' },
+    tokens: gen32_9_toks, rows: [g140Row],
+    book: 40, ch: 1, vs: 1, bhsCh: 1, bhsVs: 1, lang: 'greek',
+    isProtected: false, witnessIdx: gate140Witness, verseCleanAnchors: [], posClaimers: g140Claimers
+  });
+  const neg141_prot = evaluateRowV126LocatorAndWmsSync({
+    r: g140Row, tokens: gen32_9_toks, rows: [g140Row],
+    book: 1, ch: 32, vs: 9, bhsCh: 32, bhsVs: 10, lang: 'hebrew',
+    isProtected: true, witnessIdx: gate140Witness, verseCleanAnchors: [], posClaimers: g140Claimers
+  });
+  let neg141_missingLocksThrew = false;
+  try {
+    applyLocatorAndWmsSyncAtomically(tmpV126Db, [{
+      id: 'm1', locks: { strongs_id: 'H559' },
+      before: { verified_locator: 'a', wms_orig_word_position: 1 },
+      after: { verified_locator: 'b', wms_orig_word_position: 1 }
+    }], sqlitePath);
+  } catch (e) {
+    neg141_missingLocksThrew = String(e.message).includes('MISSING_LOCKS');
+  }
+  const dan2_10_toks = oshbByBook[27].get('Dan.2.10');
+  const danRow = loadVerseRowsForV20Gate(27, 2, 10).find(r => r.arPos === 14);
+  const dupAramToks = [...dan2_10_toks, { ...dan2_10_toks.byIndex.get(danRow.origPos), index: 99 }];
+  const neg141_tdDup = evaluateRowAramaicTdDerivedMorph({
+    r: danRow, tok: dan2_10_toks.byIndex.get(danRow.origPos), tokens: dupAramToks,
+    lang: 'aramaic', book: 27, ch: 2, vs: 10, bhsCh: 2, bhsVs: 10,
+    isProtected: false, isCompound: false, witnessIdx: gate140Witness, verseCleanAnchors: []
+  });
+
+  assert(
+    !neg141_collision.accepted && neg141_collision.reason === 'DEFERRED_DUPLICATE_POSITION_COLLISION' &&
+    !neg141_anchor.accepted && neg141_anchor.reason === 'DEFERRED_CROSSES_CLEAN_ANCHOR' &&
+    !neg141_tr.accepted && neg141_tr.reason === 'DEFERRED_TR_EDITION' &&
+    !neg141_prot.accepted && neg141_prot.reason === 'DEFERRED_PROTECTED_VERSE' &&
+    neg141_missingLocksThrew &&
+    !neg141_tdDup.accepted && String(neg141_tdDup.reason).startsWith('DEFERRED_NON_UNIQUE_TRIPLE'),
+    'Gate 141 (Engine v1.26 Negative Guards): collision, anchor crossing, TR edition, protected verse, missing locks, & repeated Aramaic /Td triple ALL strictly REJECTED',
+    JSON.stringify({
+      collision: neg141_collision.reason, anchor: neg141_anchor.reason,
+      tr: neg141_tr.reason, prot: neg141_prot.reason,
+      missingLocks: neg141_missingLocksThrew, tdDup: neg141_tdDup.reason
+    })
+  );
 }
 
 console.log('\n================================================================================');
