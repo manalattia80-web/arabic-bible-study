@@ -240,6 +240,38 @@ function evaluateRowV126LocatorAndWmsSync({
     return { accepted: false, reason: 'DEFERRED_MORPH_MISMATCH' };
   }
 
+  // Strict old-locator identity lock (v1.26.1):
+  // Allows ONLY documented BHS versification offset (ch, vs) -> (bhsCh, bhsVs) or already-canonical (bhsCh, bhsVs)
+  // when WMS pos needs sync. Strictly rejects missing/malformed locator, wrong edition (e.g. SBLGNT on Hebrew),
+  // wrong book (e.g. B99), wrong word position (wN != origPos), or unrelated (C, V) (e.g. C99.V99)!
+  if (!r.locator || typeof r.locator !== 'string') {
+    return { accepted: false, reason: 'DEFERRED_OLD_LOCATOR_MISSING' };
+  }
+  const oldLocMatch = r.locator.match(/^(OSHB|SBLGNT):B(\d+)\.C(\d+)\.V(\d+)\.w(\d+)$/);
+  if (!oldLocMatch) {
+    return { accepted: false, reason: `DEFERRED_OLD_LOCATOR_MALFORMED(${r.locator})` };
+  }
+  const expectedEdition = isGreek ? 'SBLGNT' : 'OSHB';
+  const oldEd = oldLocMatch[1];
+  const oldBook = parseInt(oldLocMatch[2], 10);
+  const oldCh = parseInt(oldLocMatch[3], 10);
+  const oldVs = parseInt(oldLocMatch[4], 10);
+  const oldW = parseInt(oldLocMatch[5], 10);
+  if (oldEd !== expectedEdition) {
+    return { accepted: false, reason: `DEFERRED_OLD_LOCATOR_EDITION_MISMATCH(${oldEd}!=${expectedEdition})` };
+  }
+  if (oldBook !== book) {
+    return { accepted: false, reason: `DEFERRED_OLD_LOCATOR_BOOK_MISMATCH(B${oldBook}!=B${book})` };
+  }
+  if (oldW !== r.origPos) {
+    return { accepted: false, reason: `DEFERRED_OLD_LOCATOR_POS_MISMATCH(w${oldW}!=w${r.origPos})` };
+  }
+  const isDocBhsOffset = !isGreek && (oldCh === ch && oldVs === vs) && (ch !== bhsCh || vs !== bhsVs);
+  const isCanonicalCv = (oldCh === bhsCh && oldVs === bhsVs);
+  if (!isDocBhsOffset && !isCanonicalCv) {
+    return { accepted: false, reason: `DEFERRED_OLD_LOCATOR_CV_MISMATCH(C${oldCh}.V${oldVs})` };
+  }
+
   // Canonical locator check
   const canonicalLoc = isGreek
     ? `SBLGNT:B${book}.C${ch}.V${vs}.w${r.origPos}`
@@ -312,7 +344,7 @@ function applyLocatorAndWmsSyncAtomically(dbPath, records, sqlitePath) {
     if (!locChanges && !wmsChanges) {
       throw new Error(`NO_OP_LOCATOR_SYNC_RECORD(${rec.id})`);
     }
-    if (wmsChanges && !rec.wmsPrimaryRowid) {
+    if (!rec.wmsPrimaryRowid) {
       throw new Error(`MISSING_WMS_ROWID(${rec.id})`);
     }
   }
@@ -329,8 +361,13 @@ function applyLocatorAndWmsSyncAtomically(dbPath, records, sqlitePath) {
     const oldLocCond = rec.before.verified_locator === null
       ? '(verified_locator IS NULL OR verified_locator = \'\')'
       : `verified_locator = ${sqlVal(rec.before.verified_locator)}`;
+    const oldWmsCond = rec.before.wms_orig_word_position === null
+      ? 'orig_word_position IS NULL'
+      : `orig_word_position = ${rec.before.wms_orig_word_position}`;
 
     stmts.push('BEGIN IMMEDIATE;');
+    // v1.26.1: ALWAYS verify BOTH word_mappings (all frozen locks + pre-locator) AND word_mapping_strongs
+    // inside the transaction BEFORE COMMIT, even when only one of the two tables is being updated!
     if (locChanges) {
       stmts.push(
         `UPDATE word_mappings SET verified_locator = ${sqlVal(rec.after.verified_locator)} ` +
@@ -343,11 +380,18 @@ function applyLocatorAndWmsSyncAtomically(dbPath, records, sqlitePath) {
       );
       stmts.push(`INSERT INTO _v126_loc_guard(ok) SELECT CASE WHEN changes() = 1 THEN 1 ELSE 0 END;`);
       expectedChanges++;
+    } else {
+      stmts.push(
+        `INSERT INTO _v126_loc_guard(ok) SELECT CASE WHEN EXISTS (` +
+        `SELECT 1 FROM word_mappings WHERE id = ${sqlVal(rec.id)} ` +
+        `AND strongs_id = ${sqlVal(rec.locks.strongs_id)} ` +
+        `AND orig_word_position = ${rec.locks.orig_word_position} ` +
+        `AND orig_surface = ${sqlVal(rec.locks.orig_surface)} ` +
+        `AND orig_morphology = ${sqlVal(rec.locks.orig_morphology)} ` +
+        `AND ${oldLocCond}) THEN 1 ELSE 0 END;`
+      );
     }
     if (wmsChanges) {
-      const oldWmsCond = rec.before.wms_orig_word_position === null
-        ? 'orig_word_position IS NULL'
-        : `orig_word_position = ${rec.before.wms_orig_word_position}`;
       stmts.push(
         `UPDATE word_mapping_strongs SET orig_word_position = ${rec.after.wms_orig_word_position} ` +
         `WHERE rowid = ${rec.wmsPrimaryRowid} ` +
@@ -358,6 +402,15 @@ function applyLocatorAndWmsSyncAtomically(dbPath, records, sqlitePath) {
       );
       stmts.push(`INSERT INTO _v126_loc_guard(ok) SELECT CASE WHEN changes() = 1 THEN 1 ELSE 0 END;`);
       expectedChanges++;
+    } else {
+      stmts.push(
+        `INSERT INTO _v126_loc_guard(ok) SELECT CASE WHEN EXISTS (` +
+        `SELECT 1 FROM word_mapping_strongs WHERE rowid = ${rec.wmsPrimaryRowid} ` +
+        `AND mapping_id = ${sqlVal(rec.id)} ` +
+        `AND strongs_id = ${sqlVal(rec.locks.strongs_id)} ` +
+        `AND link_role = 'primary' ` +
+        `AND ${oldWmsCond}) THEN 1 ELSE 0 END;`
+      );
     }
     stmts.push('COMMIT;');
   }
@@ -787,7 +840,7 @@ function runIsolatedV126() {
   };
 
   const summary = {
-    engine: 'Engine v1.26',
+    engine: 'Engine v1.26.1',
     baselineDbSha256: srcSha,
     elapsedMs: Date.now() - t0,
     slices: {

@@ -197,6 +197,13 @@ function evaluateVerseV125Positions({
       rejected.push({ arPos: a.arPos, reason: 'DEFERRED_BARE_PREP_INVERTED_AFTER_NOUN_IN_SWAP' });
       continue;
     }
+    // v1.26.1 Guard: Relative particle (HTr / H834 אֲשֶׁר / Greek RR) cannot invert AFTER an adjacent nominal in 1B swap
+    // (e.g. Isa 11:10 #5 أَنَّ -> H834 אֲשֶׁר@w6 swapped after #6 أَصْلَ -> שֹׁרֶשׁ@w4 where אֲשֶׁר modifies the noun phrase!)
+    const aIsRelativeParticle = isGreek ? (taPosTag === 'RR') : (/(?:^|\/)[HA]?Tr$/.test(ta.morph || '') || a.strongsId === 'H834');
+    if (aIsRelativeParticle && bIsNominal) {
+      rejected.push({ arPos: a.arPos, reason: 'DEFERRED_RELATIVE_PARTICLE_INVERTED_AFTER_NOMINAL_IN_SWAP' });
+      continue;
+    }
 
     // Must not collide with or cross ANY outside row in the verse
     const pairIds = new Set([a.id, b.id]);

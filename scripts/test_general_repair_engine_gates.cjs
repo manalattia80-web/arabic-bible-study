@@ -4234,6 +4234,130 @@ try {
       missingLocks: neg141_missingLocksThrew, tdDup: neg141_tdDup.reason
     })
   );
+
+  // =========================================================================
+  // GATE 142: Engine v1.26.1 All 3 Reviewer-Identified Fixes:
+  //   1. Isa 11:10 #5-#6 (أَنَّ -> H834 אֲשֶׁר@w6 swapped after أَصْلَ -> שֹׁרֶשׁ@w4) strictly REJECTED
+  //   2. Strict old-locator identity lock in Slice 3 (rejects B99, SBLGNT on Hebrew, wrong wN, unrelated C.V, malformed)
+  //   3. BOTH-table pre-COMMIT verification in applyLocatorAndWmsSyncAtomically (WMS-only & loc-only branches)
+  // =========================================================================
+  const gate142Witness = buildGate125RealWitnessIndex(['H834', 'H8328']);
+  const isa11_10_toks = oshbByBook[23].get('Isa.11.10');
+  const isa11_10_rows = loadVerseRowsForV20Gate(23, 11, 10).map(r => {
+    if (r.arPos === 5 || r.arPos === 6) {
+      return { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false } };
+    }
+    return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+  });
+  const neg142_isa11_10 = evaluateVerseV125Positions({
+    book: 23, ch: 11, vs: 10, bhsCh: 11, bhsVs: 10, lang: 'hebrew',
+    tokens: isa11_10_toks, rows: isa11_10_rows, isProtected: false, witnessIdx: gate142Witness
+  });
+
+  // Old-locator identity lock negative tests on Gen 32:9 #1
+  const neg142_b99 = evaluateRowV126LocatorAndWmsSync({
+    r: { ...g140Row, locator: 'OSHB:B99.C99.V99.w1' }, tokens: gen32_9_toks, rows: [g140Row],
+    book: 1, ch: 32, vs: 9, bhsCh: 32, bhsVs: 10, lang: 'hebrew',
+    isProtected: false, witnessIdx: gate140Witness, verseCleanAnchors: [], posClaimers: g140Claimers
+  });
+  const neg142_sblOnHeb = evaluateRowV126LocatorAndWmsSync({
+    r: { ...g140Row, locator: 'SBLGNT:B1.C32.V9.w1' }, tokens: gen32_9_toks, rows: [g140Row],
+    book: 1, ch: 32, vs: 9, bhsCh: 32, bhsVs: 10, lang: 'hebrew',
+    isProtected: false, witnessIdx: gate140Witness, verseCleanAnchors: [], posClaimers: g140Claimers
+  });
+  const neg142_wrongPos = evaluateRowV126LocatorAndWmsSync({
+    r: { ...g140Row, locator: 'OSHB:B1.C32.V9.w2' }, tokens: gen32_9_toks, rows: [g140Row],
+    book: 1, ch: 32, vs: 9, bhsCh: 32, bhsVs: 10, lang: 'hebrew',
+    isProtected: false, witnessIdx: gate140Witness, verseCleanAnchors: [], posClaimers: g140Claimers
+  });
+  const neg142_wrongCv = evaluateRowV126LocatorAndWmsSync({
+    r: { ...g140Row, locator: 'OSHB:B1.C99.V99.w1' }, tokens: gen32_9_toks, rows: [g140Row],
+    book: 1, ch: 32, vs: 9, bhsCh: 32, bhsVs: 10, lang: 'hebrew',
+    isProtected: false, witnessIdx: gate140Witness, verseCleanAnchors: [], posClaimers: g140Claimers
+  });
+  const neg142_malformed = evaluateRowV126LocatorAndWmsSync({
+    r: { ...g140Row, locator: 'OSHB:broken' }, tokens: gen32_9_toks, rows: [g140Row],
+    book: 1, ch: 32, vs: 9, bhsCh: 32, bhsVs: 10, lang: 'hebrew',
+    isProtected: false, witnessIdx: gate140Witness, verseCleanAnchors: [], posClaimers: g140Claimers
+  });
+
+  // BOTH-table pre-COMMIT verification in applyLocatorAndWmsSyncAtomically (WMS-only & loc-only)
+  const tmpV126_1Db = path.join(repoRoot, 'scratch/test_v126_1_both_tables_ci.db');
+  let wmsOnlyWmMismatchThrew = false;
+  let wmsOnlyIntact = false;
+  let locOnlyWmsMismatchThrew = false;
+  let locOnlyIntact = false;
+  try {
+    try { fs.unlinkSync(tmpV126_1Db); } catch (_) {}
+    execFileSync(sqlitePath, [tmpV126_1Db], {
+      input: `
+        CREATE TABLE word_mappings (id TEXT PRIMARY KEY, strongs_id TEXT, orig_word_position INTEGER, orig_surface TEXT, orig_morphology TEXT, verified_locator TEXT);
+        CREATE TABLE word_mapping_strongs (mapping_id TEXT, strongs_id TEXT, link_role TEXT, orig_word_position INTEGER);
+        INSERT INTO word_mappings VALUES ('m1', 'H559', 1, 'DRIFTED_SURF', 'HC/Vqw3ms', 'OSHB:B1.C32.V10.w1');
+        INSERT INTO word_mapping_strongs VALUES ('m1', 'H559', 'primary', 99);
+      `,
+      encoding: 'utf8'
+    });
+    // A) WMS-only branch with mismatched word_mappings lock -> MUST throw & keep wms=99!
+    try {
+      applyLocatorAndWmsSyncAtomically(tmpV126_1Db, [{
+        id: 'm1', wmsPrimaryRowid: 1,
+        locks: { strongs_id: 'H559', orig_word_position: 1, orig_surface: 'וַיֹּאמֶר', orig_morphology: 'HC/Vqw3ms' },
+        before: { verified_locator: 'OSHB:B1.C32.V10.w1', wms_orig_word_position: 99 },
+        after: { verified_locator: 'OSHB:B1.C32.V10.w1', wms_orig_word_position: 1 }
+      }], sqlitePath);
+    } catch (_) {
+      wmsOnlyWmMismatchThrew = true;
+    }
+    const wmsPosAfter = execFileSync(sqlitePath, [tmpV126_1Db], {
+      input: `SELECT orig_word_position FROM word_mapping_strongs WHERE rowid=1;\n`,
+      encoding: 'utf8'
+    }).trim();
+    wmsOnlyIntact = wmsPosAfter === '99';
+
+    // B) Locator-only branch with mismatched word_mapping_strongs pos -> MUST throw & roll back word_mappings!
+    execFileSync(sqlitePath, [tmpV126_1Db], {
+      input: `UPDATE word_mappings SET orig_surface='וַיֹּאמֶר', verified_locator='OSHB:B1.C32.V9.w1' WHERE id='m1';\n`,
+      encoding: 'utf8'
+    });
+    try {
+      applyLocatorAndWmsSyncAtomically(tmpV126_1Db, [{
+        id: 'm1', wmsPrimaryRowid: 1,
+        locks: { strongs_id: 'H559', orig_word_position: 1, orig_surface: 'וַיֹּאמֶר', orig_morphology: 'HC/Vqw3ms' },
+        before: { verified_locator: 'OSHB:B1.C32.V9.w1', wms_orig_word_position: 1 },
+        after: { verified_locator: 'OSHB:B1.C32.V10.w1', wms_orig_word_position: 1 }
+      }], sqlitePath);
+    } catch (_) {
+      locOnlyWmsMismatchThrew = true;
+    }
+    const locAfter = execFileSync(sqlitePath, [tmpV126_1Db], {
+      input: `SELECT verified_locator FROM word_mappings WHERE id='m1';\n`,
+      encoding: 'utf8'
+    }).trim();
+    locOnlyIntact = locAfter === 'OSHB:B1.C32.V9.w1';
+  } finally {
+    try { fs.unlinkSync(tmpV126_1Db); } catch (_) {}
+  }
+
+  assert(
+    neg142_isa11_10.pairs.length === 0 &&
+    !neg142_isa11_10.moves.some(m => m.arPos === 5 || m.arPos === 6) &&
+    neg142_isa11_10.rejected.some(x => x.arPos === 5 && x.reason === 'DEFERRED_RELATIVE_PARTICLE_INVERTED_AFTER_NOMINAL_IN_SWAP') &&
+    !neg142_b99.accepted && String(neg142_b99.reason).startsWith('DEFERRED_OLD_LOCATOR_BOOK_MISMATCH') &&
+    !neg142_sblOnHeb.accepted && String(neg142_sblOnHeb.reason).startsWith('DEFERRED_OLD_LOCATOR_EDITION_MISMATCH') &&
+    !neg142_wrongPos.accepted && String(neg142_wrongPos.reason).startsWith('DEFERRED_OLD_LOCATOR_POS_MISMATCH') &&
+    !neg142_wrongCv.accepted && String(neg142_wrongCv.reason).startsWith('DEFERRED_OLD_LOCATOR_CV_MISMATCH') &&
+    !neg142_malformed.accepted && String(neg142_malformed.reason).startsWith('DEFERRED_OLD_LOCATOR_MALFORMED') &&
+    wmsOnlyWmMismatchThrew && wmsOnlyIntact &&
+    locOnlyWmsMismatchThrew && locOnlyIntact,
+    'Gate 142 (Engine v1.26.1 All 3 Audit Fixes): Isa 11:10 #5-#6 relative-particle swap rejected, strict old-locator identity lock enforced (B99/SBLGNT-on-Heb/wN/C.V/malformed), & BOTH-table pre-COMMIT verification enforced in WMS-only & loc-only branches',
+    JSON.stringify({
+      isa11_10: neg142_isa11_10.rejected,
+      b99: neg142_b99.reason, sblOnHeb: neg142_sblOnHeb.reason, wrongPos: neg142_wrongPos.reason,
+      wrongCv: neg142_wrongCv.reason, malformed: neg142_malformed.reason,
+      wmsOnlyWmMismatchThrew, wmsOnlyIntact, locOnlyWmsMismatchThrew, locOnlyIntact
+    })
+  );
 }
 
 console.log('\n================================================================================');
