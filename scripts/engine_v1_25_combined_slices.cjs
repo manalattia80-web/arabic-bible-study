@@ -283,6 +283,25 @@ function evaluateVerseV125Positions({
       rejected.push({ arPos: r.arPos, reason: 'DEFERRED_NON_ADJACENT_OR_UNCLEAN_CROSSING' });
       continue;
     }
+    // v1.27.3 Guard: Extend v1.25.2/v1.26.1 1B inversion guards to 1C when r inverts AFTER an adjacent clean nominal (cr.arPos === r.arPos + 1, targetTok.index > cr.minPos)
+    // (blocks Isa 11:10 #5 أَنَّ -> H834 אֲשֶׁר@w6 crossing clean #6 أَصْلَ@w4 after Track 1 fixes #6!)
+    if (cr.arPos > r.arPos && targetTok.index > cr.minPos) {
+      const crRow = rows.find(x => x.id === cr.id);
+      const rPosTag = (targetTok.morph || '').trim().split(/\s+/)[0];
+      const crMorph = crRow ? (crRow.origMorph || '') : '';
+      const crPosTag = crMorph.trim().split(/\s+/)[0];
+      const rIsBarePrep = isGreek ? (rPosTag === 'P-') : /^(?:[HA]C\/)?[HA]R$/.test(targetTok.morph || '');
+      const rIsRelativeParticle = isGreek ? (rPosTag === 'RR') : (/(?:^|\/)[HA]?Tr$/.test(targetTok.morph || '') || r.strongsId === 'H834');
+      const crIsNominal = isGreek ? (crPosTag === 'N-' || crPosTag === 'A-') : /(?:^|\/)[HA]?[NA]/.test(crMorph);
+      if (rIsBarePrep && crIsNominal) {
+        rejected.push({ arPos: r.arPos, reason: 'DEFERRED_BARE_PREP_INVERTED_AFTER_NOUN_IN_1C' });
+        continue;
+      }
+      if (rIsRelativeParticle && crIsNominal) {
+        rejected.push({ arPos: r.arPos, reason: 'DEFERRED_RELATIVE_PARTICLE_INVERTED_AFTER_NOMINAL_IN_1C' });
+        continue;
+      }
+    }
     const g = checkV120ContextualGuards(r, targetTok, lang, vk, witnessIdx);
     if (!g.ok) {
       rejected.push({ arPos: r.arPos, reason: g.reason });

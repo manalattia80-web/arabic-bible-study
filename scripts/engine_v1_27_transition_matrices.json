@@ -1,11 +1,11 @@
 {
-  "engine": "Engine v1.27.2",
+  "engine": "Engine v1.27.3",
   "baselineDbSha256": "c25d9459bf4d725c5a1de427ba26709e5cb5acf04fcec1d0ccaf007bbec3087b",
   "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
   "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627",
   "b20Pass": true,
   "automatedDatabaseAuditPass": true,
-  "elapsedMs": 137555,
+  "elapsedMs": 139051,
   "tracks": {
     "track1_content_closed_sets": {
       "isolatedDbSha256": "a2673f587c47c4d552a8462f497262faff80281f0018f0eee92be509e4b1c3d3",
@@ -447,21 +447,21 @@
       "paSamples": []
     },
     "union_all_three": {
-      "isolatedDbSha256": "f103e808383645272ba3208c33753fb1000026d6d9a99746165e18d5975a521d",
-      "diffSha256": "e877b5e09ea0fee19859f2da8d8d2800806153b163944e1b87e890c84bd87c45",
+      "isolatedDbSha256": "e325398afb4438eadfa01fa88c86a11f1bdf1c56bbd285a63e39dea457a31a29",
+      "diffSha256": "8003ea5de48a637f7fa41917721acd0c24190a7e01904b6dfcc8549831b380f3",
       "protectedIdentical": true,
       "label": "union_all_three",
       "totalRecords": 434351,
       "baseCleanRecords": 198842,
-      "candCleanRecords": 207836,
-      "deltaCleanRecords": 8994,
+      "candCleanRecords": 207835,
+      "deltaCleanRecords": 8993,
       "baseCleanPct": 45.7791,
-      "candCleanPct": 47.8498,
+      "candCleanPct": 47.8496,
       "baseCompleteVerses": 2517,
       "candCompleteVerses": 2654,
       "deltaCompleteVerses": 137,
-      "modifiedRowCount": 9172,
-      "modifiedGainOverall": 8983,
+      "modifiedRowCount": 9171,
+      "modifiedGainOverall": 8982,
       "modifiedRemainedAlerted": 189,
       "unmodifiedStatusChanged": 55,
       "unmodifiedChangedSamples": [
@@ -630,26 +630,26 @@
         "overall": {
           "pp": 198842,
           "pa": 0,
-          "ap": 8994,
-          "aa": 226515
+          "ap": 8993,
+          "aa": 226516
         },
         "lexical": {
           "pp": 212071,
           "pa": 0,
-          "ap": 8880,
-          "aa": 213400
+          "ap": 8879,
+          "aa": 213401
         },
         "lemmaSurface": {
           "pp": 205755,
           "pa": 0,
-          "ap": 8976,
-          "aa": 219620
+          "ap": 8975,
+          "aa": 219621
         },
         "morphology": {
           "pp": 210129,
           "pa": 0,
-          "ap": 8523,
-          "aa": 215699
+          "ap": 8522,
+          "aa": 215700
         },
         "sourceLocator": {
           "pp": 386666,

@@ -821,7 +821,7 @@ function runIsolatedV127() {
   };
 
   const summary = {
-    engine: 'Engine v1.27.2',
+    engine: 'Engine v1.27.3',
     baselineDbSha256: srcSha,
     elapsedMs: Date.now() - t0,
     tracks: {

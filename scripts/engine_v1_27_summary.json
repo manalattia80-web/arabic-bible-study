@@ -1,7 +1,7 @@
 {
-  "engine": "Engine v1.27.2",
+  "engine": "Engine v1.27.3",
   "baselineDbSha256": "c25d9459bf4d725c5a1de427ba26709e5cb5acf04fcec1d0ccaf007bbec3087b",
-  "elapsedMs": 268272,
+  "elapsedMs": 276615,
   "tracks": {
     "track1_content_closed_sets": {
       "rows": 5956,
@@ -30,28 +30,28 @@
       "protectedIdentical": true
     },
     "track3_unlocked_cascade": {
-      "rows": 1197,
-      "verses": 815,
+      "rows": 1196,
+      "verses": 814,
       "subTracks": {
         "3A_unlocked_bracketed_repeated": 419,
         "3B_unlocked_1A_v123_monotonic_singleton": 304,
         "3B_unlocked_coupled_1D": 427,
-        "3B_unlocked_1C_adjacent_clean_inversion_singleton": 45,
+        "3B_unlocked_1C_adjacent_clean_inversion_singleton": 44,
         "3B_unlocked_1B_adjacent_exact_triple_swap": 2
       },
       "byLang": {
-        "hebrew": 941,
+        "hebrew": 940,
         "aramaic": 9,
         "greek": 247
       },
       "diffPath": "scripts/engine_v1_27_track3_unlocked_cascade_diff.jsonl",
-      "diffSha256": "b4f530964442a41d7d1f9d551d474b2281b98fe97578539f58f2db0b1c581fe5"
+      "diffSha256": "09683516a1ef4572e65654caf0399c6686f1796a43590e5031c121e0cacb8ab1"
     },
     "union_all_three": {
-      "rows": 9172,
+      "rows": 9171,
       "verses": 4807,
       "byLang": {
-        "hebrew": 7241,
+        "hebrew": 7240,
         "aramaic": 46,
         "greek": 1885
       },
@@ -61,8 +61,8 @@
         "t2_t3": 0
       },
       "diffPath": "scripts/engine_v1_27_union_frozen_diff.jsonl",
-      "diffSha256": "e877b5e09ea0fee19859f2da8d8d2800806153b163944e1b87e890c84bd87c45",
-      "isolatedDbSha256": "f103e808383645272ba3208c33753fb1000026d6d9a99746165e18d5975a521d",
+      "diffSha256": "8003ea5de48a637f7fa41917721acd0c24190a7e01904b6dfcc8549831b380f3",
+      "isolatedDbSha256": "e325398afb4438eadfa01fa88c86a11f1bdf1c56bbd285a63e39dea457a31a29",
       "protectedIdentical": true,
       "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
       "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"

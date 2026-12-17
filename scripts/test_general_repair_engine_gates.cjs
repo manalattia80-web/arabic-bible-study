@@ -3229,6 +3229,12 @@ try {
   });
 
   const gen3_3_rows = loadVerseRowsForV20Gate(1, 3, 3);
+  for (const r of gen3_3_rows) {
+    if (r.arPos === 7 || r.arPos === 9 || r.arPos === 11) {
+      r.origPos = r.arPos; r.locator = `OSHB:B1.C3.V3.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false };
+    }
+  }
   const neg128_collision = evaluateVerseVariableShiftBlocks({
     book: 1, ch: 3, vs: 3, bhsCh: 3, bhsVs: 3, lang: 'hebrew',
     tokens: oshbByBook[1].get('Gen.3.3'), rows: gen3_3_rows, isProtected: false, witnessIdx: gate127Witness
@@ -4245,13 +4251,29 @@ try {
   const isa11_10_toks = oshbByBook[23].get('Isa.11.10');
   const isa11_10_rows = loadVerseRowsForV20Gate(23, 11, 10).map(r => {
     if (r.arPos === 5 || r.arPos === 6) {
-      return { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false } };
+      return {
+        ...r,
+        origPos: r.arPos,
+        locator: `OSHB:B23.C11.V10.w${r.arPos}`,
+        wms: r.wms.map(w => ({ ...w, origPos: r.arPos })),
+        st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+      };
     }
     return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
   });
   const neg142_isa11_10 = evaluateVerseV125Positions({
     book: 23, ch: 11, vs: 10, bhsCh: 11, bhsVs: 10, lang: 'hebrew',
     tokens: isa11_10_toks, rows: isa11_10_rows, isProtected: false, witnessIdx: gate142Witness
+  });
+  // v1.27.3: Also verify 1C strictly rejects Isa 11:10 #5 ("أَنَّ" -> H834@w6) when #6 ("أَصْلَ") is ALREADY clean at w4!
+  const isa11_10_1c_rows = isa11_10_rows.map(r =>
+    r.arPos === 6
+      ? { ...r, origPos: 4, locator: 'OSHB:B23.C11.V10.w4', wms: r.wms.map(w => ({ ...w, origPos: 4 })), st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } }
+      : r
+  );
+  const neg142_isa11_10_1c = evaluateVerseV125Positions({
+    book: 23, ch: 11, vs: 10, bhsCh: 11, bhsVs: 10, lang: 'hebrew',
+    tokens: isa11_10_toks, rows: isa11_10_1c_rows, isProtected: false, witnessIdx: gate142Witness
   });
 
   // Old-locator identity lock negative tests on Gen 32:9 #1
@@ -4343,6 +4365,8 @@ try {
     neg142_isa11_10.pairs.length === 0 &&
     !neg142_isa11_10.moves.some(m => m.arPos === 5 || m.arPos === 6) &&
     neg142_isa11_10.rejected.some(x => x.arPos === 5 && x.reason === 'DEFERRED_RELATIVE_PARTICLE_INVERTED_AFTER_NOMINAL_IN_SWAP') &&
+    !neg142_isa11_10_1c.moves.some(m => m.arPos === 5) &&
+    neg142_isa11_10_1c.rejected.some(x => x.arPos === 5 && x.reason === 'DEFERRED_RELATIVE_PARTICLE_INVERTED_AFTER_NOMINAL_IN_1C') &&
     !neg142_b99.accepted && String(neg142_b99.reason).startsWith('DEFERRED_OLD_LOCATOR_BOOK_MISMATCH') &&
     !neg142_sblOnHeb.accepted && String(neg142_sblOnHeb.reason).startsWith('DEFERRED_OLD_LOCATOR_EDITION_MISMATCH') &&
     !neg142_wrongPos.accepted && String(neg142_wrongPos.reason).startsWith('DEFERRED_OLD_LOCATOR_POS_MISMATCH') &&
