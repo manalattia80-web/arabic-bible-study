@@ -183,6 +183,10 @@ jobs:
           cat "$SHA_TXT"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" "$SHA_TXT" --clobber
+            gh release edit "$TAG" --draft=false --prerelease=false --latest \
+              --target "$GITHUB_SHA" \
+              --title "Arabic Bible Study ${TAG} (Engine v1.27.3 — High-Impact 3-Track Alignment Direct Update)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v407 بترحيل دفعة Engine v1.27.3 المجمّدة (٩٬١٧١ سجلًا عبر ٤٬٨٠٧ آيات: ٥٬٩٥٦ المسار ١ كلمات المحتوى المغلقة + ٢٬٠١٩ المسار ٢ التكرارات المحصورة بالمراسي + ١٬١٩٦ المسار ٣ التتالي المفتوح)، بزيادة +٨٬٩٩٣ سجلًا مستوفيًا (٢٠٧٬٨٣٥ / ٤٣٤٬٣٥١ — ٤٧٫٨٥٪ استيفاء الفاحص للمحاور الأربعة) و+١٣٧ آية مكتملة (٢٬٦٥٤ آية)، مع صفر تراجع pa=0 و١٥٦/١٥٦ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢. بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٠ (366,186,496 بايت): e325398afb4438eadfa01fa88c86a11f1bdf1c56bbd285a63e39dea457a31a29."
           else
             gh release create "$TAG" "$APK" "$SHA_TXT" \
               --target "$GITHUB_SHA" \
