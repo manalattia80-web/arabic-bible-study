@@ -4638,6 +4638,251 @@ try {
     'Gate 146 (Engine v1.27.2 Clause-Order Anchor Inversion Guard): John 19:10 #10 (سُلْطَانًا) strictly REJECTED for both right-anchor (#12@w19 vs #15@w14) and left-anchor inversions in Track 2/3A',
     JSON.stringify({ jn19_10_moves: neg146_jn19_10.moves.map(m => m.arPos), jn19_10_rej10, leftInv: neg146_leftInv.rejected })
   );
+
+  // =========================================================================
+  // GATE 147: Engine v1.28 Positive 3-Slice Evaluators (Joint Closed Set Gen 1:20,
+  //           Slice 2 2-to-2 Bracketed Group, Slice 3 Consonantal Vocalization &
+  //           5-Field Legacy Locator) + Direct applyV128DiffRecordsAtomically Rollback
+  // =========================================================================
+  const {
+    buildContentStemWitnessIndex,
+    evaluateVerseV128Slice1ClosedSets,
+    evaluateVerseV128Slice2BracketedRepeated,
+    evaluateVerseV128Slice3Completion,
+    applyV128DiffRecordsAtomically
+  } = require('./engine_v1_28_consolidated_slices.cjs');
+
+  const gate147Wit = buildGate125RealWitnessIndex(['H5921', 'H776', 'H6440', 'H7549', 'H8064', 'H430', 'H3117']);
+  const gate147Stem = buildContentStemWitnessIndex([
+    { arWord: 'الأَرْضَ', strongsId: 'H776', morphPos: 'noun', vk: '1:1:1', st: { overall: true } },
+    { arWord: 'وَجْهِ', strongsId: 'H6440', morphPos: 'noun', vk: '1:1:2', st: { overall: true } },
+    { arWord: 'الْجَلَدَ', strongsId: 'H7549', morphPos: 'noun', vk: '1:1:7', st: { overall: true } },
+    { arWord: 'السَّمَاءِ', strongsId: 'H8064', morphPos: 'noun', vk: '1:1:8', st: { overall: true } },
+    { arWord: 'الْيَوْمَ', strongsId: 'H3117', morphPos: 'noun', vk: '1:1:5', st: { overall: true } }
+  ]);
+
+  // 1) Slice 1 Joint Closed Set on Gen 1:20 (#11..#16 -> w10..w15, idempotent pre-repair fixture)
+  const g147_gen1_20_toks = oshbByBook[1].get('Gen.1.20');
+  const g147_gen1_20_rows = loadVerseRowsForV20Gate(1, 1, 20).map(r => {
+    if (r.arPos >= 11 && r.arPos <= 16) {
+      return {
+        ...r,
+        origPos: r.arPos,
+        locator: `OSHB:B1.C1.V20.w${r.arPos}`,
+        wms: r.wms.map(w => ({ ...w, origPos: r.arPos })),
+        st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: r.arPos <= 15 }
+      };
+    }
+    return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+  });
+  const pos147_s1 = evaluateVerseV128Slice1ClosedSets({
+    book: 1, ch: 1, vs: 20, bhsCh: 1, bhsVs: 20, lang: 'hebrew',
+    tokens: g147_gen1_20_toks, rows: g147_gen1_20_rows, isProtected: false, witnessIdx: gate147Wit, stemIdx: gate147Stem
+  });
+
+  // 2) Slice 2 2-to-2 Equal-Count Monotonic Bracketed Repeated Group
+  const s2_2to2_toks = [
+    { index: 1, text: 'בְּרֵאשִׁית', lemma: 'b/7225', morph: 'HR/Ncfsa' },
+    { index: 2, text: 'אֱלֹהִים', lemma: '430', morph: 'HNcmpa' },
+    { index: 3, text: 'אֱלֹהִים', lemma: '430', morph: 'HNcmpa' },
+    { index: 4, text: 'הָאָרֶץ', lemma: 'd/776', morph: 'HTd/Ncbsa' }
+  ];
+  const s2_2to2_rows = [
+    {
+      id: 's2-aL', book: 1, ch: 1, vs: 1, vk: '1:1:1', arPos: 1, arWord: 'فِي', origPos: 1,
+      strongsId: 'H7225', origWord: 'רֵאשִׁית', origSurface: 'בְּרֵאשִׁית', origMorph: 'HR/Ncfsa',
+      morphPos: 'noun', morphGender: 'feminine', morphNumber: 'singular', morphCase: 'absolute',
+      locator: 'OSHB:B1.C1.V1.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 1, strongsId: 'H7225', origPos: 1, role: 'primary', origComponent: 'בְּרֵאשִׁית', origMorph: 'HR/Ncfsa', morphSource: 'oshb_wlc' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 's2-r1', book: 1, ch: 1, vs: 1, vk: '1:1:1', arPos: 2, arWord: 'اللهُ', origPos: 3,
+      strongsId: 'H430', origWord: 'אֱלֹהִים', origSurface: 'אֱלֹהִים', origMorph: 'HNcmpa',
+      morphPos: 'noun', morphGender: 'masculine', morphNumber: 'plural', morphCase: 'absolute',
+      locator: 'OSHB:B1.C1.V1.w3', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 2, strongsId: 'H430', origPos: 3, role: 'primary', origComponent: 'אֱלֹהִים', origMorph: 'HNcmpa', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 's2-r2', book: 1, ch: 1, vs: 1, vk: '1:1:1', arPos: 3, arWord: 'اللهُ', origPos: 2,
+      strongsId: 'H430', origWord: 'אֱלֹהִים', origSurface: 'אֱלֹהִים', origMorph: 'HNcmpa',
+      morphPos: 'noun', morphGender: 'masculine', morphNumber: 'plural', morphCase: 'absolute',
+      locator: 'OSHB:B1.C1.V1.w2', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 3, strongsId: 'H430', origPos: 2, role: 'primary', origComponent: 'אֱלֹהִים', origMorph: 'HNcmpa', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 's2-aR', book: 1, ch: 1, vs: 1, vk: '1:1:1', arPos: 4, arWord: 'الأَرْضَ', origPos: 4,
+      strongsId: 'H776', origWord: 'אֶרֶץ', origSurface: 'הָאָרֶץ', origMorph: 'HTd/Ncbsa',
+      morphPos: 'noun', morphGender: 'common', morphNumber: 'singular', morphCase: 'absolute',
+      locator: 'OSHB:B1.C1.V1.w4', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 4, strongsId: 'H776', origPos: 4, role: 'primary', origComponent: 'הָאָרֶץ', origMorph: 'HTd/Ncbsa', morphSource: 'oshb_wlc' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    }
+  ];
+  const pos147_s2 = evaluateVerseV128Slice2BracketedRepeated({
+    book: 1, ch: 1, vs: 1, bhsCh: 1, bhsVs: 1, lang: 'hebrew',
+    tokens: s2_2to2_toks, rows: s2_2to2_rows, isProtected: false, witnessIdx: gate147Wit, stemIdx: gate147Stem
+  });
+
+  // 3) Slice 3 Consonantal Vocalization Sync (3B: הַיֹּום -> הַיּוֹם) + 5-Field Legacy Locator (3D)
+  const s3_toks = [
+    { index: 1, text: 'הַיּ֗וֹם', lemma: 'd/3117', morph: 'HTd/Ncmsa' },
+    { index: 2, text: 'אֱלֹהִים', lemma: '430', morph: 'HNcmpa' }
+  ];
+  const s3_rows = [
+    {
+      id: 's3-voc', book: 1, ch: 1, vs: 5, vk: '1:1:5', arPos: 1, arWord: 'الْيَوْمَ', origPos: 1,
+      strongsId: 'H3117', origWord: 'יוֹם', origSurface: 'הַיֹּום', origMorph: 'HTd/Ncmsa',
+      morphPos: 'noun', morphGender: 'masculine', morphNumber: 'singular', morphCase: 'absolute',
+      locator: 'OSHB:B1.C1.V5.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 11, strongsId: 'H3117', origPos: 1, role: 'primary', origComponent: 'הַיֹּום', origMorph: 'HTd/Ncmsa', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: true, lemmaSurface: false, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 's3-leg', book: 1, ch: 1, vs: 5, vk: '1:1:5', arPos: 2, arWord: 'اللهُ', origPos: 2,
+      strongsId: 'H430', origWord: 'אֱלֹהִים', origSurface: 'אֱלֹהִים', origMorph: 'HNcmpa',
+      morphPos: 'noun', morphGender: 'masculine', morphNumber: 'plural', morphCase: 'absolute',
+      locator: 'Gen.1.5#ar2->orig#2 (H430, HNcmpa)', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 12, strongsId: 'H430', origPos: 2, role: 'primary', origComponent: 'אֱלֹהִים', origMorph: 'HNcmpa', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: false }
+    }
+  ];
+  const pos147_s3 = evaluateVerseV128Slice3Completion({
+    book: 1, ch: 1, vs: 5, bhsCh: 1, bhsVs: 5, lang: 'hebrew',
+    tokens: s3_toks, rows: s3_rows, isProtected: false, witnessIdx: gate147Wit, stemIdx: gate147Stem
+  });
+
+  // 4) Direct applyV128DiffRecordsAtomically rollback & completeness check on temp SQLite DB
+  const tmpV128Db = path.join(repoRoot, 'scratch/test_v128_atomic_ci.db');
+  try { fs.unlinkSync(tmpV128Db); } catch (_) {}
+  let v128IncompThrew = false, v128RbThrew = false, v128RbIntact = false, v128Ok = false;
+  try {
+    execFileSync(sqlitePath, [tmpV128Db], {
+      input: [
+        'CREATE TABLE word_mappings (id TEXT PRIMARY KEY, strongs_id TEXT, orig_word_position INTEGER, verified_locator TEXT, orig_surface TEXT, orig_morphology TEXT, orig_word TEXT, morph_pos TEXT, morph_stem TEXT, morph_tense TEXT, morph_voice TEXT, morph_mood TEXT, morph_person TEXT, morph_number TEXT, morph_gender TEXT, morph_case TEXT);',
+        'CREATE TABLE word_mapping_strongs (mapping_id TEXT, strongs_id TEXT, orig_word_position INTEGER, link_role TEXT, orig_component TEXT, orig_morphology TEXT, morph_source TEXT);',
+        `INSERT INTO word_mappings VALUES ('s2-r1','H430',3,'OSHB:B1.C1.V1.w3','אֱלֹהִים','HNcmpa','אֱלֹהִים','noun',NULL,NULL,NULL,NULL,NULL,'plural','masculine','absolute');`,
+        `INSERT INTO word_mappings VALUES ('s2-r2','H430',2,'OSHB:B1.C1.V1.w2','אֱלֹהִים','HNcmpa','אֱלֹהִים','noun',NULL,NULL,NULL,NULL,NULL,'plural','masculine','absolute');`,
+        `INSERT INTO word_mapping_strongs (rowid, mapping_id, strongs_id, orig_word_position, link_role, orig_component, orig_morphology, morph_source) VALUES (2,'s2-r1','H430',3,'primary','אֱלֹהִים','HNcmpa','oshb_wlc');`,
+        `INSERT INTO word_mapping_strongs (rowid, mapping_id, strongs_id, orig_word_position, link_role, orig_component, orig_morphology, morph_source) VALUES (3,'s2-r2','H430',99,'primary','אֱלֹהִים','HNcmpa','oshb_wlc');`
+      ].join('\n') + '\n'
+    });
+    try { applyV128DiffRecordsAtomically(tmpV128Db, [pos147_s2.moves[0]], sqlitePath); } catch (e) {
+      v128IncompThrew = String(e.message).includes('INCOMPLETE_V128_SET');
+    }
+    try { applyV128DiffRecordsAtomically(tmpV128Db, pos147_s2.moves, sqlitePath); } catch (_) {
+      v128RbThrew = true;
+    }
+    const afterRb = execFileSync(sqlitePath, [tmpV128Db], { input: `SELECT orig_word_position FROM word_mappings WHERE id='s2-r1';\n`, encoding: 'utf8' }).trim();
+    v128RbIntact = afterRb === '3';
+    execFileSync(sqlitePath, [tmpV128Db], { input: `UPDATE word_mapping_strongs SET orig_word_position=2 WHERE rowid=3;\n` });
+    applyV128DiffRecordsAtomically(tmpV128Db, pos147_s2.moves, sqlitePath);
+    const afterOk = execFileSync(sqlitePath, [tmpV128Db], { input: `SELECT id, orig_word_position FROM word_mappings ORDER BY id;\n`, encoding: 'utf8' }).replace(/\r/g, '').trim();
+    v128Ok = afterOk === 's2-r1|2\ns2-r2|3';
+  } finally {
+    try { fs.unlinkSync(tmpV128Db); } catch (_) {}
+  }
+
+  assert(
+    pos147_s1.moves.length === 6 &&
+    pos147_s2.moves.length === 2 && pos147_s2.moves[0].after.orig_word_position === 2 && pos147_s2.moves[1].after.orig_word_position === 3 &&
+    pos147_s3.records.length === 2 &&
+    pos147_s3.records.some(r => r.id === 's3-voc' && r.after.orig_surface === 'הַיּ֗וֹם') &&
+    pos147_s3.records.some(r => r.id === 's3-leg' && r.after.verified_locator === 'OSHB:B1.C1.V5.w2') &&
+    v128IncompThrew && v128RbThrew && v128RbIntact && v128Ok,
+    'Gate 147 (Engine v1.28 Positive 3-Slice & Atomic Rollback): Gen 1:20 6-word joint set, Slice 2 2-to-2 bracketed repeated, Slice 3 vocalization & legacy locator accepted; incomplete set & WMS failure rolled back 100% atomically',
+    JSON.stringify({ s1: pos147_s1.moves.length, s2: pos147_s2.moves.length, s3: pos147_s3.records.length, v128IncompThrew, v128RbThrew, v128RbIntact, v128Ok })
+  );
+
+  // =========================================================================
+  // GATE 148: Engine v1.28 Negative Contextual & Structural Guards
+  //           (John 19:10 #10 in S1 & S2, Copula 1 Cor 3:17 #2 in S1,
+  //            Prefix-Only H4480 on מִקֵּץ, Definite ال on /Sp, Consonantal
+  //            Mismatch מִכֹּל vs לְכֹל in S3, & Tampered Legacy Locator in S3)
+  // =========================================================================
+  const neg148_jn19_s1 = evaluateVerseV128Slice1ClosedSets({
+    book: 43, ch: 19, vs: 10, bhsCh: 19, bhsVs: 10, lang: 'greek',
+    tokens: jn19_10_toks, rows: jn19_10_rows, isProtected: false, witnessIdx: gate146Wit, stemIdx: gate147Stem
+  });
+  const neg148_jn19_s2 = evaluateVerseV128Slice2BracketedRepeated({
+    book: 43, ch: 19, vs: 10, bhsCh: 19, bhsVs: 10, lang: 'greek',
+    tokens: jn19_10_toks, rows: jn19_10_rows, isProtected: false, witnessIdx: gate146Wit, stemIdx: gate147Stem
+  });
+
+  const c1CorToks = sblByBook[46].get('3:17');
+  const c1CorRows = loadVerseRowsForV20Gate(46, 3, 17).map(r =>
+    r.arPos === 2
+      ? { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } }
+      : { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } }
+  );
+  const neg148_copS1 = evaluateVerseV128Slice1ClosedSets({
+    book: 46, ch: 3, vs: 17, bhsCh: 3, bhsVs: 17, lang: 'greek',
+    tokens: c1CorToks, rows: c1CorRows, isProtected: false, witnessIdx: gate145Wit, stemIdx: gate147Stem
+  });
+
+  // Prefix-only H4480 on compound HR/Ncmsc token מִקֵּץ + Definite Arabic ال on /Sp3ms token
+  const neg148_s1_toks = [
+    { index: 1, text: 'מִקֵּץ', lemma: 'm/7093', morph: 'HR/Ncmsc' },
+    { index: 2, text: 'בֵּיתוֹ', lemma: '1004', morph: 'HNcmsc/Sp3ms' }
+  ];
+  const neg148_s1_rows = [
+    {
+      id: 'n-h4480', book: 1, ch: 16, vs: 3, vk: '1:16:3', arPos: 1, arWord: 'بَعْدِ', origPos: 2,
+      strongsId: 'H4480', origWord: 'מִן', origSurface: 'מִן', origMorph: null,
+      morphPos: 'preposition', locator: 'OSHB:B1.C16.V3.w2', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 21, strongsId: 'H4480', origPos: 2, role: 'primary', origComponent: 'מִן', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true }
+    },
+    {
+      id: 'n-defsp', book: 1, ch: 16, vs: 3, vk: '1:16:3', arPos: 2, arWord: 'الْبَيْتُ', origPos: 1,
+      strongsId: 'H1004', origWord: 'בַּיִת', origSurface: 'בַּיִת', origMorph: null,
+      morphPos: 'noun', locator: 'OSHB:B1.C16.V3.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 22, strongsId: 'H1004', origPos: 1, role: 'primary', origComponent: 'בַּיִת', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true }
+    }
+  ];
+  const neg148_s1_misc = evaluateVerseV128Slice1ClosedSets({
+    book: 1, ch: 16, vs: 3, bhsCh: 16, bhsVs: 3, lang: 'hebrew',
+    tokens: neg148_s1_toks, rows: neg148_s1_rows, isProtected: false, witnessIdx: gate147Wit, stemIdx: gate147Stem
+  });
+
+  // Consonantal mismatch (מִכֹּל vs לְכֹל) & tampered legacy locator (wrong Strongs H999) in Slice 3
+  const neg148_s3_toks = [
+    { index: 1, text: 'לְכֹ֖ל', lemma: 'l/3605', morph: 'HR/Ncmsc' },
+    { index: 2, text: 'אֱלֹהִים', lemma: '430', morph: 'HNcmpa' }
+  ];
+  const neg148_s3_rows = [
+    {
+      ...s3_rows[0], id: 'n-cons', strongsId: 'H3605', origWord: 'כֹּל', origSurface: 'מִכֹּל', origMorph: 'HR/Ncmsc',
+      wms: [{ id: 31, strongsId: 'H3605', origPos: 1, role: 'primary', origComponent: 'מִכֹּל', origMorph: 'HR/Ncmsc', morphSource: 'oshb_wlc' }]
+    },
+    {
+      ...s3_rows[1], id: 'n-tamp', locator: 'Gen.1.5#ar2->orig#2 (H999, HNcmpa)'
+    }
+  ];
+  const neg148_s3 = evaluateVerseV128Slice3Completion({
+    book: 1, ch: 1, vs: 5, bhsCh: 1, bhsVs: 5, lang: 'hebrew',
+    tokens: neg148_s3_toks, rows: neg148_s3_rows, isProtected: false, witnessIdx: gate147Wit, stemIdx: gate147Stem
+  });
+
+  assert(
+    !neg148_jn19_s1.moves.some(m => m.arPos === 10) &&
+    !neg148_jn19_s2.moves.some(m => m.arPos === 10) &&
+    neg148_jn19_s2.rejected.some(x => x.arPos === 10 && x.reason === 'DEFERRED_BRACKET_RIGHT_ANCHOR_INVERSION') &&
+    !neg148_copS1.moves.some(m => m.arPos === 2) &&
+    neg148_s1_misc.moves.length === 0 &&
+    neg148_s3.records.length === 0,
+    'Gate 148 (Engine v1.28 Negative Guards): John 19:10 #10, 1 Cor 3:17 #2 copula, prefix-only H4480, definite ال on /Sp, consonantal mismatch מִכֹּל/לְכֹל, & tampered legacy locator ALL strictly REJECTED',
+    JSON.stringify({
+      jn19_s1: neg148_jn19_s1.moves.length,
+      jn19_s2: neg148_jn19_s2.rejected,
+      copS1: neg148_copS1.rejected,
+      s1_misc: neg148_s1_misc.moves.length,
+      s3: neg148_s3.records.length
+    })
+  );
 }
 
 console.log('\n================================================================================');

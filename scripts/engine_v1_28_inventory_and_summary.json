@@ -1,0 +1,173 @@
+{
+  "engine": "Engine v1.28",
+  "baselineVersion": "v1.0.407+407",
+  "baselineDbSha256": "e325398afb4438eadfa01fa88c86a11f1bdf1c56bbd285a63e39dea457a31a29",
+  "baselineStats": {
+    "totalRows": 434351,
+    "cleanRows": 207835,
+    "alertedRows": 226516,
+    "completeVerses": 2654,
+    "inventoryByLang": {
+      "hebrew": {
+        "total": 320227,
+        "clean": 150183,
+        "alerted": 170044,
+        "bitmasks": {
+          "1000": 1025,
+          "1001": 3406,
+          "1010": 178,
+          "1011": 1335,
+          "1100": 816,
+          "1101": 563,
+          "1110": 3010,
+          "0001": 120511,
+          "0000": 34247,
+          "0011": 3893,
+          "0101": 643,
+          "0100": 209,
+          "0010": 197,
+          "0111": 7,
+          "0110": 4
+        }
+      },
+      "aramaic": {
+        "total": 4981,
+        "clean": 1631,
+        "alerted": 3350,
+        "bitmasks": {
+          "1000": 43,
+          "1001": 49,
+          "1010": 1,
+          "1011": 16,
+          "1100": 38,
+          "1101": 73,
+          "1110": 27,
+          "0001": 1793,
+          "0101": 15,
+          "0000": 1243,
+          "0011": 38,
+          "0100": 9,
+          "0010": 5
+        }
+      },
+      "greek": {
+        "total": 109143,
+        "clean": 56021,
+        "alerted": 53122,
+        "bitmasks": {
+          "1000": 260,
+          "1001": 1285,
+          "1010": 15,
+          "1011": 151,
+          "1100": 164,
+          "1101": 479,
+          "1110": 181,
+          "0001": 44791,
+          "0000": 4034,
+          "0011": 1087,
+          "0010": 18,
+          "0111": 652,
+          "0101": 3,
+          "0100": 1,
+          "0110": 1
+        }
+      }
+    }
+  },
+  "elapsedMs": 213799,
+  "slices": {
+    "slice1_closed_sets_and_blocks": {
+      "rows": 6591,
+      "verses": 2806,
+      "subSlices": {
+        "1A_unique_triple_or_consmorph": 4793,
+        "1C_coupled_bracketed_repeated": 872,
+        "1B_unique_in_verse_lexical_content": 926
+      },
+      "byLang": {
+        "hebrew": 5844,
+        "aramaic": 60,
+        "greek": 687
+      },
+      "viaStemWitnessCount": 2020,
+      "diffPath": "scripts/engine_v1_28_slice1_closed_sets_diff.jsonl",
+      "diffSha256": "1247ecc6164f7b2797b56933a5143100be34f5ed7735274c738a15df9f4f09a3",
+      "isolatedDbSha256": "269d1670d8be636c61425f3753ea806169b6e6a2a04e5089b1986922d2fbd6b9",
+      "protectedIdentical": {
+        "identical": true,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      }
+    },
+    "slice2_bracketed_repeated": {
+      "rows": 361,
+      "verses": 276,
+      "subSlices": {
+        "2A_bracketed_1to1": 244,
+        "2B_bracketed_2to2": 111,
+        "2B_bracketed_3to3": 6
+      },
+      "byLang": {
+        "hebrew": 181,
+        "greek": 180
+      },
+      "viaStemWitnessCount": 60,
+      "diffPath": "scripts/engine_v1_28_slice2_bracketed_repeated_diff.jsonl",
+      "diffSha256": "eb239217ad430ba674855df4074fad1f19c439d91d923f7b30e0d6724b7471d2",
+      "isolatedDbSha256": "b379c63a0474f7b77b22d83041a3fe103af64b82fbfcda0dadd10be35a8eac94",
+      "protectedIdentical": {
+        "identical": true,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      }
+    },
+    "slice3_morph_surface_completion": {
+      "rows": 221,
+      "verses": 213,
+      "subSlices": {
+        "3B_surface_and_lemma": 173,
+        "3A_derived_morph": 41,
+        "3D_canonical_locator_and_wms_sync": 6,
+        "3C_combined_surface_and_morph": 1
+      },
+      "byLang": {
+        "hebrew": 202,
+        "aramaic": 9,
+        "greek": 10
+      },
+      "viaStemWitnessCount": 15,
+      "diffPath": "scripts/engine_v1_28_slice3_morph_surface_diff.jsonl",
+      "diffSha256": "095848b8f4065bf944e97e91a0da335ab87f6d9b73b2dcfddbe11831d9cf6a3d",
+      "isolatedDbSha256": "53d7ddd991a9d2d4e367af6cda0717dae72216b32d0d1207e7121aad3ce5c248",
+      "protectedIdentical": {
+        "identical": true,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      }
+    },
+    "union_all_three": {
+      "rows": 7173,
+      "verses": 3238,
+      "byLang": {
+        "hebrew": 6227,
+        "aramaic": 69,
+        "greek": 877
+      },
+      "overlapBetweenSlices": {
+        "s1_s2": 0,
+        "s1_s3": 0,
+        "s2_s3": 0
+      },
+      "diffPath": "scripts/engine_v1_28_union_frozen_diff.jsonl",
+      "diffSha256": "c7eebd3f02053d99308299f0a90f70a85363d83d355bfb6089a8f168fae8e2b4",
+      "isolatedDbSha256": "f92fe0da846119e7330c40c3b34a629d26ba5a7dfc6823deaf7a92ac71dd0bff",
+      "protectedIdentical": {
+        "identical": true,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    }
+  }
+}
