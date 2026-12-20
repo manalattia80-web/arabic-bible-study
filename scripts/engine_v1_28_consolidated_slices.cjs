@@ -368,8 +368,28 @@ function checkTokenMatchWithConsonantalSurface(r, tok, isGreek) {
   return { exact: false, consMorph: Boolean(c1 && c1 === c2) };
 }
 
+// Engine v1.28.1: standalone Arabic coordinating / sequential conjunctions (e.g. "ثُمَّ" in
+// "ثُمَّ بَعْدَ هذَا" = Μετὰ ταῦτα, Rev 18:1 #1) are Arabic connectives and can NEVER be the
+// contextual counterpart of a bare source preposition (Greek `P-`, Hebrew/Aramaic `R` without a
+// conjunction prefix). The preposition belongs to the Arabic preposition ("بَعْدَ" ← μετά).
+const AR_STANDALONE_CONJUNCTIONS = new Set(['ثم', 'وثم', 'فثم', 'او', 'بل', 'لكن', 'ولكن', 'فلكن', 'لكنه', 'ولكنه', 'لكنهم', 'ولكنهم', 'لكني', 'ولكني', 'لكنكم', 'ولكنكم', 'لكننا', 'ولكننا']);
+function isBareSourcePreposition(isGreek, morph) {
+  const m = morph || '';
+  if (isGreek) return /^P-/.test(m);
+  return /^[HA]R(?:d)?(?:\/|$)/.test(m) && !/^[HA]C\//.test(m);
+}
+function checkArabicConjunctionOnPrepositionGuard(r, tok, isGreek) {
+  const c = canonArabicWord(r.arWord || '');
+  if (AR_STANDALONE_CONJUNCTIONS.has(c) && isBareSourcePreposition(isGreek, tok && tok.morph)) {
+    return { ok: false, reason: 'DEFERRED_ARABIC_CONJUNCTION_ON_SOURCE_PREPOSITION' };
+  }
+  return { ok: true };
+}
+
 function checkContextualAndStemGuards(r, tok, lang, vk, witnessIdx, stemIdx, isContent) {
   const isGreek = lang === 'greek';
+  const cg = checkArabicConjunctionOnPrepositionGuard(r, tok, isGreek);
+  if (!cg.ok) return cg;
   if (!isGreek && /\/Sp\d/.test(tok.morph || '') && /^(?:[وفبكل]|لل)?ال/.test(canonArabicWord(r.arWord))) {
     return { ok: false, reason: 'DEFERRED_DEFINITE_ARABIC_ON_SUFFIXED_HEBREW_TOKEN' };
   }
@@ -1492,7 +1512,7 @@ function runIsolatedV128() {
   };
 
   const summary = {
-    engine: 'Engine v1.28',
+    engine: 'Engine v1.28.1',
     baselineVersion: 'v1.0.407+407',
     baselineDbSha256: baseSha,
     baselineStats: { totalRows, cleanRows, alertedRows, completeVerses: 2654, inventoryByLang },
@@ -1568,6 +1588,7 @@ module.exports = {
   verifyAuditorDerivedMorphExact,
   deriveSafeAuditorMorph,
   checkTokenMatchWithConsonantalSurface,
+  checkArabicConjunctionOnPrepositionGuard,
   evaluateVerseV128Slice1ClosedSets,
   evaluateVerseV128Slice2BracketedRepeated,
   evaluateVerseV128Slice3Completion,

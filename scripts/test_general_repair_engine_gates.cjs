@@ -4646,6 +4646,7 @@ try {
   // =========================================================================
   const {
     buildContentStemWitnessIndex,
+    checkArabicConjunctionOnPrepositionGuard,
     evaluateVerseV128Slice1ClosedSets,
     evaluateVerseV128Slice2BracketedRepeated,
     evaluateVerseV128Slice3Completion,
@@ -4881,6 +4882,104 @@ try {
       copS1: neg148_copS1.rejected,
       s1_misc: neg148_s1_misc.moves.length,
       s3: neg148_s3.records.length
+    })
+  );
+
+  // =========================================================================
+  // GATE 149: Engine v1.28.1 Arabic Standalone Conjunction on Bare Source Preposition Guard
+  //   Neg 1: Rev 18:1 #1 ("ثُمَّ" linked to G3326 / Μετὰ @ w1, P- --------) strictly REJECTED in Slice 3 (3B) & Slice 1
+  //   Neg 2: Hebrew/Aramaic standalone "ثُمَّ"/"بَلْ" on bare preposition HR strictly REJECTED
+  //   Pos 3: Valid "بَعْدَ" <- G3326 / Μετὰ (Slice 3 surface completion & Rev 4:1 #26 Slice 2 bracketed move) ACCEPTED
+  // =========================================================================
+  const gate149Wit = buildGate125RealWitnessIndex(['G3326', 'G3778', 'G3708', 'G32', 'G2307', 'G1096']);
+  const rev18_1_toks = sblByBook[66].get('18:1');
+  const rev18_1_base = loadVerseRowsForV20Gate(66, 18, 1);
+  // Idempotent pre-repair fixture for Rev 18:1 #1 ("ثُمَّ" at w1 with lowercase μετὰ vs Μετὰ)
+  const rev18_1_negRows = rev18_1_base.map(r => {
+    if (r.arPos === 1) {
+      return {
+        ...r,
+        arWord: 'ثُمَّ', origPos: 1, strongsId: 'G3326', origWord: 'μετά', origSurface: 'μετὰ', origMorph: 'P- --------',
+        morphPos: 'preposition', locator: 'SBLGNT:B66.C18.V1.w1', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: null,
+        wms: [{ id: 315058, strongsId: 'G3326', origPos: 1, role: 'primary', origComponent: 'μετὰ', origMorph: 'P- --------', morphSource: 'morphgnt_sblgnt' }],
+        st: { overall: false, lexical: true, lemmaSurface: false, morphology: true, sourceLocator: true }
+      };
+    }
+    if (r.arPos === 5) {
+      return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+    }
+    return { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } };
+  });
+  const neg149_rev18_s3 = evaluateVerseV128Slice3Completion({
+    book: 66, ch: 18, vs: 1, bhsCh: 18, bhsVs: 1, lang: 'greek',
+    tokens: rev18_1_toks, rows: rev18_1_negRows, isProtected: false, witnessIdx: gate149Wit, stemIdx: gate147Stem
+  });
+  const neg149_hebGuard = checkArabicConjunctionOnPrepositionGuard({ arWord: 'ثُمَّ' }, { morph: 'HR' }, false);
+
+  // Positive 1: Valid "بَعْدَ" <- G3326 / Μετὰ @ w1 in Slice 3 (when w1 is uniquely claimed by "بَعْدَ")
+  const pos149_meta_s3_rows = [
+    {
+      id: 'pos-meta-bada', book: 66, ch: 18, vs: 1, vk: '66:18:1', arPos: 2, arWord: 'بَعْدَ', origPos: 1,
+      strongsId: 'G3326', origWord: 'μετά', origSurface: 'μετὰ', origMorph: 'P- --------',
+      morphPos: 'preposition', locator: 'SBLGNT:B66.C18.V1.w1', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 900001, strongsId: 'G3326', origPos: 1, role: 'primary', origComponent: 'μετὰ', origMorph: 'P- --------', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: true, lemmaSurface: false, morphology: true, sourceLocator: true }
+    }
+  ];
+  const pos149_meta_s3 = evaluateVerseV128Slice3Completion({
+    book: 66, ch: 18, vs: 1, bhsCh: 18, bhsVs: 1, lang: 'greek',
+    tokens: rev18_1_toks, rows: pos149_meta_s3_rows, isProtected: false, witnessIdx: gate149Wit, stemIdx: gate147Stem
+  });
+
+  // Positive 2: Real Rev 4:1 #26 ("بَعْدَ" -> G3326 / μετὰ @ w32) in Slice 2
+  const rev4_1_toks = sblByBook[66].get('4:1');
+  const rev4_1_rows = [
+    {
+      id: 'r4-a1', book: 66, ch: 4, vs: 1, vk: '66:4:1', arPos: 1, arWord: 'بَعْدَ', origPos: 1,
+      strongsId: 'G3326', origWord: 'μετά', origSurface: 'Μετὰ', origMorph: 'P- --------', morphPos: 'preposition',
+      locator: 'SBLGNT:B66.C4.V1.w1', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 1, strongsId: 'G3326', origPos: 1, role: 'primary', origComponent: 'Μετὰ', origMorph: 'P- --------', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 'r4-aL', book: 66, ch: 4, vs: 1, vk: '66:4:1', arPos: 25, arWord: 'يَصِيرَ', origPos: 31,
+      strongsId: 'G1096', origWord: 'γίνομαι', origSurface: 'γενέσθαι', origMorph: 'V- -ADN----', morphPos: 'verb',
+      locator: 'SBLGNT:B66.C4.V1.w31', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 2, strongsId: 'G1096', origPos: 31, role: 'primary', origComponent: 'γενέσθαι', origMorph: 'V- -ADN----', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 'r4-bada', book: 66, ch: 4, vs: 1, vk: '66:4:1', arPos: 26, arWord: 'بَعْدَ', origPos: 26,
+      strongsId: 'G3326', origWord: 'μετά', origSurface: 'μετὰ', origMorph: 'P- --------', morphPos: 'preposition',
+      locator: 'SBLGNT:B66.C4.V1.w26', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 3, strongsId: 'G3326', origPos: 26, role: 'primary', origComponent: 'μετὰ', origMorph: 'P- --------', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 'r4-aR', book: 66, ch: 4, vs: 1, vk: '66:4:1', arPos: 27, arWord: 'هذَا', origPos: 33,
+      strongsId: 'G3778', origWord: 'οὗτος', origSurface: 'ταῦτα', origMorph: 'RD ----APN-', morphPos: 'pronoun',
+      locator: 'SBLGNT:B66.C4.V1.w33', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 4, strongsId: 'G3326', origPos: 33, role: 'primary', origComponent: 'ταῦτα', origMorph: 'RD ----APN-', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    }
+  ];
+  const pos149_rev4_s2 = evaluateVerseV128Slice2BracketedRepeated({
+    book: 66, ch: 4, vs: 1, bhsCh: 4, bhsVs: 1, lang: 'greek',
+    tokens: rev4_1_toks, rows: rev4_1_rows, isProtected: false, witnessIdx: gate149Wit, stemIdx: gate147Stem
+  });
+
+  assert(
+    neg149_rev18_s3.records.length === 0 &&
+    neg149_rev18_s3.rejected.some(x => x.arPos === 1 && x.reason === 'DEFERRED_ARABIC_CONJUNCTION_ON_SOURCE_PREPOSITION') &&
+    !neg149_hebGuard.ok && neg149_hebGuard.reason === 'DEFERRED_ARABIC_CONJUNCTION_ON_SOURCE_PREPOSITION' &&
+    pos149_meta_s3.records.length === 1 && pos149_meta_s3.records[0].after.orig_surface === 'Μετὰ' &&
+    pos149_rev4_s2.moves.length === 1 && pos149_rev4_s2.moves[0].after.orig_word_position === 32,
+    'Gate 149 (Engine v1.28.1 Conjunction-on-Preposition Guard): Rev 18:1 #1 (ثُمَّ -> G3326/Μετὰ@w1) & Heb HR strictly REJECTED; valid بَعْدَ <- μετά (Slice 3 & Rev 4:1 #26 Slice 2) ACCEPTED',
+    JSON.stringify({
+      negS3: neg149_rev18_s3.rejected,
+      hebGuard: neg149_hebGuard,
+      posS3: pos149_meta_s3.records.length,
+      posS2: pos149_rev4_s2.moves.length
     })
   );
 }

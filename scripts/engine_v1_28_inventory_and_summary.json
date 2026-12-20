@@ -1,5 +1,5 @@
 {
-  "engine": "Engine v1.28",
+  "engine": "Engine v1.28.1",
   "baselineVersion": "v1.0.407+407",
   "baselineDbSha256": "e325398afb4438eadfa01fa88c86a11f1bdf1c56bbd285a63e39dea457a31a29",
   "baselineStats": {
@@ -74,7 +74,7 @@
       }
     }
   },
-  "elapsedMs": 213799,
+  "elapsedMs": 431937,
   "slices": {
     "slice1_closed_sets_and_blocks": {
       "rows": 6591,
@@ -122,10 +122,10 @@
       }
     },
     "slice3_morph_surface_completion": {
-      "rows": 221,
-      "verses": 213,
+      "rows": 220,
+      "verses": 212,
       "subSlices": {
-        "3B_surface_and_lemma": 173,
+        "3B_surface_and_lemma": 172,
         "3A_derived_morph": 41,
         "3D_canonical_locator_and_wms_sync": 6,
         "3C_combined_surface_and_morph": 1
@@ -133,12 +133,12 @@
       "byLang": {
         "hebrew": 202,
         "aramaic": 9,
-        "greek": 10
+        "greek": 9
       },
       "viaStemWitnessCount": 15,
       "diffPath": "scripts/engine_v1_28_slice3_morph_surface_diff.jsonl",
-      "diffSha256": "095848b8f4065bf944e97e91a0da335ab87f6d9b73b2dcfddbe11831d9cf6a3d",
-      "isolatedDbSha256": "53d7ddd991a9d2d4e367af6cda0717dae72216b32d0d1207e7121aad3ce5c248",
+      "diffSha256": "af038cdbedb8abbe7f3cb75cc11915a5e1c8c6816e07d7e387aaf70c07faf3b5",
+      "isolatedDbSha256": "11a8bfa26c1f22bdf908d7a2b445ce6f9d499cf9293f72e32966ec2cf6982b34",
       "protectedIdentical": {
         "identical": true,
         "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
@@ -146,12 +146,12 @@
       }
     },
     "union_all_three": {
-      "rows": 7173,
-      "verses": 3238,
+      "rows": 7172,
+      "verses": 3237,
       "byLang": {
         "hebrew": 6227,
         "aramaic": 69,
-        "greek": 877
+        "greek": 876
       },
       "overlapBetweenSlices": {
         "s1_s2": 0,
@@ -159,8 +159,8 @@
         "s2_s3": 0
       },
       "diffPath": "scripts/engine_v1_28_union_frozen_diff.jsonl",
-      "diffSha256": "c7eebd3f02053d99308299f0a90f70a85363d83d355bfb6089a8f168fae8e2b4",
-      "isolatedDbSha256": "f92fe0da846119e7330c40c3b34a629d26ba5a7dfc6823deaf7a92ac71dd0bff",
+      "diffSha256": "0ee7e891b530cb183536cc8182477802ff81f94610e7b3c204ca9962bd95c603",
+      "isolatedDbSha256": "6b252c81c50b7deacd626c29cc50e2dc5fcc42b656c3660b8f5e797fdbaac614",
       "protectedIdentical": {
         "identical": true,
         "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
