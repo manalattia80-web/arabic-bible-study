@@ -4982,6 +4982,34 @@ try {
       posS2: pos149_rev4_s2.moves.length
     })
   );
+
+  // =========================================================================
+  // GATE 150: Engine v1.28.2 AR_SYNTACTIC Real WMS Reservation Guard
+  //   Luke 23:43 #2 (لَهُ -> w3) MUST be strictly REJECTED in Slice 1 because
+  //   AR_SYNTACTIC #3 (يَسُوعُ:) carries a real word_mapping_strongs claim (G2424@w3)!
+  // =========================================================================
+  const g150_luke23_43_toks = sblByBook[42].get('23:43');
+  const g150_luke23_43_rows = loadVerseRowsForV20Gate(42, 23, 43).map(r => {
+    if (r.arPos === 1 || r.arPos === 2) {
+      return {
+        ...r,
+        origPos: r.arPos,
+        locator: `SBLGNT:B42.C23.V43.w${r.arPos}`,
+        wms: r.wms.map(w => ({ ...w, origPos: r.arPos })),
+        st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: true }
+      };
+    }
+    return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+  });
+  const g150_s1 = evaluateVerseV128Slice1ClosedSets({
+    book: 42, ch: 23, vs: 43, bhsCh: 23, bhsVs: 43, lang: 'greek',
+    tokens: g150_luke23_43_toks, rows: g150_luke23_43_rows, isProtected: false, witnessIdx: gate125Witness, stemIdx: gate147Stem
+  });
+  assert(
+    !g150_s1.moves.some(m => m.arPos === 2 && m.after && m.after.orig_word_position === 3),
+    'Gate 150 (Engine v1.28.2 AR_SYNTACTIC Real WMS Guard): Luke 23:43 #2 (لَهُ -> w3) strictly REJECTED in Slice 1 due to AR_SYNTACTIC #3 real WMS claim G2424@w3',
+    JSON.stringify({ moves: g150_s1.moves.map(m => ({ arPos: m.arPos, to: m.after && m.after.orig_word_position })) })
+  );
 }
 
 console.log('\n================================================================================');

@@ -1,5 +1,5 @@
 {
-  "engine": "Engine v1.28.1",
+  "engine": "Engine v1.28.2",
   "baselineVersion": "v1.0.407+407",
   "baselineDbSha256": "e325398afb4438eadfa01fa88c86a11f1bdf1c56bbd285a63e39dea457a31a29",
   "baselineStats": {
@@ -74,25 +74,25 @@
       }
     }
   },
-  "elapsedMs": 431937,
+  "elapsedMs": 234323,
   "slices": {
     "slice1_closed_sets_and_blocks": {
-      "rows": 6591,
-      "verses": 2806,
+      "rows": 6589,
+      "verses": 2805,
       "subSlices": {
-        "1A_unique_triple_or_consmorph": 4793,
+        "1A_unique_triple_or_consmorph": 4791,
         "1C_coupled_bracketed_repeated": 872,
         "1B_unique_in_verse_lexical_content": 926
       },
       "byLang": {
         "hebrew": 5844,
         "aramaic": 60,
-        "greek": 687
+        "greek": 685
       },
       "viaStemWitnessCount": 2020,
       "diffPath": "scripts/engine_v1_28_slice1_closed_sets_diff.jsonl",
-      "diffSha256": "1247ecc6164f7b2797b56933a5143100be34f5ed7735274c738a15df9f4f09a3",
-      "isolatedDbSha256": "269d1670d8be636c61425f3753ea806169b6e6a2a04e5089b1986922d2fbd6b9",
+      "diffSha256": "cbaa434b152b802bcef0079219a389340ed977d418e36ac4cdb3eec7768cec10",
+      "isolatedDbSha256": "b94d4f8346c8b861f2e9eaaf54231da9753e8081ddf6656fe50cbd2a3c3c4e8e",
       "protectedIdentical": {
         "identical": true,
         "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
@@ -146,12 +146,12 @@
       }
     },
     "union_all_three": {
-      "rows": 7172,
-      "verses": 3237,
+      "rows": 7170,
+      "verses": 3236,
       "byLang": {
         "hebrew": 6227,
         "aramaic": 69,
-        "greek": 876
+        "greek": 874
       },
       "overlapBetweenSlices": {
         "s1_s2": 0,
@@ -159,8 +159,8 @@
         "s2_s3": 0
       },
       "diffPath": "scripts/engine_v1_28_union_frozen_diff.jsonl",
-      "diffSha256": "0ee7e891b530cb183536cc8182477802ff81f94610e7b3c204ca9962bd95c603",
-      "isolatedDbSha256": "6b252c81c50b7deacd626c29cc50e2dc5fcc42b656c3660b8f5e797fdbaac614",
+      "diffSha256": "06697737ed8d842742d110f3aaeb403bdbd46a661f74de920dd25764015d0267",
+      "isolatedDbSha256": "81be960802e6fe95635d8e65b65d94898ab234a4fb78ebe8f0d174300a0ae77d",
       "protectedIdentical": {
         "identical": true,
         "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",

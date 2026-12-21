@@ -936,7 +936,10 @@ function evaluateVerseV128Slice1ClosedSets({
     for (const x of active) tCounts.set(x.targetPos, (tCounts.get(x.targetPos) || 0) + 1);
 
     const activeIds = new Set(active.map(x => x.row.id));
-    const outsideRows = rows.filter(r => !activeIds.has(r.id) && !(r.morphPos === 'syntactic_ar' || (r.locator && r.locator.startsWith('AR_SYNTACTIC'))));
+    // Engine v1.28.2: include ALL non-active rows (including AR_SYNTACTIC rows that carry real
+    // word_mapping_strongs claims, e.g. Luke 23:43 #3 يَسُوعُ: G2424@w3) because
+    // getRealOutsidePositions() returns [] for pure syntactic rows and [c.origPos] for real WMS!
+    const outsideRows = rows.filter(r => !activeIds.has(r.id));
     const outsideOcc = new Set();
     for (const o of outsideRows) for (const p of getRealOutsidePositions(o)) outsideOcc.add(p);
 
@@ -1047,7 +1050,6 @@ function evaluateVerseV128Slice3Completion({
 
   const posClaimers = new Map();
   for (const r of rows) {
-    if (r.morphPos === 'syntactic_ar' || (r.locator && r.locator.startsWith('AR_SYNTACTIC'))) continue;
     for (const p of getRealOutsidePositions(r)) posClaimers.set(p, (posClaimers.get(p) || 0) + 1);
   }
   const reserved = new Set(reservedTargetPositions || []);
@@ -1512,7 +1514,7 @@ function runIsolatedV128() {
   };
 
   const summary = {
-    engine: 'Engine v1.28.1',
+    engine: 'Engine v1.28.2',
     baselineVersion: 'v1.0.407+407',
     baselineDbSha256: baseSha,
     baselineStats: { totalRows, cleanRows, alertedRows, completeVerses: 2654, inventoryByLang },

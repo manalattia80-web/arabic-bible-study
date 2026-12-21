@@ -212,7 +212,7 @@ function main() {
   }
 
   const out = {
-    engine: 'Engine v1.28.1',
+    engine: 'Engine v1.28.2',
     baselineVersion: 'v1.0.407+407',
     v407UntouchedDbSha256: EXPECTED_V407_SHA,
     totalCorpusRecords: 434351,
