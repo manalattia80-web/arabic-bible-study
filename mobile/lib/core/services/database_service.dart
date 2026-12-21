@@ -39,7 +39,7 @@ class DatabaseService {
 
   Future<Database> _initDatabase() async {
     final databasesPath = await getDatabasesPath();
-    const targetDbVersion = 407; // v1.0.407: 70-part DB (Engine v1.27.3 3-track union 9,171 rows: 5,956 T1 content + 2,019 T2 bracketed repeated + 1,196 T3 unlocked cascade, +8,993 clean -> 207,835/434,351 [47.85%], +137 complete verses -> 2,654, pa=0, 156/156 gates)
+    const targetDbVersion = 408; // v1.0.408: 71-part DB (Engine v1.28.2 consolidated 3-slice union 7,170 rows: 6,589 S1 closed sets + 361 S2 bracketed repeated + 220 S3 morph/surface/locator, +7,144 clean -> 214,979/434,351 [49.49%], +258 complete verses -> 2,912, pa=0, 160/160 gates)
     final dbPath = p.join(databasesPath, 'bible_study_v$targetDbVersion.db');
 
     final prefs = await SharedPreferences.getInstance();
@@ -62,7 +62,7 @@ class DatabaseService {
 
       try {
         final sink = tmpFile.openWrite();
-        const totalParts = 70;
+        const totalParts = 71;
         for (int i = 0; i < totalParts; i++) {
           final partIndexStr = i.toString().padLeft(2, '0');
           final partData = await rootBundle.load('assets/db_parts/part_$partIndexStr.dat');
