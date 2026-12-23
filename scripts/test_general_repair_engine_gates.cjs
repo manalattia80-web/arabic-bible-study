@@ -5139,6 +5139,154 @@ try {
       nonNullMorph: neg152_nonNullDiffMorph.records.length, matt25: neg152_matt25_s2.rejected
     })
   );
+
+  // =========================================================================
+  // GATE 153 & 154: Engine v1.30 Positive Unlocks & Negative Guards
+  //   Gate 153 (Positive):
+  //     1) Proper-noun pronunciation witness (Judg 10:5 #5 قَامُونَ -> w4 בְּקָמֽוֹן via pron:قامون)
+  //     2) Slice 3 3A_derived_morph completion (Gen 9:12 #9 بَيْنِي HR/Sp1cs -> person=1, number=singular, gender=common)
+  //     3) Slice 4 4A/4B Lemma-as-Surface completion (Ezek 3:8 #4 وَجْهَكَ פָּנִים -> פָּנֶ֛יךָ & 1 Sam 10:16 #1 فَقَالَ אָמַר -> וַיֹּ֤אמֶר)
+  //   Gate 154 (Negative):
+  //     1) Zech 13:3 #8 ("وَأُمَّهُ" on H1 אָבִיו) strictly REJECTED by checkArabicKinshipLexicalConflictGuard & Slice 4
+  //     2) Prefix-only H4480 on compound Hebrew token (HC/R/D & HR/Ncmpc) strictly REJECTED by checkPrefixOnlyPrepOnCompoundTokenGuard
+  //     3) Non-NULL conflicting orig_morphology strictly REJECTED by Slice 4
+  //     4) Previous guards (Ps 75:9 #1, Matt 25:20 #18, Luke 23:43 #2, Rev 18:1 #1, John 19:10 #10) strictly preserved in v1.30
+  // =========================================================================
+  const v130 = require('./engine_v1_30_consolidated_slices.cjs');
+  const g153Wit = buildGate125RealWitnessIndex(['H7056', 'H996', 'H6440', 'H559', 'H1', 'H4480', 'G1161', 'G3326']);
+  const g153Stem = v130.buildContentStemWitnessIndexV129([
+    { arWord: 'وَجْهَكَ', strongsId: 'H6440', morphPos: 'noun', vk: '1:4:6', st: { overall: true } },
+    { arWord: 'فَقَالَ', strongsId: 'H559', morphPos: 'verb', vk: '1:3:10', st: { overall: true } }
+  ]);
+  const g153LexAr = v130.buildLexiconArabicStemIndex(prodDb, sqlitePath);
+
+  // 1) Judg 10:5 #5 قَامُونَ -> w4 בְּקָמֽוֹן via proper-noun pronunciation_ar witness
+  const g153_judg10_5_toks = oshbByBook[7].get('Judg.10.5');
+  const g153_judg10_5_rows = loadVerseRowsForV20Gate(7, 10, 5).map(r => {
+    if (r.arPos === 5) {
+      return {
+        ...r, origPos: 5, locator: 'OSHB:B7.C10.V5.w5',
+        wms: r.wms.map(w => ({ ...w, origPos: 5 })),
+        st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+      };
+    }
+    return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+  });
+  const pos153_judg10 = v130.evaluateVerseV129Slice1JointClosedSets({
+    book: 7, ch: 10, vs: 5, bhsCh: 10, bhsVs: 5, lang: 'hebrew',
+    tokens: g153_judg10_5_toks, rows: g153_judg10_5_rows, isProtected: false,
+    witnessIdx: g153Wit, stemIdx: g153Stem, lexArIdx: g153LexAr
+  });
+
+  // 2) Slice 3 3A_derived_morph on HR/Sp1cs (بَيْنِي)
+  const g153_s3_toks = [{ index: 1, text: 'בֵּינִי֙', lemma: '996', morph: 'HR/Sp1cs' }];
+  const g153_s3_rows = [{
+    id: 'g153-3a', book: 1, ch: 9, vs: 12, vk: '1:9:12', arPos: 1, arWord: 'بَيْنِي', origPos: 1,
+    strongsId: 'H996', origWord: 'בַּיִן', origSurface: 'בֵּינִי֙', origMorph: 'HR/Sp1cs',
+    morphPos: 'preposition', morphPerson: null, morphNumber: null, morphGender: null, morphCase: null,
+    locator: 'OSHB:B1.C9.V12.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+    wms: [{ id: 601, strongsId: 'H996', origPos: 1, role: 'primary', origComponent: 'בֵּינִי֙', origMorph: 'HR/Sp1cs', morphSource: 'oshb_wlc' }],
+    st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true }
+  }];
+  const pos153_s3 = v130.evaluateVerseV129Slice3Completion({
+    book: 1, ch: 9, vs: 12, bhsCh: 9, bhsVs: 12, lang: 'hebrew',
+    tokens: g153_s3_toks, rows: g153_s3_rows, isProtected: false,
+    witnessIdx: g153Wit, stemIdx: g153Stem, lexArIdx: g153LexAr
+  });
+
+  // 3) Slice 4 4A (1011) & 4B (1001 NULL morph) Lemma-as-Surface
+  const g153_s4_toks = [
+    { index: 1, text: 'וַיֹּ֤אמֶר', lemma: 'c/559', morph: 'HC/Vqw3ms' },
+    { index: 2, text: 'פָּנֶ֛יךָ', lemma: '6440', morph: 'HNcbpc/Sp2ms' }
+  ];
+  const g153_s4_rows = [
+    {
+      id: 'g153-4b', book: 9, ch: 10, vs: 16, vk: '9:10:16', arPos: 1, arWord: 'فَقَالَ', origPos: 1,
+      strongsId: 'H559', origWord: 'אָמַר', origSurface: 'אָמַר', origMorph: null,
+      morphPos: 'verb', morphStem: null, morphTense: null, morphVoice: null, morphMood: null, morphPerson: null, morphNumber: null, morphGender: null, morphCase: null,
+      locator: 'OSHB:B9.C10.V16.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 602, strongsId: 'H559', origPos: 1, role: 'primary', origComponent: 'אָמַר', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: true, lemmaSurface: false, morphology: false, sourceLocator: true }
+    },
+    {
+      id: 'g153-4a', book: 9, ch: 10, vs: 16, vk: '9:10:16', arPos: 2, arWord: 'وَجْهَكَ', origPos: 2,
+      strongsId: 'H6440', origWord: 'פָּנִים', origSurface: 'פָּנִים', origMorph: 'HNcbpc/Sp2ms',
+      morphPos: 'noun', morphNumber: 'plural', morphGender: 'common', morphCase: 'construct',
+      locator: 'OSHB:B9.C10.V16.w2', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 603, strongsId: 'H6440', origPos: 2, role: 'primary', origComponent: 'פָּנִים', origMorph: 'HNcbpc/Sp2ms', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: true, lemmaSurface: false, morphology: true, sourceLocator: true }
+    }
+  ];
+  const pos153_s4 = v130.evaluateVerseV130Slice4LemmaAsSurface({
+    book: 9, ch: 10, vs: 16, bhsCh: 10, bhsVs: 16, lang: 'hebrew',
+    tokens: g153_s4_toks, rows: g153_s4_rows, isProtected: false,
+    witnessIdx: g153Wit, stemIdx: g153Stem, lexArIdx: g153LexAr
+  });
+
+  assert(
+    pos153_judg10.moves.length === 1 && pos153_judg10.moves[0].after.orig_word_position === 4 &&
+    pos153_s3.records.length === 1 && pos153_s3.records[0].after.morph_person === '1' && pos153_s3.records[0].after.morph_number === 'singular' &&
+    pos153_s4.records.length === 2 &&
+    pos153_s4.records.some(r => r.id === 'g153-4b' && r.after.orig_surface === 'וַיֹּ֤אמֶר' && r.after.orig_morphology === 'HC/Vqw3ms') &&
+    pos153_s4.records.some(r => r.id === 'g153-4a' && r.after.orig_surface === 'פָּנֶ֛יךָ'),
+    'Gate 153 (Engine v1.30 Positive Unlocks): Proper-noun pronunciation witness (Judg 10:5 قَامُونَ -> w4), Slice 3 3A derived morph (HR/Sp1cs), & Slice 4 4A/4B lemma-as-surface completion ACCEPTED',
+    JSON.stringify({ judg10: pos153_judg10.moves.length, s3: pos153_s3.records[0] && pos153_s3.records[0].after, s4: pos153_s4.records.length })
+  );
+
+  // Gate 154 Negative Guards
+  const neg154_kinship = v130.checkArabicKinshipLexicalConflictGuard({ arWord: 'وَأُمَّهُ', strongsId: 'H1' });
+  const pos154_kinshipOk = v130.checkArabicKinshipLexicalConflictGuard({ arWord: 'أَبَاهُ', strongsId: 'H1' });
+  const neg154_h4480Compound = v130.checkPrefixOnlyPrepOnCompoundTokenGuard({ arWord: 'وَمِنْ', strongsId: 'H4480', morphPos: 'preposition' }, { morph: 'HC/R/D' }, false);
+  const neg154_h4480Noun = v130.checkPrefixOnlyPrepOnCompoundTokenGuard({ arWord: 'مِنْ', strongsId: 'H4480', morphPos: 'preposition' }, { morph: 'HR/Ncmpc' }, false);
+  const pos154_h4480Standalone = v130.checkPrefixOnlyPrepOnCompoundTokenGuard({ arWord: 'مِنْهُ', strongsId: 'H4480', morphPos: 'preposition' }, { morph: 'HR/Sp3ms' }, false);
+
+  const neg154_s4_kinship = v130.evaluateVerseV130Slice4LemmaAsSurface({
+    book: 38, ch: 13, vs: 3, bhsCh: 13, bhsVs: 3, lang: 'hebrew',
+    tokens: [{ index: 1, text: 'אָבִ֨יו', lemma: '1', morph: 'HNcmsc/Sp3ms' }],
+    rows: [{
+      id: 'g154-zech', book: 38, ch: 13, vs: 3, vk: '38:13:3', arPos: 8, arWord: 'وَأُمَّهُ', origPos: 1,
+      strongsId: 'H1', origWord: 'אָב', origSurface: 'אָב', origMorph: 'HNcmsc/Sp3ms',
+      morphPos: 'noun', morphNumber: 'singular', morphGender: 'masculine', morphCase: 'construct',
+      locator: 'OSHB:B38.C13.V3.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 604, strongsId: 'H1', origPos: 1, role: 'primary', origComponent: 'אָב', origMorph: 'HNcmsc/Sp3ms', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: true, lemmaSurface: false, morphology: true, sourceLocator: true }
+    }],
+    isProtected: false, witnessIdx: g153Wit, stemIdx: g153Stem, lexArIdx: g153LexAr
+  });
+  const neg154_s4_nonNullMorph = v130.evaluateVerseV130Slice4LemmaAsSurface({
+    book: 9, ch: 10, vs: 16, bhsCh: 10, bhsVs: 16, lang: 'hebrew',
+    tokens: [g153_s4_toks[0]],
+    rows: [{ ...g153_s4_rows[0], origMorph: 'HVqp3ms', wms: [{ ...g153_s4_rows[0].wms[0], origMorph: 'HVqp3ms' }] }],
+    isProtected: false, witnessIdx: g153Wit, stemIdx: g153Stem, lexArIdx: g153LexAr
+  });
+  const neg154_luke23 = v130.evaluateVerseV129Slice1JointClosedSets({
+    book: 42, ch: 23, vs: 43, bhsCh: 23, bhsVs: 43, lang: 'greek',
+    tokens: g150_luke23_43_toks, rows: g150_luke23_43_rows, isProtected: false, witnessIdx: gate125Witness, stemIdx: g153Stem, lexArIdx: g153LexAr
+  });
+  const neg154_rev18 = v130.evaluateVerseV129Slice3Completion({
+    book: 66, ch: 18, vs: 1, bhsCh: 18, bhsVs: 1, lang: 'greek',
+    tokens: rev18_1_toks, rows: rev18_1_negRows, isProtected: false, witnessIdx: gate149Wit, stemIdx: g153Stem, lexArIdx: g153LexAr
+  });
+  const neg154_matt25 = v130.evaluateVerseV129Slice2Repeated({
+    book: 40, ch: 25, vs: 20, bhsCh: 25, bhsVs: 20, lang: 'greek',
+    tokens: neg152_matt25_20_toks, rows: neg152_matt25_20_rows, isProtected: false, witnessIdx: buildGate125RealWitnessIndex(['G5007']), stemIdx: g153Stem, lexArIdx: g153LexAr
+  });
+
+  assert(
+    !neg154_kinship.ok && neg154_kinship.reason.includes('DEFERRED_ARABIC_KINSHIP_LEXICAL_CONFLICT') &&
+    pos154_kinshipOk.ok &&
+    !neg154_h4480Compound.ok && !neg154_h4480Noun.ok && pos154_h4480Standalone.ok &&
+    neg154_s4_kinship.records.length === 0 &&
+    neg154_s4_nonNullMorph.records.length === 0 &&
+    !neg154_luke23.moves.some(m => m.arPos === 2 && m.after && m.after.orig_word_position === 3) &&
+    neg154_rev18.records.length === 0 &&
+    !neg154_matt25.moves.some(m => m.arPos === 18),
+    'Gate 154 (Engine v1.30 Negative Guards): Zech 13:3 #8 (وَأُمَّهُ on H1 אָבִיו), prefix-only H4480 on compound tokens (HC/R/D & HR/Ncmpc), non-NULL conflicting morph, Luke 23:43 #2, Rev 18:1 #1, & Matt 25:20 #18 ALL strictly REJECTED; valid أَبَاهُ->H1 & standalone HR/Sp3ms ACCEPTED',
+    JSON.stringify({
+      kinship: neg154_kinship, h4480: [neg154_h4480Compound, neg154_h4480Noun, pos154_h4480Standalone],
+      s4Kin: neg154_s4_kinship.records.length, s4NonNull: neg154_s4_nonNullMorph.records.length
+    })
+  );
 }
 
 console.log('\n================================================================================');
