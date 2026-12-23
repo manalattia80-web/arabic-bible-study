@@ -5010,6 +5010,135 @@ try {
     'Gate 150 (Engine v1.28.2 AR_SYNTACTIC Real WMS Guard): Luke 23:43 #2 (لَهُ -> w3) strictly REJECTED in Slice 1 due to AR_SYNTACTIC #3 real WMS claim G2424@w3',
     JSON.stringify({ moves: g150_s1.moves.map(m => ({ arPos: m.arPos, to: m.after && m.after.orig_word_position })) })
   );
+
+  // =========================================================================
+  // GATE 151 & 152: Engine v1.29 Positive Unlocks & Negative Guards
+  //   Gate 151 (Positive):
+  //     1) Gen 1:28 3-word chain (#5,#7,#9 -> w7,w9,w12) unblocked via Strong's Arabic lexical witness
+  //        (H3533 "وَأَخْضِعُوهَا" -> definition_ar "الإخضاع")
+  //     2) 3C_null_morph_consonantal_completion (strictly NULL orig_morphology + identical consonants)
+  //   Gate 152 (Negative):
+  //     1) Ps 75:9 #1 ("أَمَّا" on HPp1cs וַאֲנִי) strictly REJECTED by checkArabicTopicParticleOnPronounGuard
+  //        while 1 John 4:18 #16 ("وَأَمَّا" on C- δὲ) is ACCEPTED
+  //     2) John 19:10 #10 strictly REJECTED in Slice 1 & 2 (anchor-inversion zone)
+  //     3) Luke 23:43 #2 strictly REJECTED in Slice 1 (AR_SYNTACTIC real WMS reservation)
+  //     4) Rev 18:1 #1 ("ثُمَّ" on Μετὰ) strictly REJECTED in Slice 3
+  //     5) Non-NULL conflicting orig_morphology strictly REJECTED by 3C
+  // =========================================================================
+  const {
+    buildContentStemWitnessIndexV129,
+    buildLexiconArabicStemIndex,
+    checkArabicTopicParticleOnPronounGuard,
+    evaluateVerseV129Slice1JointClosedSets,
+    evaluateVerseV129Slice2Repeated,
+    evaluateVerseV129Slice3Completion
+  } = require('./engine_v1_29_consolidated_slices.cjs');
+
+  const g151Wit = buildGate125RealWitnessIndex(['H6509', 'H4390', 'H3533', 'H398', 'H2557', 'H589', 'H8378', 'G1161', 'G3326']);
+  const g151Stem = buildContentStemWitnessIndexV129([
+    { arWord: 'أَثْمِرُوا', strongsId: 'H6509', morphPos: 'verb', vk: '1:9:1', st: { overall: true } },
+    { arWord: 'وَامْلأُوا', strongsId: 'H4390', morphPos: 'verb', vk: '1:9:1', st: { overall: true } },
+    { arWord: 'تَأْكُلُوا', strongsId: 'H398', morphPos: 'verb', vk: '1:2:16', st: { overall: true } },
+    { arWord: 'مُخْتَمِرًا', strongsId: 'H2557', morphPos: 'noun', vk: '2:12:15', st: { overall: true } },
+    { arWord: 'بَهِجَةٌ', strongsId: 'H8378', morphPos: 'noun', vk: '19:21:2', st: { overall: true } }
+  ]);
+  const g151LexAr = buildLexiconArabicStemIndex(prodDb, sqlitePath);
+
+  const g151_gen1_28_toks = oshbByBook[1].get('Gen.1.28');
+  const g151_gen1_28_rows = loadVerseRowsForV20Gate(1, 1, 28).map(r => {
+    if (r.arPos === 5 || r.arPos === 7 || r.arPos === 9) {
+      return {
+        ...r,
+        origPos: r.arPos,
+        locator: `OSHB:B1.C1.V28.w${r.arPos}`,
+        wms: r.wms.map(w => ({ ...w, origPos: r.arPos })),
+        st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: true }
+      };
+    }
+    return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+  });
+  const pos151_gen128 = evaluateVerseV129Slice1JointClosedSets({
+    book: 1, ch: 1, vs: 28, bhsCh: 1, bhsVs: 28, lang: 'hebrew',
+    tokens: g151_gen1_28_toks, rows: g151_gen1_28_rows, isProtected: false,
+    witnessIdx: g151Wit, stemIdx: g151Stem, lexArIdx: g151LexAr
+  });
+
+  const g151_s3_toks = [{ index: 1, text: 'תַֽאֲוָה', lemma: '8378', morph: 'HNcfsa' }];
+  const g151_s3_rows = [{
+    id: 'g151-nullm', book: 1, ch: 3, vs: 6, vk: '1:3:6', arPos: 1, arWord: 'بَهِجَةٌ', origPos: 1,
+    strongsId: 'H8378', origWord: 'תַּאֲוָה', origSurface: 'תַאֲוָה', origMorph: null,
+    morphPos: null, morphNumber: null, morphGender: null, morphCase: null,
+    locator: 'OSHB:B1.C3.V6.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+    wms: [{ id: 501, strongsId: 'H8378', origPos: 1, role: 'primary', origComponent: 'תַאֲוָה', origMorph: null, morphSource: 'oshb_wlc' }],
+    st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true }
+  }];
+  const pos151_s3 = evaluateVerseV129Slice3Completion({
+    book: 1, ch: 3, vs: 6, bhsCh: 3, bhsVs: 6, lang: 'hebrew',
+    tokens: g151_s3_toks, rows: g151_s3_rows, isProtected: false,
+    witnessIdx: g151Wit, stemIdx: g151Stem, lexArIdx: g151LexAr
+  });
+
+  assert(
+    pos151_gen128.moves.length === 3 &&
+    pos151_gen128.moves.some(m => m.arPos === 9 && m.after.orig_word_position === 12) &&
+    pos151_s3.records.length === 1 && pos151_s3.records[0].after.orig_morphology === 'HNcfsa',
+    'Gate 151 (Engine v1.29 Positive Unlocks): Gen 1:28 3-word chain unblocked via Strongs Arabic lexical witness (H3533 -> الإخضاع) & 3C NULL-morph consonantal completion ACCEPTED',
+    JSON.stringify({ gen128: pos151_gen128.moves.map(m => `${m.arPos}->w${m.after.orig_word_position}`), s3: pos151_s3.records.length })
+  );
+
+  const neg152_topicPron = checkArabicTopicParticleOnPronounGuard({ arWord: 'أَمَّا' }, { morph: 'HC/Pp1cs' }, false);
+  const pos152_topicConj = checkArabicTopicParticleOnPronounGuard({ arWord: 'وَأَمَّا' }, { morph: 'C- --------' }, true);
+  const neg152_jn19_s1 = evaluateVerseV129Slice1JointClosedSets({
+    book: 43, ch: 19, vs: 10, bhsCh: 19, bhsVs: 10, lang: 'greek',
+    tokens: jn19_10_toks, rows: jn19_10_rows, isProtected: false, witnessIdx: gate146Wit, stemIdx: g151Stem, lexArIdx: g151LexAr
+  });
+  const neg152_jn19_s2 = evaluateVerseV129Slice2Repeated({
+    book: 43, ch: 19, vs: 10, bhsCh: 19, bhsVs: 10, lang: 'greek',
+    tokens: jn19_10_toks, rows: jn19_10_rows, isProtected: false, witnessIdx: gate146Wit, stemIdx: g151Stem, lexArIdx: g151LexAr
+  });
+  const neg152_luke23_s1 = evaluateVerseV129Slice1JointClosedSets({
+    book: 42, ch: 23, vs: 43, bhsCh: 23, bhsVs: 43, lang: 'greek',
+    tokens: g150_luke23_43_toks, rows: g150_luke23_43_rows, isProtected: false, witnessIdx: gate125Witness, stemIdx: g151Stem, lexArIdx: g151LexAr
+  });
+  const neg152_rev18_s3 = evaluateVerseV129Slice3Completion({
+    book: 66, ch: 18, vs: 1, bhsCh: 18, bhsVs: 1, lang: 'greek',
+    tokens: rev18_1_toks, rows: rev18_1_negRows, isProtected: false, witnessIdx: gate149Wit, stemIdx: g151Stem, lexArIdx: g151LexAr
+  });
+  const neg152_nonNullDiffMorph = evaluateVerseV129Slice3Completion({
+    book: 1, ch: 3, vs: 6, bhsCh: 3, bhsVs: 6, lang: 'hebrew',
+    tokens: g151_s3_toks,
+    rows: [{ ...g151_s3_rows[0], origMorph: 'HNcmsa', wms: [{ ...g151_s3_rows[0].wms[0], origMorph: 'HNcmsa' }] }],
+    isProtected: false, witnessIdx: g151Wit, stemIdx: g151Stem, lexArIdx: g151LexAr
+  });
+
+  const neg152_matt25_20_toks = sblByBook[40].get('25:20');
+  const neg152_matt25_20_rows = loadVerseRowsForV20Gate(40, 25, 20).map(r => {
+    if (r.arPos === 19) return { ...r, origPos: 19, origMorph: 'A- ----APN-', st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+    if (r.arPos === 18) return { ...r, origPos: 5, locator: 'SBLGNT:B40.C25.V20.w5', wms: r.wms.map(w => ({ ...w, origPos: 5 })), st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: true } };
+    return { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } };
+  });
+  const neg152_matt25_s2 = evaluateVerseV129Slice2Repeated({
+    book: 40, ch: 25, vs: 20, bhsCh: 25, bhsVs: 20, lang: 'greek',
+    tokens: neg152_matt25_20_toks, rows: neg152_matt25_20_rows, isProtected: false, witnessIdx: buildGate125RealWitnessIndex(['G5007']), stemIdx: g151Stem, lexArIdx: g151LexAr
+  });
+
+  assert(
+    !neg152_topicPron.ok && neg152_topicPron.reason === 'DEFERRED_ARABIC_TOPIC_PARTICLE_ON_PRONOUN' &&
+    pos152_topicConj.ok &&
+    !neg152_jn19_s1.moves.some(m => m.arPos === 10) &&
+    !neg152_jn19_s2.moves.some(m => m.arPos === 10) &&
+    !neg152_luke23_s1.moves.some(m => m.arPos === 2 && m.after && m.after.orig_word_position === 3) &&
+    neg152_rev18_s3.records.length === 0 &&
+    neg152_nonNullDiffMorph.records.length === 0 &&
+    !neg152_matt25_s2.moves.some(m => m.arPos === 18),
+    'Gate 152 (Engine v1.29 Negative Guards): Ps 75:9 #1 (أَمَّا on HPp1cs), Matt 25:20 #18 (Greek A- right-anchor inversion), John 19:10 #10, Luke 23:43 #2 (AR_SYNTACTIC WMS), Rev 18:1 #1 (ثُمَّ on Μετὰ), & non-NULL conflicting morph ALL strictly REJECTED; valid وَأَمَّا -> δὲ ACCEPTED',
+    JSON.stringify({
+      topicPron: neg152_topicPron, topicConj: pos152_topicConj,
+      jn19_s1: neg152_jn19_s1.moves.length, jn19_s2: neg152_jn19_s2.moves.length,
+      luke23: neg152_luke23_s1.moves.length, rev18: neg152_rev18_s3.records.length,
+      nonNullMorph: neg152_nonNullDiffMorph.records.length, matt25: neg152_matt25_s2.rejected
+    })
+  );
 }
 
 console.log('\n================================================================================');
