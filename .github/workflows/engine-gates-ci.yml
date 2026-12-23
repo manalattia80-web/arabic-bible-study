@@ -35,17 +35,17 @@ jobs:
           fi
           sqlite3 --version
 
-      - name: Assemble v410 Promoted DB from Tracked Chunks
+      - name: Assemble v411 Promoted DB from Tracked Chunks
         run: |
           node scripts/assemble_db.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "9f9fb6b8bf81f5b700bfdff191732f1ef1b6bf96a313accebed0acb37753eeee" ]; then
-            echo "FATAL: DB SHA-256 drifted from promoted v410!"
+          if [ "$DB_SHA" != "d312ace06bdb9b1e82981053f3503b4cef9cd42fa76c2880f6bf5bbefa502a9a" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v411!"
             exit 1
           fi
 
-      - name: Run 164 Engine Gates Directly from Clean Clone (Auto Gzip TR Fallback)
+      - name: Run 168 Engine Gates Directly from Clean Clone (Auto Gzip TR Fallback)
         run: |
           test ! -f scripts/data/gnt_scrivener.json
           test -f scripts/data/gnt_scrivener.json.gz
