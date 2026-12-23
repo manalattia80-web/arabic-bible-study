@@ -1,0 +1,1448 @@
+{
+  "engine": "Engine v1.32",
+  "seed": "engine-v1.32-post-freeze-multilingual-holdout-r2-25v-2026-12-23",
+  "exclusionRegistryPath": "scripts/engine_v1_32_holdout_exclusion_list.json",
+  "totalExclusions": 4377,
+  "overlapWithExclusions": 0,
+  "sampleVerseCount": 25,
+  "totalRowsInSample": 422,
+  "modifiedRowsInSample": 57,
+  "cleanBefore": 182,
+  "cleanAfter": 239,
+  "deltaClean": 57,
+  "regressed": 0,
+  "poolSizes": {
+    "s1_h4480": 117,
+    "s2_tie_heb": 20,
+    "s2_tie_grk": 8,
+    "s3_k2k_heb": 7,
+    "s3_k2k_grk": 0,
+    "s3_k2k_ara": 0,
+    "s4_aramaic": 0
+  },
+  "sampleVerses": [
+    {
+      "vk": "4:21:16",
+      "stratum": "slice1_h4480_safe_prefix",
+      "lang": "hebrew",
+      "totalRows": 14,
+      "cleanBefore": 9,
+      "cleanAfter": 10,
+      "deltaClean": 1,
+      "arabicText": "#1:وَمِنْ #2:هُنَاكَ #3:إِلَى #4:بِئْرٍ #5:وَهِيَ #6:الْبِئْرُ #7:حَيْثُ #8:قَالَ #9:الرَّبُّ #10:لِمُوسَى #11:اجْمَعِ #12:الشَّعْبَ #13:فَأُعْطِيَهُمْ #14:مَاءً",
+      "sourceTokens": "w1:וּמִשָּׁ֖ם(HC/R/D) w2:בְּאֵ֑רָה(HNp/Sd) w3:הִ֣וא(HPp3fs) w4:הַבְּאֵ֗ר(HTd/Ncfsa) w5:אֲשֶׁ֨ר(HTr) w6:אָמַ֤ר(HVqp3ms) w7:יְהוָה֙(HNp) w8:לְמֹשֶׁ֔ה(HR/Np) w9:אֱסֹף֙(HVqv2ms) w10:אֶת(HTo) w11:הָעָ֔ם(HTd/Ncmsa) w12:וְאֶתְּנָ֥ה(HC/Vqh1cs) w13:לָהֶ֖ם(HR/Sp3mp) w14:מָֽיִם(HNcmpa)",
+      "modifiedRows": [
+        {
+          "arPos": 1,
+          "arWord": "وَمِنْ",
+          "strongsId": "H4480",
+          "slice": "slice1_h4480_prefix_safe_completion",
+          "subSlice": "1C_h4480_prefix_on_adverb_or_particle",
+          "viaStem": null,
+          "before": {
+            "orig_surface": "מִן",
+            "wms_orig_component": "מִן",
+            "orig_morphology": null,
+            "wms_orig_morphology": null
+          },
+          "after": {
+            "orig_surface": "וּמִשָּׁ֖ם",
+            "wms_orig_component": "וּמִשָּׁ֖ם",
+            "orig_morphology": "HC/R/D",
+            "wms_orig_morphology": "HC/R/D"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "2:39:31",
+      "stratum": "slice1_h4480_safe_prefix",
+      "lang": "hebrew",
+      "totalRows": 13,
+      "cleanBefore": 8,
+      "cleanAfter": 9,
+      "deltaClean": 1,
+      "arabicText": "#1:وَجَعَلُوا #2:عَلَيْهَا #3:خَيْطَ #4:أَسْمَانْجُونِيٍّ #5:لِتُجْعَلَ #6:عَلَى #7:الْعِمَامَةِ #8:مِنْ #9:فَوْقُ #10:كَمَا #11:أَمَرَ #12:الرَّبُّ #13:مُوسَى",
+      "sourceTokens": "w1:וַיִּתְּנ֤וּ(HC/Vqw3mp) w2:עָלָיו֙(HR/Sp3ms) w3:פְּתִ֣יל(HNcmsc) w4:תְּכֵ֔לֶת(HNcfsa) w5:לָתֵ֥ת(HR/Vqc) w6:עַל(HR) w7:הַמִּצְנֶ֖פֶת(HTd/Ncfsa) w8:מִלְמָ֑עְלָה(HR/R/D/Sd) w9:כַּאֲשֶׁ֛ר(HR/Tr) w10:צִוָּ֥ה(HVpp3ms) w11:יְהוָ֖ה(HNp) w12:אֶת(HTo) w13:מֹשֶֽׁה(HNp)",
+      "modifiedRows": [
+        {
+          "arPos": 8,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "slice": "slice1_h4480_prefix_safe_completion",
+          "subSlice": "1C_h4480_prefix_on_adverb_or_particle",
+          "viaStem": null,
+          "before": {
+            "orig_surface": "מִן",
+            "wms_orig_component": "מִן",
+            "orig_morphology": null,
+            "wms_orig_morphology": null
+          },
+          "after": {
+            "orig_surface": "מִלְמָ֑עְלָה",
+            "wms_orig_component": "מִלְמָ֑עְלָה",
+            "orig_morphology": "HR/R/D/Sd",
+            "wms_orig_morphology": "HR/R/D/Sd"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "9:10:3",
+      "stratum": "slice1_h4480_safe_prefix",
+      "lang": "hebrew",
+      "totalRows": 32,
+      "cleanBefore": 1,
+      "cleanAfter": 2,
+      "deltaClean": 1,
+      "arabicText": "#1:وَتَعْدُو #2:مِنْ #3:هُنَاكَ #4:ذَاهِبًا #5:حَتَّى #6:تَأْتِيَ #7:إِلَى #8:بَلُّوطَةِ #9:تَابُورَ #10:فَيُصَادِفُكَ #11:هُنَاكَ #12:ثَلاَثَةُ #13:رِجَال #14:صَاعِدُونَ #15:إِلَى #16:اللهِ #17:إِلَى #18:بَيْتِ #19:إِيل #20:وَاحِدٌ #21:حَامِلٌ #22:ثَلاَثَةَ #23:جِدَاءٍ #24:وَوَاحِدٌ #25:حَامِلٌ #26:ثَلاَثَةَ #27:أَرْغِفَةِ #28:خُبْزٍ #29:وَوَاحِدٌ #30:حَامِلٌ #31:زِقَّ #32:خَمْرٍ",
+      "sourceTokens": "w1:וְחָלַפְתָּ֨(HC/Vqq2ms) w2:מִשָּׁ֜ם(HR/D) w3:וָהָ֗לְאָה(HC/D) w4:וּבָ֨אתָ֙(HC/Vqq2ms) w5:עַד(HR) w6:אֵל֣וֹן(HNcmsc) w7:תָּב֔וֹר(HNp) w8:וּמְצָא֤וּךָ(HC/Vqq3cp/Sp2ms) w9:שָּׁם֙(HD) w10:שְׁלֹשָׁ֣ה(HAcmsa) w11:אֲנָשִׁ֔ים(HNcmpa) w12:עֹלִ֥ים(HVqrmpa) w13:אֶל(HR) w14:הָאֱלֹהִ֖ים(HTd/Ncmpa) w15:בֵּֽית(HNp) w16:אֵ֑ל(HNp) w17:אֶחָ֞ד(HAcmsa) w18:נֹשֵׂ֣א(HVqrmsa) w19:שְׁלֹשָׁ֣ה(HAcmsa) w20:גְדָיִ֗ים(HNcmpa) w21:וְאֶחָד֙(HC/Acmsa) w22:נֹשֵׂ֗א(HVqrmsa) w23:שְׁלֹ֨שֶׁת֙(HAcmsc) w24:כִּכְּר֣וֹת(HNcbpc) w25:לֶ֔חֶם(HNcbsa) w26:וְאֶחָ֥ד(HC/Acmsa) w27:נֹשֵׂ֖א(HVqrmsa) w28:נֵֽבֶל(HNcmsc) w29:יָֽיִן(HNcmsa)",
+      "modifiedRows": [
+        {
+          "arPos": 2,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "slice": "slice1_h4480_prefix_safe_completion",
+          "subSlice": "1C_h4480_prefix_on_adverb_or_particle",
+          "viaStem": null,
+          "before": {
+            "orig_surface": "מִן",
+            "wms_orig_component": "מִן",
+            "orig_morphology": null,
+            "wms_orig_morphology": null
+          },
+          "after": {
+            "orig_surface": "מִשָּׁ֜ם",
+            "wms_orig_component": "מִשָּׁ֜ם",
+            "orig_morphology": "HR/D",
+            "wms_orig_morphology": "HR/D"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "23:7:11",
+      "stratum": "slice1_h4480_safe_prefix",
+      "lang": "hebrew",
+      "totalRows": 12,
+      "cleanBefore": 7,
+      "cleanAfter": 8,
+      "deltaClean": 1,
+      "arabicText": "#1:اُطْلُبْ #2:لِنَفْسِكَ #3:آيَةً #4:مِنَ #5:الرَّبِّ #6:إِلهِكَ #7:عَمِّقْ #8:طَلَبَكَ #9:أَوْ #10:رَفِّعْهُ #11:إِلَى #12:فَوْق",
+      "sourceTokens": "w1:שְׁאַל(HVqv2ms) w2:לְךָ֣(HR/Sp2ms) w3:א֔וֹת(HNcbsa) w4:מֵעִ֖ם(HR/R) w5:יְהוָ֣ה(HNp) w6:אֱלֹהֶ֑יךָ(HNcmpc/Sp2ms) w7:הַעְמֵ֣ק(HVha) w8:שְׁאָ֔לָה(HVqc) w9:א֖וֹ(HC) w10:הַגְבֵּ֥הַּ(HVha) w11:לְמָֽעְלָה(HR/D/Sd)",
+      "modifiedRows": [
+        {
+          "arPos": 4,
+          "arWord": "مِنَ",
+          "strongsId": "H4480",
+          "slice": "slice1_h4480_prefix_safe_completion",
+          "subSlice": "1A_h4480_compound_preposition_HR_R",
+          "viaStem": null,
+          "before": {
+            "orig_surface": "מִן",
+            "wms_orig_component": "מִן",
+            "orig_morphology": null,
+            "wms_orig_morphology": null
+          },
+          "after": {
+            "orig_surface": "מֵעִ֖ם",
+            "wms_orig_component": "מֵעִ֖ם",
+            "orig_morphology": "HR/R",
+            "wms_orig_morphology": "HR/R"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "6:14:10",
+      "stratum": "slice1_h4480_safe_prefix",
+      "lang": "hebrew",
+      "totalRows": 31,
+      "cleanBefore": 24,
+      "cleanAfter": 25,
+      "deltaClean": 1,
+      "arabicText": "#1:وَالآنَ #2:فَهَا #3:قَدِ #4:اسْتَحْيَانِيَ #5:الرَّبُّ #6:كَمَا #7:تَكَلَّمَ #8:هذِهِ #9:الْخَمْسَ #10:وَالأَرْبَعِينَ #11:سَنَةً #12:مِنْ #13:حِينَ #14:كَلَّمَ #15:الرَّبُّ #16:مُوسَى #17:بِهذَا #18:الْكَلاَمِ #19:حِينَ #20:سَارَ #21:إِسْرَائِيلُ #22:فِي #23:الْقَفْرِ #24:وَالآنَ #25:فَهَا #26:أَنَا #27:الْيَوْمَ #28:ابْنُ #29:خَمْسٍ #30:وَثَمَانِينَ #31:سَنَةً",
+      "sourceTokens": "w1:וְעַתָּ֗ה(HC/D) w2:הִנֵּה֩(HTm) w3:הֶחֱיָ֨ה(HVhp3ms) w4:יְהוָ֣ה(HNp) w5:אוֹתִי֮(HTo/Sp1cs) w6:כַּאֲשֶׁ֣ר(HR/Tr) w7:דִּבֵּר֒(HVpp3ms) w8:זֶה֩(HPdxms) w9:אַרְבָּעִ֨ים(HAcbpa) w10:וְחָמֵ֜שׁ(HC/Acfsa) w11:שָׁנָ֗ה(HNcfsa) w12:מֵ֠אָז(HR/D) w13:דִּבֶּ֨ר(HVpp3ms) w14:יְהוָ֜ה(HNp) w15:אֶת(HTo) w16:הַדָּבָ֤ר(HTd/Ncmsa) w17:הַזֶּה֙(HTd/Pdxms) w18:אֶל(HR) w19:מֹשֶׁ֔ה(HNp) w20:אֲשֶׁר(HTr) w21:הָלַ֥ךְ(HVqp3ms) w22:יִשְׂרָאֵ֖ל(HNp) w23:בַּמִּדְבָּ֑ר(HRd/Ncmsa) w24:וְעַתָּה֙(HC/D) w25:הִנֵּ֣ה(HTm) w26:אָנֹכִ֣י(HPp1cs) w27:הַיּ֔וֹם(HTd/Ncmsa) w28:בֶּן(HNcmsc) w29:חָמֵ֥שׁ(HAcfsa) w30:וּשְׁמוֹנִ֖ים(HC/Acbpa) w31:שָׁנָֽה(HNcfsa)",
+      "modifiedRows": [
+        {
+          "arPos": 12,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "slice": "slice1_h4480_prefix_safe_completion",
+          "subSlice": "1C_h4480_prefix_on_adverb_or_particle",
+          "viaStem": null,
+          "before": {
+            "orig_surface": "מִן",
+            "wms_orig_component": "מִן",
+            "orig_morphology": null,
+            "wms_orig_morphology": null
+          },
+          "after": {
+            "orig_surface": "מֵ֠אָז",
+            "wms_orig_component": "מֵ֠אָז",
+            "orig_morphology": "HR/D",
+            "wms_orig_morphology": "HR/D"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "1:3:10",
+      "stratum": "slice2_tie_hebrew",
+      "lang": "hebrew",
+      "totalRows": 9,
+      "cleanBefore": 6,
+      "cleanAfter": 7,
+      "deltaClean": 1,
+      "arabicText": "#1:فَقَالَ #2:سَمِعْتُ #3:صَوْتَكَ #4:فِي #5:الْجَنَّةِ #6:فَخَشِيتُ #7:لأَنِّي #8:عُرْيَانٌ #9:فَاخْتَبَأْتُ",
+      "sourceTokens": "w1:וַיֹּ֕אמֶר(HC/Vqw3ms) w2:אֶת(HTo) w3:קֹלְךָ֥(HNcmsc/Sp2ms) w4:שָׁמַ֖עְתִּי(HVqp1cs) w5:בַּגָּ֑ן(HRd/Ncbsa) w6:וָאִירָ֛א(HC/Vqw1cs) w7:כִּֽי(HC) w8:עֵירֹ֥ם(HAamsa) w9:אָנֹ֖כִי(HPp1cs) w10:וָאֵחָבֵֽא(HC/VNw1cs)",
+      "modifiedRows": [
+        {
+          "arPos": 2,
+          "arWord": "سَمِعْتُ",
+          "strongsId": "H8085",
+          "slice": "slice2_competing_claims_tie_resolution",
+          "subSlice": "2A_direct_witness_beats_stem",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 2,
+            "verified_locator": "OSHB:B1.C3.V10.w2",
+            "wms_orig_word_position": 2,
+            "orig_surface": "שָׁמַעְתִּי",
+            "wms_orig_component": "שָׁמַעְתִּי"
+          },
+          "after": {
+            "orig_word_position": 4,
+            "verified_locator": "OSHB:B1.C3.V10.w4",
+            "wms_orig_word_position": 4,
+            "orig_surface": "שָׁמַ֖עְתִּי",
+            "wms_orig_component": "שָׁמַ֖עְתִּי"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "23:59:4",
+      "stratum": "slice2_tie_hebrew",
+      "lang": "hebrew",
+      "totalRows": 18,
+      "cleanBefore": 4,
+      "cleanAfter": 5,
+      "deltaClean": 1,
+      "arabicText": "#1:لَيْسَ #2:مَنْ #3:يَدْعُو #4:بِالْعَدْلِ #5:وَلَيْسَ #6:مَنْ #7:يُحَاكِمُ #8:بِالْحَقِّ #9:يَتَّكِلُونَ #10:عَلَى #11:الْبَاطِلِ #12:وَيَتَكَلَّمُونَ #13:بِالْكَذِبِ #14:قَدْ #15:حَبِلُوا #16:بِتَعَبٍ #17:وَوَلَدُوا #18:إِثْمًا",
+      "sourceTokens": "w1:אֵין(HTn) w2:קֹרֵ֣א(HVqrmsa) w3:בְצֶ֔דֶק(HR/Ncmsa) w4:וְאֵ֥ין(HC/Tn) w5:נִשְׁפָּ֖ט(HVNrmsa) w6:בֶּאֱמוּנָ֑ה(HR/Ncfsa) w7:בָּט֤וֹחַ(HVqa) w8:עַל(HR) w9:תֹּ֨הוּ֙(HNcmsa) w10:וְדַבֶּר(HC/Vpa) w11:שָׁ֔וְא(HNcmsa) w12:הָר֥וֹ(HVqa) w13:עָמָ֖ל(HNcbsa) w14:וְהוֹלֵ֥יד(HC/Vha) w15:אָֽוֶן(HNcmsa)",
+      "modifiedRows": [
+        {
+          "arPos": 18,
+          "arWord": "إِثْمًا",
+          "strongsId": "H205",
+          "slice": "slice2_competing_claims_tie_resolution",
+          "subSlice": "2A_direct_witness_beats_stem",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 18,
+            "verified_locator": "OSHB:B23.C59.V4.w18",
+            "wms_orig_word_position": 18
+          },
+          "after": {
+            "orig_word_position": 15,
+            "verified_locator": "OSHB:B23.C59.V4.w15",
+            "wms_orig_word_position": 15
+          }
+        }
+      ]
+    },
+    {
+      "vk": "19:119:164",
+      "stratum": "slice2_tie_hebrew",
+      "lang": "hebrew",
+      "totalRows": 8,
+      "cleanBefore": 2,
+      "cleanAfter": 3,
+      "deltaClean": 1,
+      "arabicText": "#1:سَبْعَ #2:مَرَّاتٍ #3:فِي #4:النَّهَارِ #5:سَبَّحْتُكَ #6:عَلَى #7:أَحْكَامِ #8:عَدْلِكَ",
+      "sourceTokens": "w1:שֶׁ֣בַע(HAcfsa) w2:בַּ֭יּוֹם(HRd/Ncmsa) w3:הִלַּלְתִּ֑יךָ(HVpp1cs/Sp2ms) w4:עַ֝֗ל(HR) w5:מִשְׁפְּטֵ֥י(HNcmpc) w6:צִדְקֶֽךָ(HNcmsc/Sp2ms)",
+      "modifiedRows": [
+        {
+          "arPos": 7,
+          "arWord": "أَحْكَامِ",
+          "strongsId": "H4941",
+          "slice": "slice2_competing_claims_tie_resolution",
+          "subSlice": "2A_direct_witness_beats_stem",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 7,
+            "verified_locator": "OSHB:B19.C119.V164.w7",
+            "wms_orig_word_position": 7,
+            "orig_surface": "מִשְׁפְּטֵי",
+            "wms_orig_component": "מִשְׁפְּטֵי"
+          },
+          "after": {
+            "orig_word_position": 5,
+            "verified_locator": "OSHB:B19.C119.V164.w5",
+            "wms_orig_word_position": 5,
+            "orig_surface": "מִשְׁפְּטֵ֥י",
+            "wms_orig_component": "מִשְׁפְּטֵ֥י"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "45:11:20",
+      "stratum": "slice2_tie_greek",
+      "lang": "greek",
+      "totalRows": 13,
+      "cleanBefore": 7,
+      "cleanAfter": 8,
+      "deltaClean": 1,
+      "arabicText": "#1:حَسَنًا #2:مِنْ #3:أَجْلِ #4:عَدَمِ #5:الإِيمَانِ #6:قُطِعَتْ #7:وَأَنْتَ #8:بِالإِيمَانِ #9:ثَبَتَّ #10:لاَ #11:تَسْتَكْبِرْ #12:بَلْ #13:خَفْ",
+      "sourceTokens": "w1:καλῶς(D- --------) w2:τῇ(RA ----DSF-) w3:ἀπιστίᾳ(N- ----DSF-) w4:ἐξεκλάσθησαν(V- 3API-P--) w5:σὺ(RP ----NS--) w6:δὲ(C- --------) w7:τῇ(RA ----DSF-) w8:πίστει(N- ----DSF-) w9:ἕστηκας(V- 2XAI-S--) w10:μὴ(D- --------) w11:ὑψηλὰ(A- ----APN-) w12:φρόνει(V- 2PAD-S--) w13:ἀλλὰ(C- --------) w14:φοβοῦ(V- 2PMD-S--)",
+      "modifiedRows": [
+        {
+          "arPos": 5,
+          "arWord": "الإِيمَانِ",
+          "strongsId": "G570",
+          "slice": "slice2_competing_claims_tie_resolution",
+          "subSlice": "2A_direct_witness_beats_stem",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 5,
+            "verified_locator": "SBLGNT:B45.C11.V20.w5",
+            "wms_orig_word_position": 5,
+            "orig_surface": "ἀπιστίᾳ",
+            "wms_orig_component": "ἀπιστίᾳ"
+          },
+          "after": {
+            "orig_word_position": 3,
+            "verified_locator": "SBLGNT:B45.C11.V20.w3",
+            "wms_orig_word_position": 3,
+            "orig_surface": "ἀπιστίᾳ",
+            "wms_orig_component": "ἀπιστίᾳ"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "42:9:12",
+      "stratum": "slice2_tie_greek",
+      "lang": "greek",
+      "totalRows": 23,
+      "cleanBefore": 12,
+      "cleanAfter": 13,
+      "deltaClean": 1,
+      "arabicText": "#1:فَابْتَدَأَ #2:النَّهَارُ #3:يَمِيلُ #4:فَتَقَدَّمَ #5:الاثْنَا #6:عَشَرَ #7:وَقَالُوا #8:لَهُ #9:اصْرِفِ #10:الْجَمْعَ #11:لِيَذْهَبُوا #12:إِلَى #13:الْقُرَى #14:وَالضِّيَاعِ #15:حَوَالَيْنَا #16:فَيَبِيتُوا #17:وَيَجِدُوا #18:طَعَامًا #19:لأَنَّنَا #20:ههُنَا #21:فِي #22:مَوْضِعٍ #23:خَلاَءٍ",
+      "sourceTokens": "w1:Ἡ(RA ----NSF-) w2:δὲ(C- --------) w3:ἡμέρα(N- ----NSF-) w4:ἤρξατο(V- 3AMI-S--) w5:κλίνειν(V- -PAN----) w6:προσελθόντες(V- -AAPNPM-) w7:δὲ(C- --------) w8:οἱ(RA ----NPM-) w9:δώδεκα(A- ----NPM-) w10:εἶπαν(V- 3AAI-P--) w11:αὐτῷ(RP ----DSM-) w12:Ἀπόλυσον(V- 2AAD-S--) w13:τὸν(RA ----ASM-) w14:ὄχλον(N- ----ASM-) w15:ἵνα(C- --------) w16:πορευθέντες(V- -APPNPM-) w17:εἰς(P- --------) w18:τὰς(RA ----APF-) w19:κύκλῳ(D- --------) w20:κώμας(N- ----APF-) w21:καὶ(C- --------) w22:ἀγροὺς(N- ----APM-) w23:καταλύσωσιν(V- 3AAS-P--) w24:καὶ(C- --------) w25:εὕρωσιν(V- 3AAS-P--) w26:ἐπισιτισμόν(N- ----ASM-) w27:ὅτι(C- --------) w28:ὧδε(D- --------) w29:ἐν(P- --------) w30:ἐρήμῳ(A- ----DSM-) w31:τόπῳ(N- ----DSM-) w32:ἐσμέν(V- 1PAI-P--)",
+      "modifiedRows": [
+        {
+          "arPos": 6,
+          "arWord": "عَشَرَ",
+          "strongsId": "G1427",
+          "slice": "slice2_competing_claims_tie_resolution",
+          "subSlice": "2A_direct_witness_beats_stem",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 6,
+            "verified_locator": "SBLGNT:B42.C9.V12.w6",
+            "wms_orig_word_position": 6,
+            "orig_surface": "δώδεκα",
+            "wms_orig_component": "δώδεκα"
+          },
+          "after": {
+            "orig_word_position": 9,
+            "verified_locator": "SBLGNT:B42.C9.V12.w9",
+            "wms_orig_word_position": 9,
+            "orig_surface": "δώδεκα",
+            "wms_orig_component": "δώδεκα"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "19:115:14",
+      "stratum": "slice3_k2k_hebrew",
+      "lang": "hebrew",
+      "totalRows": 6,
+      "cleanBefore": 4,
+      "cleanAfter": 6,
+      "deltaClean": 2,
+      "arabicText": "#1:لِيَزِدِ #2:الرَّبُّ #3:عَلَيْكُمْ #4:عَلَيْكُمْ #5:وَعَلَى #6:أَبْنَائِكُمْ",
+      "sourceTokens": "w1:יֹסֵ֣ף(HVhj3ms) w2:יְהוָ֣ה(HNp) w3:עֲלֵיכֶ֑ם(HR/Sp2mp) w4:עֲ֝לֵיכֶ֗ם(HR/Sp2mp) w5:וְעַל(HC/R) w6:בְּנֵיכֶֽם(HNcmpc/Sp2mp)",
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "عَلَيْكُمْ",
+          "strongsId": "H5921",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3A_k2k_verified_pos_completion",
+          "viaStem": null,
+          "before": {
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null
+          },
+          "after": {
+            "morph_person": "2",
+            "morph_number": "plural",
+            "morph_gender": "masculine"
+          }
+        },
+        {
+          "arPos": 4,
+          "arWord": "عَلَيْكُمْ",
+          "strongsId": "H5921",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3A_k2k_verified_pos_completion",
+          "viaStem": null,
+          "before": {
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null
+          },
+          "after": {
+            "morph_person": "2",
+            "morph_number": "plural",
+            "morph_gender": "masculine"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "6:10:40",
+      "stratum": "slice3_k2k_hebrew",
+      "lang": "hebrew",
+      "totalRows": 22,
+      "cleanBefore": 10,
+      "cleanAfter": 18,
+      "deltaClean": 8,
+      "arabicText": "#1:فَضَرَبَ #2:يَشُوعُ #3:كُلَّ #4:أَرْضِ #5:الْجَبَلِ #6:وَالْجَنُوبِ #7:وَالسَّهْلِ #8:وَالسُّفُوحِ #9:وَكُلَّ #10:مُلُوكِهَا #11:لَمْ #12:يُبْقِ #13:شَارِدًا #14:بَلْ #15:حَرَّمَ #16:كُلَّ #17:نَسَمَةٍ #18:كَمَا #19:أَمَرَ #20:الرَّبُّ #21:إِلهُ #22:إِسْرَائِيلَ",
+      "sourceTokens": "w1:וַיַּכֶּ֣ה(HC/Vhw3ms) w2:יְהוֹשֻׁ֣עַ(HNp) w3:אֶת(HTo) w4:כָּל(HNcmsc) w5:הָאָ֡רֶץ(HTd/Ncbsa) w6:הָהָר֩(HTd/Ncmsa) w7:וְהַנֶּ֨גֶב(HC/Td/Ncmsa) w8:וְהַשְּׁפֵלָ֜ה(HC/Td/Ncfsa) w9:וְהָאֲשֵׁד֗וֹת(HC/Td/Ncfpa) w10:וְאֵת֙(HC/To) w11:כָּל(HNcmsc) w12:מַלְכֵיהֶ֔ם(HNcmpc/Sp3mp) w13:לֹ֥א(HTn) w14:הִשְׁאִ֖יר(HVhp3ms) w15:שָׂרִ֑יד(HNcmsa) w16:וְאֵ֤ת(HC/To) w17:כָּל(HNcmsc) w18:הַנְּשָׁמָה֙(HTd/Ncfsa) w19:הֶחֱרִ֔ים(HVhp3ms) w20:כַּאֲשֶׁ֣ר(HR/Tr) w21:צִוָּ֔ה(HVpp3ms) w22:יְהוָ֖ה(HNp) w23:אֱלֹהֵ֥י(HNcmpc) w24:יִשְׂרָאֵֽל(HNp)",
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "كُلَّ",
+          "strongsId": "H3605",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 3,
+            "verified_locator": "OSHB:B6.C10.V40.w3",
+            "wms_orig_word_position": 3
+          },
+          "after": {
+            "orig_word_position": 4,
+            "verified_locator": "OSHB:B6.C10.V40.w4",
+            "wms_orig_word_position": 4
+          }
+        },
+        {
+          "arPos": 9,
+          "arWord": "وَكُلَّ",
+          "strongsId": "H3605",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 9,
+            "verified_locator": "OSHB:B6.C10.V40.w9",
+            "wms_orig_word_position": 9
+          },
+          "after": {
+            "orig_word_position": 11,
+            "verified_locator": "OSHB:B6.C10.V40.w11",
+            "wms_orig_word_position": 11
+          }
+        },
+        {
+          "arPos": 4,
+          "arWord": "أَرْضِ",
+          "strongsId": "H776",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 4,
+            "verified_locator": "OSHB:B6.C10.V40.w4",
+            "wms_orig_word_position": 4
+          },
+          "after": {
+            "orig_word_position": 5,
+            "verified_locator": "OSHB:B6.C10.V40.w5",
+            "wms_orig_word_position": 5
+          }
+        },
+        {
+          "arPos": 5,
+          "arWord": "الْجَبَلِ",
+          "strongsId": "H2022",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 5,
+            "verified_locator": "OSHB:B6.C10.V40.w5",
+            "wms_orig_word_position": 5
+          },
+          "after": {
+            "orig_word_position": 6,
+            "verified_locator": "OSHB:B6.C10.V40.w6",
+            "wms_orig_word_position": 6
+          }
+        },
+        {
+          "arPos": 6,
+          "arWord": "وَالْجَنُوبِ",
+          "strongsId": "H5045",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 6,
+            "verified_locator": "OSHB:B6.C10.V40.w6",
+            "wms_orig_word_position": 6
+          },
+          "after": {
+            "orig_word_position": 7,
+            "verified_locator": "OSHB:B6.C10.V40.w7",
+            "wms_orig_word_position": 7
+          }
+        },
+        {
+          "arPos": 7,
+          "arWord": "وَالسَّهْلِ",
+          "strongsId": "H8219",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 7,
+            "verified_locator": "OSHB:B6.C10.V40.w7",
+            "wms_orig_word_position": 7
+          },
+          "after": {
+            "orig_word_position": 8,
+            "verified_locator": "OSHB:B6.C10.V40.w8",
+            "wms_orig_word_position": 8
+          }
+        },
+        {
+          "arPos": 8,
+          "arWord": "وَالسُّفُوحِ",
+          "strongsId": "H794",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 8,
+            "verified_locator": "OSHB:B6.C10.V40.w8",
+            "wms_orig_word_position": 8
+          },
+          "after": {
+            "orig_word_position": 9,
+            "verified_locator": "OSHB:B6.C10.V40.w9",
+            "wms_orig_word_position": 9
+          }
+        },
+        {
+          "arPos": 11,
+          "arWord": "لَمْ",
+          "strongsId": "H3808",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 11,
+            "verified_locator": "OSHB:B6.C10.V40.w11",
+            "wms_orig_word_position": 11
+          },
+          "after": {
+            "orig_word_position": 13,
+            "verified_locator": "OSHB:B6.C10.V40.w13",
+            "wms_orig_word_position": 13
+          }
+        }
+      ]
+    },
+    {
+      "vk": "6:6:13",
+      "stratum": "slice3_k2k_hebrew",
+      "lang": "hebrew",
+      "totalRows": 25,
+      "cleanBefore": 18,
+      "cleanAfter": 20,
+      "deltaClean": 2,
+      "arabicText": "#1:وَالسَّبْعَةُ #2:الْكَهَنَةُ #3:الْحَامِلُونَ #4:أَبْوَاقَ #5:الْهُتَافِ #6:السَّبْعَةَ #7:أَمَامَ #8:تَابُوتِ #9:الرَّبِّ #10:سَائِرُونَ #11:سَيْرًا #12:وَضَارِبُونَ #13:بِالأَبْوَاقِ #14:وَالْمُتَجَرِّدُونَ #15:سَائِرُونَ #16:أَمَامَهُمْ #17:وَالْسَّاقَةُ #18:سَائِرَةٌ #19:وَرَاءَ #20:تَابُوتِ #21:الرَّبِّ #22:كَانُوا #23:يَسِيرُونَ #24:وَيَضْرِبُونَ #25:بِالأَبْوَاقِ",
+      "sourceTokens": "w1:וְשִׁבְעָ֣ה(HC/Acmsa) w2:הַכֹּהֲנִ֡ים(HTd/Ncmpa) w3:נֹשְׂאִים֩(HVqrmpa) w4:שִׁבְעָ֨ה(HAcmsa) w5:שׁוֹפְר֜וֹת(HNcmpc) w6:הַיֹּבְלִ֗ים(HTd/Ncmpa) w7:לִפְנֵי֙(HR/Ncbpc) w8:אֲר֣וֹן(HNcbsc) w9:יְהוָ֔ה(HNp) w10:הֹלְכִ֣ים(HVqrmpa) w11:הָל֔וֹךְ(HVqa) w12:וְתָקְע֖וּ(HC/Vqq3cp) w13:בַּשּׁוֹפָר֑וֹת(HRd/Ncmpa) w14:וְהֶחָלוּץ֙(HC/Td/Vqsmsa) w15:הֹלֵ֣ךְ(HVqrmsa) w16:לִפְנֵיהֶ֔ם(HR/Ncbpc/Sp3mp) w17:וְהַֽמְאַסֵּ֗ף(HC/Td/Vprmsa) w18:הֹלֵךְ֙(HVqrmsa) w19:אַֽחֲרֵי֙(HR) w20:אֲר֣וֹן(HNcbsc) w21:יְהוָ֔ה(HNp) w22:הולך(HVqrmsa) w23:הָל֖וֹךְ(HVqa) w24:וְתָק֥וֹעַ(HC/Vqa) w25:בַּשּׁוֹפָרֽוֹת(HRd/Ncmpa)",
+      "modifiedRows": [
+        {
+          "arPos": 10,
+          "arWord": "سَائِرُونَ",
+          "strongsId": "H1980",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3A_k2k_verified_pos_completion",
+          "viaStem": "سائر",
+          "before": {
+            "orig_surface": "הָלַךְ",
+            "wms_orig_component": "הָלַךְ",
+            "orig_morphology": null,
+            "wms_orig_morphology": null,
+            "morph_stem": null,
+            "morph_voice": null,
+            "morph_mood": null,
+            "morph_number": null,
+            "morph_gender": null,
+            "morph_case": null
+          },
+          "after": {
+            "orig_surface": "הֹלְכִ֣ים",
+            "wms_orig_component": "הֹלְכִ֣ים",
+            "orig_morphology": "HVqrmpa",
+            "wms_orig_morphology": "HVqrmpa",
+            "morph_stem": "qal",
+            "morph_voice": "active",
+            "morph_mood": "participle",
+            "morph_number": "plural",
+            "morph_gender": "masculine",
+            "morph_case": "absolute"
+          }
+        },
+        {
+          "arPos": 11,
+          "arWord": "سَيْرًا",
+          "strongsId": "H1980",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3A_k2k_verified_pos_completion",
+          "viaStem": "سيرا",
+          "before": {
+            "orig_surface": "הָלַךְ",
+            "wms_orig_component": "הָלַךְ",
+            "orig_morphology": null,
+            "wms_orig_morphology": null,
+            "morph_stem": null,
+            "morph_voice": null,
+            "morph_mood": null
+          },
+          "after": {
+            "orig_surface": "הָל֔וֹךְ",
+            "wms_orig_component": "הָל֔וֹךְ",
+            "orig_morphology": "HVqa",
+            "wms_orig_morphology": "HVqa",
+            "morph_stem": "qal",
+            "morph_voice": "active",
+            "morph_mood": "infinitive_absolute"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "6:24:31",
+      "stratum": "slice3_k2k_hebrew",
+      "lang": "hebrew",
+      "totalRows": 22,
+      "cleanBefore": 4,
+      "cleanAfter": 21,
+      "deltaClean": 17,
+      "arabicText": "#1:وَعَبَدَ #2:إِسْرَائِيلُ #3:الرَّبَّ #4:كُلَّ #5:أَيَّامِ #6:يَشُوعَ #7:وَكُلَّ #8:أَيَّامِ #9:الشُّيُوخِ #10:الَّذِينَ #11:طَالَتْ #12:أَيَّامُهُمْ #13:بَعْدَ #14:يَشُوعَ #15:وَالَّذِينَ #16:عَرَفُوا #17:كُلَّ #18:عَمَلِ #19:الرَّبِّ #20:الَّذِي #21:عَمِلَهُ #22:لإِسْرَائِيلَ",
+      "sourceTokens": "w1:וַיַּעֲבֹ֤ד(HC/Vqw3ms) w2:יִשְׂרָאֵל֙(HNp) w3:אֶת(HTo) w4:יְהוָ֔ה(HNp) w5:כֹּ֖ל(HNcmsc) w6:יְמֵ֣י(HNcmpc) w7:יְהוֹשֻׁ֑עַ(HNp) w8:וְכֹ֣ל(HC/Ncmsc) w9:יְמֵ֣י(HNcmpc) w10:הַזְּקֵנִ֗ים(HTd/Aampa) w11:אֲשֶׁ֨ר(HTr) w12:הֶאֱרִ֤יכוּ(HVhp3cp) w13:יָמִים֙(HNcmpa) w14:אַחֲרֵ֣י(HR) w15:יְהוֹשֻׁ֔עַ(HNp) w16:וַאֲשֶׁ֣ר(HC/Tr) w17:יָדְע֗וּ(HVqp3cp) w18:אֵ֚ת(HTo) w19:כָּל(HNcmsc) w20:מַעֲשֵׂ֣ה(HNcmsc) w21:יְהוָ֔ה(HNp) w22:אֲשֶׁ֥ר(HTr) w23:עָשָׂ֖ה(HVqp3ms) w24:לְיִשְׂרָאֵֽל(HR/Np)",
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "الرَّبَّ",
+          "strongsId": "H3068",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 3,
+            "verified_locator": "OSHB:B6.C24.V31.w3",
+            "wms_orig_word_position": 3
+          },
+          "after": {
+            "orig_word_position": 4,
+            "verified_locator": "OSHB:B6.C24.V31.w4",
+            "wms_orig_word_position": 4
+          }
+        },
+        {
+          "arPos": 19,
+          "arWord": "الرَّبِّ",
+          "strongsId": "H3068",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 19,
+            "verified_locator": "OSHB:B6.C24.V31.w19",
+            "wms_orig_word_position": 19
+          },
+          "after": {
+            "orig_word_position": 21,
+            "verified_locator": "OSHB:B6.C24.V31.w21",
+            "wms_orig_word_position": 21
+          }
+        },
+        {
+          "arPos": 4,
+          "arWord": "كُلَّ",
+          "strongsId": "H3605",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 4,
+            "verified_locator": "OSHB:B6.C24.V31.w4",
+            "wms_orig_word_position": 4
+          },
+          "after": {
+            "orig_word_position": 5,
+            "verified_locator": "OSHB:B6.C24.V31.w5",
+            "wms_orig_word_position": 5
+          }
+        },
+        {
+          "arPos": 7,
+          "arWord": "وَكُلَّ",
+          "strongsId": "H3605",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 7,
+            "verified_locator": "OSHB:B6.C24.V31.w7",
+            "wms_orig_word_position": 7
+          },
+          "after": {
+            "orig_word_position": 8,
+            "verified_locator": "OSHB:B6.C24.V31.w8",
+            "wms_orig_word_position": 8
+          }
+        },
+        {
+          "arPos": 17,
+          "arWord": "كُلَّ",
+          "strongsId": "H3605",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 17,
+            "verified_locator": "OSHB:B6.C24.V31.w17",
+            "wms_orig_word_position": 17
+          },
+          "after": {
+            "orig_word_position": 19,
+            "verified_locator": "OSHB:B6.C24.V31.w19",
+            "wms_orig_word_position": 19
+          }
+        },
+        {
+          "arPos": 5,
+          "arWord": "أَيَّامِ",
+          "strongsId": "H3117",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 5,
+            "verified_locator": "OSHB:B6.C24.V31.w5",
+            "wms_orig_word_position": 5
+          },
+          "after": {
+            "orig_word_position": 6,
+            "verified_locator": "OSHB:B6.C24.V31.w6",
+            "wms_orig_word_position": 6
+          }
+        },
+        {
+          "arPos": 8,
+          "arWord": "أَيَّامِ",
+          "strongsId": "H3117",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 8,
+            "verified_locator": "OSHB:B6.C24.V31.w8",
+            "wms_orig_word_position": 8
+          },
+          "after": {
+            "orig_word_position": 9,
+            "verified_locator": "OSHB:B6.C24.V31.w9",
+            "wms_orig_word_position": 9
+          }
+        },
+        {
+          "arPos": 12,
+          "arWord": "أَيَّامُهُمْ",
+          "strongsId": "H3117",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 12,
+            "verified_locator": "OSHB:B6.C24.V31.w12",
+            "wms_orig_word_position": 12
+          },
+          "after": {
+            "orig_word_position": 13,
+            "verified_locator": "OSHB:B6.C24.V31.w13",
+            "wms_orig_word_position": 13
+          }
+        },
+        {
+          "arPos": 6,
+          "arWord": "يَشُوعَ",
+          "strongsId": "H3091",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 6,
+            "verified_locator": "OSHB:B6.C24.V31.w6",
+            "wms_orig_word_position": 6
+          },
+          "after": {
+            "orig_word_position": 7,
+            "verified_locator": "OSHB:B6.C24.V31.w7",
+            "wms_orig_word_position": 7
+          }
+        },
+        {
+          "arPos": 14,
+          "arWord": "يَشُوعَ",
+          "strongsId": "H3091",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 14,
+            "verified_locator": "OSHB:B6.C24.V31.w14",
+            "wms_orig_word_position": 14
+          },
+          "after": {
+            "orig_word_position": 15,
+            "verified_locator": "OSHB:B6.C24.V31.w15",
+            "wms_orig_word_position": 15
+          }
+        },
+        {
+          "arPos": 9,
+          "arWord": "الشُّيُوخِ",
+          "strongsId": "H2205",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 9,
+            "verified_locator": "OSHB:B6.C24.V31.w9",
+            "wms_orig_word_position": 9
+          },
+          "after": {
+            "orig_word_position": 10,
+            "verified_locator": "OSHB:B6.C24.V31.w10",
+            "wms_orig_word_position": 10
+          }
+        },
+        {
+          "arPos": 10,
+          "arWord": "الَّذِينَ",
+          "strongsId": "H834",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 10,
+            "verified_locator": "OSHB:B6.C24.V31.w10",
+            "wms_orig_word_position": 10
+          },
+          "after": {
+            "orig_word_position": 11,
+            "verified_locator": "OSHB:B6.C24.V31.w11",
+            "wms_orig_word_position": 11
+          }
+        },
+        {
+          "arPos": 15,
+          "arWord": "وَالَّذِينَ",
+          "strongsId": "H834",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 15,
+            "verified_locator": "OSHB:B6.C24.V31.w15",
+            "wms_orig_word_position": 15
+          },
+          "after": {
+            "orig_word_position": 16,
+            "verified_locator": "OSHB:B6.C24.V31.w16",
+            "wms_orig_word_position": 16
+          }
+        },
+        {
+          "arPos": 20,
+          "arWord": "الَّذِي",
+          "strongsId": "H834",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 20,
+            "verified_locator": "OSHB:B6.C24.V31.w20",
+            "wms_orig_word_position": 20
+          },
+          "after": {
+            "orig_word_position": 22,
+            "verified_locator": "OSHB:B6.C24.V31.w22",
+            "wms_orig_word_position": 22
+          }
+        },
+        {
+          "arPos": 11,
+          "arWord": "طَالَتْ",
+          "strongsId": "H748",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 11,
+            "verified_locator": "OSHB:B6.C24.V31.w11",
+            "wms_orig_word_position": 11
+          },
+          "after": {
+            "orig_word_position": 12,
+            "verified_locator": "OSHB:B6.C24.V31.w12",
+            "wms_orig_word_position": 12
+          }
+        },
+        {
+          "arPos": 13,
+          "arWord": "بَعْدَ",
+          "strongsId": "H310",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 13,
+            "verified_locator": "OSHB:B6.C24.V31.w13",
+            "wms_orig_word_position": 13
+          },
+          "after": {
+            "orig_word_position": 14,
+            "verified_locator": "OSHB:B6.C24.V31.w14",
+            "wms_orig_word_position": 14
+          }
+        },
+        {
+          "arPos": 16,
+          "arWord": "عَرَفُوا",
+          "strongsId": "H3045",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 16,
+            "verified_locator": "OSHB:B6.C24.V31.w16",
+            "wms_orig_word_position": 16
+          },
+          "after": {
+            "orig_word_position": 17,
+            "verified_locator": "OSHB:B6.C24.V31.w17",
+            "wms_orig_word_position": 17
+          }
+        }
+      ]
+    },
+    {
+      "vk": "2:4:7",
+      "stratum": "slice3_k2k_hebrew",
+      "lang": "hebrew",
+      "totalRows": 21,
+      "cleanBefore": 8,
+      "cleanAfter": 11,
+      "deltaClean": 3,
+      "arabicText": "#1:ثُمَّ #2:قَالَ #3:لَهُ: #4:«رُدَّ #5:يَدَكَ #6:إِلَى #7:عُبِّكَ». #8:فَرَدَّ #9:يَدَهُ #10:إِلَى #11:عُبِّهِ #12:ثُمَّ #13:أَخْرَجَهَا #14:مِنْ #15:عُبِّهِ، #16:وَإِذَا #17:هِيَ #18:قَدْ #19:عَادَتْ #20:مِثْلَ #21:جَسَدِهِ.",
+      "sourceTokens": "w1:וַיֹּ֗אמֶר(HC/Vqw3ms) w2:הָשֵׁ֤ב(HVhv2ms) w3:יָֽדְךָ֙(HNcbsc/Sp2ms) w4:אֶל(HR) w5:חֵיקֶ֔ךָ(HNcmsc/Sp2ms) w6:וַיָּ֥שֶׁב(HC/Vhw3ms) w7:יָד֖וֹ(HNcbsc/Sp3ms) w8:אֶל(HR) w9:חֵיק֑וֹ(HNcmsc/Sp3ms) w10:וַיּֽוֹצִאָהּ֙(HC/Vhw3ms/Sp3fs) w11:מֵֽחֵיק֔וֹ(HR/Ncmsc/Sp3ms) w12:וְהִנֵּה(HC/Tm) w13:שָׁ֖בָה(HVqp3fs) w14:כִּבְשָׂרֽוֹ(HR/Ncmsc/Sp3ms)",
+      "modifiedRows": [
+        {
+          "arPos": 6,
+          "arWord": "إِلَى",
+          "strongsId": "H413",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 6,
+            "verified_locator": "OSHB:B2.C4.V7.w6",
+            "wms_orig_word_position": 6,
+            "orig_surface": "אֵל",
+            "wms_orig_component": "אֵל"
+          },
+          "after": {
+            "orig_word_position": 4,
+            "verified_locator": "OSHB:B2.C4.V7.w4",
+            "wms_orig_word_position": 4,
+            "orig_surface": "אֶל",
+            "wms_orig_component": "אֶל"
+          }
+        },
+        {
+          "arPos": 10,
+          "arWord": "إِلَى",
+          "strongsId": "H413",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 6,
+            "verified_locator": "OSHB:B2.C4.V7.w6",
+            "wms_orig_word_position": 6,
+            "orig_surface": "אֵל",
+            "wms_orig_component": "אֵל"
+          },
+          "after": {
+            "orig_word_position": 8,
+            "verified_locator": "OSHB:B2.C4.V7.w8",
+            "wms_orig_word_position": 8,
+            "orig_surface": "אֶל",
+            "wms_orig_component": "אֶל"
+          }
+        },
+        {
+          "arPos": 8,
+          "arWord": "فَرَدَّ",
+          "strongsId": "H7725",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 8,
+            "verified_locator": "OSHB:B2.C4.V7.w8",
+            "wms_orig_word_position": 8
+          },
+          "after": {
+            "orig_word_position": 6,
+            "verified_locator": "OSHB:B2.C4.V7.w6",
+            "wms_orig_word_position": 6
+          }
+        }
+      ]
+    },
+    {
+      "vk": "3:10:1",
+      "stratum": "slice3_k2k_hebrew",
+      "lang": "hebrew",
+      "totalRows": 22,
+      "cleanBefore": 8,
+      "cleanAfter": 16,
+      "deltaClean": 8,
+      "arabicText": "#1:وَأَخَذَ #2:ابْنَا #3:هَارُونَ: #4:نَادَابُ #5:وَأَبِيهُو، #6:كُلٌّ #7:مِنْهُمَا #8:مِجْمَرَتَهُ #9:وَجَعَلاَ #10:فِيهِمَا #11:نَارًا #12:وَوَضَعَا #13:عَلَيْهَا #14:بَخُورًا، #15:وَقَرَّبَا #16:أَمَامَ #17:الرَّبِّ #18:نَارًا #19:غَرِيبَةً #20:لَمْ #21:يَأْمُرْهُمَا #22:بِهَا.",
+      "sourceTokens": "w1:וַיִּקְח֣וּ(HC/Vqw3mp) w2:בְנֵֽי(HNcmpc) w3:אַ֠הֲרֹן(HNp) w4:נָדָ֨ב(HNp) w5:וַאֲבִיה֜וּא(HC/Np) w6:אִ֣ישׁ(HNcmsa) w7:מַחְתָּת֗וֹ(HNcfsc/Sp3ms) w8:וַיִּתְּנ֤וּ(HC/Vqw3mp) w9:בָהֵן֙(HR/Sp3fp) w10:אֵ֔שׁ(HNcbsa) w11:וַיָּשִׂ֥ימוּ(HC/Vqw3mp) w12:עָלֶ֖יהָ(HR/Sp3fs) w13:קְטֹ֑רֶת(HNcfsa) w14:וַיַּקְרִ֜בוּ(HC/Vhw3mp) w15:לִפְנֵ֤י(HR/Ncbpc) w16:יְהוָה֙(HNp) w17:אֵ֣שׁ(HNcbsa) w18:זָרָ֔ה(HAafsa) w19:אֲשֶׁ֧ר(HTr) w20:לֹ֦א(HTn) w21:צִוָּ֖ה(HVpp3ms) w22:אֹתָֽם(HTo/Sp3mp)",
+      "modifiedRows": [
+        {
+          "arPos": 11,
+          "arWord": "نَارًا",
+          "strongsId": "H784",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 11,
+            "verified_locator": "OSHB:B3.C10.V1.w11",
+            "wms_orig_word_position": 11
+          },
+          "after": {
+            "orig_word_position": 10,
+            "verified_locator": "OSHB:B3.C10.V1.w10",
+            "wms_orig_word_position": 10
+          }
+        },
+        {
+          "arPos": 18,
+          "arWord": "نَارًا",
+          "strongsId": "H784",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3B_k2k_monotonic_exact_triple_shift",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 11,
+            "verified_locator": "OSHB:B3.C10.V1.w11",
+            "wms_orig_word_position": 11
+          },
+          "after": {
+            "orig_word_position": 17,
+            "verified_locator": "OSHB:B3.C10.V1.w17",
+            "wms_orig_word_position": 17
+          }
+        },
+        {
+          "arPos": 12,
+          "arWord": "وَوَضَعَا",
+          "strongsId": "H7760",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": "ووضع",
+          "before": {
+            "orig_word_position": 12,
+            "verified_locator": "OSHB:B3.C10.V1.w12",
+            "wms_orig_word_position": 12
+          },
+          "after": {
+            "orig_word_position": 11,
+            "verified_locator": "OSHB:B3.C10.V1.w11",
+            "wms_orig_word_position": 11
+          }
+        },
+        {
+          "arPos": 13,
+          "arWord": "عَلَيْهَا",
+          "strongsId": "H5921",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 13,
+            "verified_locator": "OSHB:B3.C10.V1.w13",
+            "wms_orig_word_position": 13,
+            "morph_person": null,
+            "morph_number": null,
+            "morph_gender": null
+          },
+          "after": {
+            "orig_word_position": 12,
+            "verified_locator": "OSHB:B3.C10.V1.w12",
+            "wms_orig_word_position": 12,
+            "morph_person": "3",
+            "morph_number": "singular",
+            "morph_gender": "feminine"
+          }
+        },
+        {
+          "arPos": 14,
+          "arWord": "بَخُورًا،",
+          "strongsId": "H7004",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 14,
+            "verified_locator": "OSHB:B3.C10.V1.w14",
+            "wms_orig_word_position": 14
+          },
+          "after": {
+            "orig_word_position": 13,
+            "verified_locator": "OSHB:B3.C10.V1.w13",
+            "wms_orig_word_position": 13
+          }
+        },
+        {
+          "arPos": 15,
+          "arWord": "وَقَرَّبَا",
+          "strongsId": "H7126",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 15,
+            "verified_locator": "OSHB:B3.C10.V1.w15",
+            "wms_orig_word_position": 15
+          },
+          "after": {
+            "orig_word_position": 14,
+            "verified_locator": "OSHB:B3.C10.V1.w14",
+            "wms_orig_word_position": 14
+          }
+        },
+        {
+          "arPos": 16,
+          "arWord": "أَمَامَ",
+          "strongsId": "H6440",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 16,
+            "verified_locator": "OSHB:B3.C10.V1.w16",
+            "wms_orig_word_position": 16
+          },
+          "after": {
+            "orig_word_position": 15,
+            "verified_locator": "OSHB:B3.C10.V1.w15",
+            "wms_orig_word_position": 15
+          }
+        },
+        {
+          "arPos": 17,
+          "arWord": "الرَّبِّ",
+          "strongsId": "H3068",
+          "slice": "slice3_closed_bracket_k_to_k_repeated",
+          "subSlice": "3C_k2k_coupled_bracket_peer",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 17,
+            "verified_locator": "OSHB:B3.C10.V1.w17",
+            "wms_orig_word_position": 17
+          },
+          "after": {
+            "orig_word_position": 16,
+            "verified_locator": "OSHB:B3.C10.V1.w16",
+            "wms_orig_word_position": 16
+          }
+        }
+      ]
+    },
+    {
+      "vk": "24:6:6",
+      "stratum": "deferred_unmodified_hebrew",
+      "lang": "hebrew",
+      "totalRows": 18,
+      "cleanBefore": 16,
+      "cleanAfter": 16,
+      "deltaClean": 0,
+      "arabicText": "#1:لأَنَّهُ #2:هكَذَا #3:قَالَ #4:رَبُّ #5:الْجُنُودِ #6:اقْطَعُوا #7:أَشْجَارًا #8:أَقِيمُوا #9:حَوْلَ #10:أُورُشَلِيمَ #11:مِتْرَسَةً #12:هِيَ #13:الْمَدِينَةُ #14:الْمُعَاقَبَةُ #15:كُلُّهَا #16:ظُلْمٌ #17:فِي #18:وَسَطِهَا",
+      "sourceTokens": "w1:כִּ֣י(HC) w2:כֹ֤ה(HD) w3:אָמַר֙(HVqp3ms) w4:יְהוָ֣ה(HNp) w5:צְבָא֔וֹת(HNcbpa) w6:כִּרְת֣וּ(HVqv2mp) w7:עֵצָ֔ה(HNcfsa) w8:וְשִׁפְכ֥וּ(HC/Vqv2mp) w9:עַל(HR) w10:יְרוּשָׁלִַ֖ם(HNp) w11:סֹלְלָ֑ה(HNcfsa) w12:הִ֚יא(HPp3fs) w13:הָעִ֣יר(HTd/Ncfsa) w14:הָפְקַ֔ד(HVHp3ms) w15:כֻּלָּ֖הּ(HNcmsc/Sp3fs) w16:עֹ֥שֶׁק(HNcmsa) w17:בְּקִרְבָּֽהּ(HR/Ncmsc/Sp3fs)",
+      "modifiedRows": []
+    },
+    {
+      "vk": "46:9:4",
+      "stratum": "deferred_unmodified_greek",
+      "lang": "greek",
+      "totalRows": 7,
+      "cleanBefore": 4,
+      "cleanAfter": 4,
+      "deltaClean": 0,
+      "arabicText": "#1:أَلَعَلَّنَا #2:لَيْسَ #3:لَنَا #4:سُلْطَانٌ #5:أَنْ #6:نَأْكُلَ #7:وَنَشْرَبَ",
+      "sourceTokens": "w1:μὴ(X- --------) w2:οὐκ(D- --------) w3:ἔχομεν(V- 1PAI-P--) w4:ἐξουσίαν(N- ----ASF-) w5:φαγεῖν(V- -AAN----) w6:καὶ(C- --------) w7:πεῖν(V- -AAN----)",
+      "modifiedRows": []
+    },
+    {
+      "vk": "18:2:7",
+      "stratum": "slice_fill",
+      "lang": "hebrew",
+      "totalRows": 14,
+      "cleanBefore": 13,
+      "cleanAfter": 14,
+      "deltaClean": 1,
+      "arabicText": "#1:فَخَرَجَ #2:الشَّيْطَانُ #3:مِنْ #4:حَضْرَةِ #5:الرَّبِّ #6:وَضَرَبَ #7:أَيُّوبَ #8:بِقُرْحٍ #9:رَدِيءٍ #10:مِنْ #11:بَاطِنِ #12:قَدَمِهِ #13:إِلَى #14:هَامَتِهِ",
+      "sourceTokens": "w1:וַיֵּצֵא֙(HC/Vqw3ms) w2:הַשָּׂטָ֔ן(HTd/Ncmsa) w3:מֵאֵ֖ת(HR/R) w4:פְּנֵ֣י(HNcbpc) w5:יְהוָ֑ה(HNp) w6:וַיַּ֤ךְ(HC/Vhw3ms) w7:אֶת(HTo) w8:אִיּוֹב֙(HNp) w9:בִּשְׁחִ֣ין(HR/Ncmsa) w10:רָ֔ע(HAamsa) w11:מִכַּ֥ף(HR/Ncfsc) w12:רַגְל֖וֹ(HNcfsc/Sp3ms) w13:עד(HR) w14:וְעַ֥ד(HC/R) w15:קָדְקֳדֽוֹ(HNcmsc/Sp3ms)",
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "slice": "slice1_h4480_prefix_safe_completion",
+          "subSlice": "1A_h4480_compound_preposition_HR_R",
+          "viaStem": null,
+          "before": {
+            "orig_surface": "מִן",
+            "wms_orig_component": "מִן",
+            "orig_morphology": null,
+            "wms_orig_morphology": null
+          },
+          "after": {
+            "orig_surface": "מֵאֵ֖ת",
+            "wms_orig_component": "מֵאֵ֖ת",
+            "orig_morphology": "HR/R",
+            "wms_orig_morphology": "HR/R"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "41:5:43",
+      "stratum": "slice_fill",
+      "lang": "greek",
+      "totalRows": 11,
+      "cleanBefore": 1,
+      "cleanAfter": 2,
+      "deltaClean": 1,
+      "arabicText": "#1:فَأَوْصَاهُمْ #2:كَثِيرًا #3:أَنْ #4:لاَ #5:يَعْلَمَ #6:أَحَدٌ #7:بِذلِكَ. #8:وَقَالَ #9:أَنْ #10:تُعْطَى #11:لِتَأْكُلَ.",
+      "sourceTokens": "w1:καὶ(C- --------) w2:διεστείλατο(V- 3AMI-S--) w3:αὐτοῖς(RP ----DPM-) w4:πολλὰ(A- ----APN-) w5:ἵνα(C- --------) w6:μηδεὶς(A- ----NSM-) w7:γνοῖ(V- 3AAS-S--) w8:τοῦτο(RD ----ASN-) w9:καὶ(C- --------) w10:εἶπεν(V- 3AAI-S--) w11:δοθῆναι(V- -APN----) w12:αὐτῇ(RP ----DSF-) w13:φαγεῖν(V- -AAN----)",
+      "modifiedRows": [
+        {
+          "arPos": 10,
+          "arWord": "تُعْطَى",
+          "strongsId": "G1325",
+          "slice": "slice2_competing_claims_tie_resolution",
+          "subSlice": "2A_direct_witness_beats_stem",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 9,
+            "verified_locator": "SBLGNT:B41.C5.V43.w9",
+            "wms_orig_word_position": 9
+          },
+          "after": {
+            "orig_word_position": 11,
+            "verified_locator": "SBLGNT:B41.C5.V43.w11",
+            "wms_orig_word_position": 11
+          }
+        }
+      ]
+    },
+    {
+      "vk": "23:28:21",
+      "stratum": "slice_fill",
+      "lang": "hebrew",
+      "totalRows": 21,
+      "cleanBefore": 3,
+      "cleanAfter": 4,
+      "deltaClean": 1,
+      "arabicText": "#1:لأَنَّهُ #2:كَمَا #3:فِي #4:جَبَلِ #5:فَرَاصِيمَ #6:يَقُومُ #7:الرَّبُّ #8:وَكَمَا #9:فِي #10:الْوَطَاءِ #11:عِنْدَ #12:جِبْعُونَ #13:يَسْخَطُ #14:لِيَفْعَلَ #15:فَعْلَهُ #16:فَعْلَهُ #17:الْغَرِيبَ #18:وَلِيَعْمَلَ #19:عَمَلَهُ #20:عَمَلَهُ #21:الْغَرِيبَ",
+      "sourceTokens": "w1:כִּ֤י(HC) w2:כְהַר(HR/Ncmsc) w3:פְּרָצִים֙(HNp) w4:יָק֣וּם(HVqi3ms) w5:יְהוָ֔ה(HNp) w6:כְּעֵ֖מֶק(HR/Ncmsa) w7:בְּגִבְע֣וֹן(HR/Np) w8:יִרְגָּ֑ז(HVqi3ms) w9:לַעֲשׂ֤וֹת(HR/Vqc) w10:מַעֲשֵׂ֨הוּ֙(HNcmsc/Sp3ms) w11:זָ֣ר(HAamsa) w12:מַעֲשֵׂ֔הוּ(HNcmsc/Sp3ms) w13:וְלַֽעֲבֹד֙(HC/R/Vqc) w14:עֲבֹ֣דָת֔וֹ(HNcfsc/Sp3ms) w15:נָכְרִיָּ֖ה(HAafsa) w16:עֲבֹדָתֽוֹ(HNcfsc/Sp3ms)",
+      "modifiedRows": [
+        {
+          "arPos": 14,
+          "arWord": "لِيَفْعَلَ",
+          "strongsId": "H6213",
+          "slice": "slice2_competing_claims_tie_resolution",
+          "subSlice": "2C_vav_conjunction_parity_tiebreak",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 14,
+            "verified_locator": "OSHB:B23.C28.V21.w14",
+            "wms_orig_word_position": 14
+          },
+          "after": {
+            "orig_word_position": 9,
+            "verified_locator": "OSHB:B23.C28.V21.w9",
+            "wms_orig_word_position": 9
+          }
+        }
+      ]
+    },
+    {
+      "vk": "26:1:25",
+      "stratum": "slice_fill",
+      "lang": "hebrew",
+      "totalRows": 12,
+      "cleanBefore": 1,
+      "cleanAfter": 2,
+      "deltaClean": 1,
+      "arabicText": "#1:فَكَانَ #2:صَوْتٌ #3:مِنْ #4:فَوْقِ #5:الْمُقَبَّبِ #6:الَّذِي #7:عَلَى #8:رُؤُوسِهَا #9:إِذَا #10:وَقَفَتْ #11:أَرْخَتْ #12:أَجْنِحَتَهَا",
+      "sourceTokens": "w1:וַיְהִי(HC/Vqw3ms) w2:ק֕וֹל(HNcmsa) w3:מֵעַ֕ל(HR/R) w4:לָרָקִ֖יעַ(HRd/Ncmsa) w5:אֲשֶׁ֣ר(HTr) w6:עַל(HR) w7:רֹאשָׁ֑ם(HNcmsc/Sp3mp) w8:בְּעָמְדָ֖ם(HR/Vqc/Sp3mp) w9:תְּרַפֶּ֥ינָה(HVpi3fp) w10:כַנְפֵיהֶֽן(HNcfdc/Sp3fp)",
+      "modifiedRows": [
+        {
+          "arPos": 3,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "slice": "slice1_h4480_prefix_safe_completion",
+          "subSlice": "1A_h4480_compound_preposition_HR_R",
+          "viaStem": null,
+          "before": {
+            "orig_surface": "מִן",
+            "wms_orig_component": "מִן",
+            "orig_morphology": null,
+            "wms_orig_morphology": null
+          },
+          "after": {
+            "orig_surface": "מֵעַ֕ל",
+            "wms_orig_component": "מֵעַ֕ל",
+            "orig_morphology": "HR/R",
+            "wms_orig_morphology": "HR/R"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "25:3:66",
+      "stratum": "slice_fill",
+      "lang": "hebrew",
+      "totalRows": 7,
+      "cleanBefore": 3,
+      "cleanAfter": 4,
+      "deltaClean": 1,
+      "arabicText": "#1:اِتْبَعْ #2:بِالْغَضَبِ #3:وَأَهْلِكْهُمْ #4:مِنْ #5:تَحْتِ #6:سَمَاوَاتِ #7:الرَّبِّ",
+      "sourceTokens": "w1:תִּרְדֹּ֤ף(HVqi2ms) w2:בְּאַף֙(HR/Ncmsa) w3:וְתַשְׁמִידֵ֔ם(HC/Vhi2ms/Sp3mp) w4:מִתַּ֖חַת(HR/R) w5:שְׁמֵ֥י(HNcmpc) w6:יְהוָֽה(HNp)",
+      "modifiedRows": [
+        {
+          "arPos": 4,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "slice": "slice1_h4480_prefix_safe_completion",
+          "subSlice": "1A_h4480_compound_preposition_HR_R",
+          "viaStem": null,
+          "before": {
+            "orig_surface": "מִן",
+            "wms_orig_component": "מִן",
+            "orig_morphology": null,
+            "wms_orig_morphology": null
+          },
+          "after": {
+            "orig_surface": "מִתַּ֖חַת",
+            "wms_orig_component": "מִתַּ֖חַת",
+            "orig_morphology": "HR/R",
+            "wms_orig_morphology": "HR/R"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "7:16:3",
+      "stratum": "slice_fill",
+      "lang": "hebrew",
+      "totalRows": 29,
+      "cleanBefore": 9,
+      "cleanAfter": 10,
+      "deltaClean": 1,
+      "arabicText": "#1:فَاضْطَجَعَ #2:شَمْشُونُ #3:إِلَى #4:نِصْفِ #5:اللَّيْلِ #6:ثُمَّ #7:قَامَ #8:فِي #9:نِصْفِ #10:اللَّيْلِ #11:وَأَخَذَ #12:مِصْرَاعَيْ #13:بَابِ #14:الْمَدِينَةِ #15:وَالْقَائِمَتَيْنِ #16:وَقَلَعَهُمَا #17:مَعَ #18:الْعَارِضَةِ #19:وَوَضَعَهَا #20:عَلَى #21:كَتِفَيْهِ #22:وَصَعِدَ #23:بِهَا #24:إِلَى #25:رَأْسِ #26:الْجَبَلِ #27:الَّذِي #28:مُقَابِلَ #29:حَبْرُونَ",
+      "sourceTokens": "w1:וַיִּשְׁכַּ֣ב(HC/Vqw3ms) w2:שִׁמְשׁוֹן֮(HNp) w3:עַד(HR) w4:חֲצִ֣י(HNcmsc) w5:הַלַּיְלָה֒(HTd/Ncmsa) w6:וַיָּ֣קָם(HC/Vqw3ms) w7:בַּחֲצִ֣י(HR/Ncmsc) w8:הַלַּ֗יְלָה(HTd/Ncmsa) w9:וַיֶּאֱחֹ֞ז(HC/Vqw3ms) w10:בְּדַלְת֤וֹת(HR/Ncfpc) w11:שַֽׁעַר(HNcmsc) w12:הָעִיר֙(HTd/Ncfsa) w13:וּבִשְׁתֵּ֣י(HC/R/Acfdc) w14:הַמְּזוּז֔וֹת(HTd/Ncfpa) w15:וַיִּסָּעֵם֙(HC/Vqw3ms/Sp3mp) w16:עִֽם(HR) w17:הַבְּרִ֔יחַ(HTd/Ncmsa) w18:וַיָּ֖שֶׂם(HC/Vqw3ms) w19:עַל(HR) w20:כְּתֵפָ֑יו(HNcfdc/Sp3ms) w21:וַֽיַּעֲלֵם֙(HC/Vhw3ms/Sp3mp) w22:אֶל(HR) w23:רֹ֣אשׁ(HNcmsc) w24:הָהָ֔ר(HTd/Ncmsa) w25:אֲשֶׁ֖ר(HTr) w26:עַל(HR) w27:פְּנֵ֥י(HNcbpc) w28:חֶבְרֽוֹן(HNp)",
+      "modifiedRows": [
+        {
+          "arPos": 12,
+          "arWord": "مِصْرَاعَيْ",
+          "strongsId": "H1817",
+          "slice": "slice2_competing_claims_tie_resolution",
+          "subSlice": "2A_direct_witness_beats_stem",
+          "viaStem": null,
+          "before": {
+            "orig_word_position": 12,
+            "verified_locator": "OSHB:B7.C16.V3.w12",
+            "wms_orig_word_position": 12,
+            "orig_surface": "בְּדַלְתֹות",
+            "wms_orig_component": "בְּדַלְתֹות"
+          },
+          "after": {
+            "orig_word_position": 10,
+            "verified_locator": "OSHB:B7.C16.V3.w10",
+            "wms_orig_word_position": 10,
+            "orig_surface": "בְּדַלְת֤וֹת",
+            "wms_orig_component": "בְּדַלְת֤וֹת"
+          }
+        }
+      ]
+    },
+    {
+      "vk": "9:16:14",
+      "stratum": "slice_fill",
+      "lang": "hebrew",
+      "totalRows": 12,
+      "cleanBefore": 0,
+      "cleanAfter": 1,
+      "deltaClean": 1,
+      "arabicText": "#1:وَذَهَبَ #2:رُوحُ #3:الرَّبِّ #4:مِنْ #5:عِنْدِ #6:شَاوُلَ #7:وَبَغَتَهُ #8:رُوحٌ #9:رَدِيءٌ #10:مِنْ #11:قِبَلِ #12:الرَّبِّ",
+      "sourceTokens": "w1:וְר֧וּחַ(HC/Ncbsc) w2:יְהוָ֛ה(HNp) w3:סָ֖רָה(HVqp3fs) w4:מֵעִ֣ם(HR/R) w5:שָׁא֑וּל(HNp) w6:וּבִֽעֲתַ֥תּוּ(HC/Vpp3fs/Sp3ms) w7:רֽוּחַ(HNcbsa) w8:רָעָ֖ה(HAafsa) w9:מֵאֵ֥ת(HR/R) w10:יְהוָֽה(HNp)",
+      "modifiedRows": [
+        {
+          "arPos": 4,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "slice": "slice1_h4480_prefix_safe_completion",
+          "subSlice": "1A_h4480_compound_preposition_HR_R",
+          "viaStem": null,
+          "before": {
+            "orig_surface": "מִן",
+            "wms_orig_component": "מִן",
+            "orig_morphology": null,
+            "wms_orig_morphology": null
+          },
+          "after": {
+            "orig_surface": "מֵעִ֣ם",
+            "wms_orig_component": "מֵעִ֣ם",
+            "orig_morphology": "HR/R",
+            "wms_orig_morphology": "HR/R"
+          }
+        }
+      ]
+    }
+  ]
+}
