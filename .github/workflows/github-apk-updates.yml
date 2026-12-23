@@ -3,14 +3,14 @@ name: Build GitHub APK with Verified Direct Updates
 
 on:
   push:
-    branches: ['feat/launch-auto-updates', 'feat/engine-v1-29']
+    branches: ['feat/launch-auto-updates', 'feat/engine-v1-30']
     paths: ['mobile/**', '.github/workflows/github-apk-updates.yml']
   workflow_dispatch:
     inputs:
       build_number:
         description: 'New Android build number, greater than the installed version'
         required: true
-        default: '409'
+        default: '410'
         type: string
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
   build-verified-apk:
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '409' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '410' }}
       REQUIRE_RELEASE_SIGNING: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -54,14 +54,14 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Check database chunks (v409 SHA-256 37e759c5...)
+      - name: Check database chunks (v410 SHA-256 9f9fb6b8...)
         run: |
           node scripts/assemble_db.cjs
           node scripts/verify_db_chunks_exact.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "37e759c50c9ff6958bb451379058fec81e9c2746bf4fe7076b800d097980a2da" ]; then
-            echo "FATAL: DB SHA-256 drifted from promoted v409!"
+          if [ "$DB_SHA" != "9f9fb6b8bf81f5b700bfdff191732f1ef1b6bf96a313accebed0acb37753eeee" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v410!"
             exit 1
           fi
       - name: Resolve and test both distribution policies
@@ -110,7 +110,7 @@ jobs:
     needs: build-verified-apk
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '409' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '410' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -137,7 +137,7 @@ jobs:
       - name: Run Real Emulator Offline Clean-Install & Upgrade Verification
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '409' }}
+          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '410' }}
         with:
           api-level: 34
           target: google_apis
@@ -159,10 +159,10 @@ jobs:
 
   publish-github-release:
     needs: [build-verified-apk, emulator-runtime-clean-and-upgrade]
-    if: github.ref == 'refs/heads/feat/engine-v1-29'
+    if: github.ref == 'refs/heads/feat/engine-v1-30'
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '409' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '410' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -174,7 +174,7 @@ jobs:
           name: github-direct-apk-v${{ env.BUILD_NUMBER }}
           path: release_assets
 
-      - name: Publish Verified GitHub Release v1.0.409 (Normal Release, Same Tested APK, No Rebuild)
+      - name: Publish Verified GitHub Release v1.0.410 (Normal Release, Same Tested APK, No Rebuild)
         run: |
           TAG="v1.0.${BUILD_NUMBER}"
           APK="release_assets/arabic-bible-study-v${BUILD_NUMBER}.apk"
@@ -185,11 +185,11 @@ jobs:
             gh release upload "$TAG" "$APK" "$SHA_TXT" --clobber
             gh release edit "$TAG" --draft=false --prerelease=false --latest \
               --target "$GITHUB_SHA" \
-              --title "Arabic Bible Study ${TAG} (Engine v1.29 — Consolidated 3-Slice Alignment Direct Update, >50% Milestone)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v409 بترحيل دفعة Engine v1.29 المجمّدة (٢٬٨٩١ سجلًا عبر ١٬٤٥٤ آية: ٢٬٦٥٤ الشريحة ١ المجموعات المغلقة وk-to-k المشترك + ٢٢ الشريحة ٢ المكرّرات المحصورة والمستقلة + ٢١٥ الشريحة ٣ استكمال الصرف والسطح للمواضع المثبتة)، بزيادة +٢٬٦٨٠ سجلًا مستوفيًا (٢١٧٬٦٥٩ / ٤٣٤٬٣٥١ — ٥٠٫١١٪ استيفاء الفاحص للمحاور الأربعة، متجاوزًا عتبة ٥٠٪) و+٤١ آية مكتملة (٢٬٩٥٣ آية)، مع صفر تراجع pa=0 و١٦٢/١٦٢ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢. بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧١ (367,083,520 بايت): 37e759c50c9ff6958bb451379058fec81e9c2746bf4fe7076b800d097980a2da."
+              --title "Arabic Bible Study ${TAG} (Engine v1.30 — Consolidated 4-Slice Alignment Direct Update, Hebrew >50% & >3,000 Complete Verses)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v410 بترحيل دفعة Engine v1.30 المجمّدة (٢٬١٤٧ سجلًا عبر ١٬٦٧٠ آية: ٣٠٠ الشريحة ١ المجموعات المغلقة + ٥ الشريحة ٢ المكرّرات + ٩٠٧ الشريحة ٣ الاستكمال الصرفي والسطحي + ٩٣٥ الشريحة ٤ استكمال المدخل مكان السطح)، بزيادة +٢٬١٤٧ سجلًا مستوفيًا (٢١٩٬٨٠٦ / ٤٣٤٬٣٥١ — ٥٠٫٦١٪ إجماليًا، العبرية ٥٠٫٠٩٪ متجاوزةً حاجز ٥٠٪، الآرامية ٣٥٫٦٢٪، اليونانية ٥٢٫٧٩٪) و+٨٠ آية مكتملة (٣٬٠٣٣ آية)، مع صفر تراجع pa=0 و١٦٤/١٦٤ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢. بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧١ (368,218,112 بايت): 9f9fb6b8bf81f5b700bfdff191732f1ef1b6bf96a313accebed0acb37753eeee."
           else
             gh release create "$TAG" "$APK" "$SHA_TXT" \
               --target "$GITHUB_SHA" \
-              --title "Arabic Bible Study ${TAG} (Engine v1.29 — Consolidated 3-Slice Alignment Direct Update, >50% Milestone)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v409 بترحيل دفعة Engine v1.29 المجمّدة (٢٬٨٩١ سجلًا عبر ١٬٤٥٤ آية: ٢٬٦٥٤ الشريحة ١ المجموعات المغلقة وk-to-k المشترك + ٢٢ الشريحة ٢ المكرّرات المحصورة والمستقلة + ٢١٥ الشريحة ٣ استكمال الصرف والسطح للمواضع المثبتة)، بزيادة +٢٬٦٨٠ سجلًا مستوفيًا (٢١٧٬٦٥٩ / ٤٣٤٬٣٥١ — ٥٠٫١١٪ استيفاء الفاحص للمحاور الأربعة، متجاوزًا عتبة ٥٠٪) و+٤١ آية مكتملة (٢٬٩٥٣ آية)، مع صفر تراجع pa=0 و١٦٢/١٦٢ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢. بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧١ (367,083,520 بايت): 37e759c50c9ff6958bb451379058fec81e9c2746bf4fe7076b800d097980a2da."
+              --title "Arabic Bible Study ${TAG} (Engine v1.30 — Consolidated 4-Slice Alignment Direct Update, Hebrew >50% & >3,000 Complete Verses)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v410 بترحيل دفعة Engine v1.30 المجمّدة (٢٬١٤٧ سجلًا عبر ١٬٦٧٠ آية: ٣٠٠ الشريحة ١ المجموعات المغلقة + ٥ الشريحة ٢ المكرّرات + ٩٠٧ الشريحة ٣ الاستكمال الصرفي والسطحي + ٩٣٥ الشريحة ٤ استكمال المدخل مكان السطح)، بزيادة +٢٬١٤٧ سجلًا مستوفيًا (٢١٩٬٨٠٦ / ٤٣٤٬٣٥١ — ٥٠٫٦١٪ إجماليًا، العبرية ٥٠٫٠٩٪ متجاوزةً حاجز ٥٠٪، الآرامية ٣٥٫٦٢٪، اليونانية ٥٢٫٧٩٪) و+٨٠ آية مكتملة (٣٬٠٣٣ آية)، مع صفر تراجع pa=0 و١٦٤/١٦٤ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢. بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧١ (368,218,112 بايت): 9f9fb6b8bf81f5b700bfdff191732f1ef1b6bf96a313accebed0acb37753eeee."
           fi
