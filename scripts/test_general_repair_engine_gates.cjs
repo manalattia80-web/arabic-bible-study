@@ -5287,6 +5287,256 @@ try {
       s4Kin: neg154_s4_kinship.records.length, s4NonNull: neg154_s4_nonNullMorph.records.length
     })
   );
+
+  // =========================================================================
+  // GATES 155–156: Engine v1.31 (5 Targeted Pairwise-Disjoint Slices)
+  //   - Gate 155 (Positive):
+  //     1) Slice 1 (2-party competing claims): 2 Chr 3:8 #16 ("جَيِّدٍ" -> w18 ט֔וֹב)
+  //     2) Slice 2 (repeated Strong's verified completion): Isa 42:25 #2 ("عَلَيْهِ" [H5921], 2A_bracket_distinct_morph, 0 moves)
+  //     3) Slice 4 (narrow internal lexicon witness): 1 Sam 2:18 #8 ("مُتَمَنْطِقٌ" [H2296] -> w7 חָג֖וּר via lex131:منطق)
+  //     4) Slice 5 (Aramaic focused track): Dan 2:40 #3 ("رَابِعَةٌ" [H7244] @ w3 רְבִ֣יעָאָ֔ה, 5A_aramaic_null_morph_completion)
+  //   - Gate 156 (Negative Guards):
+  //     1) 1 Cor 15:40 #9 ("وَمَجْدَ" vs #6 "مَجْدَ" -> w13 δόξα): lexical-tie across syntactic inversion strictly REJECTED
+  //     2) Gen 42:16 #13 ("وَإِلاَّ" -> w17 כִּי): unbracketed function word in 2-party competition strictly REJECTED
+  //     3) Dan 4:32 #19 ("أَنَّ" [H1768] @ w19 vs w21 דִּי): repeated identical Aramaic Strong's strictly REJECTED in Slice 5A
+  //     4) 3-party competing claims strictly REJECTED (`DEFERRED_COMPETING_3PLUS_PARTIES`)
+  //     5) Slice 4 function-word / short-word strictly REJECTED (never matched via lex131)
+  //     6) Prefix-only H4480 on compound token strictly REJECTED (explicitly deferred to v1.32) + Rev 18:1 / Luke 23:43 preserved
+  // =========================================================================
+  const v131 = require('./engine_v1_31_consolidated_slices.cjs');
+  const g155Wit = buildGate125RealWitnessIndex(['H2896', 'H5921', 'H2296', 'H7244', 'H3588', 'H1768', 'H4480', 'G1391', 'G2424', 'G3326']);
+  const g155Stem = v130.buildContentStemWitnessIndexV129([
+    { arWord: 'جَيِّدٍ', strongsId: 'H2896', morphPos: 'adjective', vk: '1:1:4', st: { overall: true } },
+    { arWord: 'مَجْدَ', strongsId: 'G1391', morphPos: 'noun', vk: '42:2:14', st: { overall: true } }
+  ]);
+  const g155Lex = v131.buildLexiconArabicStemIndexV131(prodDb, sqlitePath);
+
+  // 1) Slice 1 Positive: 2 Chr 3:8 #16 "جَيِّدٍ" -> w18 ט֔וֹב (2-party competition where peer fails guard)
+  const g155_s1_toks = oshbByBook[14].get('2Chr.3.8');
+  const g155_s1_rows = loadVerseRowsForV20Gate(14, 3, 8).map(r => {
+    if (r.arPos === 16) {
+      return {
+        ...r, origPos: 16, locator: 'OSHB:B14.C3.V8.w16',
+        wms: r.wms.map(w => ({ ...w, origPos: 16 })),
+        st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+      };
+    }
+    return { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } };
+  });
+  // Add a 2nd competing row (failing witness guard) claiming w18 ט֔וֹב
+  const g155_s1_base16 = g155_s1_rows.find(r => r.arPos === 16);
+  g155_s1_rows.push({
+    ...g155_s1_base16, id: 'g155-s1-peer', arPos: 17, arWord: 'الْحَجَرُ', origPos: 17,
+    locator: 'OSHB:B14.C3.V8.w17', wms: [{ ...g155_s1_base16.wms[0], id: 991551, origPos: 17 }]
+  });
+  const pos155_s1 = v131.evaluateVerseV131Slice1CompetingClaims({
+    book: 14, ch: 3, vs: 8, bhsCh: 3, bhsVs: 8, lang: 'hebrew',
+    tokens: g155_s1_toks, rows: g155_s1_rows, isProtected: false,
+    witnessIdx: g155Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 2) Slice 2 Positive: Isa 42:25 #2 "عَلَيْهِ" [H5921] (repeated H5921 w2 עָלָיו vs w15 עַל, bracketed)
+  const g155_s2_toks = oshbByBook[23].get('Isa.42.25');
+  const g155_s2_rows = [
+    {
+      id: 'g155-s2-a1', book: 23, ch: 42, vs: 25, vk: '23:42:25', arPos: 1, arWord: 'فَسَكَبَ', origPos: 1,
+      strongsId: 'H8210', locator: 'OSHB:B23.C42.V25.w1', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 701, strongsId: 'H8210', origPos: 1, role: 'primary' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 'g155-s2-t', book: 23, ch: 42, vs: 25, vk: '23:42:25', arPos: 2, arWord: 'عَلَيْهِ', origPos: 2,
+      strongsId: 'H5921', origWord: 'עַל', origSurface: 'עַל', origMorph: 'HR/Sp3ms',
+      morphPos: 'preposition', morphPerson: null, morphNumber: null, morphGender: null, morphCase: null,
+      locator: 'OSHB:B23.C42.V25.w2', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 702, strongsId: 'H5921', origPos: 2, role: 'primary', origComponent: 'עַל', origMorph: 'HR/Sp3ms', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: true, lemmaSurface: false, morphology: false, sourceLocator: true }
+    },
+    {
+      id: 'g155-s2-a3', book: 23, ch: 42, vs: 25, vk: '23:42:25', arPos: 3, arWord: 'حُمُوَّ', origPos: 3,
+      strongsId: 'H2534', locator: 'OSHB:B23.C42.V25.w3', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 703, strongsId: 'H2534', origPos: 3, role: 'primary' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    }
+  ];
+  const pos155_s2 = v131.evaluateVerseV131Slice2RepeatedVerified({
+    book: 23, ch: 42, vs: 25, bhsCh: 42, bhsVs: 25, lang: 'hebrew',
+    tokens: g155_s2_toks, rows: g155_s2_rows, isProtected: false,
+    witnessIdx: g155Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 3) Slice 4 Positive: 1 Sam 2:18 #8 "مُتَمَنْطِقٌ" [H2296] -> w7 חָג֖וּר via lex131:منطق
+  const g155_s4_toks = oshbByBook[9].get('1Sam.2.18');
+  const g155_s4_rows = [
+    {
+      id: 'g155-s4-a7', book: 9, ch: 2, vs: 18, vk: '9:2:18', arPos: 7, arWord: 'صَبِيٌّ', origPos: 6,
+      strongsId: 'H5288', locator: 'OSHB:B9.C2.V18.w6', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 711, strongsId: 'H5288', origPos: 6, role: 'primary' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 'g155-s4-t8', book: 9, ch: 2, vs: 18, vk: '9:2:18', arPos: 8, arWord: 'مُتَمَنْطِقٌ', origPos: 8,
+      strongsId: 'H2296', origWord: 'חָגַר', origSurface: 'חָג֖וּר', origMorph: 'HVqsmsa',
+      morphPos: 'verb', morphStem: 'qal', morphVoice: 'passive', morphMood: 'participle', morphNumber: 'singular', morphGender: 'masculine', morphCase: 'absolute',
+      locator: 'OSHB:B9.C2.V18.w8', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 712, strongsId: 'H2296', origPos: 8, role: 'primary', origComponent: 'חָג֖וּר', origMorph: 'HVqsmsa', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    },
+    {
+      id: 'g155-s4-a11', book: 9, ch: 2, vs: 18, vk: '9:2:18', arPos: 11, arWord: 'كَتَّانٍ', origPos: 9,
+      strongsId: 'H906', locator: 'OSHB:B9.C2.V18.w9', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 713, strongsId: 'H906', origPos: 9, role: 'primary' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    }
+  ];
+  const pos155_s4 = v131.evaluateVerseV131Slice4NarrowLexiconWitness({
+    book: 9, ch: 2, vs: 18, bhsCh: 2, bhsVs: 18, lang: 'hebrew',
+    tokens: g155_s4_toks, rows: g155_s4_rows, isProtected: false,
+    witnessIdx: g155Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 4) Slice 5 Positive: Dan 2:40 #3 "رَابِعَةٌ" [H7244] @ w3 רְבִ֣יעָאָ֔ה (5A_aramaic_null_morph_completion)
+  const g155_s5_toks = oshbByBook[27].get('Dan.2.40');
+  const g155_s5_rows = [{
+    id: 'g155-s5-t3', book: 27, ch: 2, vs: 40, vk: '27:2:40', arPos: 3, arWord: 'رَابِعَةٌ', origPos: 3,
+    strongsId: 'H7244', origWord: 'רְבִיעַי', origSurface: '[רְבִיעָיָה', origMorph: null,
+    morphPos: 'adjective', morphNumber: null, morphGender: null, morphCase: null,
+    locator: 'OSHB:B27.C2.V40.w3', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+    wms: [{ id: 721, strongsId: 'H7244', origPos: 3, role: 'primary', origComponent: '[רְבִיעָיָה', origMorph: null, morphSource: 'oshb_wlc' }],
+    st: { overall: false, lexical: true, lemmaSurface: false, morphology: false, sourceLocator: true }
+  }];
+  const pos155_s5 = v131.evaluateVerseV131Slice5AramaicTrack({
+    book: 27, ch: 2, vs: 40, bhsCh: 2, bhsVs: 40, lang: 'aramaic',
+    tokens: g155_s5_toks, rows: g155_s5_rows, isProtected: false,
+    witnessIdx: g155Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  assert(
+    pos155_s1.moves.length === 1 && pos155_s1.moves[0].after.orig_word_position === 18 &&
+    pos155_s2.records.length === 1 && pos155_s2.records[0].after.morph_person === '3' && pos155_s2.records[0].after.morph_number === 'singular' &&
+    pos155_s4.moves.length === 1 && pos155_s4.moves[0].after.orig_word_position === 7 && String(pos155_s4.moves[0].viaStem || '').startsWith('lex131:') &&
+    pos155_s5.moves.length === 1 && pos155_s5.moves[0].after.orig_morphology === 'AAofsa' && pos155_s5.moves[0].after.morph_gender === 'feminine',
+    'Gate 155 (Engine v1.31 Positive Unlocks): Slice 1 2-party resolution (2 Chr 3:8), Slice 2 bracketed repeated completion (Isa 42:25), Slice 4 narrow lexicon witness (1 Sam 2:18 lex131:منطق), & Slice 5 Aramaic 5A completion (Dan 2:40) ALL ACCEPTED',
+    JSON.stringify({
+      s1: pos155_s1.moves[0] && pos155_s1.moves[0].after,
+      s2: pos155_s2.records[0] && pos155_s2.records[0].after,
+      s4: pos155_s4.moves[0] && { pos: pos155_s4.moves[0].after.orig_word_position, via: pos155_s4.moves[0].viaStem },
+      s5: pos155_s5.moves[0] && pos155_s5.moves[0].after
+    })
+  );
+
+  // Gate 156 Negative Guards
+  // 1) 1 Cor 15:40 #9 ("وَمَجْدَ") vs #6 ("مَجْدَ") -> w13 δόξα (lexical tie across syntactic inversion)
+  const g156_cor_toks = sblByBook[46].get('15:40');
+  const g156_cor_rows = [
+    {
+      id: 'g156-cor-6', book: 46, ch: 15, vs: 40, vk: '46:15:40', arPos: 6, arWord: 'مَجْدَ', origPos: 6,
+      strongsId: 'G1391', origWord: 'δόξα', origSurface: 'δόξα', origMorph: 'N- ----NSF-', morphPos: 'noun',
+      locator: 'SBLGNT:B46.C15.V40.w6', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 801, strongsId: 'G1391', origPos: 6, role: 'primary', origComponent: 'δόξα', origMorph: 'N- ----NSF-', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    },
+    {
+      id: 'g156-cor-7', book: 46, ch: 15, vs: 40, vk: '46:15:40', arPos: 7, arWord: 'السَّمَاوِيَّاتِ', origPos: 12,
+      strongsId: 'G2032', locator: 'SBLGNT:B46.C15.V40.w12', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 802, strongsId: 'G2032', origPos: 12, role: 'primary' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 'g156-cor-9', book: 46, ch: 15, vs: 40, vk: '46:15:40', arPos: 9, arWord: 'وَمَجْدَ', origPos: 9,
+      strongsId: 'G1391', origWord: 'δόξα', origSurface: 'δόξα', origMorph: 'N- ----NSF-', morphPos: 'noun',
+      locator: 'SBLGNT:B46.C15.V40.w9', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 803, strongsId: 'G1391', origPos: 9, role: 'primary', origComponent: 'δόξα', origMorph: 'N- ----NSF-', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    }
+  ];
+  const neg156_cor = v131.evaluateVerseV131Slice1CompetingClaims({
+    book: 46, ch: 15, vs: 40, bhsCh: 15, bhsVs: 40, lang: 'greek',
+    tokens: g156_cor_toks, rows: g156_cor_rows, isProtected: false,
+    witnessIdx: g155Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 2) Gen 42:16 #13 ("وَإِلاَّ" -> w17 כִּי): unbracketed function word in 2-party competition
+  const g156_gen42_toks = oshbByBook[1].get('Gen.42.16');
+  const g156_gen42_rows = [
+    {
+      id: 'g156-g42-12', book: 1, ch: 42, vs: 16, vk: '1:42:16', arPos: 12, arWord: 'صِدْقٌ', origPos: 11,
+      strongsId: 'H571', locator: 'OSHB:B1.C42.V16.w11', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 811, strongsId: 'H571', origPos: 11, role: 'primary' }],
+      st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+    },
+    {
+      id: 'g156-g42-13', book: 1, ch: 42, vs: 16, vk: '1:42:16', arPos: 13, arWord: 'وَإِلاَّ', origPos: 13,
+      strongsId: 'H3588', origWord: 'כִּי', origSurface: 'כִּ֥י', origMorph: 'HC', morphPos: 'conjunction',
+      locator: 'OSHB:B1.C42.V16.w13', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 812, strongsId: 'H3588', origPos: 13, role: 'primary', origComponent: 'כִּ֥י', origMorph: 'HC', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    },
+    {
+      id: 'g156-g42-16', book: 1, ch: 42, vs: 16, vk: '1:42:16', arPos: 16, arWord: 'إِنَّكُمْ', origPos: 16,
+      strongsId: 'H3588', origWord: 'כִּי', origSurface: 'כִּ֥י', origMorph: 'HC', morphPos: 'conjunction',
+      locator: 'OSHB:B1.C42.V16.w16', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 813, strongsId: 'H3588', origPos: 16, role: 'primary', origComponent: 'כִּ֥י', origMorph: 'HC', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    }
+  ];
+  const neg156_gen42 = v131.evaluateVerseV131Slice1CompetingClaims({
+    book: 1, ch: 42, vs: 16, bhsCh: 42, bhsVs: 16, lang: 'hebrew',
+    tokens: g156_gen42_toks, rows: g156_gen42_rows, isProtected: false,
+    witnessIdx: g155Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 3) Dan 4:32 #19 ("أَنَّ" [H1768] @ w19 vs w21 דִּי ATr): repeated identical Aramaic Strong's
+  const g156_dan4_toks = oshbByBook[27].get('Dan.4.29');
+  const g156_dan4_rows = [{
+    id: 'g156-dan4-19', book: 27, ch: 4, vs: 32, vk: '27:4:32', arPos: 19, arWord: 'أَنَّ', origPos: 19,
+    strongsId: 'H1768', origWord: 'דִּי', origSurface: 'אֲשֶׁר', origMorph: null, morphPos: 'particle',
+    locator: 'OSHB:B27.C4.V32.w19', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+    wms: [{ id: 821, strongsId: 'H1768', origPos: 19, role: 'primary', origComponent: 'דִּי', origMorph: null, morphSource: 'oshb_wlc' }],
+    st: { overall: false, lexical: true, lemmaSurface: false, morphology: false, sourceLocator: false }
+  }];
+  const neg156_dan4 = v131.evaluateVerseV131Slice5AramaicTrack({
+    book: 27, ch: 4, vs: 32, bhsCh: 4, bhsVs: 29, lang: 'aramaic',
+    tokens: g156_dan4_toks, rows: g156_dan4_rows, isProtected: false,
+    witnessIdx: g155Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 4) 3-party competing claims strictly REJECTED
+  const g156_3p_rows = [...g155_s1_rows, {
+    ...g155_s1_base16, id: 'g156-s1-peer3', arPos: 18, arWord: 'الْبَحْرُ', origPos: 19,
+    locator: 'OSHB:B14.C3.V8.w19', wms: [{ ...g155_s1_base16.wms[0], id: 991563, origPos: 19 }]
+  }];
+  const neg156_3p = v131.evaluateVerseV131Slice1CompetingClaims({
+    book: 14, ch: 3, vs: 8, bhsCh: 3, bhsVs: 8, lang: 'hebrew',
+    tokens: g155_s1_toks, rows: g156_3p_rows, isProtected: false,
+    witnessIdx: g155Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 5) Slice 4 function word / short word strictly REJECTED
+  const neg156_s4_func = v131.evaluateVerseV131Slice4NarrowLexiconWitness({
+    book: 9, ch: 2, vs: 18, bhsCh: 2, bhsVs: 18, lang: 'hebrew',
+    tokens: g155_s4_toks,
+    rows: [
+      g155_s4_rows[0],
+      { ...g155_s4_rows[1], id: 'g156-s4-fn', arWord: 'فِي', morphPos: 'preposition' },
+      g155_s4_rows[2]
+    ],
+    isProtected: false, witnessIdx: g155Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  assert(
+    neg156_cor.moves.length === 0 && neg156_cor.rejected.some(x => x.reason === 'DEFERRED_COMPETING_ARABIC_CLAIMS_LEXICAL_TIE') &&
+    neg156_gen42.moves.length === 0 && neg156_gen42.rejected.some(x => x.reason === 'DEFERRED_FUNCTION_WORD_UNBRACKETED') &&
+    neg156_dan4.moves.length === 0 && neg156_dan4.rejected.some(x => x.reason === 'DEFERRED_ARAMAIC_REPEATED_STRONGS_IN_VERSE') &&
+    neg156_3p.moves.length === 0 && neg156_3p.rejected.some(x => x.reason === 'DEFERRED_COMPETING_3PLUS_PARTIES') &&
+    neg156_s4_func.moves.length === 0 &&
+    !v130.checkPrefixOnlyPrepOnCompoundTokenGuard({ arWord: 'مِنْ', strongsId: 'H4480', morphPos: 'preposition' }, { morph: 'HR/Ncmpc' }, false).ok,
+    'Gate 156 (Engine v1.31 Negative Guards): 1 Cor 15:40 #9 lexical-tie, Gen 42:16 #13 unbracketed function word, Dan 4:32 #19 repeated Aramaic H1768, 3-party competing claims, Slice 4 short/function word, & prefix-only H4480 (deferred to v1.32) ALL strictly REJECTED',
+    JSON.stringify({
+      cor: neg156_cor.rejected, gen42: neg156_gen42.rejected,
+      dan4: neg156_dan4.rejected, p3: neg156_3p.rejected.length, s4fn: neg156_s4_func.moves.length
+    })
+  );
 }
 
 console.log('\n================================================================================');
