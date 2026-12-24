@@ -1,0 +1,506 @@
+{
+  "engine": "Engine v1.36",
+  "baselineFrozenV135Commit": "797fc108bf8d1fb9bff9823a85375ca2bde4b3fa",
+  "baselineFrozenV135DbSha256": "2c51425eec631b1209feee831bcbef3f3782a19117adbbe9e941a1ae355a059f",
+  "accreditedV412Commit": "288d7f2a2a7d8c73f9122760e4bf6a4ab41f1cae",
+  "accreditedV412DbSha256": "cac0890927045d967dd55b81a7f1a92612949297dbbce4a6791e3ac2bfca4ef9",
+  "elapsedMs": 195297,
+  "b20Result": "311/311",
+  "automatedDatabaseAudit": "PASS",
+  "slices": {
+    "slice1_anchor_separated_dup_peer_and_hatta_inversions_heb_grk": {
+      "diffSha256": "ad9a8e5549c93353d01b670bd52b5000286333e6098c37a9e5161a52afd2a31f",
+      "isolatedDbSha256": "2ac258f13949c6bc96592d18607b07df510c3394fad7baf043d745a5219ff047",
+      "totalRows": 434351,
+      "modifiedRows": 66,
+      "modifiedPassingAll4": 66,
+      "modifiedStillAlerted": 0,
+      "conversionRatePercent": 100,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "cleanBefore": 221918,
+      "cleanAfter": 221984,
+      "deltaClean": 66,
+      "cleanPercentBefore": 51.0919,
+      "cleanPercentAfter": 51.1071,
+      "alertedAfter": 212367,
+      "completeVersesBefore": 3045,
+      "completeVersesAfter": 3045,
+      "deltaCompleteVerses": 0,
+      "byLang": {
+        "hebrew": {
+          "total": 320227,
+          "cleanBefore": 162104,
+          "cleanAfter": 162129,
+          "deltaClean": 25,
+          "cleanPercentBefore": 50.6216,
+          "cleanPercentAfter": 50.6294,
+          "alertedAfter": 158098
+        },
+        "aramaic": {
+          "total": 4981,
+          "cleanBefore": 1810,
+          "cleanAfter": 1810,
+          "deltaClean": 0,
+          "cleanPercentBefore": 36.3381,
+          "cleanPercentAfter": 36.3381,
+          "alertedAfter": 3171
+        },
+        "greek": {
+          "total": 109143,
+          "cleanBefore": 58004,
+          "cleanAfter": 58045,
+          "deltaClean": 41,
+          "cleanPercentBefore": 53.145,
+          "cleanPercentAfter": 53.1825,
+          "alertedAfter": 51098
+        }
+      },
+      "matrices": {
+        "overall": {
+          "pp": 221918,
+          "pa": 0,
+          "ap": 66,
+          "aa": 212367
+        },
+        "lexical": {
+          "pp": 232422,
+          "pa": 0,
+          "ap": 66,
+          "aa": 201863
+        },
+        "lemmaSurface": {
+          "pp": 228231,
+          "pa": 0,
+          "ap": 66,
+          "aa": 206054
+        },
+        "morphology": {
+          "pp": 231692,
+          "pa": 0,
+          "ap": 63,
+          "aa": 202596
+        },
+        "sourceLocator": {
+          "pp": 391513,
+          "pa": 0,
+          "ap": 13,
+          "aa": 42825
+        }
+      },
+      "regressions": []
+    },
+    "slice2_null_occ_content_unblock_and_taxonomy_heb_grk": {
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolatedDbSha256": "2c51425eec631b1209feee831bcbef3f3782a19117adbbe9e941a1ae355a059f",
+      "totalRows": 434351,
+      "modifiedRows": 0,
+      "modifiedPassingAll4": 0,
+      "modifiedStillAlerted": 0,
+      "conversionRatePercent": 100,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "cleanBefore": 221918,
+      "cleanAfter": 221918,
+      "deltaClean": 0,
+      "cleanPercentBefore": 51.0919,
+      "cleanPercentAfter": 51.0919,
+      "alertedAfter": 212433,
+      "completeVersesBefore": 3045,
+      "completeVersesAfter": 3045,
+      "deltaCompleteVerses": 0,
+      "byLang": {
+        "hebrew": {
+          "total": 320227,
+          "cleanBefore": 162104,
+          "cleanAfter": 162104,
+          "deltaClean": 0,
+          "cleanPercentBefore": 50.6216,
+          "cleanPercentAfter": 50.6216,
+          "alertedAfter": 158123
+        },
+        "aramaic": {
+          "total": 4981,
+          "cleanBefore": 1810,
+          "cleanAfter": 1810,
+          "deltaClean": 0,
+          "cleanPercentBefore": 36.3381,
+          "cleanPercentAfter": 36.3381,
+          "alertedAfter": 3171
+        },
+        "greek": {
+          "total": 109143,
+          "cleanBefore": 58004,
+          "cleanAfter": 58004,
+          "deltaClean": 0,
+          "cleanPercentBefore": 53.145,
+          "cleanPercentAfter": 53.145,
+          "alertedAfter": 51139
+        }
+      },
+      "matrices": {
+        "overall": {
+          "pp": 221918,
+          "pa": 0,
+          "ap": 0,
+          "aa": 212433
+        },
+        "lexical": {
+          "pp": 232422,
+          "pa": 0,
+          "ap": 0,
+          "aa": 201929
+        },
+        "lemmaSurface": {
+          "pp": 228231,
+          "pa": 0,
+          "ap": 0,
+          "aa": 206120
+        },
+        "morphology": {
+          "pp": 231692,
+          "pa": 0,
+          "ap": 0,
+          "aa": 202659
+        },
+        "sourceLocator": {
+          "pp": 391513,
+          "pa": 0,
+          "ap": 0,
+          "aa": 42838
+        }
+      },
+      "regressions": []
+    },
+    "slice3_occupied_outside_closed_chains_round2_heb_grk": {
+      "diffSha256": "7d2800854c1d6ea5e6a87112ab61801a0f0880d4503b1d80c2076cc60994157b",
+      "isolatedDbSha256": "1acb104c7977be9de04105c351e7875a8abbe8dd7590e904e96e1cee93cef350",
+      "totalRows": 434351,
+      "modifiedRows": 42,
+      "modifiedPassingAll4": 42,
+      "modifiedStillAlerted": 0,
+      "conversionRatePercent": 100,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "cleanBefore": 221918,
+      "cleanAfter": 221960,
+      "deltaClean": 42,
+      "cleanPercentBefore": 51.0919,
+      "cleanPercentAfter": 51.1015,
+      "alertedAfter": 212391,
+      "completeVersesBefore": 3045,
+      "completeVersesAfter": 3045,
+      "deltaCompleteVerses": 0,
+      "byLang": {
+        "hebrew": {
+          "total": 320227,
+          "cleanBefore": 162104,
+          "cleanAfter": 162133,
+          "deltaClean": 29,
+          "cleanPercentBefore": 50.6216,
+          "cleanPercentAfter": 50.6306,
+          "alertedAfter": 158094
+        },
+        "aramaic": {
+          "total": 4981,
+          "cleanBefore": 1810,
+          "cleanAfter": 1810,
+          "deltaClean": 0,
+          "cleanPercentBefore": 36.3381,
+          "cleanPercentAfter": 36.3381,
+          "alertedAfter": 3171
+        },
+        "greek": {
+          "total": 109143,
+          "cleanBefore": 58004,
+          "cleanAfter": 58017,
+          "deltaClean": 13,
+          "cleanPercentBefore": 53.145,
+          "cleanPercentAfter": 53.1569,
+          "alertedAfter": 51126
+        }
+      },
+      "matrices": {
+        "overall": {
+          "pp": 221918,
+          "pa": 0,
+          "ap": 42,
+          "aa": 212391
+        },
+        "lexical": {
+          "pp": 232422,
+          "pa": 0,
+          "ap": 42,
+          "aa": 201887
+        },
+        "lemmaSurface": {
+          "pp": 228231,
+          "pa": 0,
+          "ap": 42,
+          "aa": 206078
+        },
+        "morphology": {
+          "pp": 231692,
+          "pa": 0,
+          "ap": 41,
+          "aa": 202618
+        },
+        "sourceLocator": {
+          "pp": 391513,
+          "pa": 0,
+          "ap": 3,
+          "aa": 42835
+        }
+      },
+      "regressions": []
+    },
+    "slice4_aramaic_complementary_round2": {
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "isolatedDbSha256": "2c51425eec631b1209feee831bcbef3f3782a19117adbbe9e941a1ae355a059f",
+      "totalRows": 434351,
+      "modifiedRows": 0,
+      "modifiedPassingAll4": 0,
+      "modifiedStillAlerted": 0,
+      "conversionRatePercent": 100,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "cleanBefore": 221918,
+      "cleanAfter": 221918,
+      "deltaClean": 0,
+      "cleanPercentBefore": 51.0919,
+      "cleanPercentAfter": 51.0919,
+      "alertedAfter": 212433,
+      "completeVersesBefore": 3045,
+      "completeVersesAfter": 3045,
+      "deltaCompleteVerses": 0,
+      "byLang": {
+        "hebrew": {
+          "total": 320227,
+          "cleanBefore": 162104,
+          "cleanAfter": 162104,
+          "deltaClean": 0,
+          "cleanPercentBefore": 50.6216,
+          "cleanPercentAfter": 50.6216,
+          "alertedAfter": 158123
+        },
+        "aramaic": {
+          "total": 4981,
+          "cleanBefore": 1810,
+          "cleanAfter": 1810,
+          "deltaClean": 0,
+          "cleanPercentBefore": 36.3381,
+          "cleanPercentAfter": 36.3381,
+          "alertedAfter": 3171
+        },
+        "greek": {
+          "total": 109143,
+          "cleanBefore": 58004,
+          "cleanAfter": 58004,
+          "deltaClean": 0,
+          "cleanPercentBefore": 53.145,
+          "cleanPercentAfter": 53.145,
+          "alertedAfter": 51139
+        }
+      },
+      "matrices": {
+        "overall": {
+          "pp": 221918,
+          "pa": 0,
+          "ap": 0,
+          "aa": 212433
+        },
+        "lexical": {
+          "pp": 232422,
+          "pa": 0,
+          "ap": 0,
+          "aa": 201929
+        },
+        "lemmaSurface": {
+          "pp": 228231,
+          "pa": 0,
+          "ap": 0,
+          "aa": 206120
+        },
+        "morphology": {
+          "pp": 231692,
+          "pa": 0,
+          "ap": 0,
+          "aa": 202659
+        },
+        "sourceLocator": {
+          "pp": 391513,
+          "pa": 0,
+          "ap": 0,
+          "aa": 42838
+        }
+      },
+      "regressions": []
+    },
+    "union_all_four": {
+      "diffSha256": "d1972d88d862ecd0d5ccb56180134949d702a16390499fb1667dfa67e7b53209",
+      "isolatedDbSha256": "af56cae21f18a48fc233680cc224ffb8c763b0b39f331fd5230268540cea9a8a",
+      "totalRows": 434351,
+      "modifiedRows": 108,
+      "modifiedPassingAll4": 108,
+      "modifiedStillAlerted": 0,
+      "conversionRatePercent": 100,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "cleanBefore": 221918,
+      "cleanAfter": 222026,
+      "deltaClean": 108,
+      "cleanPercentBefore": 51.0919,
+      "cleanPercentAfter": 51.1167,
+      "alertedAfter": 212325,
+      "completeVersesBefore": 3045,
+      "completeVersesAfter": 3045,
+      "deltaCompleteVerses": 0,
+      "byLang": {
+        "hebrew": {
+          "total": 320227,
+          "cleanBefore": 162104,
+          "cleanAfter": 162158,
+          "deltaClean": 54,
+          "cleanPercentBefore": 50.6216,
+          "cleanPercentAfter": 50.6385,
+          "alertedAfter": 158069
+        },
+        "aramaic": {
+          "total": 4981,
+          "cleanBefore": 1810,
+          "cleanAfter": 1810,
+          "deltaClean": 0,
+          "cleanPercentBefore": 36.3381,
+          "cleanPercentAfter": 36.3381,
+          "alertedAfter": 3171
+        },
+        "greek": {
+          "total": 109143,
+          "cleanBefore": 58004,
+          "cleanAfter": 58058,
+          "deltaClean": 54,
+          "cleanPercentBefore": 53.145,
+          "cleanPercentAfter": 53.1944,
+          "alertedAfter": 51085
+        }
+      },
+      "matrices": {
+        "overall": {
+          "pp": 221918,
+          "pa": 0,
+          "ap": 108,
+          "aa": 212325
+        },
+        "lexical": {
+          "pp": 232422,
+          "pa": 0,
+          "ap": 108,
+          "aa": 201821
+        },
+        "lemmaSurface": {
+          "pp": 228231,
+          "pa": 0,
+          "ap": 108,
+          "aa": 206012
+        },
+        "morphology": {
+          "pp": 231692,
+          "pa": 0,
+          "ap": 104,
+          "aa": 202555
+        },
+        "sourceLocator": {
+          "pp": 391513,
+          "pa": 0,
+          "ap": 16,
+          "aa": 42822
+        }
+      },
+      "regressions": []
+    }
+  },
+  "cumulative_v1_35_plus_v1_36_vs_v412": {
+    "v1_35Rows": 314,
+    "v1_36Rows": 108,
+    "distinctCumulativeRows": 422,
+    "isolatedDbSha256": "af56cae21f18a48fc233680cc224ffb8c763b0b39f331fd5230268540cea9a8a",
+    "totalRows": 434351,
+    "modifiedRows": 422,
+    "modifiedPassingAll4": 422,
+    "modifiedStillAlerted": 0,
+    "conversionRatePercent": 100,
+    "unmodifiedNeighborsChanged": 0,
+    "unmodifiedNeighborsRegressed": 0,
+    "cleanBefore": 221604,
+    "cleanAfter": 222026,
+    "deltaClean": 422,
+    "cleanPercentBefore": 51.0196,
+    "cleanPercentAfter": 51.1167,
+    "alertedAfter": 212325,
+    "completeVersesBefore": 3041,
+    "completeVersesAfter": 3045,
+    "deltaCompleteVerses": 4,
+    "byLang": {
+      "hebrew": {
+        "total": 320227,
+        "cleanBefore": 161895,
+        "cleanAfter": 162158,
+        "deltaClean": 263,
+        "cleanPercentBefore": 50.5563,
+        "cleanPercentAfter": 50.6385,
+        "alertedAfter": 158069
+      },
+      "aramaic": {
+        "total": 4981,
+        "cleanBefore": 1808,
+        "cleanAfter": 1810,
+        "deltaClean": 2,
+        "cleanPercentBefore": 36.2979,
+        "cleanPercentAfter": 36.3381,
+        "alertedAfter": 3171
+      },
+      "greek": {
+        "total": 109143,
+        "cleanBefore": 57901,
+        "cleanAfter": 58058,
+        "deltaClean": 157,
+        "cleanPercentBefore": 53.0506,
+        "cleanPercentAfter": 53.1944,
+        "alertedAfter": 51085
+      }
+    },
+    "matrices": {
+      "overall": {
+        "pp": 221604,
+        "pa": 0,
+        "ap": 422,
+        "aa": 212325
+      },
+      "lexical": {
+        "pp": 232108,
+        "pa": 0,
+        "ap": 422,
+        "aa": 201821
+      },
+      "lemmaSurface": {
+        "pp": 227917,
+        "pa": 0,
+        "ap": 422,
+        "aa": 206012
+      },
+      "morphology": {
+        "pp": 231382,
+        "pa": 0,
+        "ap": 414,
+        "aa": 202555
+      },
+      "sourceLocator": {
+        "pp": 391506,
+        "pa": 0,
+        "ap": 23,
+        "aa": 42822
+      }
+    },
+    "regressions": []
+  }
+}
