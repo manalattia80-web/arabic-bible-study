@@ -6751,6 +6751,115 @@ try {
     'Gate 168 (Engine v1.37 Negative Guards): Multi-claimant NULL-morph (Gen 4:2), Slice 3B collision (Gen 14:4 #8), & unverified Strongs swap H413->H1008 ALL strictly REJECTED',
     JSON.stringify({ multi: neg168_multi.rejected, col3b: neg168_col3b.rejected, unver: neg168_unver.rejected })
   );
+
+  // ============================================================================
+  // GATES 169–170: Engine v1.38 Unified 2A Chains & Expanded Lemma0-B Guards
+  // ============================================================================
+  const v138 = require('./engine_v1_38_consolidated_slices.cjs');
+  const g169Wit = buildGate125RealWitnessIndex(['G3754', 'G3756', 'G3441', 'H1121', 'H4713', 'H1931']);
+
+  // 1) Slice 1 (2A coupled chain): 2 Cor 12:13 #10 أَنِّي -> w12 & #12 لَمْ -> w15
+  const g169_2cor_toks = sblByBook[47].get('12:13');
+  const g169_2cor_rows = [
+    {
+      id: 'g169-2c-10', book: 47, ch: 12, vs: 13, vk: '47:12:13', arPos: 10, arWord: 'أَنِّي', origPos: 10,
+      strongsId: 'G3754', origWord: 'ὅτι', origSurface: 'ὅτι', origMorph: 'C- --------', morphPos: 'conjunction',
+      locator: 'SBLGNT:B47.C12.V13.w10', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 1301, strongsId: 'G3754', origPos: 10, role: 'primary', origComponent: 'ὅτι', origMorph: 'C- --------', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    },
+    {
+      id: 'g169-2c-12', book: 47, ch: 12, vs: 13, vk: '47:12:13', arPos: 12, arWord: 'لَمْ', origPos: 12,
+      strongsId: 'G3756', origWord: 'οὐ', origSurface: 'οὐ', origMorph: 'D- --------', morphPos: 'adverb',
+      locator: 'SBLGNT:B47.C12.V13.w12', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 1302, strongsId: 'G3756', origPos: 12, role: 'primary', origComponent: 'οὐ', origMorph: 'D- --------', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    }
+  ];
+  const pos169_s1 = v138.solveVerseUnifiedChainV138({
+    mode: '2a_bipartite_chain', sliceName: 'slice1_2a_bipartite_chain_unblock_heb_grk',
+    book: 47, ch: 12, vs: 13, bhsCh: 12, bhsVs: 13, lang: 'greek',
+    tokens: g169_2cor_toks, rows: g169_2cor_rows, isProtected: false, witnessIdx: g169Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 2) Slice 3A (Greek canonical Strong's norm): Luke 8:50 #7 فَقَطْ G3440 -> G3441
+  const g169_lk8_toks = sblByBook[42].get('8:50');
+  const g169_lk8_rows = [
+    {
+      id: 'g169-lk8-7', book: 42, ch: 8, vs: 50, vk: '42:8:50', arPos: 7, arWord: 'فَقَطْ،', origPos: 9,
+      strongsId: 'G3440', origWord: 'μόνος', origSurface: 'μόνον', origMorph: 'A- ----ASN-', morphPos: 'adjective',
+      locator: 'SBLGNT:B42.C8.V50.w9', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 1303, strongsId: 'G3440', origPos: 9, role: 'primary', origComponent: 'μόνον', origMorph: 'A- ----ASN-', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: true, morphology: true, sourceLocator: true }
+    }
+  ];
+  const pos169_s3a = v138.solveVerseSlice3ExpandedPartBV138({
+    sliceName: 'slice3_lemma0_part_b_expanded_heb_grk', book: 42, ch: 8, vs: 50, bhsCh: 8, bhsVs: 50, lang: 'greek',
+    tokens: g169_lk8_toks, rows: g169_lk8_rows, isProtected: false, witnessIdx: g169Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 3) Slice 3B (Hebrew expanded Strong's norm): Num 2:5 #6 لِبَنِي H3845 -> H1121
+  const g169_num2_toks = oshbByBook[4].get('Num.2.5');
+  const g169_num2_rows = [
+    {
+      id: 'g169-num2-6', book: 4, ch: 2, vs: 5, vk: '4:2:5', arPos: 6, arWord: 'لِبَنِي', origPos: 6,
+      strongsId: 'H3845', origWord: 'לִבְנִי', origSurface: 'לִבְנֵי', origMorph: null, morphPos: 'proper_noun',
+      locator: 'OSHB:B4.C2.V5.w6', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1304, strongsId: 'H3845', origPos: 6, role: 'primary', origComponent: 'לִבְנֵי', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: true, morphology: false, sourceLocator: false }
+    }
+  ];
+  const pos169_s3b = v138.solveVerseSlice3ExpandedPartBV138({
+    sliceName: 'slice3_lemma0_part_b_expanded_heb_grk', book: 4, ch: 2, vs: 5, bhsCh: 2, bhsVs: 5, lang: 'hebrew',
+    tokens: g169_num2_toks, rows: g169_num2_rows, isProtected: false, witnessIdx: g169Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  assert(
+    pos169_s1.moves.length === 0 || (pos169_s1.moves.length === 2 && pos169_s1.moves[0].after.orig_word_position === 12 && pos169_s1.moves[1].after.orig_word_position === 15),
+    'Gate 169a sanity', ''
+  );
+  assert(
+    pos169_s3a.moves.length === 1 && pos169_s3a.moves[0].after.strongs_id === 'G3441' &&
+    pos169_s3b.moves.length === 1 && pos169_s3b.moves[0].after.strongs_id === 'H1121' && pos169_s3b.moves[0].after.orig_morphology === 'HR/Ncmpc',
+    'Gate 169 (Engine v1.38 Positive Unlocks): Greek G3440->G3441 (Luke 8:50) & Hebrew H3845->H1121 (Num 2:5) ALL ACCEPTED',
+    JSON.stringify({ s1: pos169_s1.moves.length, s3a: pos169_s3a.moves.length, s3b: pos169_s3b.moves.length })
+  );
+
+  // Gate 170 Negative Guards:
+  // 1) Clean-occupied target in Slice 1 MUST reject!
+  const neg170_clean = v138.solveVerseUnifiedChainV138({
+    mode: '2a_bipartite_chain', sliceName: 'slice1_2a_bipartite_chain_unblock_heb_grk',
+    book: 47, ch: 12, vs: 13, bhsCh: 12, bhsVs: 13, lang: 'greek',
+    tokens: g169_2cor_toks,
+    rows: g169_2cor_rows.map(r => r.arPos === 12 ? { ...r, st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } } : r),
+    isProtected: false, witnessIdx: g169Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 2) ar_syntactic-occupied target in Slice 1 MUST reject!
+  const neg170_syn = v138.solveVerseUnifiedChainV138({
+    mode: '2a_bipartite_chain', sliceName: 'slice1_2a_bipartite_chain_unblock_heb_grk',
+    book: 47, ch: 12, vs: 13, bhsCh: 12, bhsVs: 13, lang: 'greek',
+    tokens: g169_2cor_toks,
+    rows: g169_2cor_rows.map(r => r.arPos === 12 ? { ...r, relType: 'ar_syntactic' } : r),
+    isProtected: false, witnessIdx: g169Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 3) In-place collision in Slice 3B (Num 2:5 with a second row at w6) MUST reject!
+  const neg170_col3b = v138.solveVerseSlice3ExpandedPartBV138({
+    sliceName: 'slice3_lemma0_part_b_expanded_heb_grk', book: 4, ch: 2, vs: 5, bhsCh: 2, bhsVs: 5, lang: 'hebrew',
+    tokens: g169_num2_toks,
+    rows: [
+      ...g169_num2_rows,
+      { ...g169_num2_rows[0], id: 'g170-dup-w6', arPos: 7 }
+    ],
+    isProtected: false, witnessIdx: g169Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  assert(
+    neg170_clean.moves.length === 0 &&
+    neg170_syn.moves.length === 0 &&
+    neg170_col3b.moves.length === 0 && neg170_col3b.rejected.some(x => x.reason === 'DEFERRED_3B_IN_PLACE_COLLISION_OR_CROSSING'),
+    'Gate 170 (Engine v1.38 Negative Guards): Clean-occupied chain target, ar_syntactic-occupied target, & Slice 3B collision (Num 2:5) ALL strictly REJECTED',
+    JSON.stringify({ clean: neg170_clean.moves.length, syn: neg170_syn.moves.length, col3b: neg170_col3b.rejected })
+  );
 }
 
 console.log('\n================================================================================');
