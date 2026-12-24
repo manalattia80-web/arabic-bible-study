@@ -6037,6 +6037,201 @@ try {
       s4Ps78: neg160_s4_ps78.rejected
     })
   );
+
+  // =========================================================================
+  // GATES 161 & 162: Engine v1.34 (Closed Monotonic Exact-Triple Shift Chains,
+  //   Joint Alerted NULL-Morph Blocker Unblocking, & Dedicated Aramaic Track)
+  // =========================================================================
+  const v134 = require('./engine_v1_34_consolidated_slices.cjs');
+  const g161Wit = buildGate125RealWitnessIndex([
+    'H5921', 'H3389', 'G1380', 'G3754', 'H834', 'H977', 'H259', 'H8179', 'H5922', 'G565', 'H2534', 'H4480'
+  ]);
+
+  // Gate 161 Positive Unlocks:
+  // 1) Slice 1 Hebrew non-contiguous closed monotonic exact-triple chain (2 Chr 32:2 #9 عَلَى -> w8, #11 أُورُشَلِيمَ -> w9)
+  const g161_chr32_toks = oshbByBook[14].get('2Chr.32.2');
+  const g161_chr32_rows = [
+    {
+      id: 'g161-s1h-9', book: 14, ch: 32, vs: 2, vk: '14:32:2', arPos: 9, arWord: 'عَلَى', origPos: 9,
+      strongsId: 'H5921', origWord: 'עַל', origSurface: 'עַל', origMorph: 'HR', morphPos: 'preposition',
+      locator: 'OSHB:B14.C32.V2.w9', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 981, strongsId: 'H5921', origPos: 9, role: 'primary', origComponent: 'עַל', origMorph: 'HR', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    },
+    {
+      id: 'g161-s1h-11', book: 14, ch: 32, vs: 2, vk: '14:32:2', arPos: 11, arWord: 'أُورُشَلِيمَ', origPos: 11,
+      strongsId: 'H3389', origWord: 'יְרוּשָׁלִַם', origSurface: 'יְרוּשָׁלִָֽם', origMorph: 'HNp', morphPos: 'proper_noun',
+      locator: 'OSHB:B14.C32.V2.w11', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 982, strongsId: 'H3389', origPos: 11, role: 'primary', origComponent: 'יְרוּשָׁלִָֽם', origMorph: 'HNp', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    }
+  ];
+  const pos161_s1h = v134.solveVerseClosedShiftGraphV134({
+    mode: 'exact_chains', sliceName: 'slice1_closed_exact_triple_chains_heb_grk',
+    book: 14, ch: 32, vs: 2, bhsCh: 32, bhsVs: 2, lang: 'hebrew',
+    tokens: g161_chr32_toks, rows: g161_chr32_rows, isProtected: false,
+    witnessIdx: g161Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 2) Slice 1 Greek closed monotonic exact-triple chain (Luke 19:11 #14 يَظُنُّونَ -> w15, #15 أَنَّ -> w17)
+  const g161_lk19_toks = sblByBook[42].get('19:11');
+  const g161_lk19_rows = [
+    {
+      id: 'g161-s1g-14', book: 42, ch: 19, vs: 11, vk: '42:19:11', arPos: 14, arWord: 'يَظُنُّونَ', origPos: 14,
+      strongsId: 'G1380', origWord: 'δοκέω', origSurface: 'δοκεῖν', origMorph: 'V- -PAN----', morphPos: 'verb',
+      morphTense: 'present', morphVoice: 'active', morphMood: 'infinitive',
+      locator: 'SBLGNT:B42.C19.V11.w14', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 983, strongsId: 'G1380', origPos: 14, role: 'primary', origComponent: 'δοκεῖν', origMorph: 'V- -PAN----', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    },
+    {
+      id: 'g161-s1g-15', book: 42, ch: 19, vs: 11, vk: '42:19:11', arPos: 15, arWord: 'أَنَّ', origPos: 15,
+      strongsId: 'G3754', origWord: 'ὅτι', origSurface: 'ὅτι', origMorph: 'C- --------', morphPos: 'conjunction',
+      locator: 'SBLGNT:B42.C19.V11.w15', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 984, strongsId: 'G3754', origPos: 15, role: 'primary', origComponent: 'ὅτι', origMorph: 'C- --------', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    }
+  ];
+  const pos161_s1g = v134.solveVerseClosedShiftGraphV134({
+    mode: 'exact_chains', sliceName: 'slice1_closed_exact_triple_chains_heb_grk',
+    book: 42, ch: 19, vs: 11, bhsCh: 19, bhsVs: 11, lang: 'greek',
+    tokens: g161_lk19_toks, rows: g161_lk19_rows, isProtected: false,
+    witnessIdx: g161Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 3) Slice 2 Joint NULL-morph blocker unblocking (Deut 23:16 / BHS 23:17 #7 الَّذِي + #8 يَخْتَارُهُ)
+  const g161_dt23_toks = oshbByBook[5].get('Deut.23.17');
+  const g161_dt23_rows = [
+    {
+      id: 'g161-s2-7', book: 5, ch: 23, vs: 16, vk: '5:23:16', arPos: 7, arWord: 'الَّذِي', origPos: 6,
+      strongsId: 'H834', origWord: 'אֲשֶׁר', origSurface: 'אֲשֶׁר', origMorph: 'HTr', morphPos: 'relative_pronoun',
+      locator: 'OSHB:B5.C23.V16.w6', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 985, strongsId: 'H834', origPos: 6, role: 'primary', origComponent: 'אֲשֶׁר', origMorph: 'HTr', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    },
+    {
+      id: 'g161-s2-8', book: 5, ch: 23, vs: 16, vk: '5:23:16', arPos: 8, arWord: 'يَخْتَارُهُ', origPos: 7,
+      strongsId: 'H977', origWord: 'בָּחַר', origSurface: 'יִבְחַר', origMorph: null, morphPos: 'verb',
+      locator: 'OSHB:B5.C23.V16.w7', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 986, strongsId: 'H977', origPos: 7, role: 'primary', origComponent: 'יִבְחַר', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    }
+  ];
+  const pos161_s2 = v134.solveVerseClosedShiftGraphV134({
+    mode: 'null_unblock', sliceName: 'slice2_null_morph_blocker_joint_unblock_heb_grk',
+    book: 5, ch: 23, vs: 16, bhsCh: 23, bhsVs: 17, lang: 'hebrew',
+    tokens: g161_dt23_toks, rows: g161_dt23_rows, isProtected: false,
+    witnessIdx: g161Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 4) Slice 3 Aramaic dedicated track (Dan 2:29 #6 عَلَى -> w4 עַל)
+  const g161_dan2_toks = oshbByBook[27].get('Dan.2.29');
+  const g161_dan2_rows = [
+    {
+      id: 'g161-s3-6', book: 27, ch: 2, vs: 29, vk: '27:2:29', arPos: 6, arWord: 'عَلَى', origPos: 6,
+      strongsId: 'H5922', origWord: 'עַל', origSurface: 'עַל', origMorph: 'AR', morphPos: 'preposition',
+      locator: 'OSHB:B27.C2.V29.w6', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 987, strongsId: 'H5922', origPos: 6, role: 'primary', origComponent: 'עַל', origMorph: 'AR', morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    }
+  ];
+  const pos161_s3 = v134.solveVerseClosedShiftGraphV134({
+    mode: 'exact_chains', sliceName: 'slice3_aramaic_closed_chains_and_null_unblock',
+    book: 27, ch: 2, vs: 29, bhsCh: 2, bhsVs: 29, lang: 'aramaic',
+    tokens: g161_dan2_toks, rows: g161_dan2_rows, isProtected: false,
+    witnessIdx: g161Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  assert(
+    pos161_s1h.moves.length === 2 && pos161_s1h.moves[0].verseSetSize === 2 &&
+    pos161_s1g.moves.length === 2 && pos161_s1g.moves[0].after.orig_word_position === 15 && pos161_s1g.moves[1].after.orig_word_position === 17 &&
+    pos161_s2.moves.length === 2 && pos161_s2.moves.some(m => m.after.orig_morphology === 'HVqi3ms') &&
+    pos161_s3.moves.length === 1 && pos161_s3.moves[0].after.orig_word_position === 4,
+    'Gate 161 (Engine v1.34 Positive Unlocks): Slice 1 Hebrew non-contiguous closed chain (2 Chr 32:2), Slice 1 Greek closed chain (Luke 19:11), Slice 2 joint NULL-morph unblock (Deut 23:16), & Slice 3 Aramaic track (Dan 2:29) ALL ACCEPTED',
+    JSON.stringify({
+      s1h: pos161_s1h.moves.length, s1g: pos161_s1g.moves.length,
+      s2: pos161_s2.moves.map(m => ({ arPos: m.arPos, pos: m.after.orig_word_position, morph: m.after.orig_morphology })),
+      s3: pos161_s3.moves.length
+    })
+  );
+
+  // Gate 162 Negative Guards:
+  // 1) Chain targeting a CLEAN row strictly REJECTED (0 clean rows touched)
+  const neg162_cleanOcc = v134.solveVerseClosedShiftGraphV134({
+    mode: 'exact_chains', sliceName: 'slice1_closed_exact_triple_chains_heb_grk',
+    book: 14, ch: 32, vs: 2, bhsCh: 32, bhsVs: 2, lang: 'hebrew',
+    tokens: g161_chr32_toks,
+    rows: [
+      ...g161_chr32_rows,
+      {
+        id: 'g162-clean-8', book: 14, ch: 32, vs: 2, vk: '14:32:2', arPos: 8, arWord: 'وَوَجْهُهُ', origPos: 8,
+        strongsId: 'H6440', origWord: 'פָּנֶה', origSurface: 'עַל', origMorph: 'HR', morphPos: 'noun',
+        locator: 'OSHB:B14.C32.V2.w8', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+        wms: [{ id: 988, strongsId: 'H6440', origPos: 8, role: 'primary', origComponent: 'עַל', origMorph: 'HR', morphSource: 'oshb_wlc' }],
+        st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true }
+      }
+    ],
+    isProtected: false, witnessIdx: g161Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 2) Rev 18:14 #6 ("وَذَهَبَ") duplicate Arabic content word with alerted peer #1 ("وَذَهَبَ") strictly REJECTED
+  const g162_rev18_toks = sblByBook[66].get('18:14');
+  const g162_rev18_rows = [
+    {
+      id: 'g162-rev-1', book: 66, ch: 18, vs: 14, vk: '66:18:14', arPos: 1, arWord: 'وَذَهَبَ', origPos: 1,
+      strongsId: 'G622', origWord: 'ἀπόλλυμι', origSurface: 'ἀπώλετο', origMorph: 'V- 3AMI-S--', morphPos: 'verb',
+      locator: 'SBLGNT:B66.C18.V14.w1', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 989, strongsId: 'G622', origPos: 1, role: 'primary', origComponent: 'ἀπώλετο', origMorph: 'V- 3AMI-S--', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    },
+    {
+      id: 'g162-rev-6', book: 66, ch: 18, vs: 14, vk: '66:18:14', arPos: 6, arWord: 'وَذَهَبَ', origPos: 6,
+      strongsId: 'G565', origWord: 'ἀπέρχομαι', origSurface: 'ἀπῆλθεν', origMorph: 'V- 3AAI-S--', morphPos: 'verb',
+      locator: 'SBLGNT:B66.C18.V14.w6', morphSource: 'morphgnt_sblgnt', verifiedSource: 'morphgnt_sblgnt', relType: 'direct',
+      wms: [{ id: 990, strongsId: 'G565', origPos: 6, role: 'primary', origComponent: 'ἀπῆλθεν', origMorph: 'V- 3AAI-S--', morphSource: 'morphgnt_sblgnt' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: true, sourceLocator: false }
+    }
+  ];
+  const neg162_rev18 = v134.solveVerseClosedShiftGraphV134({
+    mode: 'exact_chains', sliceName: 'slice1_closed_exact_triple_chains_heb_grk',
+    book: 66, ch: 18, vs: 14, bhsCh: 18, bhsVs: 14, lang: 'greek',
+    tokens: g162_rev18_toks, rows: g162_rev18_rows, isProtected: false,
+    witnessIdx: g161Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 3) Deut 29:23 #23 ("بِغَضَبِهِ" bare-lemma חֵמָה -> w25 וּבַחֲמָתוֹ) NULL-morph surface mismatch strictly REJECTED
+  const g162_dt29_toks = oshbByBook[5].get('Deut.29.22');
+  const neg162_dt29 = v134.solveVerseClosedShiftGraphV134({
+    mode: 'null_unblock', sliceName: 'slice2_null_morph_blocker_joint_unblock_heb_grk',
+    book: 5, ch: 29, vs: 23, bhsCh: 29, bhsVs: 22, lang: 'hebrew',
+    tokens: g162_dt29_toks,
+    rows: [{
+      id: 'g162-dt29-23', book: 5, ch: 29, vs: 23, vk: '5:29:23', arPos: 23, arWord: 'بِغَضَبِهِ', origPos: 23,
+      strongsId: 'H2534', origWord: 'חֵמָה', origSurface: 'חֵמָה', origMorph: null, morphPos: 'noun',
+      locator: 'OSHB:B5.C29.V23.w23', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 991, strongsId: 'H2534', origPos: 23, role: 'primary', origComponent: 'חֵמָה', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    }],
+    isProtected: false, witnessIdx: g161Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 4) H4480 NULL-morph blocker strictly REJECTED in Slice 2
+  const neg162_h4480 = v134.solveVerseClosedShiftGraphV134({
+    mode: 'null_unblock', sliceName: 'slice2_null_morph_blocker_joint_unblock_heb_grk',
+    book: 15, ch: 7, vs: 6, bhsCh: 7, bhsVs: 6, lang: 'hebrew',
+    tokens: g159_ezr7_toks,
+    rows: [g159_ezr7_rows[0]],
+    isProtected: false, witnessIdx: g161Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  assert(
+    neg162_cleanOcc.moves.length === 0 && neg162_cleanOcc.rejected.some(x => x.reason === 'DEFERRED_CHAIN_TARGET_OCCUPIED_OUTSIDE') &&
+    neg162_rev18.moves.length === 0 && neg162_rev18.rejected.some(x => x.reason === 'DEFERRED_DUPLICATE_ARABIC_WORD_WITH_ALERTED_PEER') &&
+    neg162_dt29.moves.length === 0 && neg162_dt29.rejected.some(x => x.reason === 'DEFERRED_NULL_BLOCKER_SURFACE_MISMATCH') &&
+    neg162_h4480.moves.length === 0 && neg162_h4480.rejected.some(x => x.reason === 'DEFERRED_NULL_BLOCKER_H4480'),
+    'Gate 162 (Engine v1.34 Negative Guards): Clean-occupied chain target, Rev 18:14 #6 duplicate Arabic with alerted peer, Deut 29:23 #23 NULL-morph bare-lemma mismatch, & H4480 NULL-blocker ALL strictly REJECTED',
+    JSON.stringify({
+      cleanOcc: neg162_cleanOcc.rejected, rev18: neg162_rev18.rejected,
+      dt29: neg162_dt29.rejected, h4480: neg162_h4480.rejected
+    })
+  );
 }
 
 console.log('\n================================================================================');

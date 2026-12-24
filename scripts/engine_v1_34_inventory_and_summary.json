@@ -1,0 +1,321 @@
+{
+  "engine": "Engine v1.34",
+  "baselineFrozenV133Commit": "6a27387f51160c35f2589c5d6da7515cd5f96276",
+  "baselineFrozenV133DbSha256": "87a5d05d3359cc0c55d04662e269440fbd041a1c2aca8b74a57504921c9ee0d0",
+  "accreditedV411Commit": "211d4034fff2fd30d912aaa580cf27e01511c06c",
+  "accreditedV411DbSha256": "d312ace06bdb9b1e82981053f3503b4cef9cd42fa76c2880f6bf5bbefa502a9a",
+  "baselineV133Stats": {
+    "totalRows": 434351,
+    "cleanRows": 220847,
+    "alertedRows": 213504,
+    "completeVerses": 3041
+  },
+  "elapsedMs": 67051,
+  "deferredReasonsBySlice": {
+    "slice1": {
+      "DEFERRED_CHAIN_TARGET_OCCUPIED_OUTSIDE": 74195,
+      "DEFERRED_CROSSES_CLEAN_ANCHOR": 19845,
+      "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS": 4263,
+      "DEFERRED_CHAIN_NON_MONOTONIC": 3570,
+      "DEFERRED_FUNCTION_WORD_WIDE_MOVE": 3195,
+      "DEFERRED_IN_CLEAN_INVERSION_SPAN": 2927,
+      "DEFERRED_CHAIN_COMPETING_TARGET": 2390,
+      "DEFERRED_DUPLICATE_ARABIC_WORD_WITH_ALERTED_PEER": 1194,
+      "DEFERRED_DEFINITE_ARABIC_ON_SUFFIXED_HEBREW_TOKEN": 728,
+      "DEFERRED_FUNCTION_WORD_CROSSES_CLAUSE": 592,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH": 542,
+      "DEFERRED_PURE_CONJ_ON_CONTENT_WORD": 385,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 376,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_GREEK_PREP_PRONOUN_INCOMPLETE": 283,
+      "DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE": 269,
+      "DEFERRED_ARABIC_PREP_PRONOUN_ON_VERB": 184,
+      "DEFERRED_COPULA_CROSSES_CLAUSE_BOUNDARY": 175,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE": 152,
+      "DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT": 149,
+      "DEFERRED_QUANTIFIER_KULL_WRONG_STRONGS": 142,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_COMPLEMENTIZER_MISMATCH": 108,
+      "DEFERRED_ARABIC_KINSHIP_LEXICAL_CONFLICT": 85,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_VOCATIVE_SOURCE_MISMATCH": 74,
+      "DEFERRED_BARE_HEBREW_DIRECT_OBJECT_MARKER_H853": 54,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_COPULA_GREEK_VERB": 41,
+      "DEFERRED_ARABIC_NOMINATIVE_PRON_ON_OBLIQUE_GREEK_RP": 40,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PREP_SOURCE_MISMATCH": 34,
+      "DEFERRED_ARABIC_SHAY_ON_UNIVERSAL_QUANTIFIER": 29,
+      "DEFERRED_ARABIC_2S_GENDER_CONFLICT": 27,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COMPLEMENTIZER_SOURCE_MISMATCH": 24,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH": 21,
+      "DEFERRED_ARABIC_CONJUNCTION_ON_SOURCE_PREPOSITION": 20,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PURE_CONJ_ON_VERB": 15,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PRONOUN_VERB_PERSON_NUMBER_MISMATCH": 12,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DEMONSTRATIVE_ON_NOUN": 11,
+      "DEFERRED_ARABIC_TOPIC_PARTICLE_ON_PRONOUN": 11,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PREP_PRONOUN_ON_CONJUNCTION": 9,
+      "DEFERRED_ARABIC_GREEK_RP_PERSON_NUMBER_CONFLICT": 8,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_EXPLICIT_PLURAL_ON_SINGULAR": 7,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_DEM_SOURCE_MISMATCH": 6,
+      "DEFERRED_PLURAL_ARABIC_REL_ON_SINGULAR_SOURCE": 6,
+      "DEFERRED_PREFIX_ONLY_H4480_ON_COMPOUND_TOKEN": 4,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_VERB_AMARA_ON_NOUN": 3,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_TEMPORAL_CONJ_ON_NOUN": 3,
+      "DEFERRED_PREFIX_ONLY_PREP_ON_COMPOUND_TOKEN": 1
+    },
+    "slice2": {
+      "DEFERRED_CHAIN_TARGET_OCCUPIED_OUTSIDE": 76263,
+      "DEFERRED_CROSSES_CLEAN_ANCHOR": 19908,
+      "DEFERRED_NULL_BLOCKER_H4480": 9089,
+      "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS": 4675,
+      "DEFERRED_CHAIN_NON_MONOTONIC": 3592,
+      "DEFERRED_FUNCTION_WORD_WIDE_MOVE": 3136,
+      "DEFERRED_IN_CLEAN_INVERSION_SPAN": 2935,
+      "DEFERRED_CHAIN_COMPETING_TARGET": 2422,
+      "DEFERRED_NULL_BLOCKER_SURFACE_MISMATCH": 1835,
+      "DEFERRED_DUPLICATE_ARABIC_WORD_WITH_ALERTED_PEER": 1201,
+      "DEFERRED_NULL_BLOCKER_NON_CONTENT": 1031,
+      "DEFERRED_DEFINITE_ARABIC_ON_SUFFIXED_HEBREW_TOKEN": 741,
+      "DEFERRED_FUNCTION_WORD_CROSSES_CLAUSE": 591,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH": 553,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 403,
+      "DEFERRED_PURE_CONJ_ON_CONTENT_WORD": 383,
+      "DEFERRED_TARGET_RESERVED": 293,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_GREEK_PREP_PRONOUN_INCOMPLETE": 283,
+      "DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE": 269,
+      "DEFERRED_ARABIC_PREP_PRONOUN_ON_VERB": 181,
+      "DEFERRED_COPULA_CROSSES_CLAUSE_BOUNDARY": 175,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE": 149,
+      "DEFERRED_ARABIC_SOURCE_SUFFIX_CONFLICT": 148,
+      "DEFERRED_QUANTIFIER_KULL_WRONG_STRONGS": 143,
+      "DEFERRED_NULL_BLOCKER_VAV_MISMATCH": 125,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_COMPLEMENTIZER_MISMATCH": 106,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_VOCATIVE_SOURCE_MISMATCH": 91,
+      "DEFERRED_ARABIC_KINSHIP_LEXICAL_CONFLICT": 85,
+      "DEFERRED_BARE_HEBREW_DIRECT_OBJECT_MARKER_H853": 54,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_COPULA_GREEK_VERB": 41,
+      "DEFERRED_ARABIC_NOMINATIVE_PRON_ON_OBLIQUE_GREEK_RP": 40,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PREP_SOURCE_MISMATCH": 34,
+      "DEFERRED_ARABIC_SHAY_ON_UNIVERSAL_QUANTIFIER": 29,
+      "DEFERRED_ARABIC_2S_GENDER_CONFLICT": 27,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COMPLEMENTIZER_SOURCE_MISMATCH": 23,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH": 21,
+      "DEFERRED_ARABIC_CONJUNCTION_ON_SOURCE_PREPOSITION": 20,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PURE_CONJ_ON_VERB": 14,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DEMONSTRATIVE_ON_NOUN": 11,
+      "DEFERRED_ARABIC_TOPIC_PARTICLE_ON_PRONOUN": 11,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PRONOUN_VERB_PERSON_NUMBER_MISMATCH": 11,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_PREP_PRONOUN_ON_CONJUNCTION": 9,
+      "DEFERRED_ARABIC_GREEK_RP_PERSON_NUMBER_CONFLICT": 8,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_EXPLICIT_PLURAL_ON_SINGULAR": 7,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_DEM_SOURCE_MISMATCH": 6,
+      "DEFERRED_PLURAL_ARABIC_REL_ON_SINGULAR_SOURCE": 6,
+      "DEFERRED_PREFIX_ONLY_H4480_ON_COMPOUND_TOKEN": 4,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_VERB_AMARA_ON_NOUN": 3,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_TEMPORAL_CONJ_ON_NOUN": 2,
+      "DEFERRED_PREFIX_ONLY_PREP_ON_COMPOUND_TOKEN": 1
+    },
+    "slice3": {
+      "DEFERRED_CHAIN_TARGET_OCCUPIED_OUTSIDE": 1153,
+      "DEFERRED_ZERO_OUTSIDE_VERSE_CLEAN_WITNESS": 276,
+      "DEFERRED_CROSSES_CLEAN_ANCHOR": 274,
+      "DEFERRED_NULL_BLOCKER_NON_CONTENT": 88,
+      "DEFERRED_NULL_BLOCKER_SURFACE_MISMATCH": 82,
+      "DEFERRED_FUNCTION_WORD_WIDE_MOVE": 66,
+      "DEFERRED_IN_CLEAN_INVERSION_SPAN": 52,
+      "DEFERRED_CHAIN_NON_MONOTONIC": 48,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH": 24,
+      "DEFERRED_CHAIN_COMPETING_TARGET": 18,
+      "DEFERRED_DEFINITE_ARABIC_ON_SUFFIXED_HEBREW_TOKEN": 15,
+      "DEFERRED_FUNCTION_WORD_CROSSES_CLAUSE": 14,
+      "DEFERRED_PURE_CONJ_ON_CONTENT_WORD": 12,
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_CLITIC_PREP_ON_CONTENT_WORD": 12,
+      "DEFERRED_DUPLICATE_ARABIC_WORD_WITH_ALERTED_PEER": 12,
+      "DEFERRED_NULL_BLOCKER_VAV_MISMATCH": 9,
+      "DEFERRED_TARGET_RESERVED": 2,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_PREP_SOURCE_MISMATCH": 2,
+      "DEFERRED_ARABIC_PREP_PRONOUN_ON_VERB": 2,
+      "DEFERRED_BARE_ARABIC_PREP_ON_SUFFIXED_SOURCE": 2,
+      "DEFERRED_QUANTIFIER_KULL_WRONG_STRONGS": 2,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE": 2,
+      "DEFERRED_COPULA_CROSSES_CLAUSE_BOUNDARY": 1,
+      "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_CONJ_SOURCE_MISMATCH": 1
+    }
+  },
+  "slices": {
+    "slice1_closed_exact_triple_chains_heb_grk": {
+      "rows": 751,
+      "verses": 267,
+      "subSlices": {
+        "1A_closed_monotonic_exact_chain_3plus": 459,
+        "1B_closed_monotonic_exact_chain_2": 292
+      },
+      "byLang": {
+        "hebrew": 611,
+        "greek": 140
+      },
+      "viaStemWitnessCount": 66,
+      "diffPath": "scripts/engine_v1_34_slice1_exact_chains_diff.jsonl",
+      "diffSha256": "6f79bde016cffba90a64914c68b390e6bfd758af3de0dd4643723c3123120d30",
+      "isolatedDbSha256": "07fb641fb24ff6f7c3b1f225892ede332db8060f43f99cd9c1c8150c5f054ef6",
+      "protectedIdentical": {
+        "identical": true,
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      }
+    },
+    "slice2_null_morph_blocker_joint_unblock_heb_grk": {
+      "rows": 4,
+      "verses": 1,
+      "subSlices": {
+        "2B_exact_triple_unblocked_by_null_mover": 1,
+        "2A_null_morph_blocker_moved_and_filled": 3
+      },
+      "byLang": {
+        "hebrew": 4
+      },
+      "viaStemWitnessCount": 0,
+      "diffPath": "scripts/engine_v1_34_slice2_null_unblock_diff.jsonl",
+      "diffSha256": "253056c69630ca5deedf90da7f301646f51a2453bff8b656709d82d42b7fbbe0",
+      "isolatedDbSha256": "a7b61a59e78986b6d624c97beff2862083766d79f09c0c9a105fe796ab866583",
+      "protectedIdentical": {
+        "identical": true,
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      }
+    },
+    "slice3_aramaic_closed_chains_and_null_unblock": {
+      "rows": 2,
+      "verses": 2,
+      "subSlices": {
+        "3A_aramaic_singleton_exact_shift": 2
+      },
+      "byLang": {
+        "aramaic": 2
+      },
+      "viaStemWitnessCount": 1,
+      "diffPath": "scripts/engine_v1_34_slice3_aramaic_diff.jsonl",
+      "diffSha256": "9f62e4c88f860e114a107fb721a483ddf793c2f96fb044f455dfcd93eddffbc4",
+      "isolatedDbSha256": "d6817e1b55769efdf1255f4b29d89844c953469bef8f3cf5eaeed1e341015fe6",
+      "protectedIdentical": {
+        "identical": true,
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      }
+    },
+    "union_all_three": {
+      "rows": 757,
+      "verses": 270,
+      "byLang": {
+        "hebrew": 615,
+        "greek": 140,
+        "aramaic": 2
+      },
+      "overlapBetweenSlices": {
+        "s1_s2": 0,
+        "s1_s3": 0,
+        "s2_s3": 0
+      },
+      "diffPath": "scripts/engine_v1_34_union_frozen_diff.jsonl",
+      "diffSha256": "1b8400362217362eb2e54c78807999235a1f3c72a2aa6d0bb6c8c83103f842d9",
+      "isolatedDbSha256": "cac0890927045d967dd55b81a7f1a92612949297dbbce4a6791e3ac2bfca4ef9",
+      "protectedIdentical": {
+        "identical": true,
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "protectedWordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+      "protectedWordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+    }
+  },
+  "postUnionMeasuredStats": {
+    "vsV133": {
+      "totalRows": 434351,
+      "cleanBefore": 220847,
+      "cleanAfter": 221604,
+      "alertedAfter": 212747,
+      "deltaClean": 757,
+      "cleanPercentAfter": 51.0196,
+      "completeVersesBefore": 3041,
+      "completeVersesAfter": 3041,
+      "deltaCompleteVerses": 0,
+      "byLanguage": {
+        "hebrew": {
+          "total": 320227,
+          "cleanBefore": 161280,
+          "cleanAfter": 161895,
+          "deltaClean": 615,
+          "cleanPercentBefore": 50.3643,
+          "cleanPercentAfter": 50.5563,
+          "alertedAfter": 158332
+        },
+        "aramaic": {
+          "total": 4981,
+          "cleanBefore": 1806,
+          "cleanAfter": 1808,
+          "deltaClean": 2,
+          "cleanPercentBefore": 36.2578,
+          "cleanPercentAfter": 36.2979,
+          "alertedAfter": 3173
+        },
+        "greek": {
+          "total": 109143,
+          "cleanBefore": 57761,
+          "cleanAfter": 57901,
+          "deltaClean": 140,
+          "cleanPercentBefore": 52.9223,
+          "cleanPercentAfter": 53.0506,
+          "alertedAfter": 51242
+        }
+      }
+    },
+    "cumulativeVsV411": {
+      "totalRows": 434351,
+      "cleanBefore": 220619,
+      "cleanAfter": 221604,
+      "alertedAfter": 212747,
+      "deltaClean": 985,
+      "cleanPercentAfter": 51.0196,
+      "completeVersesBefore": 3040,
+      "completeVersesAfter": 3041,
+      "deltaCompleteVerses": 1,
+      "byLanguage": {
+        "hebrew": {
+          "total": 320227,
+          "cleanBefore": 161063,
+          "cleanAfter": 161895,
+          "deltaClean": 832,
+          "cleanPercentBefore": 50.2965,
+          "cleanPercentAfter": 50.5563,
+          "alertedAfter": 158332
+        },
+        "aramaic": {
+          "total": 4981,
+          "cleanBefore": 1803,
+          "cleanAfter": 1808,
+          "deltaClean": 5,
+          "cleanPercentBefore": 36.1976,
+          "cleanPercentAfter": 36.2979,
+          "alertedAfter": 3173
+        },
+        "greek": {
+          "total": 109143,
+          "cleanBefore": 57753,
+          "cleanAfter": 57901,
+          "deltaClean": 148,
+          "cleanPercentBefore": 52.915,
+          "cleanPercentAfter": 53.0506,
+          "alertedAfter": 51242
+        }
+      }
+    }
+  }
+}
