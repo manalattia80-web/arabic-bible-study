@@ -3573,7 +3573,8 @@ try {
   });
 
   // 5. 2 Sam 11:15 #1 (وَكَتَبَ -> H5612 בַּסֵּפֶר HRd/Ncmsa): explicitly diacritized 3ms verb كَتَبَ on source noun -> REJECTED
-  const sam2_11_15_rows = loadVerseRowsForV20Gate(10, 11, 15);
+  // Filter out any peer that now cleanly occupies w2 (fixed in v411) so the fixture tests the verb-on-noun guard idempotently.
+  const sam2_11_15_rows = loadVerseRowsForV20Gate(10, 11, 15).filter(r => r.arPos === 1 || r.origPos !== 2);
   for (const r of sam2_11_15_rows) {
     if (r.arPos === 1) {
       r.origPos = 1; r.locator = 'OSHB:B10.C11.V15.w1'; r.wms = r.wms.map(w => ({ ...w, origPos: 1 }));
