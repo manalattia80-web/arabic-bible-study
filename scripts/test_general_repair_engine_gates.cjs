@@ -6860,6 +6860,89 @@ try {
     'Gate 170 (Engine v1.38 Negative Guards): Clean-occupied chain target, ar_syntactic-occupied target, & Slice 3B collision (Num 2:5) ALL strictly REJECTED',
     JSON.stringify({ clean: neg170_clean.moves.length, syn: neg170_syn.moves.length, col3b: neg170_col3b.rejected })
   );
+
+  // ============================================================================
+  // GATES 171–172: Engine v1.39 Remaining 3B, D1 Shifted Strongs, & Morph-Dup Guards
+  // ============================================================================
+  const v139 = require('./engine_v1_39_consolidated_slices.cjs');
+  const g171Wit = buildGate125RealWitnessIndex(['H1121', 'H4276', 'H3389', 'H413']);
+  const g171Tax = { totalD: 0, byLang: { hebrew: 0, aramaic: 0, greek: 0 }, D1_hebrew_shifted_exact_surface_diff_strongs: 0, D2_hebrew_plene_defective_matres_match: 0, D3_hebrew_prefix_stripped_match: 0, D4_greek_elision_or_polytonic_fold: 0, D5_true_paraphrase_or_unaligned: 0 };
+
+  // 1) Slice 1B: Gen 27:6 #5 ابْنِهَا H1129 -> H1121 (in-place)
+  const g171_gen276_toks = oshbByBook[1].get('Gen.27.6');
+  const g171_gen276_rows = [
+    {
+      id: 'g171-g276-5', book: 1, ch: 27, vs: 6, vk: '1:27:6', arPos: 5, arWord: 'ابْنِهَا', origPos: 5,
+      strongsId: 'H1129', origWord: 'בָּנָה', origSurface: 'בְּנָהּ', origMorph: null, morphPos: 'verb',
+      locator: 'OSHB:B1.C27.V6.w5', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1401, strongsId: 'H1129', origPos: 5, role: 'primary', origComponent: 'בְּנָהּ', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: true, morphology: false, sourceLocator: false }
+    }
+  ];
+  const pos171_s1b = v139.solveVerseSlice1V139({
+    sliceName: 'slice1_3b_remaining_and_3a_greek_null_morph_heb_grk', book: 1, ch: 27, vs: 6, bhsCh: 27, bhsVs: 6, lang: 'hebrew',
+    tokens: g171_gen276_toks, rows: g171_gen276_rows, isProtected: false, witnessIdx: g171Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 2) Slice 2 D1 shifted: Gen 27:17 #9 ابْنِهَا w9 -> w10 H1129 -> H1121
+  const g171_gen2717_toks = oshbByBook[1].get('Gen.27.17');
+  const g171_gen2717_rows = [
+    {
+      id: 'g171-g2717-9', book: 1, ch: 27, vs: 17, vk: '1:27:17', arPos: 9, arWord: 'ابْنِهَا', origPos: 9,
+      strongsId: 'H1129', origWord: 'בָּנָה', origSurface: 'בְּנָֽהּ', origMorph: null, morphPos: 'verb',
+      locator: 'OSHB:B1.C27.V17.w9', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1402, strongsId: 'H1129', origPos: 9, role: 'primary', origComponent: 'בְּנָֽהּ', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    }
+  ];
+  const pos171_s2 = v139.solveVerseSlice2D1ShiftedV139({
+    sliceName: 'slice2_d_other_zero_match_taxonomy_and_d1_shifted_heb_grk', book: 1, ch: 27, vs: 17, bhsCh: 27, bhsVs: 17, lang: 'hebrew',
+    tokens: g171_gen2717_toks, trToks: null, rows: g171_gen2717_rows, isProtected: false, witnessIdx: g171Wit, stemIdx: g155Stem, lexIdx: g155Lex, dTaxonomy: g171Tax
+  });
+
+  assert(
+    pos171_s1b.moves.length === 1 && pos171_s1b.moves[0].after.strongs_id === 'H1121' && pos171_s1b.moves[0].after.orig_morphology === 'HNcmsc/Sp3fs' &&
+    pos171_s2.moves.length === 1 && pos171_s2.moves[0].after.orig_word_position === 10 && pos171_s2.moves[0].after.strongs_id === 'H1121',
+    'Gate 171 (Engine v1.39 Positive Unlocks): Slice 1B Gen 27:6 H1129->H1121 & Slice 2 D1 shifted Gen 27:17 w9->w10 ALL ACCEPTED',
+    JSON.stringify({ s1b: pos171_s1b.moves.length, s2: pos171_s2.moves.length })
+  );
+
+  // Gate 172 Negative Guards:
+  // 1) Slice 1B collision at w5 MUST reject!
+  const neg172_col = v139.solveVerseSlice1V139({
+    sliceName: 'slice1_3b_remaining_and_3a_greek_null_morph_heb_grk', book: 1, ch: 27, vs: 6, bhsCh: 27, bhsVs: 6, lang: 'hebrew',
+    tokens: g171_gen276_toks, rows: [...g171_gen276_rows, { ...g171_gen276_rows[0], id: 'g172-dup', arPos: 6 }],
+    isProtected: false, witnessIdx: g171Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 2) Slice 2 D1 shifted onto clean-occupied w10 MUST reject!
+  const neg172_occ = v139.solveVerseSlice2D1ShiftedV139({
+    sliceName: 'slice2_d_other_zero_match_taxonomy_and_d1_shifted_heb_grk', book: 1, ch: 27, vs: 17, bhsCh: 27, bhsVs: 17, lang: 'hebrew',
+    tokens: g171_gen2717_toks, trToks: null,
+    rows: [
+      ...g171_gen2717_rows,
+      { id: 'g172-clean10', book: 1, ch: 27, vs: 17, vk: '1:27:17', arPos: 10, arWord: 'وَلَدُ', origPos: 10, strongsId: 'H1121', origWord: 'בֵּן', origSurface: 'בְּנָֽהּ', origMorph: 'HNcmsc/Sp3fs', morphPos: 'noun', locator: 'OSHB:B01.C27.V17.w10', morphSource: 'oshb_wlc', verifiedSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1403, strongsId: 'H1121', origPos: 10, role: 'primary', origComponent: 'בְּנָֽהּ', origMorph: 'HNcmsc/Sp3fs', morphSource: 'oshb_wlc' }], st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } }
+    ],
+    isProtected: false, witnessIdx: g171Wit, stemIdx: g155Stem, lexIdx: g155Lex, dTaxonomy: g171Tax
+  });
+  // 3) Slice 3 Vav parity mismatch (bare Arabic إِلَى on HC/R in 1 Sam 16:7) MUST reject!
+  const g172_1sam_toks = oshbByBook[9].get('1Sam.16.7');
+  const neg172_vav = v139.solveVerseSlice3MorphDistinctDupV139({
+    sliceName: 'slice3_morph_distinct_dup_arabic_peers_heb_grk', book: 9, ch: 16, vs: 7, bhsCh: 16, bhsVs: 7, lang: 'hebrew',
+    tokens: g172_1sam_toks,
+    rows: [
+      { id: 'g172-v1', book: 9, ch: 16, vs: 7, vk: '9:16:7', arPos: 25, arWord: 'إِلَى', origPos: 25, strongsId: 'H413', origWord: 'אֶל', origSurface: 'אֶל', origMorph: 'HR', morphPos: 'preposition', locator: 'OSHB:B09.C16.V7.w25', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct', wms: [{ id: 1404, strongsId: 'H413', origPos: 25, role: 'primary', origComponent: 'אֶל', origMorph: 'HR', morphSource: 'oshb_wlc' }], st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false } },
+      { id: 'g172-v2', book: 9, ch: 16, vs: 7, vk: '9:16:7', arPos: 27, arWord: 'إِلَى', origPos: 27, strongsId: 'H413', origWord: 'אֶל', origSurface: 'וְאֶל', origMorph: 'HC/R', morphPos: 'preposition', locator: 'OSHB:B09.C16.V7.w27', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct', wms: [{ id: 1405, strongsId: 'H413', origPos: 27, role: 'primary', origComponent: 'וְאֶל', origMorph: 'HC/R', morphSource: 'oshb_wlc' }], st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false } }
+    ],
+    isProtected: false, witnessIdx: g171Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  assert(
+    neg172_col.moves.length === 0 && neg172_col.rejected.some(x => x.reason === 'DEFERRED_1B_IN_PLACE_COLLISION_OR_CROSSING') &&
+    neg172_occ.moves.length === 0 && neg172_occ.rejected.some(x => x.reason === 'DEFERRED_D1_TARGET_OCCUPIED') &&
+    neg172_vav.moves.length === 0 && neg172_vav.rejected.some(x => x.reason === 'DEFERRED_3_VAV_PARITY_MISMATCH'),
+    'Gate 172 (Engine v1.39 Negative Guards): Slice 1B collision, Slice 2 D1 clean-occupied target, & Slice 3 Vav-parity mismatch ALL strictly REJECTED',
+    JSON.stringify({ col: neg172_col.rejected, occ: neg172_occ.rejected, vav: neg172_vav.rejected })
+  );
 }
 
 console.log('\n================================================================================');
