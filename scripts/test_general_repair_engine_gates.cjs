@@ -7567,6 +7567,138 @@ try {
     'Gate 182 (Engine v1.44 Negative Guards): 2Sam 5:6 prep-swap, clean-occupied D1 chain, D2 non-NULL morph, & Ezek 28:24 relative-pronoun-on-HNp ALL strictly REJECTED',
     JSON.stringify({ prepSwap: neg182_prepSwap.rejected, cleanOcc: neg182_cleanOcc.rejected, d2m: neg182_d2Morph.rejected, rel: neg182_relPron.rejected })
   );
+
+  // ============================================================================
+  // GATES 183–184: Engine v1.45 Positive Unlocks (BHS-offset D1, D2 Matres, Aramaic 3B) & Negative Guards
+  // ============================================================================
+  const v145 = require('./engine_v1_45_consolidated_slices.cjs');
+  const g183Wit = buildGate125RealWitnessIndex(['H1121', 'H6383', 'H3389', 'H363', 'H364']);
+
+  // 1) Slice 1B BHS-offset D1: Ps 83:8 (BHS Ps 83:9) #7 لِبَنِي H3845 -> H1121
+  const g183_ps838_toks = oshbByBook[19].get('Ps.83.9');
+  const pos183_bhsOffset = v145.solveVerseSlice1D1HebV145({
+    sliceName: 'slice1_d1_hebrew_v145_unblock_and_pairs', book: 19, ch: 83, vs: 8, bhsCh: 83, bhsVs: 9, lang: 'hebrew',
+    tokens: g183_ps838_toks,
+    rows: [{
+      id: 'g183-1b-bhs', book: 19, ch: 83, vs: 8, vk: '19:83:8', arPos: 7, arWord: 'لِبَنِي', origPos: 7,
+      strongsId: 'H3845', origWord: 'לִבְנִי', origSurface: 'לִבְנֵי', origMorph: null, morphPos: 'proper_noun',
+      locator: 'OSHB:B19.C83.V8.w7', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1831, strongsId: 'H3845', origPos: 7, role: 'primary', origComponent: 'לִבְנֵי', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    }],
+    isProtected: false, witnessIdx: g183Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 2) Slice 1B new D1 pair: Judg 13:18 #10 عَجِيبٌ H6382 -> H6383
+  const g183_judg1318_toks = oshbByBook[7].get('Judg.13.18');
+  const pos183_d1New = v145.solveVerseSlice1D1HebV145({
+    sliceName: 'slice1_d1_hebrew_v145_unblock_and_pairs', book: 7, ch: 13, vs: 18, bhsCh: 13, bhsVs: 18, lang: 'hebrew',
+    tokens: g183_judg1318_toks,
+    rows: [{
+      id: 'g183-1b-new', book: 7, ch: 13, vs: 18, vk: '7:13:18', arPos: 10, arWord: 'عَجِيبٌ', origPos: 10,
+      strongsId: 'H6382', origWord: 'פֶּלֶא', origSurface: 'פֶֽלִאי', origMorph: null, morphPos: 'adjective',
+      locator: 'OSHB:B7.C13.V18.w10', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1832, strongsId: 'H6382', origPos: 10, role: 'primary', origComponent: 'פֶֽלִאי', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    }],
+    isProtected: false, witnessIdx: g183Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 3) Slice 2A new D2 matres pair: Jer 29:2 #9 وَأُورُشَلِيمَ H3390 -> H3389 (direct witness)
+  const g183_jer292_toks = oshbByBook[24].get('Jer.29.2');
+  const pos183_d2 = v145.solveVerseSlice2D2MatresV145({
+    sliceName: 'slice2_d2_hebrew_v145_matres_pairs', book: 24, ch: 29, vs: 2, bhsCh: 29, bhsVs: 2, lang: 'hebrew',
+    tokens: g183_jer292_toks,
+    rows: [{
+      id: 'g183-2a', book: 24, ch: 29, vs: 2, vk: '24:29:2', arPos: 9, arWord: 'وَأُورُشَلِيمَ', origPos: 9,
+      strongsId: 'H3390', origWord: 'יְרוּשָׁלֵם', origSurface: 'יְרוּשָׁלֵם', origMorph: null, morphPos: 'proper_noun',
+      locator: 'OSHB:B24.C29.V2.w9', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1833, strongsId: 'H3390', origPos: 9, role: 'primary', origComponent: 'יְרוּשָׁלֵם', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    }],
+    isProtected: false, witnessIdx: g183Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 4) Slice 3A Aramaic 3B with BHS offset: Dan 4:11 (BHS Dan 4:8) #2 الشَّجَرَةُ H354 -> H363
+  const g183_dan411_toks = oshbByBook[27].get('Dan.4.8');
+  const g183_dan411_row = {
+    id: 'g183-3a-ara', book: 27, ch: 4, vs: 11, vk: '27:4:11', arPos: 2, arWord: 'الشَّجَرَةُ', origPos: 2,
+    strongsId: 'H354', origWord: 'אַיָּל', origSurface: 'אִֽילָנָא', origMorph: null, morphPos: 'noun',
+    locator: 'OSHB:B27.C4.V11.w2', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+    wms: [{ id: 1834, strongsId: 'H354', origPos: 2, role: 'primary', origComponent: 'אִֽילָנָא', origMorph: null, morphSource: 'oshb_wlc' }],
+    st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+  };
+  const pos183_ara = v145.solveVerseSlice3AramaicV145({
+    sliceName: 'slice3_aramaic_v145_verified_3b_d2', book: 27, ch: 4, vs: 11, bhsCh: 4, bhsVs: 8, lang: 'aramaic',
+    tokens: g183_dan411_toks, rows: [g183_dan411_row], isProtected: false, witnessIdx: g183Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  assert(
+    pos183_bhsOffset.moves.length === 1 && pos183_bhsOffset.moves[0].after.strongs_id === 'H1121' && pos183_bhsOffset.moves[0].after.verified_locator === 'OSHB:B19.C83.V9.w7' &&
+    pos183_d1New.moves.length === 1 && pos183_d1New.moves[0].after.strongs_id === 'H6383' &&
+    pos183_d2.moves.length === 1 && pos183_d2.moves[0].after.strongs_id === 'H3389' &&
+    pos183_ara.moves.length === 1 && pos183_ara.moves[0].after.strongs_id === 'H363' && pos183_ara.moves[0].after.verified_locator === 'OSHB:B27.C4.V8.w2',
+    'Gate 183 (Engine v1.45 Positive Unlocks): BHS-offset D1 Ps 83:8, D1 Judg 13:18, D2 Matres Jer 29:2, & Aramaic 3B Dan 4:11 ALL ACCEPTED',
+    JSON.stringify({ bhs: pos183_bhsOffset.moves.length, d1: pos183_d1New.moves.length, d2: pos183_d2.moves.length, ara: pos183_ara.moves.length })
+  );
+
+  // Gate 184 Negative Guards (Engine v1.45):
+  // 1) Compound place-name split Gen 14:6 H352->H364 MUST reject!
+  const neg184_cmpName = v145.solveVerseSlice1D1HebV145({
+    sliceName: 'slice1_d1_hebrew_v145_unblock_and_pairs', book: 1, ch: 14, vs: 6, bhsCh: 14, bhsVs: 6, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.14.6'),
+    rows: [{
+      id: 'g184-cmp', book: 1, ch: 14, vs: 6, vk: '1:14:6', arPos: 10, arWord: 'بُطْمَةِ', origPos: 10,
+      strongsId: 'H352', origWord: 'אַיִל', origSurface: 'אֵיל', origMorph: null, morphPos: 'proper_noun',
+      locator: 'OSHB:B01.C14.V6.w10', morphSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 1841, strongsId: 'H352', origPos: 10, role: 'primary' }], st: { overall: false }
+    }],
+    isProtected: false, witnessIdx: g183Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 2) Aramaic 3B Vav-parity mismatch (وَالشَّجَرَةُ vs non-Vav ANcmsd/Td) MUST reject!
+  const neg184_araVav = v145.solveVerseSlice3AramaicV145({
+    sliceName: 'slice3_aramaic_v145_verified_3b_d2', book: 27, ch: 4, vs: 11, bhsCh: 4, bhsVs: 8, lang: 'aramaic',
+    tokens: g183_dan411_toks, rows: [{ ...g183_dan411_row, arWord: 'وَالشَّجَرَةُ' }],
+    isProtected: false, witnessIdx: g183Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 3) Aramaic 3B non-unique in verse MUST reject!
+  const neg184_araRep = v145.solveVerseSlice3AramaicV145({
+    sliceName: 'slice3_aramaic_v145_verified_3b_d2', book: 27, ch: 4, vs: 11, bhsCh: 4, bhsVs: 8, lang: 'aramaic',
+    tokens: [...g183_dan411_toks, { ...g183_dan411_toks[1], pos: 99 }], rows: [g183_dan411_row],
+    isProtected: false, witnessIdx: g183Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 4) Aramaic 3B non-NULL morph overwrite MUST reject!
+  const neg184_araMorph = v145.solveVerseSlice3AramaicV145({
+    sliceName: 'slice3_aramaic_v145_verified_3b_d2', book: 27, ch: 4, vs: 11, bhsCh: 4, bhsVs: 8, lang: 'aramaic',
+    tokens: g183_dan411_toks, rows: [{ ...g183_dan411_row, origMorph: 'ANcmsa' }],
+    isProtected: false, witnessIdx: g183Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 5) Slice 4 D4 Greek TR-locked occupied telemetry tracking (0 moves, trLocked=1)
+  const g184_tele = {
+    d3TotalRemaining: 0, d3NotUnique: 0, d3UnverifiedPair: 0,
+    d4VerifiedStrongsTotalRemaining: 0, d4NotUnique: 0, d4TargetOccupied: 0,
+    d4CrossesOrInversion: 0, d4OtherGuardDeferred: 0,
+    d4OccupiedAuditBreakdown: { cleanOccupied: 0, trLocked: 0, sblNonCleanCrossing: 0, sblNonCleanNonCrossingNonNullMorph: 0 }
+  };
+  const neg184_d4Tr = v145.trackVerseSlice4D3D4V145({
+    lang: 'greek',
+    tokens: [{ pos: 1, surfaceClean: 'εἶπεν', lemma: 'λέγω', morph: 'V- 3AAI-S--' }],
+    rows: [
+      { id: 'g184-tr1', arPos: 1, arWord: 'قال', origPos: 2, strongsId: 'G2036', origSurface: 'εἶπεν', origMorph: null, locator: 'TR:B40.C1.V1.w2', morphSource: 'morphgnt_tr', relType: 'direct', wms: [{ id: 1842, origPos: 2, role: 'primary' }], st: { overall: false } },
+      { id: 'g184-occ', arPos: 2, arWord: 'هو', origPos: 1, strongsId: 'G846', origSurface: 'αὐτός', origMorph: null, locator: 'SBLGNT:B40.C1.V1.w1', morphSource: 'morphgnt_sblgnt', relType: 'direct', wms: [{ id: 1843, origPos: 1, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, telemetry: g184_tele
+  });
+
+  assert(
+    neg184_cmpName.moves.length === 0 && neg184_cmpName.rejected.some(x => x.reason === 'DEFERRED_D1_STRONGS_PAIR_NOT_VERIFIED') &&
+    neg184_araVav.moves.length === 0 && neg184_araVav.rejected.some(x => x.reason === 'DEFERRED_ARA_3B_VAV_PARITY_MISMATCH') &&
+    neg184_araRep.moves.length === 0 && neg184_araRep.rejected.some(x => x.reason === 'DEFERRED_ARA_3B_NOT_UNIQUE_IN_VERSE') &&
+    neg184_araMorph.moves.length === 0 && neg184_araMorph.rejected.some(x => x.reason === 'DEFERRED_ARA_3B_NON_NULL_MORPH') &&
+    neg184_d4Tr.moves.length === 0 && g184_tele.d4TargetOccupied === 1 && g184_tele.d4OccupiedAuditBreakdown.trLocked === 1,
+    'Gate 184 (Engine v1.45 Negative Guards): Gen 14:6 compound-name split, Ara Vav-parity, Ara repeated, Ara non-NULL morph, & D4 TR-lock telemetry ALL strictly ENFORCED',
+    JSON.stringify({ cmp: neg184_cmpName.rejected, vav: neg184_araVav.rejected, rep: neg184_araRep.rejected, morph: neg184_araMorph.rejected, d4Tele: g184_tele })
+  );
 }
 
 console.log('\n================================================================================');
