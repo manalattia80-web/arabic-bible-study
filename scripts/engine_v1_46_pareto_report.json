@@ -1,0 +1,2106 @@
+{
+  "engine": "Engine v1.46 (Read-Only Pareto Analysis)",
+  "baseV145Commit": "73541485b89af4d4acb64774c095ea78b780ab16",
+  "baseV145DbSha256": "10803a476351ea1d1c07973b7e8512ce76b991090f157290d4adfae7b3da19b1",
+  "elapsedMs": 22682,
+  "totals": {
+    "totalRows": 434351,
+    "cleanRows": 223285,
+    "alertedRows": 211066,
+    "cleanPct": 51.4066,
+    "alertedByLang": {
+      "hebrew": 157146,
+      "aramaic": 3155,
+      "greek": 50765
+    },
+    "partitionCheckSum": 211066
+  },
+  "axisBitmaskDistribution": {
+    "singleAxisSummary": {
+      "total": 5524,
+      "byLang": {
+        "hebrew": 4101,
+        "aramaic": 87,
+        "greek": 1336
+      },
+      "byAxis": {
+        "lexical": 617,
+        "lemmaSurface": 823,
+        "morphology": 915,
+        "sourceLocator": 3169
+      }
+    },
+    "multiAxisSummary": {
+      "total": 205542,
+      "byLang": {
+        "hebrew": 153045,
+        "aramaic": 3068,
+        "greek": 49429
+      },
+      "byFailCount": {
+        "2": 9631,
+        "3": 158675,
+        "4": 37236
+      }
+    },
+    "byBitmask": {
+      "L+S+M": {
+        "count": 157283,
+        "byLang": {
+          "hebrew": 112718,
+          "aramaic": 1701,
+          "greek": 42864
+        },
+        "pctOfAlerted": 74.5184
+      },
+      "L+S+M+O": {
+        "count": 37236,
+        "byLang": {
+          "hebrew": 32075,
+          "aramaic": 1222,
+          "greek": 3939
+        },
+        "pctOfAlerted": 17.6419
+      },
+      "L+S": {
+        "count": 4707,
+        "byLang": {
+          "hebrew": 3644,
+          "aramaic": 37,
+          "greek": 1026
+        },
+        "pctOfAlerted": 2.2301
+      },
+      "S+M": {
+        "count": 3711,
+        "byLang": {
+          "hebrew": 2529,
+          "aramaic": 38,
+          "greek": 1144
+        },
+        "pctOfAlerted": 1.7582
+      },
+      "O": {
+        "count": 3169,
+        "byLang": {
+          "hebrew": 2976,
+          "aramaic": 27,
+          "greek": 166
+        },
+        "pctOfAlerted": 1.5014
+      },
+      "S+M+O": {
+        "count": 997,
+        "byLang": {
+          "hebrew": 712,
+          "aramaic": 29,
+          "greek": 256
+        },
+        "pctOfAlerted": 0.4724
+      },
+      "M": {
+        "count": 915,
+        "byLang": {
+          "hebrew": 405,
+          "aramaic": 52,
+          "greek": 458
+        },
+        "pctOfAlerted": 0.4335
+      },
+      "S": {
+        "count": 823,
+        "byLang": {
+          "hebrew": 713,
+          "aramaic": 8,
+          "greek": 102
+        },
+        "pctOfAlerted": 0.3899
+      },
+      "M+O": {
+        "count": 679,
+        "byLang": {
+          "hebrew": 492,
+          "aramaic": 21,
+          "greek": 166
+        },
+        "pctOfAlerted": 0.3217
+      },
+      "L": {
+        "count": 617,
+        "byLang": {
+          "hebrew": 7,
+          "aramaic": 0,
+          "greek": 610
+        },
+        "pctOfAlerted": 0.2923
+      },
+      "L+M": {
+        "count": 340,
+        "byLang": {
+          "hebrew": 327,
+          "aramaic": 8,
+          "greek": 5
+        },
+        "pctOfAlerted": 0.1611
+      },
+      "L+S+O": {
+        "count": 211,
+        "byLang": {
+          "hebrew": 193,
+          "aramaic": 5,
+          "greek": 13
+        },
+        "pctOfAlerted": 0.1
+      },
+      "S+O": {
+        "count": 189,
+        "byLang": {
+          "hebrew": 174,
+          "aramaic": 1,
+          "greek": 14
+        },
+        "pctOfAlerted": 0.0895
+      },
+      "L+M+O": {
+        "count": 184,
+        "byLang": {
+          "hebrew": 177,
+          "aramaic": 6,
+          "greek": 1
+        },
+        "pctOfAlerted": 0.0872
+      },
+      "L+O": {
+        "count": 5,
+        "byLang": {
+          "hebrew": 4,
+          "aramaic": 0,
+          "greek": 1
+        },
+        "pctOfAlerted": 0.0024
+      }
+    }
+  },
+  "top20Reasons": [
+    {
+      "category": "EXACT_TRIPLE_SHIFTED_OCCUPIED_BY_ALERTED",
+      "count": 107164,
+      "byLang": {
+        "hebrew": 82160,
+        "aramaic": 1046,
+        "greek": 23958
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Unique exact-triple match in verse at another position, blocked by an alerted occupant (resolvable by general chain/cycle/block solver).",
+      "samples": [
+        {
+          "vk": "1:1:21",
+          "arPos": 3,
+          "arWord": "التَّنَانِينَ",
+          "strongsId": "H8577",
+          "origPos": 3,
+          "origMorph": "HTd/Ncmpa",
+          "locator": "OSHB:B1.C1.V21.w3",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:1:21",
+          "arPos": 4,
+          "arWord": "الْعِظَامَ",
+          "strongsId": "H1419",
+          "origPos": 4,
+          "origMorph": "HTd/Aampa",
+          "locator": "OSHB:B1.C1.V21.w4",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:1:21",
+          "arPos": 7,
+          "arWord": "الأَنْفُسِ",
+          "strongsId": "H5315",
+          "origPos": 7,
+          "origMorph": "HNcbsa",
+          "locator": "OSHB:B1.C1.V21.w7",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 50.7727
+    },
+    {
+      "category": "LEMMA_ZERO_MATCH_D5_PARAPHRASE_OR_UNALIGNED",
+      "count": 28031,
+      "byLang": {
+        "hebrew": 26755,
+        "aramaic": 1060,
+        "greek": 216
+      },
+      "fixability": "TRANSLATION_OR_EDITION_DIVERGENCE",
+      "description": "Strongs absent from verse with no exact, matres, or prefix surface match (translation paraphrase, Ketiv/Qere, or unaligned word).",
+      "samples": [
+        {
+          "vk": "1:2:6",
+          "arPos": 2,
+          "arWord": "كَانَ",
+          "strongsId": "H1961",
+          "origPos": 2,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V6.w2",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:9",
+          "arPos": 8,
+          "arWord": "أَنْتَ",
+          "strongsId": "H859",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V9.w8",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:10",
+          "arPos": 7,
+          "arWord": "لأَنِّي",
+          "strongsId": "H834",
+          "origPos": 7,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V10.w7",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 13.2807
+    },
+    {
+      "category": "EXACT_TRIPLE_REPEATED_IN_VERSE",
+      "count": 15858,
+      "byLang": {
+        "hebrew": 11432,
+        "aramaic": 201,
+        "greek": 4225
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Exact-triple matches >= 2 tokens in the verse (requires bipartite/monotonic multi-occurrence disambiguation).",
+      "samples": [
+        {
+          "vk": "1:1:21",
+          "arPos": 5,
+          "arWord": "وَكُلَّ",
+          "strongsId": "H3605",
+          "origPos": 5,
+          "origMorph": "HNcmsc",
+          "locator": "OSHB:B1.C1.V21.w5",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:1:26",
+          "arPos": 18,
+          "arWord": "كُلِّ",
+          "strongsId": "H3605",
+          "origPos": 18,
+          "origMorph": "HC/R/Ncmsc",
+          "locator": "OSHB:B1.C1.V26.w18",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:1:26",
+          "arPos": 21,
+          "arWord": "جَمِيعِ",
+          "strongsId": "H3605",
+          "origPos": 21,
+          "origMorph": "HC/R/Ncmsc",
+          "locator": "OSHB:B1.C1.V26.w21",
+          "failedAxes": "L+S+M+O"
+        }
+      ],
+      "pctOfAlerted": 7.5133
+    },
+    {
+      "category": "EXACT_TRIPLE_SHIFTED_OCCUPIED_BY_CLEAN",
+      "count": 12304,
+      "byLang": {
+        "hebrew": 9316,
+        "aramaic": 71,
+        "greek": 2917
+      },
+      "fixability": "STANDARD_STRICTNESS_OR_MULTI_MAPPING",
+      "description": "Unique exact-triple match at a position already claimed by a clean row (shared source token / 2-to-1 Arabic split).",
+      "samples": [
+        {
+          "vk": "1:1:29",
+          "arPos": 15,
+          "arWord": "شَجَرٍ",
+          "strongsId": "H6086",
+          "origPos": 15,
+          "origMorph": "HTd/Ncmsa",
+          "locator": "OSHB:B1.C1.V29.w15",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:5",
+          "arPos": 19,
+          "arWord": "يَكُنْ",
+          "strongsId": "H1961",
+          "origPos": 19,
+          "origMorph": "HVqi3ms",
+          "locator": "OSHB:B1.C2.V5.w19",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:20",
+          "arPos": 12,
+          "arWord": "لِنَفْسِهِ",
+          "strongsId": "H120",
+          "origPos": 12,
+          "origMorph": "HC/R/Ncmsa",
+          "locator": "OSHB:B1.C2.V20.w12",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 5.8295
+    },
+    {
+      "category": "TR_VS_SBLGNT_EDITION_DIFF",
+      "count": 12067,
+      "byLang": {
+        "hebrew": 0,
+        "aramaic": 0,
+        "greek": 12067
+      },
+      "fixability": "TRANSLATION_OR_EDITION_DIVERGENCE",
+      "description": "Greek row anchored to Textus Receptus (TR: / morphgnt_tr) differing from SBLGNT.",
+      "samples": [
+        {
+          "vk": "40:1:2",
+          "arPos": 2,
+          "arWord": "وَلَدَ",
+          "strongsId": "G1080",
+          "origPos": 2,
+          "origMorph": null,
+          "locator": "TR:B40.C1.V2.w2",
+          "failedAxes": "S+M"
+        },
+        {
+          "vk": "40:1:2",
+          "arPos": 5,
+          "arWord": "وَلَدَ",
+          "strongsId": "G1080",
+          "origPos": 2,
+          "origMorph": null,
+          "locator": "TR:B40.C1.V2.w2",
+          "failedAxes": "S+M+O"
+        },
+        {
+          "vk": "40:1:2",
+          "arPos": 8,
+          "arWord": "وَلَدَ",
+          "strongsId": "G1080",
+          "origPos": 2,
+          "origMorph": null,
+          "locator": "TR:B40.C1.V2.w2",
+          "failedAxes": "S+M+O"
+        }
+      ],
+      "pctOfAlerted": 5.7172
+    },
+    {
+      "category": "SHIFTED_STRONGS_REPEATED_DIFF_SURFACE",
+      "count": 7847,
+      "byLang": {
+        "hebrew": 5130,
+        "aramaic": 132,
+        "greek": 2585
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Strongs matches >= 2 tokens in the verse with bare/different orig_surface (repeated lemma + surface normalization needed).",
+      "samples": [
+        {
+          "vk": "1:2:23",
+          "arPos": 9,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 9,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V23.w9",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:23",
+          "arPos": 15,
+          "arWord": "مِنِ",
+          "strongsId": "H4480",
+          "origPos": 15,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V23.w15",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:1",
+          "arPos": 18,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 18,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V1.w18",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 3.7178
+    },
+    {
+      "category": "LEMMA_ZERO_MATCH_D1_EXACT_SURFACE",
+      "count": 5622,
+      "byLang": {
+        "hebrew": 5409,
+        "aramaic": 213,
+        "greek": 0
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Strongs absent from verse, but exact consonant surface matches an OSHB token (D1 Strongs-pair mismatch).",
+      "samples": [
+        {
+          "vk": "1:3:8",
+          "arPos": 13,
+          "arWord": "آدَمُ",
+          "strongsId": "H121",
+          "origPos": 13,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V8.w13",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:13",
+          "arPos": 6,
+          "arWord": "هذَا",
+          "strongsId": "H428",
+          "origPos": 6,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V13.w6",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:14",
+          "arPos": 7,
+          "arWord": "هذَا",
+          "strongsId": "H428",
+          "origPos": 7,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V14.w7",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 2.6636
+    },
+    {
+      "category": "SHIFTED_STRONGS_UNIQUE_DIFF_SURFACE_OCCUPIED",
+      "count": 5294,
+      "byLang": {
+        "hebrew": 5088,
+        "aramaic": 179,
+        "greek": 27
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Unique Strongs match in verse at an occupied position with bare/different orig_surface.",
+      "samples": [
+        {
+          "vk": "1:2:2",
+          "arPos": 6,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 6,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V2.w6",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:2",
+          "arPos": 14,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 14,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V2.w14",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:8",
+          "arPos": 15,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 15,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V8.w15",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 2.5082
+    },
+    {
+      "category": "EXACT_TRIPLE_SHIFTED_FREE_GUARDED",
+      "count": 4579,
+      "byLang": {
+        "hebrew": 2202,
+        "aramaic": 23,
+        "greek": 2354
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Unique exact-triple match at a free position, deferred by anchor-crossing, Vav-parity, or witness guard.",
+      "samples": [
+        {
+          "vk": "1:2:5",
+          "arPos": 18,
+          "arWord": "لَمْ",
+          "strongsId": "H3808",
+          "origPos": 18,
+          "origMorph": "HTn",
+          "locator": "OSHB:B1.C2.V5.w18",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:18",
+          "arPos": 13,
+          "arWord": "نَظِيرَهُ",
+          "strongsId": "H5048",
+          "origPos": 13,
+          "origMorph": "HR/R/Sp3ms",
+          "locator": "OSHB:B1.C2.V18.w13",
+          "failedAxes": "L+S+M+O"
+        },
+        {
+          "vk": "1:3:7",
+          "arPos": 6,
+          "arWord": "فَخَاطَا",
+          "strongsId": "H8609",
+          "origPos": 6,
+          "origMorph": "HC/Vqw3mp",
+          "locator": "OSHB:B1.C3.V7.w6",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 2.1695
+    },
+    {
+      "category": "IN_PLACE_STRONGS_MATCH_NULL_MORPH",
+      "count": 3538,
+      "byLang": {
+        "hebrew": 2762,
+        "aramaic": 46,
+        "greek": 730
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row is already at the correct source position with matching Strongs, failing multi-axis because orig_morphology IS NULL and/or surface/locator differs.",
+      "samples": [
+        {
+          "vk": "1:2:21",
+          "arPos": 10,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 10,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V21.w10",
+          "failedAxes": "S+M"
+        },
+        {
+          "vk": "1:2:23",
+          "arPos": 6,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 6,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V23.w6",
+          "failedAxes": "S+M"
+        },
+        {
+          "vk": "1:3:6",
+          "arPos": 15,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 15,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V6.w15",
+          "failedAxes": "S+M"
+        }
+      ],
+      "pctOfAlerted": 1.6763
+    },
+    {
+      "category": "SINGLE_AXIS_LOCATOR_ONLY",
+      "count": 3169,
+      "byLang": {
+        "hebrew": 2976,
+        "aramaic": 27,
+        "greek": 166
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row already passes lexical, lemmaSurface, and morphology, failing ONLY sourceLocator (e.g. non-canonical format, BHS versification offset, or missing locator).",
+      "samples": [
+        {
+          "vk": "1:1:1",
+          "arPos": 1,
+          "arWord": "فِي",
+          "strongsId": null,
+          "origPos": 1,
+          "origMorph": "HR",
+          "locator": "Gen.1.1#ar1->orig#1",
+          "failedAxes": "O"
+        },
+        {
+          "vk": "1:1:1",
+          "arPos": 4,
+          "arWord": "اللهُ",
+          "strongsId": "H430",
+          "origPos": 3,
+          "origMorph": "HNcmpa",
+          "locator": "Gen.1.1#ar4->orig#3 (H430, HNcmpa)",
+          "failedAxes": "O"
+        },
+        {
+          "vk": "1:1:2",
+          "arPos": 3,
+          "arWord": "خَرِبَةً",
+          "strongsId": "H8414",
+          "origPos": 3,
+          "origMorph": "HNcmsa",
+          "locator": "Gen.1.2#ar3->orig#3 (H8414, HNcmsa)",
+          "failedAxes": "O"
+        }
+      ],
+      "pctOfAlerted": 1.5014
+    },
+    {
+      "category": "IN_PLACE_STRONGS_MATCH_NONNULL_MISMATCH",
+      "count": 1348,
+      "byLang": {
+        "hebrew": 1126,
+        "aramaic": 43,
+        "greek": 179
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row is already at the correct source position with matching Strongs and non-NULL morph, failing on surface+morph or surface+locator.",
+      "samples": [
+        {
+          "vk": "1:1:1",
+          "arPos": 2,
+          "arWord": "الْبَدْءِ",
+          "strongsId": "H7225",
+          "origPos": 1,
+          "origMorph": "HR/Ncfsa",
+          "locator": "Gen.1.1#ar2->orig#1 (H7225, HR/Ncfsa)",
+          "failedAxes": "S+O"
+        },
+        {
+          "vk": "1:1:1",
+          "arPos": 5,
+          "arWord": "السَّمَاوَاتِ",
+          "strongsId": "H8064",
+          "origPos": 5,
+          "origMorph": "HTd/Ncmpa",
+          "locator": "Gen.1.1#ar5->orig#5 (H8064, HTd/Ncmpa)",
+          "failedAxes": "S+O"
+        },
+        {
+          "vk": "1:1:1",
+          "arPos": 6,
+          "arWord": "وَالأَرْضَ",
+          "strongsId": "H776",
+          "origPos": 7,
+          "origMorph": "HTd/Ncbsa",
+          "locator": "Gen.1.1#ar6->orig#7 (H776, HTd/Ncbsa)",
+          "failedAxes": "S+O"
+        }
+      ],
+      "pctOfAlerted": 0.6387
+    },
+    {
+      "category": "LEMMA_ZERO_MATCH_D2_MATRES",
+      "count": 929,
+      "byLang": {
+        "hebrew": 907,
+        "aramaic": 22,
+        "greek": 0
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Strongs absent from verse, but plene/defective matres-stripped surface matches an OSHB token (D2).",
+      "samples": [
+        {
+          "vk": "1:1:30",
+          "arPos": 8,
+          "arWord": "دَبَّابَةٍ",
+          "strongsId": "H7431",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C1.V30.w8",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:4:20",
+          "arPos": 3,
+          "arWord": "يَابَالَ",
+          "strongsId": "H3106",
+          "origPos": 3,
+          "origMorph": null,
+          "locator": "OSHB:B1.C4.V20.w3",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:4:22",
+          "arPos": 8,
+          "arWord": "آلَةٍ",
+          "strongsId": "H3627",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C4.V22.w8",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 0.4401
+    },
+    {
+      "category": "SINGLE_AXIS_SURFACE_ONLY",
+      "count": 823,
+      "byLang": {
+        "hebrew": 713,
+        "aramaic": 8,
+        "greek": 102
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row passes lexical, morphology, and sourceLocator, failing ONLY lemmaSurface (cantillation/diacritic/bare-lemma vs inflected surface difference).",
+      "samples": [
+        {
+          "vk": "1:2:4",
+          "arPos": 2,
+          "arWord": "مَبَادِئُ",
+          "strongsId": "H8435",
+          "origPos": 2,
+          "origMorph": "HNcfpc",
+          "locator": "OSHB:B1.C2.V4.w2",
+          "failedAxes": "S"
+        },
+        {
+          "vk": "1:2:7",
+          "arPos": 16,
+          "arWord": "حَيَّةً",
+          "strongsId": "H2416",
+          "origPos": 16,
+          "origMorph": "HAafsa",
+          "locator": "OSHB:B1.C2.V7.w16",
+          "failedAxes": "S"
+        },
+        {
+          "vk": "1:3:6",
+          "arPos": 7,
+          "arWord": "وَأَنَّهَا",
+          "strongsId": "H3588",
+          "origPos": 7,
+          "origMorph": "HC",
+          "locator": "OSHB:B1.C3.V6.w7",
+          "failedAxes": "S"
+        }
+      ],
+      "pctOfAlerted": 0.3899
+    },
+    {
+      "category": "SINGLE_AXIS_LEXICAL_ONLY",
+      "count": 617,
+      "byLang": {
+        "hebrew": 7,
+        "aramaic": 0,
+        "greek": 610
+      },
+      "fixability": "STANDARD_STRICTNESS_OR_MULTI_MAPPING",
+      "description": "Row passes lemmaSurface, morphology, and sourceLocator, failing ONLY lexical (Strong-to-lemma mapping strictness).",
+      "samples": [
+        {
+          "vk": "1:37:22",
+          "arPos": 4,
+          "arWord": "لاَ",
+          "strongsId": "H408",
+          "origPos": 4,
+          "origMorph": "HTn",
+          "locator": "OSHB:B1.C37.V22.w4",
+          "failedAxes": "L"
+        },
+        {
+          "vk": "5:23:2",
+          "arPos": 5,
+          "arWord": "فِي",
+          "strongsId": null,
+          "origPos": 4,
+          "origMorph": "HR",
+          "locator": "OSHB:B5.C23.V3.w4",
+          "failedAxes": "L"
+        },
+        {
+          "vk": "5:23:2",
+          "arPos": 13,
+          "arWord": "مِنْهُ",
+          "strongsId": null,
+          "origPos": 11,
+          "origMorph": "HR/Sp3ms",
+          "locator": "OSHB:B5.C23.V3.w11",
+          "failedAxes": "L"
+        }
+      ],
+      "pctOfAlerted": 0.2923
+    },
+    {
+      "category": "SINGLE_AXIS_MORPHOLOGY_ONLY_NONNULL",
+      "count": 561,
+      "byLang": {
+        "hebrew": 298,
+        "aramaic": 49,
+        "greek": 214
+      },
+      "fixability": "STANDARD_STRICTNESS_OR_MULTI_MAPPING",
+      "description": "Row passes lexical, lemmaSurface, and sourceLocator, failing ONLY morphology with a non-NULL orig_morphology (parser/tag mismatch or multi-morpheme strictness).",
+      "samples": [
+        {
+          "vk": "1:9:12",
+          "arPos": 9,
+          "arWord": "بَيْنِي",
+          "strongsId": "H996",
+          "origPos": 9,
+          "origMorph": "HR/Sp1cs",
+          "locator": "OSHB:B1.C9.V12.w9",
+          "failedAxes": "M"
+        },
+        {
+          "vk": "1:9:12",
+          "arPos": 10,
+          "arWord": "وَبَيْنَكُمْ",
+          "strongsId": "H996",
+          "origPos": 10,
+          "origMorph": "HC/R/Sp2mp",
+          "locator": "OSHB:B1.C9.V12.w10",
+          "failedAxes": "M"
+        },
+        {
+          "vk": "1:9:13",
+          "arPos": 8,
+          "arWord": "بَيْنِي",
+          "strongsId": "H996",
+          "origPos": 8,
+          "origMorph": "HR/Sp1cs",
+          "locator": "OSHB:B1.C9.V13.w8",
+          "failedAxes": "M"
+        }
+      ],
+      "pctOfAlerted": 0.2658
+    },
+    {
+      "category": "SHIFTED_STRONGS_UNIQUE_H4480_OR_PREFIX_SURFACE",
+      "count": 391,
+      "byLang": {
+        "hebrew": 367,
+        "aramaic": 9,
+        "greek": 15
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Unique Strongs match in verse where orig_surface is a bare lemma/prefix (e.g. H4480 מִן or uninflected lemma) vs prefixed/inflected OSHB/SBLGNT token.",
+      "samples": [
+        {
+          "vk": "1:7:22",
+          "arPos": 8,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C7.V22.w8",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:18:3",
+          "arPos": 4,
+          "arWord": "إِنْ",
+          "strongsId": "H4480",
+          "origPos": 4,
+          "origMorph": null,
+          "locator": "OSHB:B1.C18.V3.w4",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:22:9",
+          "arPos": 21,
+          "arWord": "فَوْقَ",
+          "strongsId": "H4480",
+          "origPos": 21,
+          "origMorph": null,
+          "locator": "OSHB:B1.C22.V9.w21",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 0.1853
+    },
+    {
+      "category": "SINGLE_AXIS_MORPHOLOGY_ONLY_NULL",
+      "count": 354,
+      "byLang": {
+        "hebrew": 107,
+        "aramaic": 3,
+        "greek": 244
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row passes lexical, lemmaSurface, and sourceLocator, failing ONLY morphology because orig_morphology IS NULL.",
+      "samples": [
+        {
+          "vk": "1:3:6",
+          "arPos": 8,
+          "arWord": "بَهِجَةٌ",
+          "strongsId": "H8378",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V6.w8",
+          "failedAxes": "M"
+        },
+        {
+          "vk": "1:6:17",
+          "arPos": 18,
+          "arWord": "مَا",
+          "strongsId": "H3605",
+          "origPos": 18,
+          "origMorph": null,
+          "locator": "OSHB:B1.C6.V17.w18",
+          "failedAxes": "M"
+        },
+        {
+          "vk": "1:16:12",
+          "arPos": 8,
+          "arWord": "وَاحِدٍ",
+          "strongsId": "H3605",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C16.V12.w8",
+          "failedAxes": "M"
+        }
+      ],
+      "pctOfAlerted": 0.1677
+    },
+    {
+      "category": "MULTI_STRONGS_COMPOUND_ROW",
+      "count": 292,
+      "byLang": {
+        "hebrew": 157,
+        "aramaic": 1,
+        "greek": 134
+      },
+      "fixability": "STANDARD_STRICTNESS_OR_MULTI_MAPPING",
+      "description": "Compound Arabic word with >= 2 word_mapping_strongs components (requires multi-component atomic alignment).",
+      "samples": [
+        {
+          "vk": "1:2:24",
+          "arPos": 1,
+          "arWord": "لِذلِكَ",
+          "strongsId": "H3651",
+          "origPos": 1,
+          "origMorph": "HTm",
+          "locator": "OSHB:B1.C2.V24.w1",
+          "failedAxes": "L+S+M+O"
+        },
+        {
+          "vk": "1:10:9",
+          "arPos": 7,
+          "arWord": "لِذلِكَ",
+          "strongsId": "H5921",
+          "origPos": 7,
+          "origMorph": "HR",
+          "locator": "OSHB:B1.C10.V9.w7",
+          "failedAxes": "M+O"
+        },
+        {
+          "vk": "1:11:9",
+          "arPos": 1,
+          "arWord": "لِذلِكَ",
+          "strongsId": "H5921",
+          "origPos": 1,
+          "origMorph": "HR",
+          "locator": "OSHB:B1.C11.V9.w1",
+          "failedAxes": "M+O"
+        }
+      ],
+      "pctOfAlerted": 0.1383
+    },
+    {
+      "category": "LEMMA_ZERO_MATCH_D3_PREFIX_OR_D4_GREEK",
+      "count": 268,
+      "byLang": {
+        "hebrew": 228,
+        "aramaic": 20,
+        "greek": 20
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Strongs absent from verse, matching via Hebrew prefix-stripped surface (D3) or verified Greek lemma variant (D4).",
+      "samples": [
+        {
+          "vk": "1:8:4",
+          "arPos": 9,
+          "arWord": "عَشَرَ",
+          "strongsId": "H6235",
+          "origPos": 5,
+          "origMorph": null,
+          "locator": "OSHB:B1.C8.V4.w5",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:11:3",
+          "arPos": 6,
+          "arWord": "لِبْنًا",
+          "strongsId": "H2561",
+          "origPos": 6,
+          "origMorph": null,
+          "locator": "OSHB:B1.C11.V3.w6",
+          "failedAxes": "L+S+M+O"
+        },
+        {
+          "vk": "1:31:18",
+          "arPos": 9,
+          "arWord": "اقْتَنَى",
+          "strongsId": "H7069",
+          "origPos": 9,
+          "origMorph": null,
+          "locator": "OSHB:B1.C31.V18.w9",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 0.127
+    }
+  ],
+  "fullStructuralPartition": [
+    {
+      "category": "EXACT_TRIPLE_SHIFTED_OCCUPIED_BY_ALERTED",
+      "count": 107164,
+      "byLang": {
+        "hebrew": 82160,
+        "aramaic": 1046,
+        "greek": 23958
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Unique exact-triple match in verse at another position, blocked by an alerted occupant (resolvable by general chain/cycle/block solver).",
+      "samples": [
+        {
+          "vk": "1:1:21",
+          "arPos": 3,
+          "arWord": "التَّنَانِينَ",
+          "strongsId": "H8577",
+          "origPos": 3,
+          "origMorph": "HTd/Ncmpa",
+          "locator": "OSHB:B1.C1.V21.w3",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:1:21",
+          "arPos": 4,
+          "arWord": "الْعِظَامَ",
+          "strongsId": "H1419",
+          "origPos": 4,
+          "origMorph": "HTd/Aampa",
+          "locator": "OSHB:B1.C1.V21.w4",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:1:21",
+          "arPos": 7,
+          "arWord": "الأَنْفُسِ",
+          "strongsId": "H5315",
+          "origPos": 7,
+          "origMorph": "HNcbsa",
+          "locator": "OSHB:B1.C1.V21.w7",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 50.7727
+    },
+    {
+      "category": "LEMMA_ZERO_MATCH_D5_PARAPHRASE_OR_UNALIGNED",
+      "count": 28031,
+      "byLang": {
+        "hebrew": 26755,
+        "aramaic": 1060,
+        "greek": 216
+      },
+      "fixability": "TRANSLATION_OR_EDITION_DIVERGENCE",
+      "description": "Strongs absent from verse with no exact, matres, or prefix surface match (translation paraphrase, Ketiv/Qere, or unaligned word).",
+      "samples": [
+        {
+          "vk": "1:2:6",
+          "arPos": 2,
+          "arWord": "كَانَ",
+          "strongsId": "H1961",
+          "origPos": 2,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V6.w2",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:9",
+          "arPos": 8,
+          "arWord": "أَنْتَ",
+          "strongsId": "H859",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V9.w8",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:10",
+          "arPos": 7,
+          "arWord": "لأَنِّي",
+          "strongsId": "H834",
+          "origPos": 7,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V10.w7",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 13.2807
+    },
+    {
+      "category": "EXACT_TRIPLE_REPEATED_IN_VERSE",
+      "count": 15858,
+      "byLang": {
+        "hebrew": 11432,
+        "aramaic": 201,
+        "greek": 4225
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Exact-triple matches >= 2 tokens in the verse (requires bipartite/monotonic multi-occurrence disambiguation).",
+      "samples": [
+        {
+          "vk": "1:1:21",
+          "arPos": 5,
+          "arWord": "وَكُلَّ",
+          "strongsId": "H3605",
+          "origPos": 5,
+          "origMorph": "HNcmsc",
+          "locator": "OSHB:B1.C1.V21.w5",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:1:26",
+          "arPos": 18,
+          "arWord": "كُلِّ",
+          "strongsId": "H3605",
+          "origPos": 18,
+          "origMorph": "HC/R/Ncmsc",
+          "locator": "OSHB:B1.C1.V26.w18",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:1:26",
+          "arPos": 21,
+          "arWord": "جَمِيعِ",
+          "strongsId": "H3605",
+          "origPos": 21,
+          "origMorph": "HC/R/Ncmsc",
+          "locator": "OSHB:B1.C1.V26.w21",
+          "failedAxes": "L+S+M+O"
+        }
+      ],
+      "pctOfAlerted": 7.5133
+    },
+    {
+      "category": "EXACT_TRIPLE_SHIFTED_OCCUPIED_BY_CLEAN",
+      "count": 12304,
+      "byLang": {
+        "hebrew": 9316,
+        "aramaic": 71,
+        "greek": 2917
+      },
+      "fixability": "STANDARD_STRICTNESS_OR_MULTI_MAPPING",
+      "description": "Unique exact-triple match at a position already claimed by a clean row (shared source token / 2-to-1 Arabic split).",
+      "samples": [
+        {
+          "vk": "1:1:29",
+          "arPos": 15,
+          "arWord": "شَجَرٍ",
+          "strongsId": "H6086",
+          "origPos": 15,
+          "origMorph": "HTd/Ncmsa",
+          "locator": "OSHB:B1.C1.V29.w15",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:5",
+          "arPos": 19,
+          "arWord": "يَكُنْ",
+          "strongsId": "H1961",
+          "origPos": 19,
+          "origMorph": "HVqi3ms",
+          "locator": "OSHB:B1.C2.V5.w19",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:20",
+          "arPos": 12,
+          "arWord": "لِنَفْسِهِ",
+          "strongsId": "H120",
+          "origPos": 12,
+          "origMorph": "HC/R/Ncmsa",
+          "locator": "OSHB:B1.C2.V20.w12",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 5.8295
+    },
+    {
+      "category": "TR_VS_SBLGNT_EDITION_DIFF",
+      "count": 12067,
+      "byLang": {
+        "hebrew": 0,
+        "aramaic": 0,
+        "greek": 12067
+      },
+      "fixability": "TRANSLATION_OR_EDITION_DIVERGENCE",
+      "description": "Greek row anchored to Textus Receptus (TR: / morphgnt_tr) differing from SBLGNT.",
+      "samples": [
+        {
+          "vk": "40:1:2",
+          "arPos": 2,
+          "arWord": "وَلَدَ",
+          "strongsId": "G1080",
+          "origPos": 2,
+          "origMorph": null,
+          "locator": "TR:B40.C1.V2.w2",
+          "failedAxes": "S+M"
+        },
+        {
+          "vk": "40:1:2",
+          "arPos": 5,
+          "arWord": "وَلَدَ",
+          "strongsId": "G1080",
+          "origPos": 2,
+          "origMorph": null,
+          "locator": "TR:B40.C1.V2.w2",
+          "failedAxes": "S+M+O"
+        },
+        {
+          "vk": "40:1:2",
+          "arPos": 8,
+          "arWord": "وَلَدَ",
+          "strongsId": "G1080",
+          "origPos": 2,
+          "origMorph": null,
+          "locator": "TR:B40.C1.V2.w2",
+          "failedAxes": "S+M+O"
+        }
+      ],
+      "pctOfAlerted": 5.7172
+    },
+    {
+      "category": "SHIFTED_STRONGS_REPEATED_DIFF_SURFACE",
+      "count": 7847,
+      "byLang": {
+        "hebrew": 5130,
+        "aramaic": 132,
+        "greek": 2585
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Strongs matches >= 2 tokens in the verse with bare/different orig_surface (repeated lemma + surface normalization needed).",
+      "samples": [
+        {
+          "vk": "1:2:23",
+          "arPos": 9,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 9,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V23.w9",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:23",
+          "arPos": 15,
+          "arWord": "مِنِ",
+          "strongsId": "H4480",
+          "origPos": 15,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V23.w15",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:1",
+          "arPos": 18,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 18,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V1.w18",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 3.7178
+    },
+    {
+      "category": "LEMMA_ZERO_MATCH_D1_EXACT_SURFACE",
+      "count": 5622,
+      "byLang": {
+        "hebrew": 5409,
+        "aramaic": 213,
+        "greek": 0
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Strongs absent from verse, but exact consonant surface matches an OSHB token (D1 Strongs-pair mismatch).",
+      "samples": [
+        {
+          "vk": "1:3:8",
+          "arPos": 13,
+          "arWord": "آدَمُ",
+          "strongsId": "H121",
+          "origPos": 13,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V8.w13",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:13",
+          "arPos": 6,
+          "arWord": "هذَا",
+          "strongsId": "H428",
+          "origPos": 6,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V13.w6",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:14",
+          "arPos": 7,
+          "arWord": "هذَا",
+          "strongsId": "H428",
+          "origPos": 7,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V14.w7",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 2.6636
+    },
+    {
+      "category": "SHIFTED_STRONGS_UNIQUE_DIFF_SURFACE_OCCUPIED",
+      "count": 5294,
+      "byLang": {
+        "hebrew": 5088,
+        "aramaic": 179,
+        "greek": 27
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Unique Strongs match in verse at an occupied position with bare/different orig_surface.",
+      "samples": [
+        {
+          "vk": "1:2:2",
+          "arPos": 6,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 6,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V2.w6",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:2",
+          "arPos": 14,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 14,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V2.w14",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:3:8",
+          "arPos": 15,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 15,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V8.w15",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 2.5082
+    },
+    {
+      "category": "EXACT_TRIPLE_SHIFTED_FREE_GUARDED",
+      "count": 4579,
+      "byLang": {
+        "hebrew": 2202,
+        "aramaic": 23,
+        "greek": 2354
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Unique exact-triple match at a free position, deferred by anchor-crossing, Vav-parity, or witness guard.",
+      "samples": [
+        {
+          "vk": "1:2:5",
+          "arPos": 18,
+          "arWord": "لَمْ",
+          "strongsId": "H3808",
+          "origPos": 18,
+          "origMorph": "HTn",
+          "locator": "OSHB:B1.C2.V5.w18",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:2:18",
+          "arPos": 13,
+          "arWord": "نَظِيرَهُ",
+          "strongsId": "H5048",
+          "origPos": 13,
+          "origMorph": "HR/R/Sp3ms",
+          "locator": "OSHB:B1.C2.V18.w13",
+          "failedAxes": "L+S+M+O"
+        },
+        {
+          "vk": "1:3:7",
+          "arPos": 6,
+          "arWord": "فَخَاطَا",
+          "strongsId": "H8609",
+          "origPos": 6,
+          "origMorph": "HC/Vqw3mp",
+          "locator": "OSHB:B1.C3.V7.w6",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 2.1695
+    },
+    {
+      "category": "IN_PLACE_STRONGS_MATCH_NULL_MORPH",
+      "count": 3538,
+      "byLang": {
+        "hebrew": 2762,
+        "aramaic": 46,
+        "greek": 730
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row is already at the correct source position with matching Strongs, failing multi-axis because orig_morphology IS NULL and/or surface/locator differs.",
+      "samples": [
+        {
+          "vk": "1:2:21",
+          "arPos": 10,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 10,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V21.w10",
+          "failedAxes": "S+M"
+        },
+        {
+          "vk": "1:2:23",
+          "arPos": 6,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 6,
+          "origMorph": null,
+          "locator": "OSHB:B1.C2.V23.w6",
+          "failedAxes": "S+M"
+        },
+        {
+          "vk": "1:3:6",
+          "arPos": 15,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 15,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V6.w15",
+          "failedAxes": "S+M"
+        }
+      ],
+      "pctOfAlerted": 1.6763
+    },
+    {
+      "category": "SINGLE_AXIS_LOCATOR_ONLY",
+      "count": 3169,
+      "byLang": {
+        "hebrew": 2976,
+        "aramaic": 27,
+        "greek": 166
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row already passes lexical, lemmaSurface, and morphology, failing ONLY sourceLocator (e.g. non-canonical format, BHS versification offset, or missing locator).",
+      "samples": [
+        {
+          "vk": "1:1:1",
+          "arPos": 1,
+          "arWord": "فِي",
+          "strongsId": null,
+          "origPos": 1,
+          "origMorph": "HR",
+          "locator": "Gen.1.1#ar1->orig#1",
+          "failedAxes": "O"
+        },
+        {
+          "vk": "1:1:1",
+          "arPos": 4,
+          "arWord": "اللهُ",
+          "strongsId": "H430",
+          "origPos": 3,
+          "origMorph": "HNcmpa",
+          "locator": "Gen.1.1#ar4->orig#3 (H430, HNcmpa)",
+          "failedAxes": "O"
+        },
+        {
+          "vk": "1:1:2",
+          "arPos": 3,
+          "arWord": "خَرِبَةً",
+          "strongsId": "H8414",
+          "origPos": 3,
+          "origMorph": "HNcmsa",
+          "locator": "Gen.1.2#ar3->orig#3 (H8414, HNcmsa)",
+          "failedAxes": "O"
+        }
+      ],
+      "pctOfAlerted": 1.5014
+    },
+    {
+      "category": "IN_PLACE_STRONGS_MATCH_NONNULL_MISMATCH",
+      "count": 1348,
+      "byLang": {
+        "hebrew": 1126,
+        "aramaic": 43,
+        "greek": 179
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row is already at the correct source position with matching Strongs and non-NULL morph, failing on surface+morph or surface+locator.",
+      "samples": [
+        {
+          "vk": "1:1:1",
+          "arPos": 2,
+          "arWord": "الْبَدْءِ",
+          "strongsId": "H7225",
+          "origPos": 1,
+          "origMorph": "HR/Ncfsa",
+          "locator": "Gen.1.1#ar2->orig#1 (H7225, HR/Ncfsa)",
+          "failedAxes": "S+O"
+        },
+        {
+          "vk": "1:1:1",
+          "arPos": 5,
+          "arWord": "السَّمَاوَاتِ",
+          "strongsId": "H8064",
+          "origPos": 5,
+          "origMorph": "HTd/Ncmpa",
+          "locator": "Gen.1.1#ar5->orig#5 (H8064, HTd/Ncmpa)",
+          "failedAxes": "S+O"
+        },
+        {
+          "vk": "1:1:1",
+          "arPos": 6,
+          "arWord": "وَالأَرْضَ",
+          "strongsId": "H776",
+          "origPos": 7,
+          "origMorph": "HTd/Ncbsa",
+          "locator": "Gen.1.1#ar6->orig#7 (H776, HTd/Ncbsa)",
+          "failedAxes": "S+O"
+        }
+      ],
+      "pctOfAlerted": 0.6387
+    },
+    {
+      "category": "LEMMA_ZERO_MATCH_D2_MATRES",
+      "count": 929,
+      "byLang": {
+        "hebrew": 907,
+        "aramaic": 22,
+        "greek": 0
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Strongs absent from verse, but plene/defective matres-stripped surface matches an OSHB token (D2).",
+      "samples": [
+        {
+          "vk": "1:1:30",
+          "arPos": 8,
+          "arWord": "دَبَّابَةٍ",
+          "strongsId": "H7431",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C1.V30.w8",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:4:20",
+          "arPos": 3,
+          "arWord": "يَابَالَ",
+          "strongsId": "H3106",
+          "origPos": 3,
+          "origMorph": null,
+          "locator": "OSHB:B1.C4.V20.w3",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:4:22",
+          "arPos": 8,
+          "arWord": "آلَةٍ",
+          "strongsId": "H3627",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C4.V22.w8",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 0.4401
+    },
+    {
+      "category": "SINGLE_AXIS_SURFACE_ONLY",
+      "count": 823,
+      "byLang": {
+        "hebrew": 713,
+        "aramaic": 8,
+        "greek": 102
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row passes lexical, morphology, and sourceLocator, failing ONLY lemmaSurface (cantillation/diacritic/bare-lemma vs inflected surface difference).",
+      "samples": [
+        {
+          "vk": "1:2:4",
+          "arPos": 2,
+          "arWord": "مَبَادِئُ",
+          "strongsId": "H8435",
+          "origPos": 2,
+          "origMorph": "HNcfpc",
+          "locator": "OSHB:B1.C2.V4.w2",
+          "failedAxes": "S"
+        },
+        {
+          "vk": "1:2:7",
+          "arPos": 16,
+          "arWord": "حَيَّةً",
+          "strongsId": "H2416",
+          "origPos": 16,
+          "origMorph": "HAafsa",
+          "locator": "OSHB:B1.C2.V7.w16",
+          "failedAxes": "S"
+        },
+        {
+          "vk": "1:3:6",
+          "arPos": 7,
+          "arWord": "وَأَنَّهَا",
+          "strongsId": "H3588",
+          "origPos": 7,
+          "origMorph": "HC",
+          "locator": "OSHB:B1.C3.V6.w7",
+          "failedAxes": "S"
+        }
+      ],
+      "pctOfAlerted": 0.3899
+    },
+    {
+      "category": "SINGLE_AXIS_LEXICAL_ONLY",
+      "count": 617,
+      "byLang": {
+        "hebrew": 7,
+        "aramaic": 0,
+        "greek": 610
+      },
+      "fixability": "STANDARD_STRICTNESS_OR_MULTI_MAPPING",
+      "description": "Row passes lemmaSurface, morphology, and sourceLocator, failing ONLY lexical (Strong-to-lemma mapping strictness).",
+      "samples": [
+        {
+          "vk": "1:37:22",
+          "arPos": 4,
+          "arWord": "لاَ",
+          "strongsId": "H408",
+          "origPos": 4,
+          "origMorph": "HTn",
+          "locator": "OSHB:B1.C37.V22.w4",
+          "failedAxes": "L"
+        },
+        {
+          "vk": "5:23:2",
+          "arPos": 5,
+          "arWord": "فِي",
+          "strongsId": null,
+          "origPos": 4,
+          "origMorph": "HR",
+          "locator": "OSHB:B5.C23.V3.w4",
+          "failedAxes": "L"
+        },
+        {
+          "vk": "5:23:2",
+          "arPos": 13,
+          "arWord": "مِنْهُ",
+          "strongsId": null,
+          "origPos": 11,
+          "origMorph": "HR/Sp3ms",
+          "locator": "OSHB:B5.C23.V3.w11",
+          "failedAxes": "L"
+        }
+      ],
+      "pctOfAlerted": 0.2923
+    },
+    {
+      "category": "SINGLE_AXIS_MORPHOLOGY_ONLY_NONNULL",
+      "count": 561,
+      "byLang": {
+        "hebrew": 298,
+        "aramaic": 49,
+        "greek": 214
+      },
+      "fixability": "STANDARD_STRICTNESS_OR_MULTI_MAPPING",
+      "description": "Row passes lexical, lemmaSurface, and sourceLocator, failing ONLY morphology with a non-NULL orig_morphology (parser/tag mismatch or multi-morpheme strictness).",
+      "samples": [
+        {
+          "vk": "1:9:12",
+          "arPos": 9,
+          "arWord": "بَيْنِي",
+          "strongsId": "H996",
+          "origPos": 9,
+          "origMorph": "HR/Sp1cs",
+          "locator": "OSHB:B1.C9.V12.w9",
+          "failedAxes": "M"
+        },
+        {
+          "vk": "1:9:12",
+          "arPos": 10,
+          "arWord": "وَبَيْنَكُمْ",
+          "strongsId": "H996",
+          "origPos": 10,
+          "origMorph": "HC/R/Sp2mp",
+          "locator": "OSHB:B1.C9.V12.w10",
+          "failedAxes": "M"
+        },
+        {
+          "vk": "1:9:13",
+          "arPos": 8,
+          "arWord": "بَيْنِي",
+          "strongsId": "H996",
+          "origPos": 8,
+          "origMorph": "HR/Sp1cs",
+          "locator": "OSHB:B1.C9.V13.w8",
+          "failedAxes": "M"
+        }
+      ],
+      "pctOfAlerted": 0.2658
+    },
+    {
+      "category": "SHIFTED_STRONGS_UNIQUE_H4480_OR_PREFIX_SURFACE",
+      "count": 391,
+      "byLang": {
+        "hebrew": 367,
+        "aramaic": 9,
+        "greek": 15
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Unique Strongs match in verse where orig_surface is a bare lemma/prefix (e.g. H4480 מִן or uninflected lemma) vs prefixed/inflected OSHB/SBLGNT token.",
+      "samples": [
+        {
+          "vk": "1:7:22",
+          "arPos": 8,
+          "arWord": "مِنْ",
+          "strongsId": "H4480",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C7.V22.w8",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:18:3",
+          "arPos": 4,
+          "arWord": "إِنْ",
+          "strongsId": "H4480",
+          "origPos": 4,
+          "origMorph": null,
+          "locator": "OSHB:B1.C18.V3.w4",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:22:9",
+          "arPos": 21,
+          "arWord": "فَوْقَ",
+          "strongsId": "H4480",
+          "origPos": 21,
+          "origMorph": null,
+          "locator": "OSHB:B1.C22.V9.w21",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 0.1853
+    },
+    {
+      "category": "SINGLE_AXIS_MORPHOLOGY_ONLY_NULL",
+      "count": 354,
+      "byLang": {
+        "hebrew": 107,
+        "aramaic": 3,
+        "greek": 244
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Row passes lexical, lemmaSurface, and sourceLocator, failing ONLY morphology because orig_morphology IS NULL.",
+      "samples": [
+        {
+          "vk": "1:3:6",
+          "arPos": 8,
+          "arWord": "بَهِجَةٌ",
+          "strongsId": "H8378",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C3.V6.w8",
+          "failedAxes": "M"
+        },
+        {
+          "vk": "1:6:17",
+          "arPos": 18,
+          "arWord": "مَا",
+          "strongsId": "H3605",
+          "origPos": 18,
+          "origMorph": null,
+          "locator": "OSHB:B1.C6.V17.w18",
+          "failedAxes": "M"
+        },
+        {
+          "vk": "1:16:12",
+          "arPos": 8,
+          "arWord": "وَاحِدٍ",
+          "strongsId": "H3605",
+          "origPos": 8,
+          "origMorph": null,
+          "locator": "OSHB:B1.C16.V12.w8",
+          "failedAxes": "M"
+        }
+      ],
+      "pctOfAlerted": 0.1677
+    },
+    {
+      "category": "MULTI_STRONGS_COMPOUND_ROW",
+      "count": 292,
+      "byLang": {
+        "hebrew": 157,
+        "aramaic": 1,
+        "greek": 134
+      },
+      "fixability": "STANDARD_STRICTNESS_OR_MULTI_MAPPING",
+      "description": "Compound Arabic word with >= 2 word_mapping_strongs components (requires multi-component atomic alignment).",
+      "samples": [
+        {
+          "vk": "1:2:24",
+          "arPos": 1,
+          "arWord": "لِذلِكَ",
+          "strongsId": "H3651",
+          "origPos": 1,
+          "origMorph": "HTm",
+          "locator": "OSHB:B1.C2.V24.w1",
+          "failedAxes": "L+S+M+O"
+        },
+        {
+          "vk": "1:10:9",
+          "arPos": 7,
+          "arWord": "لِذلِكَ",
+          "strongsId": "H5921",
+          "origPos": 7,
+          "origMorph": "HR",
+          "locator": "OSHB:B1.C10.V9.w7",
+          "failedAxes": "M+O"
+        },
+        {
+          "vk": "1:11:9",
+          "arPos": 1,
+          "arWord": "لِذلِكَ",
+          "strongsId": "H5921",
+          "origPos": 1,
+          "origMorph": "HR",
+          "locator": "OSHB:B1.C11.V9.w1",
+          "failedAxes": "M+O"
+        }
+      ],
+      "pctOfAlerted": 0.1383
+    },
+    {
+      "category": "LEMMA_ZERO_MATCH_D3_PREFIX_OR_D4_GREEK",
+      "count": 268,
+      "byLang": {
+        "hebrew": 228,
+        "aramaic": 20,
+        "greek": 20
+      },
+      "fixability": "FIXABLE_GENERAL_RULE",
+      "description": "Strongs absent from verse, matching via Hebrew prefix-stripped surface (D3) or verified Greek lemma variant (D4).",
+      "samples": [
+        {
+          "vk": "1:8:4",
+          "arPos": 9,
+          "arWord": "عَشَرَ",
+          "strongsId": "H6235",
+          "origPos": 5,
+          "origMorph": null,
+          "locator": "OSHB:B1.C8.V4.w5",
+          "failedAxes": "L+S+M"
+        },
+        {
+          "vk": "1:11:3",
+          "arPos": 6,
+          "arWord": "لِبْنًا",
+          "strongsId": "H2561",
+          "origPos": 6,
+          "origMorph": null,
+          "locator": "OSHB:B1.C11.V3.w6",
+          "failedAxes": "L+S+M+O"
+        },
+        {
+          "vk": "1:31:18",
+          "arPos": 9,
+          "arWord": "اقْتَنَى",
+          "strongsId": "H7069",
+          "origPos": 9,
+          "origMorph": null,
+          "locator": "OSHB:B1.C31.V18.w9",
+          "failedAxes": "L+S+M"
+        }
+      ],
+      "pctOfAlerted": 0.127
+    },
+    {
+      "category": "VAN_DYCK_ADDITION_OR_AR_SYNTACTIC_ALERT",
+      "count": 10,
+      "byLang": {
+        "hebrew": 6,
+        "aramaic": 2,
+        "greek": 2
+      },
+      "fixability": "TRANSLATION_OR_EDITION_DIVERGENCE",
+      "description": "Arabic word has no Strongs ID (Van Dyck grammatical addition) or alerted ar_syntactic link.",
+      "samples": [
+        {
+          "vk": "1:3:18",
+          "arPos": 4,
+          "arWord": "لَكَ",
+          "strongsId": null,
+          "origPos": 4,
+          "origMorph": "HR/Sp2ms",
+          "locator": "OSHB:B1.C3.V18.w4",
+          "failedAxes": "L+M"
+        },
+        {
+          "vk": "1:22:16",
+          "arPos": 2,
+          "arWord": "بِذَاتِي",
+          "strongsId": null,
+          "origPos": 2,
+          "origMorph": "HR/Sp1cs",
+          "locator": "OSHB:B1.C22.V16.w2",
+          "failedAxes": "L+M"
+        },
+        {
+          "vk": "1:22:16",
+          "arPos": 7,
+          "arWord": "مِنْ",
+          "strongsId": null,
+          "origPos": 6,
+          "origMorph": "HC",
+          "locator": "OSHB:B1.C22.V16.w6-w8",
+          "failedAxes": "L+S+O"
+        }
+      ],
+      "pctOfAlerted": 0.0047
+    }
+  ],
+  "grandGapResolution": {
+    "totalAlerted": 211066,
+    "fixabilityTotals": {
+      "FIXABLE_GENERAL_RULE": 157184,
+      "STANDARD_STRICTNESS_OR_MULTI_MAPPING": 13774,
+      "TRANSLATION_OR_EDITION_DIVERGENCE": 40108
+    },
+    "fixabilityPctOfAlerted": {
+      "FIXABLE_GENERAL_RULE": 74.47,
+      "STANDARD_STRICTNESS_OR_MULTI_MAPPING": 6.53,
+      "TRANSLATION_OR_EDITION_DIVERGENCE": 19
+    }
+  },
+  "quickWinsForV147": [
+    {
+      "category": "EXACT_TRIPLE_SHIFTED_OCCUPIED_BY_ALERTED",
+      "count": 107164,
+      "pctOfAlerted": 50.7727,
+      "byLang": {
+        "hebrew": 82160,
+        "aramaic": 1046,
+        "greek": 23958
+      },
+      "description": "Unique exact-triple match in verse at another position, blocked by an alerted occupant (resolvable by general chain/cycle/block solver)."
+    },
+    {
+      "category": "EXACT_TRIPLE_REPEATED_IN_VERSE",
+      "count": 15858,
+      "pctOfAlerted": 7.5133,
+      "byLang": {
+        "hebrew": 11432,
+        "aramaic": 201,
+        "greek": 4225
+      },
+      "description": "Exact-triple matches >= 2 tokens in the verse (requires bipartite/monotonic multi-occurrence disambiguation)."
+    },
+    {
+      "category": "SHIFTED_STRONGS_REPEATED_DIFF_SURFACE",
+      "count": 7847,
+      "pctOfAlerted": 3.7178,
+      "byLang": {
+        "hebrew": 5130,
+        "aramaic": 132,
+        "greek": 2585
+      },
+      "description": "Strongs matches >= 2 tokens in the verse with bare/different orig_surface (repeated lemma + surface normalization needed)."
+    },
+    {
+      "category": "LEMMA_ZERO_MATCH_D1_EXACT_SURFACE",
+      "count": 5622,
+      "pctOfAlerted": 2.6636,
+      "byLang": {
+        "hebrew": 5409,
+        "aramaic": 213,
+        "greek": 0
+      },
+      "description": "Strongs absent from verse, but exact consonant surface matches an OSHB token (D1 Strongs-pair mismatch)."
+    },
+    {
+      "category": "SHIFTED_STRONGS_UNIQUE_DIFF_SURFACE_OCCUPIED",
+      "count": 5294,
+      "pctOfAlerted": 2.5082,
+      "byLang": {
+        "hebrew": 5088,
+        "aramaic": 179,
+        "greek": 27
+      },
+      "description": "Unique Strongs match in verse at an occupied position with bare/different orig_surface."
+    },
+    {
+      "category": "EXACT_TRIPLE_SHIFTED_FREE_GUARDED",
+      "count": 4579,
+      "pctOfAlerted": 2.1695,
+      "byLang": {
+        "hebrew": 2202,
+        "aramaic": 23,
+        "greek": 2354
+      },
+      "description": "Unique exact-triple match at a free position, deferred by anchor-crossing, Vav-parity, or witness guard."
+    },
+    {
+      "category": "IN_PLACE_STRONGS_MATCH_NULL_MORPH",
+      "count": 3538,
+      "pctOfAlerted": 1.6763,
+      "byLang": {
+        "hebrew": 2762,
+        "aramaic": 46,
+        "greek": 730
+      },
+      "description": "Row is already at the correct source position with matching Strongs, failing multi-axis because orig_morphology IS NULL and/or surface/locator differs."
+    },
+    {
+      "category": "SINGLE_AXIS_LOCATOR_ONLY",
+      "count": 3169,
+      "pctOfAlerted": 1.5014,
+      "byLang": {
+        "hebrew": 2976,
+        "aramaic": 27,
+        "greek": 166
+      },
+      "description": "Row already passes lexical, lemmaSurface, and morphology, failing ONLY sourceLocator (e.g. non-canonical format, BHS versification offset, or missing locator)."
+    },
+    {
+      "category": "IN_PLACE_STRONGS_MATCH_NONNULL_MISMATCH",
+      "count": 1348,
+      "pctOfAlerted": 0.6387,
+      "byLang": {
+        "hebrew": 1126,
+        "aramaic": 43,
+        "greek": 179
+      },
+      "description": "Row is already at the correct source position with matching Strongs and non-NULL morph, failing on surface+morph or surface+locator."
+    }
+  ]
+}

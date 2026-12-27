@@ -7699,6 +7699,131 @@ try {
     'Gate 184 (Engine v1.45 Negative Guards): Gen 14:6 compound-name split, Ara Vav-parity, Ara repeated, Ara non-NULL morph, & D4 TR-lock telemetry ALL strictly ENFORCED',
     JSON.stringify({ cmp: neg184_cmpName.rejected, vav: neg184_araVav.rejected, rep: neg184_araRep.rejected, morph: neg184_araMorph.rejected, d4Tele: g184_tele })
   );
+
+  // ============================================================================
+  // GATES 185–186: Engine v1.46 Deterministic Automated Batch Miner (Positive & Negative)
+  // ============================================================================
+  const v146 = require('./engine_v1_46_batch_miner.cjs');
+  const g185Wit = buildGate125RealWitnessIndex(['H4428', 'H1840', 'H589', 'H113', 'H5414', 'H6307', 'H5999', 'H1471']);
+
+  // 1) D1 free mined pair (N>=3): Jer 28:1 #7 مُلْكِ H4427 -> H4428
+  const g185_jer281_toks = oshbByBook[24].get('Jer.28.1');
+  const g185_jer281_row = {
+    id: 'g185-d1', book: 24, ch: 28, vs: 1, vk: '24:28:1', arPos: 7, arWord: 'مُلْكِ', origPos: 7,
+    strongsId: 'H4427', origWord: 'מָלַךְ', origSurface: 'מֶֽלֶךְ', origMorph: null, morphPos: 'noun',
+    locator: 'OSHB:B24.C28.V1.w7', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+    wms: [{ id: 1851, strongsId: 'H4427', origPos: 7, role: 'primary', origComponent: 'מֶֽלֶךְ', origMorph: null, morphSource: 'oshb_wlc' }],
+    st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+  };
+  const pos185_d1Free = v146.mineVersePairsV146({
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 24, ch: 28, vs: 1, bhsCh: 28, bhsVs: 1, lang: 'hebrew',
+    tokens: g185_jer281_toks, rows: [g185_jer281_row], isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+  });
+
+  // 2) D1 atomic 2-row chain (N>=3): Dan 10:2 #5 دَانِيآلَ (H1841->H1840)->w4 + #4 أَنَا (H589)->w3
+  const g185_dan102_toks = oshbByBook[27].get('Dan.10.2');
+  const g185_dan102_rows = [
+    {
+      id: 'g185-c1', book: 27, ch: 10, vs: 2, vk: '27:10:2', arPos: 4, arWord: 'أَنَا', origPos: 4,
+      strongsId: 'H589', origWord: 'אֲנִי', origSurface: 'אֲנִי', origMorph: null, morphPos: 'pronoun',
+      locator: 'OSHB:B27.C10.V2.w4', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1852, strongsId: 'H589', origPos: 4, role: 'primary', origComponent: 'אֲנִי', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false }
+    },
+    {
+      id: 'g185-c2', book: 27, ch: 10, vs: 2, vk: '27:10:2', arPos: 5, arWord: 'دَانِيآلَ', origPos: 5,
+      strongsId: 'H1841', origWord: 'דָּנִיֵּאל', origSurface: 'דָֽנִיֵּאל', origMorph: null, morphPos: 'proper_noun',
+      locator: 'OSHB:B27.C10.V2.w5', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1853, strongsId: 'H1841', origPos: 5, role: 'primary', origComponent: 'דָֽנִיֵּאל', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false }
+    }
+  ];
+  const pos185_d1Chain = v146.mineVersePairsV146({
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 27, ch: 10, vs: 2, bhsCh: 10, bhsVs: 2, lang: 'hebrew',
+    tokens: g185_dan102_toks, rows: g185_dan102_rows, isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+  });
+
+  // 3) D2 atomic 2-cycle swap (N>=3): Exod 21:4 #3 سَيِّدُهُ (H136->H113)->w2 <-> #2 أَعْطَاهُ (H5414)->w3
+  const g185_ex214_toks = oshbByBook[2].get('Exod.21.4');
+  const pos185_d2Swap = v146.mineVersePairsV146({
+    mode: 'd2_hebrew', sliceName: 'slice2_d2_hebrew_mined_matres', book: 2, ch: 21, vs: 4, bhsCh: 21, bhsVs: 4, lang: 'hebrew',
+    tokens: g185_ex214_toks,
+    rows: [
+      {
+        id: 'g185-s1', book: 2, ch: 21, vs: 4, vk: '2:21:4', arPos: 2, arWord: 'أَعْطَاهُ', origPos: 2,
+        strongsId: 'H5414', origWord: 'נָתַן', origSurface: 'יִתֶּן', origMorph: 'HVqi3ms', morphPos: 'verb',
+        locator: 'OSHB:B02.C21.V4.w2', morphSource: 'oshb_wlc', relType: 'direct',
+        wms: [{ id: 1854, strongsId: 'H5414', origPos: 2, role: 'primary', origComponent: 'יִתֶּן', origMorph: 'HVqi3ms', morphSource: 'oshb_wlc' }],
+        st: { overall: false }
+      },
+      {
+        id: 'g185-s2', book: 2, ch: 21, vs: 4, vk: '2:21:4', arPos: 3, arWord: 'سَيِّدُهُ', origPos: 3,
+        strongsId: 'H136', origWord: 'אֲדֹנָי', origSurface: 'אֲדֹנָי', origMorph: null, morphPos: 'noun',
+        locator: 'OSHB:B02.C21.V4.w3', morphSource: 'oshb_wlc', relType: 'direct',
+        wms: [{ id: 1855, strongsId: 'H136', origPos: 3, role: 'primary', origComponent: 'אֲדֹנָי', origMorph: null, morphSource: 'oshb_wlc' }],
+        st: { overall: false }
+      }
+    ],
+    isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+  });
+
+  assert(
+    pos185_d1Free.moves.length === 1 && pos185_d1Free.moves[0].after.strongs_id === 'H4428' &&
+    pos185_d1Chain.moves.length === 2 && pos185_d1Chain.moves.every(m => m.verseSetSize === 2) &&
+    pos185_d2Swap.moves.length === 2 && pos185_d2Swap.moves.every(m => m.verseSetSize === 2),
+    'Gate 185 (Engine v1.46 Batch Miner Positive Unlocks): Jer 28:1 D1 free, Dan 10:2 atomic 2-row chain, & Exod 21:4 D2 adjacent content swap ALL ACCEPTED at N>=3',
+    JSON.stringify({ d1Free: pos185_d1Free.moves.length, d1Chain: pos185_d1Chain.moves.length, d2Swap: pos185_d2Swap.moves.length })
+  );
+
+  // Gate 186 Negative Guards (Engine v1.46 Automated Batch Miner):
+  // 1) Below minCleanWitnesses = 3 threshold MUST reject!
+  const lowWitIdx = { pairCount: new Map([['H4428|ملك', 2]]), pairVerseCount: new Map(), diacPosCount: new Map(), diacTotalCount: new Map() };
+  const neg186_lowWit = v146.mineVersePairsV146({
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 24, ch: 28, vs: 1, bhsCh: 28, bhsVs: 1, lang: 'hebrew',
+    tokens: g185_jer281_toks, rows: [g185_jer281_row], isProtected: false, witnessIdx: lowWitIdx, minCleanWitnesses: 3
+  });
+  // 2) Proper-noun compound-lemma mismatch: Gen 33:18 #16 أَرَامَ (אֲרָם -> H6307 פַּדָּן) MUST reject!
+  const neg186_cmpNp = v146.mineVersePairsV146({
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 1, ch: 33, vs: 18, bhsCh: 33, bhsVs: 18, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.33.18'),
+    rows: [{
+      id: 'g186-np', book: 1, ch: 33, vs: 18, vk: '1:33:18', arPos: 16, arWord: 'أَرَامَ', origPos: 16,
+      strongsId: 'H758', origWord: 'אֲרָם', origSurface: 'אֲרָם', origMorph: null, morphPos: 'proper_noun',
+      locator: 'OSHB:B01.C33.V18.w16', morphSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 1861, strongsId: 'H758', origPos: 16, role: 'primary' }], st: { overall: false }
+    }],
+    isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+  });
+  // 3) 2-cycle swap crossing Vav clause boundary: Ps 105:44 #4 وَتَعَبَ (HC/Ncbsc) <-> #5 الشُّعُوبِ MUST reject!
+  const neg186_vavSwap = v146.mineVersePairsV146({
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 19, ch: 105, vs: 44, bhsCh: 105, bhsVs: 44, lang: 'hebrew',
+    tokens: oshbByBook[19].get('Ps.105.44'),
+    rows: [
+      { id: 'g186-v1', book: 19, ch: 105, vs: 44, vk: '19:105:44', arPos: 4, arWord: 'وَتَعَبَ', origPos: 4, strongsId: 'H5998', origWord: 'עָמַל', origSurface: 'וַעֲמַל', origMorph: null, morphPos: 'noun', locator: 'OSHB:B19.C105.V44.w4', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1862, strongsId: 'H5998', origPos: 4, role: 'primary' }], st: { overall: false } },
+      { id: 'g186-v2', book: 19, ch: 105, vs: 44, vk: '19:105:44', arPos: 5, arWord: 'الشُّعُوبِ', origPos: 5, strongsId: 'H1471', origWord: 'גּוֹי', origSurface: 'גּוֹיִם', origMorph: 'HNcmpa', morphPos: 'noun', locator: 'OSHB:B19.C105.V44.w5', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1863, strongsId: 'H1471', origPos: 5, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+  });
+  // 4) Non-NULL morph overwrite MUST reject!
+  const neg186_nonNull = v146.mineVersePairsV146({
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 24, ch: 28, vs: 1, bhsCh: 28, bhsVs: 1, lang: 'hebrew',
+    tokens: g185_jer281_toks, rows: [{ ...g185_jer281_row, origMorph: 'HNcmsc' }], isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+  });
+  // 5) Clean-occupied target in Dan 10:2 MUST reject!
+  const neg186_cleanOcc = v146.mineVersePairsV146({
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 27, ch: 10, vs: 2, bhsCh: 10, bhsVs: 2, lang: 'hebrew',
+    tokens: g185_dan102_toks, rows: g185_dan102_rows.map(r => r.arPos === 4 ? { ...r, st: { overall: true } } : r), isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+  });
+
+  assert(
+    neg186_lowWit.moves.length === 0 && neg186_lowWit.rejected.some(x => String(x.reason).startsWith('DEFERRED_BELOW_MIN_WITNESS')) &&
+    neg186_cmpNp.moves.length === 0 && neg186_cmpNp.rejected.some(x => x.reason === 'DEFERRED_PROPER_NOUN_COMPOUND_LEMMA_MISMATCH') &&
+    neg186_vavSwap.moves.length === 0 && neg186_vavSwap.rejected.some(x => x.reason === 'DEFERRED_SWAP_CROSSES_VAV_CLAUSE_BOUNDARY') &&
+    neg186_nonNull.moves.length === 0 && neg186_nonNull.rejected.some(x => x.reason === 'DEFERRED_NON_NULL_MORPH') &&
+    neg186_cleanOcc.moves.length === 0 && neg186_cleanOcc.rejected.some(x => x.reason === 'DEFERRED_TARGET_OCCUPIED' || x.reason === 'DEFERRED_CROSSES_OR_INVERSION'),
+    'Gate 186 (Engine v1.46 Batch Miner Negative Guards): N<3 threshold, Gen 33:18 compound-Np mismatch, Ps 105:44 Vav-boundary swap, non-NULL morph, & clean-occupied target ALL strictly REJECTED',
+    JSON.stringify({ lowWit: neg186_lowWit.rejected, cmpNp: neg186_cmpNp.rejected, vavSwap: neg186_vavSwap.rejected, nonNull: neg186_nonNull.rejected, cleanOcc: neg186_cleanOcc.rejected })
+  );
 }
 
 console.log('\n================================================================================');
