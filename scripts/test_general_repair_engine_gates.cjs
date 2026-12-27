@@ -7215,6 +7215,100 @@ try {
     'Gate 176 (Engine v1.41 Negative Guards): D1 occupied, D2 non-NULL morph, Ara 3A collision, Ara false pair H5922->H5954, & Dan 5:19 repeated token ALL strictly REJECTED',
     JSON.stringify({ d1: neg176_d1Occ.rejected, d2: neg176_d2Morph.rejected, araCol: neg176_araCol.rejected, araFalse: neg176_araFalse.rejected, araRep: neg176_araRep.rejected })
   );
+
+  // ============================================================================
+  // GATES 177–178: Engine v1.42 Positive Unlocks, Negative Guards, & D3/D4 Telemetry
+  // ============================================================================
+  const v142 = require('./engine_v1_42_consolidated_slices.cjs');
+  const g177Wit = buildGate125RealWitnessIndex(['H272', 'H4004', 'H7109', 'H1420']);
+
+  // 1) Slice 1 D1 positive: Josh 21:41 #6 مُلْكِ w6 -> w5 H270 -> H272
+  const g177_josh2141_toks = oshbByBook[6].get('Josh.21.41');
+  const g177_josh2141_rows = [
+    {
+      id: 'g177-s1', book: 6, ch: 21, vs: 41, vk: '6:21:41', arPos: 6, arWord: 'مُلْكِ', origPos: 6,
+      strongsId: 'H270', origWord: 'אָחַז', origSurface: 'אֲחֻזַּת', origMorph: null, morphPos: 'verb',
+      locator: 'OSHB:B6.C21.V41.w6', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1701, strongsId: 'H270', origPos: 6, role: 'primary', origComponent: 'אֲחֻזַּת', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    }
+  ];
+  const pos177_s1 = v142.solveVerseSlice1D1HebV142({
+    sliceName: 'slice1_d1_hebrew_v142_verified_pairs', book: 6, ch: 21, vs: 41, bhsCh: 21, bhsVs: 41, lang: 'hebrew',
+    tokens: g177_josh2141_toks, rows: g177_josh2141_rows, isProtected: false, witnessIdx: g177Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 2) Slice 2 D2 matres positive: 2 Kgs 3:19 #7 مُخْتَارَةٍ H4005 -> H4004 (מִבְחָר -> מִבְחוֹר)
+  const g177_2kgs319_toks = oshbByBook[12].get('2Kgs.3.19');
+  const g177_2kgs319_rows = [
+    {
+      id: 'g177-s2', book: 12, ch: 3, vs: 19, vk: '12:3:19', arPos: 7, arWord: 'مُخْتَارَةٍ', origPos: 7,
+      strongsId: 'H4005', origWord: 'מִבְחָר', origSurface: 'מִבְחָר', origMorph: null, morphPos: 'noun',
+      locator: 'OSHB:B12.C3.V19.w7', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1702, strongsId: 'H4005', origPos: 7, role: 'primary', origComponent: 'מִבְחָר', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
+    }
+  ];
+  const pos177_s2 = v142.solveVerseSlice2D2MatresV142({
+    sliceName: 'slice2_d2_hebrew_v142_matres_pairs', book: 12, ch: 3, vs: 19, bhsCh: 3, bhsVs: 19, lang: 'hebrew',
+    tokens: g177_2kgs319_toks, rows: g177_2kgs319_rows, isProtected: false, witnessIdx: g177Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  // 3) Slice 4 D3/D4 telemetry tracking sanity
+  const g177_tele = { d3TotalRemaining: 0, d3NotUnique: 0, d3UnverifiedPair: 0, d4VerifiedStrongsTotalRemaining: 0, d4NotUnique: 0, d4TargetOccupied: 0, d4CrossesOrInversion: 0, d4OtherGuardDeferred: 0 };
+  v142.trackVerseSlice4D3D4Telemetry({
+    lang: 'hebrew', tokens: oshbByBook[4].get('Num.4.5'),
+    rows: [{ id: 'g177-t', book: 4, ch: 4, vs: 5, vk: '4:4:5', arPos: 9, arWord: 'السَّجْفِ', origPos: 9, strongsId: 'H4541', origWord: 'מָסָךְ', origSurface: 'מָסָךְ', origMorph: null, locator: 'OSHB:B4.C4.V5.w9', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1703, strongsId: 'H4541', origPos: 9, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, telemetry: g177_tele
+  });
+
+  assert(
+    pos177_s1.moves.length === 1 && pos177_s1.moves[0].after.orig_word_position === 5 && pos177_s1.moves[0].after.strongs_id === 'H272' &&
+    pos177_s2.moves.length === 1 && pos177_s2.moves[0].after.strongs_id === 'H4004' && pos177_s2.moves[0].after.orig_morphology === 'HNcmsa' &&
+    g177_tele.d3TotalRemaining === 1 && g177_tele.d3UnverifiedPair === 1,
+    'Gate 177 (Engine v1.42 Positive Unlocks & Telemetry): D1 Josh 21:41 H270->H272, D2 2Kgs 3:19 H4005->H4004, & D3/D4 Telemetry ALL ACCEPTED',
+    JSON.stringify({ s1: pos177_s1.moves.length, s2: pos177_s2.moves.length, tele: g177_tele })
+  );
+
+  // Gate 178 Negative Guards (Engine v1.42):
+  // 1) D1 target occupied at w5 MUST reject!
+  const neg178_d1Occ = v142.solveVerseSlice1D1HebV142({
+    sliceName: 'slice1_d1_hebrew_v142_verified_pairs', book: 6, ch: 21, vs: 41, bhsCh: 21, bhsVs: 41, lang: 'hebrew',
+    tokens: g177_josh2141_toks,
+    rows: [
+      ...g177_josh2141_rows,
+      { ...g177_josh2141_rows[0], id: 'g178-clean5', arPos: 5, origPos: 5, strongsId: 'H272', locator: 'OSHB:B06.C21.V41.w5', st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } }
+    ],
+    isProtected: false, witnessIdx: g177Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 2) D2 non-NULL morphology overwrite MUST reject!
+  const neg178_d2Morph = v142.solveVerseSlice2D2MatresV142({
+    sliceName: 'slice2_d2_hebrew_v142_matres_pairs', book: 12, ch: 3, vs: 19, bhsCh: 3, bhsVs: 19, lang: 'hebrew',
+    tokens: g177_2kgs319_toks,
+    rows: [{ ...g177_2kgs319_rows[0], id: 'g178-d2m', origMorph: 'HAamsa' }],
+    isProtected: false, witnessIdx: g177Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 3) Aramaic 3B repeated token in verse (Dan 5:19) MUST still reject in v1.42!
+  const neg178_araRep = v142.solveVerseSlice3AramaicV142({
+    sliceName: 'slice3_aramaic_v142_verified_3b_d2', book: 27, ch: 5, vs: 19, bhsCh: 5, bhsVs: 19, lang: 'aramaic',
+    tokens: oshbByBook[27].get('Dan.5.19'),
+    rows: [{
+      id: 'g178-ararep', book: 27, ch: 5, vs: 19, vk: '27:5:19', arPos: 23, arWord: 'شَاءَ', origPos: 23,
+      strongsId: 'H6633', origWord: 'צָבָא', origSurface: 'צָבָא', origMorph: null, morphPos: 'verb',
+      locator: 'OSHB:B27.C5.V19.w23', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+      wms: [{ id: 1704, strongsId: 'H6633', origPos: 23, role: 'primary', origComponent: 'צָבָא', origMorph: null, morphSource: 'oshb_wlc' }],
+      st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true }
+    }],
+    isProtected: false, witnessIdx: g177Wit, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+
+  assert(
+    neg178_d1Occ.moves.length === 0 && neg178_d1Occ.rejected.some(x => x.reason === 'DEFERRED_D1_TARGET_OCCUPIED') &&
+    neg178_d2Morph.moves.length === 0 && neg178_d2Morph.rejected.some(x => x.reason === 'DEFERRED_NON_NULL_MORPH_OVERWRITE_BLOCKED') &&
+    neg178_araRep.moves.length === 0 && neg178_araRep.rejected.some(x => x.reason === 'DEFERRED_ARA_3B_NOT_UNIQUE_IN_VERSE'),
+    'Gate 178 (Engine v1.42 Negative Guards): D1 occupied target, D2 non-NULL morph overwrite, & Ara 3B Dan 5:19 repeated token ALL strictly REJECTED',
+    JSON.stringify({ d1: neg178_d1Occ.rejected, d2: neg178_d2Morph.rejected, araRep: neg178_araRep.rejected })
+  );
 }
 
 console.log('\n================================================================================');
