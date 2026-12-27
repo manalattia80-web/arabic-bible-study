@@ -7704,20 +7704,41 @@ try {
   // GATES 185–186: Engine v1.46 Deterministic Automated Batch Miner (Positive & Negative)
   // ============================================================================
   const v146 = require('./engine_v1_46_batch_miner.cjs');
-  const g185Wit = buildGate125RealWitnessIndex(['H4428', 'H1840', 'H589', 'H113', 'H5414', 'H6307', 'H5999', 'H1471']);
+  const g185Wit = buildGate125RealWitnessIndex(['H6240', 'H4428', 'H1840', 'H589', 'H113', 'H5414', 'H6307', 'H5999', 'H1471']);
+  const g185DiacWit = {
+    diacPairCount: new Map([
+      ['H6240|عَشَر', 75],
+      ['H4428|مَلِك', 553],
+      ['H4467|مُلْك', 14],
+      ['H1840|دَانِيآل', 13],
+      ['H589|انَا', 427],
+      ['H113|سَيِّدُه', 15],
+      ['H5414|اعْطَاه', 22]
+    ]),
+    diacPairVerseCount: new Map(),
+    diacTotalCount: new Map([
+      ['عَشَر', 75],
+      ['مَلِك', 553],
+      ['مُلْك', 14],
+      ['دَانِيآل', 13],
+      ['انَا', 427],
+      ['سَيِّدُه', 15],
+      ['اعْطَاه', 22]
+    ])
+  };
 
-  // 1) D1 free mined pair (N>=3): Jer 28:1 #7 مُلْكِ H4427 -> H4428
-  const g185_jer281_toks = oshbByBook[24].get('Jer.28.1');
-  const g185_jer281_row = {
-    id: 'g185-d1', book: 24, ch: 28, vs: 1, vk: '24:28:1', arPos: 7, arWord: 'مُلْكِ', origPos: 7,
-    strongsId: 'H4427', origWord: 'מָלַךְ', origSurface: 'מֶֽלֶךְ', origMorph: null, morphPos: 'noun',
-    locator: 'OSHB:B24.C28.V1.w7', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
-    wms: [{ id: 1851, strongsId: 'H4427', origPos: 7, role: 'primary', origComponent: 'מֶֽלֶךְ', origMorph: null, morphSource: 'oshb_wlc' }],
+  // 1) D1 free mined pair (N>=3 + diacritized witness): 1Chr 12:13 #5 عَشَرَ H6235 -> H6240
+  const g185_1chr1213_toks = oshbByBook[13].get('1Chr.12.14');
+  const g185_1chr1213_row = {
+    id: 'g185-d1', book: 13, ch: 12, vs: 13, vk: '13:12:13', arPos: 5, arWord: 'عَشَرَ', origPos: 5,
+    strongsId: 'H6235', origWord: 'עֶשֶׂר', origSurface: 'עָשָֽׂר', origMorph: null, morphPos: 'numeral',
+    locator: 'OSHB:B13.C12.V13.w5', morphSource: 'oshb_wlc', verifiedSource: null, relType: 'direct',
+    wms: [{ id: 1851, strongsId: 'H6235', origPos: 5, role: 'primary', origComponent: 'עָשָֽׂר', origMorph: null, morphSource: 'oshb_wlc' }],
     st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: false }
   };
   const pos185_d1Free = v146.mineVersePairsV146({
-    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 24, ch: 28, vs: 1, bhsCh: 28, bhsVs: 1, lang: 'hebrew',
-    tokens: g185_jer281_toks, rows: [g185_jer281_row], isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 13, ch: 12, vs: 13, bhsCh: 12, bhsVs: 14, lang: 'hebrew',
+    tokens: g185_1chr1213_toks, rows: [g185_1chr1213_row], isProtected: false, witnessIdx: g185Wit, diacWitnessIdx: g185DiacWit, minCleanWitnesses: 3
   });
 
   // 2) D1 atomic 2-row chain (N>=3): Dan 10:2 #5 دَانِيآلَ (H1841->H1840)->w4 + #4 أَنَا (H589)->w3
@@ -7768,19 +7789,31 @@ try {
   });
 
   assert(
-    pos185_d1Free.moves.length === 1 && pos185_d1Free.moves[0].after.strongs_id === 'H4428' &&
+    pos185_d1Free.moves.length === 1 && pos185_d1Free.moves[0].after.strongs_id === 'H6240' &&
     pos185_d1Chain.moves.length === 2 && pos185_d1Chain.moves.every(m => m.verseSetSize === 2) &&
     pos185_d2Swap.moves.length === 2 && pos185_d2Swap.moves.every(m => m.verseSetSize === 2),
-    'Gate 185 (Engine v1.46 Batch Miner Positive Unlocks): Jer 28:1 D1 free, Dan 10:2 atomic 2-row chain, & Exod 21:4 D2 adjacent content swap ALL ACCEPTED at N>=3',
+    'Gate 185 (Engine v1.46.1 Batch Miner Positive Unlocks): 1Chr 12:13 D1 free, Dan 10:2 atomic 2-row chain, & Exod 21:4 D2 adjacent content swap ALL ACCEPTED at N>=3',
     JSON.stringify({ d1Free: pos185_d1Free.moves.length, d1Chain: pos185_d1Chain.moves.length, d2Swap: pos185_d2Swap.moves.length })
   );
 
-  // Gate 186 Negative Guards (Engine v1.46 Automated Batch Miner):
+  // Gate 186 Negative Guards (Engine v1.46.1 Automated Batch Miner):
   // 1) Below minCleanWitnesses = 3 threshold MUST reject!
-  const lowWitIdx = { pairCount: new Map([['H4428|ملك', 2]]), pairVerseCount: new Map(), diacPosCount: new Map(), diacTotalCount: new Map() };
+  const lowWitIdx = { pairCount: new Map([['H6240|عشر', 2]]), pairVerseCount: new Map(), diacPosCount: new Map(), diacTotalCount: new Map() };
   const neg186_lowWit = v146.mineVersePairsV146({
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 13, ch: 12, vs: 13, bhsCh: 12, bhsVs: 14, lang: 'hebrew',
+    tokens: g185_1chr1213_toks, rows: [g185_1chr1213_row], isProtected: false, witnessIdx: lowWitIdx, diacWitnessIdx: g185DiacWit, minCleanWitnesses: 3
+  });
+  // 1b) Jer 28:1 #7 مُلْكِ (mulki="reign") vs H4428 מֶלֶךְ (maliki="king") MUST reject via diacritic-sensitive witness guard!
+  const neg186_jer281Diac = v146.mineVersePairsV146({
     mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 24, ch: 28, vs: 1, bhsCh: 28, bhsVs: 1, lang: 'hebrew',
-    tokens: g185_jer281_toks, rows: [g185_jer281_row], isProtected: false, witnessIdx: lowWitIdx, minCleanWitnesses: 3
+    tokens: oshbByBook[24].get('Jer.28.1'),
+    rows: [{
+      id: 'g186-jer281', book: 24, ch: 28, vs: 1, vk: '24:28:1', arPos: 7, arWord: 'مُلْكِ', origPos: 7,
+      strongsId: 'H4427', origWord: 'מָלַךְ', origSurface: 'מֶֽלֶךְ', origMorph: null, morphPos: 'noun',
+      locator: 'OSHB:B24.C28.V1.w7', morphSource: 'oshb_wlc', relType: 'direct',
+      wms: [{ id: 1860, strongsId: 'H4427', origPos: 7, role: 'primary' }], st: { overall: false }
+    }],
+    isProtected: false, witnessIdx: g185Wit, diacWitnessIdx: g185DiacWit, minCleanWitnesses: 3
   });
   // 2) Proper-noun compound-lemma mismatch: Gen 33:18 #16 أَرَامَ (אֲרָם -> H6307 פַּדָּן) MUST reject!
   const neg186_cmpNp = v146.mineVersePairsV146({
@@ -7806,23 +7839,24 @@ try {
   });
   // 4) Non-NULL morph overwrite MUST reject!
   const neg186_nonNull = v146.mineVersePairsV146({
-    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 24, ch: 28, vs: 1, bhsCh: 28, bhsVs: 1, lang: 'hebrew',
-    tokens: g185_jer281_toks, rows: [{ ...g185_jer281_row, origMorph: 'HNcmsc' }], isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+    mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 13, ch: 12, vs: 13, bhsCh: 12, bhsVs: 14, lang: 'hebrew',
+    tokens: g185_1chr1213_toks, rows: [{ ...g185_1chr1213_row, origMorph: 'HAcmsa' }], isProtected: false, witnessIdx: g185Wit, diacWitnessIdx: g185DiacWit, minCleanWitnesses: 3
   });
   // 5) Clean-occupied target in Dan 10:2 MUST reject!
   const neg186_cleanOcc = v146.mineVersePairsV146({
     mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book: 27, ch: 10, vs: 2, bhsCh: 10, bhsVs: 2, lang: 'hebrew',
-    tokens: g185_dan102_toks, rows: g185_dan102_rows.map(r => r.arPos === 4 ? { ...r, st: { overall: true } } : r), isProtected: false, witnessIdx: g185Wit, minCleanWitnesses: 3
+    tokens: g185_dan102_toks, rows: g185_dan102_rows.map(r => r.arPos === 4 ? { ...r, st: { overall: true } } : r), isProtected: false, witnessIdx: g185Wit, diacWitnessIdx: g185DiacWit, minCleanWitnesses: 3
   });
 
   assert(
     neg186_lowWit.moves.length === 0 && neg186_lowWit.rejected.some(x => String(x.reason).startsWith('DEFERRED_BELOW_MIN_WITNESS')) &&
+    neg186_jer281Diac.moves.length === 0 && neg186_jer281Diac.rejected.some(x => String(x.reason).startsWith('DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH')) &&
     neg186_cmpNp.moves.length === 0 && neg186_cmpNp.rejected.some(x => x.reason === 'DEFERRED_PROPER_NOUN_COMPOUND_LEMMA_MISMATCH') &&
     neg186_vavSwap.moves.length === 0 && neg186_vavSwap.rejected.some(x => x.reason === 'DEFERRED_SWAP_CROSSES_VAV_CLAUSE_BOUNDARY') &&
     neg186_nonNull.moves.length === 0 && neg186_nonNull.rejected.some(x => x.reason === 'DEFERRED_NON_NULL_MORPH') &&
     neg186_cleanOcc.moves.length === 0 && neg186_cleanOcc.rejected.some(x => x.reason === 'DEFERRED_TARGET_OCCUPIED' || x.reason === 'DEFERRED_CROSSES_OR_INVERSION'),
-    'Gate 186 (Engine v1.46 Batch Miner Negative Guards): N<3 threshold, Gen 33:18 compound-Np mismatch, Ps 105:44 Vav-boundary swap, non-NULL morph, & clean-occupied target ALL strictly REJECTED',
-    JSON.stringify({ lowWit: neg186_lowWit.rejected, cmpNp: neg186_cmpNp.rejected, vavSwap: neg186_vavSwap.rejected, nonNull: neg186_nonNull.rejected, cleanOcc: neg186_cleanOcc.rejected })
+    'Gate 186 (Engine v1.46.1 Batch Miner Negative Guards): N<3 threshold, Jer 28:1 مُلْكِ vs H4428 diacritic mismatch, Gen 33:18 compound-Np, Ps 105:44 Vav-boundary swap, non-NULL morph, & clean-occupied target ALL strictly REJECTED',
+    JSON.stringify({ lowWit: neg186_lowWit.rejected, jer281Diac: neg186_jer281Diac.rejected, cmpNp: neg186_cmpNp.rejected, vavSwap: neg186_vavSwap.rejected, nonNull: neg186_nonNull.rejected, cleanOcc: neg186_cleanOcc.rejected })
   );
 }
 

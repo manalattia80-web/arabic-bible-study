@@ -12,28 +12,28 @@
   "batchMinerThresholdTelemetry": {
     "appliedThreshold": 3,
     "minCleanWitnesses_2_dryRunOnly": {
-      "totalRows": 30,
-      "slice1_d1_hebrew": 24,
+      "totalRows": 23,
+      "slice1_d1_hebrew": 17,
       "slice2_d2_hebrew": 6,
       "slice3_aramaic": 0,
-      "distinctPairs": 23
+      "distinctPairs": 16
     },
     "minCleanWitnesses_3_APPLIED": {
-      "totalRows": 26,
-      "slice1_d1_hebrew": 20,
+      "totalRows": 20,
+      "slice1_d1_hebrew": 14,
       "slice2_d2_hebrew": 6,
       "slice3_aramaic": 0,
-      "distinctPairs": 19
+      "distinctPairs": 13
     },
     "minCleanWitnesses_5_dryRunOnly": {
-      "totalRows": 15,
-      "slice1_d1_hebrew": 13,
+      "totalRows": 11,
+      "slice1_d1_hebrew": 9,
       "slice2_d2_hebrew": 2,
       "slice3_aramaic": 0,
-      "distinctPairs": 11
+      "distinctPairs": 7
     }
   },
-  "distinctMinedPairsApplied": 19,
+  "distinctMinedPairsApplied": 13,
   "topMinedPairsApplied": [
     {
       "pair": "H7253->H7251",
@@ -60,15 +60,7 @@
       "count": 1
     },
     {
-      "pair": "H5716->H5718",
-      "count": 1
-    },
-    {
       "pair": "H557->H558",
-      "count": 1
-    },
-    {
-      "pair": "H6016->H6018",
       "count": 1
     },
     {
@@ -84,19 +76,7 @@
       "count": 1
     },
     {
-      "pair": "H6942->H6918",
-      "count": 1
-    },
-    {
       "pair": "H2637->H2638",
-      "count": 1
-    },
-    {
-      "pair": "H2428->H2426",
-      "count": 1
-    },
-    {
-      "pair": "H4427->H4428",
       "count": 1
     },
     {
@@ -106,10 +86,6 @@
     {
       "pair": "H5695->H5699",
       "count": 1
-    },
-    {
-      "pair": "H2896->H2900",
-      "count": 1
     }
   ],
   "explicitlyOutOfScopeDeferred": {
@@ -118,7 +94,7 @@
     "van_dyck_additions": 12320,
     "tr_vs_sblgnt_edition_differences": 2311
   },
-  "elapsedMs": 66947,
+  "elapsedMs": 75266,
   "deferredReasonsBySlice": {
     "slice1": {
       "DEFERRED_CROSSES_OR_INVERSION": 2120,
@@ -173,7 +149,9 @@
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=حَلَفْتَ,targetPos=noun,cleanTot=5)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=يَفْرَحُونَ,targetPos=adjective,cleanTot=10)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COPULA_NON_VERB_SOURCE(ar=وكان,pos=proper_noun)": 1,
+      "DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH(ar=عَدَايَا,target=H5718,diacPair=0,diacAll=0)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=عَبْدِي,targetPos=proper_noun,cleanTot=34)": 1,
+      "DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH(ar=وَعُمْرِي,target=H6018,diacPair=0,diacAll=1)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=لِلاَّوِيِّينَ,targetPos=proper_noun,cleanTot=15)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_COMPLEMENTIZER_SOURCE_MISMATCH(ar=ان,pos=noun)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=لَكُمْ,targetPos=particle,cleanTot=185)": 1,
@@ -183,15 +161,18 @@
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=الْمُقَدَّسَةِ,targetPos=verb,cleanTot=8)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=رَؤُوفٌ,targetPos=noun,cleanTot=6)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=يَقُولُونَ,targetPos=noun,cleanTot=61)": 1,
+      "DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH(ar=مَقْدَس,target=H6918,diacPair=0,diacAll=0)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_VOCATIVE_SOURCE_MISMATCH(ar=يا,pos=noun)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:REJECT_ARABIC_VOCATIVE_SOURCE_MISMATCH(ar=يا,pos=verb)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=هذِهِ,targetPos=particle,cleanTot=537)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=مَعْرِفَةِ,targetPos=verb,cleanTot=7)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=بَقِيَ,targetPos=noun,cleanTot=12)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=أَيْ,targetPos=particle,cleanTot=7)": 1,
+      "DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH(ar=بِجَيْش,target=H2426,diacPair=0,diacAll=6)": 1,
       "DEFERRED_BARE_HEBREW_DIRECT_OBJECT_MARKER_H853(ar=المعيي,morph=HTo)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=كَلاَمِهِ,targetPos=verb,cleanTot=6)": 1,
       "DEFERRED_BARE_HEBREW_DIRECT_OBJECT_MARKER_H853(ar=اي,morph=HTo)": 1,
+      "DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH(ar=مُلْك,target=H4428,diacPair=0,diacAll=11)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=تَأْتِي,targetPos=pronoun,cleanTot=66)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=أَكَمَةٍ,targetPos=verb,cleanTot=5)": 1,
       "DEFERRED_PURE_CONJ_ON_CONTENT_WORD(ar=خابور)": 1,
@@ -200,7 +181,8 @@
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=يَتِمَّ,targetPos=noun,cleanTot=7)": 1,
       "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=عَنِّي,targetPos=noun,cleanTot=44)": 1,
       "DEFERRED_NO_TARGET_LEMMA": 1,
-      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=كُلُّهَا,targetPos=particle,cleanTot=30)": 1
+      "DEFERRED_CONTEXTUAL_GUARD:DEFERRED_DIACRITIZED_POS_MISMATCH(ar=كُلُّهَا,targetPos=particle,cleanTot=30)": 1,
+      "DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH(ar=وَلِطُوبِيَّا,target=H2900,diacPair=0,diacAll=0)": 1
     },
     "slice2": {
       "DEFERRED_CROSSES_OR_INVERSION": 316,
@@ -253,18 +235,18 @@
   },
   "slices": {
     "slice1_d1_hebrew_mined_pairs": {
-      "rows": 20,
-      "verses": 18,
+      "rows": 14,
+      "verses": 12,
       "subSlices": {
-        "d1_hebrew_mined_free": 16,
+        "d1_hebrew_mined_free": 10,
         "d1_hebrew_mined_2row_chain": 4
       },
       "byLang": {
-        "hebrew": 20
+        "hebrew": 14
       },
       "diffPath": "scripts/engine_v1_46_slice1_d1_heb_diff.jsonl",
-      "diffSha256": "aa2eef1d55a77d3fc553a0bd8f828efd682a274100c21d3c0f9afc1b61a3fb3d",
-      "isolatedDbSha256": "e88492504d922e7d636cd8f454c527317d938c6d68fd8fffb132d2ab4fad463c",
+      "diffSha256": "ee9c01b792779b2bc1c4c6564cc370baba3f0e083675dc3ac848c9f4e8f01c08",
+      "isolatedDbSha256": "a724eeb61a265d8436162efc7b255dc4a72f56dd965cce4aa8627256b1d2b9cf",
       "protectedIdentical": {
         "identical": true,
         "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
@@ -304,19 +286,19 @@
       }
     },
     "union_all_three": {
-      "rows": 26,
-      "verses": 21,
+      "rows": 20,
+      "verses": 15,
       "subSlices": {
-        "d1_hebrew_mined_free": 16,
+        "d1_hebrew_mined_free": 10,
         "d1_hebrew_mined_2row_chain": 4,
         "d2_hebrew_mined_2cycle_swap": 6
       },
       "byLang": {
-        "hebrew": 26
+        "hebrew": 20
       },
       "diffPath": "scripts/engine_v1_46_union_frozen_diff.jsonl",
-      "diffSha256": "b4612f07a9037d96091e20f65d0dd125f36f875eae7367b8128e442fc7c6dbd7",
-      "isolatedDbSha256": "8e67c46b91a7f78c19cbf1625d47425f7f4e33b1db48ff050a13b9d3fe37a4eb",
+      "diffSha256": "205f152c8e1849b644295bb287ae7962c2fd30007403c688a4ffb38f38a20f00",
+      "isolatedDbSha256": "70ad4733af1813c2eb19360a3b1458ec4e8663a744b83fe3f0ae02230bf9962d",
       "protectedIdentical": {
         "identical": true,
         "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
@@ -329,10 +311,10 @@
     "hebrew": {
       "total": 320227,
       "cleanBefore": 163081,
-      "cleanAfter": 163107,
-      "netDelta": 26,
+      "cleanAfter": 163101,
+      "netDelta": 20,
       "pctBefore": 50.9267,
-      "pctAfter": 50.9348
+      "pctAfter": 50.9329
     },
     "aramaic": {
       "total": 4981,
@@ -355,10 +337,10 @@
     "hebrew": {
       "total": 320227,
       "cleanBefore": 162992,
-      "cleanAfter": 163107,
-      "netDelta": 115,
+      "cleanAfter": 163101,
+      "netDelta": 109,
       "pctBefore": 50.8989,
-      "pctAfter": 50.9348
+      "pctAfter": 50.9329
     },
     "aramaic": {
       "total": 4981,
@@ -379,19 +361,19 @@
   },
   "unionCleanSummary": {
     "cleanBeforeV145": 223285,
-    "cleanAfter": 223311,
-    "netCleanDeltaVsV145": 26,
+    "cleanAfter": 223305,
+    "netCleanDeltaVsV145": 20,
     "cleanBeforeV417": 223193,
-    "netCleanDeltaVsV417": 118,
+    "netCleanDeltaVsV417": 112,
     "pctBeforeV145": 51.4066,
     "pctBeforeV417": 51.3854,
-    "pctAfter": 51.4126,
-    "alertedAfter": 211040,
+    "pctAfter": 51.4112,
+    "alertedAfter": 211046,
     "completeVersesBeforeV145": 3140,
     "completeVersesBeforeV417": 3131,
-    "completeVersesAfter": 3143,
-    "completeVersesDeltaVsV145": 3,
-    "completeVersesDeltaVsV417": 12,
+    "completeVersesAfter": 3142,
+    "completeVersesDeltaVsV145": 2,
+    "completeVersesDeltaVsV417": 11,
     "b20Result": "311/311",
     "automatedDatabaseAudit": "PASS"
   }

@@ -93,6 +93,42 @@ function extractOshbNumbers(raw) {
 function stripMatres(s) { return stripHebrewDiacritics(s || '').replace(/[וי]/g, ''); }
 function hasArabicVavPrefix(arWord) { const c = canonArabicWord(arWord); return c.startsWith('و') || c.startsWith('ف'); }
 function hasHebrewVavMorph(morph) { return Boolean(morph && /^[HA]C\//.test(String(morph))); }
+
+/**
+ * Preserves meaning-bearing internal Arabic diacritics (fatha/damma/kasra/sukun/shadda on non-final letters)
+ * while stripping punctuation, tatweel, and final case-ending harakat/tanwin on the last letter.
+ * Distinguishes e.g. مُلْكِ ("reign/kingdom" -> مُلْك) from مَلِكِ ("king" -> مَلِك).
+ */
+function arabicInternalDiacKey(arWord) {
+  let s = String(arWord || '').trim()
+    .replace(/[^\u0621-\u0652\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي');
+  // Strip trailing case-ending vowels/tanwin/sukun on the final letter (keep shadda if any)
+  s = s.replace(/[\u064B-\u0650\u0652\u0670]+$/g, '');
+  return s;
+}
+function hasInternalArabicDiacritics(diacKey) {
+  return /[\u064E-\u0652]/.test(diacKey || '');
+}
+function buildDiacritizedCleanWitnessIndexV146(allRows) {
+  const diacPairCount = new Map();
+  const diacPairVerseCount = new Map();
+  const diacTotalCount = new Map();
+  for (const r of allRows) {
+    if (!r.st || !r.st.overall || !r.strongsId || !r.arWord) continue;
+    const dk = arabicInternalDiacKey(r.arWord);
+    if (!dk || !hasInternalArabicDiacritics(dk)) continue;
+    const sid = normStrongs(r.strongsId);
+    if (!sid) continue;
+    const pk = `${sid}|${dk}`;
+    diacPairCount.set(pk, (diacPairCount.get(pk) || 0) + 1);
+    const pvk = `${pk}|${r.vk}`;
+    diacPairVerseCount.set(pvk, (diacPairVerseCount.get(pvk) || 0) + 1);
+    diacTotalCount.set(dk, (diacTotalCount.get(dk) || 0) + 1);
+  }
+  return { diacPairCount, diacPairVerseCount, diacTotalCount };
+}
 function getRowClaimedPositions(r) {
   const s = new Set();
   if (r.origPos > 0) s.add(r.origPos);
@@ -116,7 +152,8 @@ function isInPlaceFreeOfOtherClaims(r, pos, rows) {
 }
 
 // Strict automated miner guard: requires direct outside-verse clean witness >= minCleanWitnesses
-function checkBatchMinerGuardsV146({ r, tok, lang, witnessIdx, overrideStrongsId, minCleanWitnesses }) {
+// AND diacritic-sensitive Arabic lexical witness agreement (prevents homograph conflation like مُلْكِ vs مَلِكِ).
+function checkBatchMinerGuardsV146({ r, tok, lang, witnessIdx, diacWitnessIdx, overrideStrongsId, minCleanWitnesses }) {
   const strongsCheck = normStrongs(overrideStrongsId || r.strongsId);
   const effMorph = r.origMorph || (tok && tok.morph) || '';
   const arC = canonArabicWord(r.arWord || '');
@@ -139,6 +176,24 @@ function checkBatchMinerGuardsV146({ r, tok, lang, witnessIdx, overrideStrongsId
   if (!g.ok) return { ok: false, reason: g.reason || 'DEFERRED_CONTEXTUAL_GUARD' };
   const wc = g.witnessCount || 0;
   if (wc < minCleanWitnesses) return { ok: false, reason: `DEFERRED_BELOW_MIN_WITNESS(min=${minCleanWitnesses},got=${wc})`, witnessCount: wc };
+
+  // Diacritic-sensitive Arabic lexical witness guard (v1.46.1):
+  // When the Arabic word carries internal diacritics AND the diacritized index is provided,
+  // verify that the vocalized form itself is attested for targetSid (blocks e.g. مُلْكِ -> H4428 مَلِكِ).
+  if (diacWitnessIdx && diacWitnessIdx.diacPairCount) {
+    const dk = arabicInternalDiacKey(r.arWord);
+    if (dk && hasInternalArabicDiacritics(dk)) {
+      const pk = `${strongsCheck}|${dk}`;
+      const diacTotForPair = (diacWitnessIdx.diacPairCount.get(pk) || 0) - (diacWitnessIdx.diacPairVerseCount.get(`${pk}|${r.vk}`) || 0);
+      const diacTotAll = diacWitnessIdx.diacTotalCount.get(dk) || 0;
+      if (diacTotForPair < 1) {
+        return { ok: false, reason: `DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH(ar=${dk},target=${strongsCheck},diacPair=0,diacAll=${diacTotAll})` };
+      }
+      if (diacTotAll >= 5 && (diacTotForPair / diacTotAll) < 0.05) {
+        return { ok: false, reason: `DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH(ar=${dk},target=${strongsCheck},diacPair=${diacTotForPair},diacAll=${diacTotAll})` };
+      }
+    }
+  }
   return { ok: true, witnessCount: wc };
 }
 
@@ -203,7 +258,7 @@ function buildDiffRecordV146({
  */
 function mineVersePairsV146({
   mode, sliceName, book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected,
-  witnessIdx, minCleanWitnesses = 3, excludeRowIds, reservedTargetPositions
+  witnessIdx, diacWitnessIdx, minCleanWitnesses = 3, excludeRowIds, reservedTargetPositions
 }) {
   if (isProtected) return { moves: [], rejected: [], minedPairs: [] };
   if ((mode === 'd1_hebrew' || mode === 'd2_hebrew') && lang !== 'hebrew') return { moves: [], rejected: [], minedPairs: [] };
@@ -288,7 +343,7 @@ function mineVersePairsV146({
 
     // Path A: Free slot
     if (slotFree && !localTargets.has(t.pos) && !(reservedTargetPositions && reservedTargetPositions.has(t.pos))) {
-      const g = checkBatchMinerGuardsV146({ r, tok: t, lang, witnessIdx, overrideStrongsId: targetSid, minCleanWitnesses });
+      const g = checkBatchMinerGuardsV146({ r, tok: t, lang, witnessIdx, diacWitnessIdx, overrideStrongsId: targetSid, minCleanWitnesses });
       if (!g.ok) { rejected.push({ arPos: r.arPos, reason: g.reason }); continue; }
       const rec = buildDiffRecordV146({
         slice: sliceName, subSlice: `${mode}_mined_free`,
@@ -351,9 +406,9 @@ function mineVersePairsV146({
       rejected.push({ arPos: r.arPos, reason: 'DEFERRED_CANONICAL_LOCATOR' }); continue;
     }
 
-    const gR = checkBatchMinerGuardsV146({ r, tok: t, lang, witnessIdx, overrideStrongsId: targetSid, minCleanWitnesses });
+    const gR = checkBatchMinerGuardsV146({ r, tok: t, lang, witnessIdx, diacWitnessIdx, overrideStrongsId: targetSid, minCleanWitnesses });
     if (!gR.ok) { rejected.push({ arPos: r.arPos, reason: gR.reason }); continue; }
-    const gO = checkBatchMinerGuardsV146({ r: o, tok: oTok, lang, witnessIdx, overrideStrongsId: oNorm, minCleanWitnesses: 1 });
+    const gO = checkBatchMinerGuardsV146({ r: o, tok: oTok, lang, witnessIdx, diacWitnessIdx, overrideStrongsId: oNorm, minCleanWitnesses: 1 });
     if (!gO.ok) { rejected.push({ arPos: r.arPos, reason: `DEFERRED_UNBLOCK_OCC:${gO.reason}` }); continue; }
 
     const vsId = `v146_${mode}_2row_${vk}_${++setIdx}`;
@@ -430,7 +485,7 @@ function main() {
     if (!wmsByMap.has(mid)) wmsByMap.set(mid, []);
     wmsByMap.get(mid).push({ id: +rid, strongsId: sid || null, origPos: opos ? +opos : null, role: role || null, linkOrder: +lord || 1, origComponent: comp || null, origMorph: om || null, morphSource: msrc || null });
   }
-  const byVerse = new Map();
+  const byVerse = new Map(), allRows = [];
   for (const l of fs.readFileSync(tmpWm, 'utf8').replace(/\r/g, '').split('\n')) {
     if (!l.trim()) continue;
     const p = l.split('\t');
@@ -445,7 +500,9 @@ function main() {
     };
     if (!byVerse.has(vk)) byVerse.set(vk, []);
     byVerse.get(vk).push(r);
+    allRows.push(r);
   }
+  const diacWitnessIdx = buildDiacritizedCleanWitnessIndexV146(allRows);
 
   // Run dry-run threshold comparison at minCleanWitnesses = 2, 3, 5
   const runThreshold = (minW) => {
@@ -470,14 +527,14 @@ function main() {
       };
 
       if (lang === 'hebrew') {
-        const r1 = mineVersePairsV146({ mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected: false, witnessIdx, minCleanWitnesses: minW, excludeRowIds: usedIds, reservedTargetPositions: usedTargets });
+        const r1 = mineVersePairsV146({ mode: 'd1_hebrew', sliceName: 'slice1_d1_hebrew_mined_pairs', book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected: false, witnessIdx, diacWitnessIdx, minCleanWitnesses: minW, excludeRowIds: usedIds, reservedTargetPositions: usedTargets });
         addM(s1, r1); for (const x of r1.rejected) incRej(deferred.slice1, x.reason);
-        const r2 = mineVersePairsV146({ mode: 'd2_hebrew', sliceName: 'slice2_d2_hebrew_mined_matres', book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected: false, witnessIdx, minCleanWitnesses: minW, excludeRowIds: usedIds, reservedTargetPositions: usedTargets });
+        const r2 = mineVersePairsV146({ mode: 'd2_hebrew', sliceName: 'slice2_d2_hebrew_mined_matres', book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected: false, witnessIdx, diacWitnessIdx, minCleanWitnesses: minW, excludeRowIds: usedIds, reservedTargetPositions: usedTargets });
         addM(s2, r2); for (const x of r2.rejected) incRej(deferred.slice2, x.reason);
       } else {
-        const r3a = mineVersePairsV146({ mode: 'ara_3b', sliceName: 'slice3_aramaic_mined_3b_d2', book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected: false, witnessIdx, minCleanWitnesses: minW, excludeRowIds: usedIds, reservedTargetPositions: usedTargets });
+        const r3a = mineVersePairsV146({ mode: 'ara_3b', sliceName: 'slice3_aramaic_mined_3b_d2', book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected: false, witnessIdx, diacWitnessIdx, minCleanWitnesses: minW, excludeRowIds: usedIds, reservedTargetPositions: usedTargets });
         addM(s3, r3a); for (const x of r3a.rejected) incRej(deferred.slice3, x.reason);
-        const r3b = mineVersePairsV146({ mode: 'ara_d2', sliceName: 'slice3_aramaic_mined_3b_d2', book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected: false, witnessIdx, minCleanWitnesses: minW, excludeRowIds: usedIds, reservedTargetPositions: usedTargets });
+        const r3b = mineVersePairsV146({ mode: 'ara_d2', sliceName: 'slice3_aramaic_mined_3b_d2', book, ch, vs, bhsCh, bhsVs, lang, tokens, rows, isProtected: false, witnessIdx, diacWitnessIdx, minCleanWitnesses: minW, excludeRowIds: usedIds, reservedTargetPositions: usedTargets });
         addM(s3, r3b); for (const x of r3b.rejected) incRej(deferred.slice3, x.reason);
       }
     }
@@ -599,5 +656,7 @@ if (require.main === module) main();
 module.exports = {
   mineVersePairsV146,
   checkBatchMinerGuardsV146,
+  arabicInternalDiacKey,
+  buildDiacritizedCleanWitnessIndexV146,
   APPLY_MIN_CLEAN_WITNESSES
 };
