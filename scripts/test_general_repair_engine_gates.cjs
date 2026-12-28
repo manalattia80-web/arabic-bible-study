@@ -8068,6 +8068,57 @@ try {
     'Gate 190 (Engine v1.47.1 Negative Guards): Gen 40:20, Prov 16:17, Rom 8:11, 1Cor 15:10, Mic 5:8, Matt 20:13, Rev 14:2, & Acts 24:9 ALL strictly REJECTED by general guards',
     JSON.stringify({ gen: neg190_gen4020.rejected, prov: neg190_prov1617.rejected, rom: neg190_rom811.rejected, cor: neg190_1cor1510.rejected, mic: neg190_mic58.rejected, matt: neg190_matt2013.rejected, rev: neg190_rev142.rejected, acts: neg190_acts249.rejected })
   );
+
+  // Gate 191: Engine v1.47.2 Negative Guards (Prep/Conj Long Jump & Verb Crossing, Conjunction-Kai on Adverb, TR-vs-SBLGNT Strongs Count Parity, Greek Bare Prep on Noun)
+  const g191Wit = buildGate125RealWitnessIndex(['H413', 'G1519', 'G2532', 'G2316', 'G4012']);
+  g191Wit.pairCount.set('H413|الي', 5);
+  g191Wit.pairCount.set('G1519|الي', 5);
+  g191Wit.pairCount.set('G2532|ايضا', 5);
+  g191Wit.pairCount.set('G2316|الها', 5);
+  g191Wit.pairCount.set('G4012|اشياء', 5);
+
+  const neg191_ezek2121 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 26, ch: 21, vs: 21, bhsCh: 21, bhsVs: 26, lang: 'hebrew',
+    tokens: oshbByBook[26].get('Ezek.21.26'),
+    rows: [{ id: 'g191-1', book: 26, ch: 21, vs: 21, vk: '26:21:21', arPos: 19, arWord: 'إِلَى', origPos: 19, strongsId: 'H413', origSurface: 'אֵל', origMorph: null, locator: 'OSHB:B26.C21.V26.w19', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1911, origPos: 19, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, witnessIdx: g191Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const neg191_acts719 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 44, ch: 7, vs: 19, bhsCh: 7, bhsVs: 19, lang: 'greek',
+    tokens: sblByBook[44].get('7:19'),
+    rows: [{ id: 'g191-2', book: 44, ch: 7, vs: 19, vk: '44:7:19', arPos: 6, arWord: 'إِلَى', origPos: 6, strongsId: 'G1519', origSurface: 'εἰς', origMorph: 'P- --------', locator: 'SBLGNT:B44.C7.V19.w6', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1912, origPos: 6, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, witnessIdx: g191Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const neg191_luke2315 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 42, ch: 23, vs: 15, bhsCh: 23, bhsVs: 15, lang: 'greek',
+    tokens: sblByBook[42].get('23:15'),
+    rows: [{ id: 'g191-3', book: 42, ch: 23, vs: 15, vk: '42:23:15', arPos: 3, arWord: 'أَيْضًا', origPos: 3, strongsId: 'G2532', origSurface: 'καὶ', origMorph: 'C- --------', locator: 'SBLGNT:B42.C23.V15.w3', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1913, origPos: 3, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, witnessIdx: g191Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const neg191_rev213 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 66, ch: 21, vs: 3, bhsCh: 21, bhsVs: 3, lang: 'greek',
+    tokens: sblByBook[66].get('21:3'),
+    rows: [
+      { id: 'g191-4-anc', book: 66, ch: 21, vs: 3, vk: '66:21:3', arPos: 20, arWord: 'نَفْسُهُ', origPos: 27, strongsId: 'G846', origSurface: 'αὐτὸς', origMorph: 'RP ----NSM-', locator: 'SBLGNT:B66.C21.V3.w27', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 19140, origPos: 27, role: 'primary' }], st: { overall: true } },
+      { id: 'g191-4', book: 66, ch: 21, vs: 3, vk: '66:21:3', arPos: 23, arWord: 'إِلهًا', origPos: 23, strongsId: 'G2316', origSurface: 'θεός', origMorph: null, locator: 'SBLGNT:B66.C21.V3.w23', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1914, origPos: 23, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g191Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const neg191_heb95 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 58, ch: 9, vs: 5, bhsCh: 9, bhsVs: 5, lang: 'greek',
+    tokens: sblByBook[58].get('9:5'),
+    rows: [{ id: 'g191-5', book: 58, ch: 9, vs: 5, vk: '58:9:5', arPos: 6, arWord: 'أَشْيَاءُ', origPos: 6, strongsId: 'G4012', origSurface: 'περὶ', origMorph: 'P- --------', locator: 'SBLGNT:B58.C9.V5.w6', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1915, origPos: 6, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, witnessIdx: g191Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  assert(
+    neg191_ezek2121.moves.length === 0 && neg191_ezek2121.rejected.some(x => x.reason === 'DEFERRED_FUNCTION_WORD_LONG_RELOCATION_JUMP') &&
+    neg191_acts719.moves.length === 0 && neg191_acts719.rejected.some(x => x.reason === 'DEFERRED_FUNCTION_WORD_LONG_RELOCATION_JUMP') &&
+    neg191_luke2315.moves.length === 0 && neg191_luke2315.rejected.some(x => x.reason === 'DEFERRED_GREEK_CONJUNCTION_KAI_ON_ARABIC_ADVERB') &&
+    neg191_rev213.moves.length === 0 && neg191_rev213.rejected.some(x => x.reason === 'DEFERRED_GREEK_TR_SBLGNT_STRONGS_COUNT_MISMATCH') &&
+    neg191_heb95.moves.length === 0 && neg191_heb95.rejected.some(x => x.reason === 'DEFERRED_GREEK_BARE_PREP_NON_PREP_ARABIC'),
+    'Gate 191 (Engine v1.47.2 Negative Guards): Ezek 21:21 #19, Acts 7:19 #6, Luke 23:15 #3, Rev 21:3 #23 (TR-vs-SBLGNT), & Heb 9:5 #6 ALL strictly REJECTED by general guards',
+    JSON.stringify({ ezek: neg191_ezek2121.rejected, acts: neg191_acts719.rejected, luke: neg191_luke2315.rejected, rev: neg191_rev213.rejected, heb: neg191_heb95.rejected })
+  );
 }
 
 console.log('\n================================================================================');

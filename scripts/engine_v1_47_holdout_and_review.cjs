@@ -1,6 +1,6 @@
 /**
  * scripts/engine_v1_47_holdout_and_review.cjs
- * Stratified 50-verse Holdout (R2) for Engine v1.47.1 strictly disjoint (0 overlap) from the 4,914 cumulative exclusions (including v1.47 R1).
+ * Stratified 50-verse Holdout (R3) for Engine v1.47.2 strictly disjoint (0 overlap) from the 4,964 cumulative exclusions (including v1.47 R1 & v1.47.1 R2).
  */
 const fs = require('fs');
 const path = require('path');
@@ -9,7 +9,7 @@ const { execFileSync } = require('child_process');
 const { loadAllSources, OT_BOOK_MAP, getBhsChapterVerse } = require('./full_66_books_audit_helpers.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
-const PREV_EXCL = path.join(ROOT, 'scripts/engine_v1_47_r1_holdout_exclusion_list.json');
+const PREV_EXCL = path.join(ROOT, 'scripts/engine_v1_47_r2_holdout_exclusion_list.json');
 const UNION_DIFF = path.join(ROOT, 'scripts/engine_v1_47_union_frozen_diff.jsonl');
 const BASE_STATUS = path.join(ROOT, 'scratch/v418_base_status.tsv');
 const AFTER_STATUS = path.join(ROOT, 'scratch/v1_47_union_status.tsv');
@@ -32,12 +32,12 @@ function loadStatus(p) {
   }
   return m;
 }
-function detScore(vk) { return crypto.createHash('sha256').update(`v1.47.1-holdout-r2|${vk}`).digest('hex'); }
+function detScore(vk) { return crypto.createHash('sha256').update(`v1.47.2-holdout-r3|${vk}`).digest('hex'); }
 
 function main() {
   const prevExclObj = JSON.parse(fs.readFileSync(PREV_EXCL, 'utf8'));
   const prevExclSet = new Set(prevExclObj.excludedKeys || []);
-  if (prevExclSet.size < 4914) throw new Error(`Expected >= 4914 previous exclusions, got ${prevExclSet.size}`);
+  if (prevExclSet.size < 4964) throw new Error(`Expected >= 4964 previous exclusions, got ${prevExclSet.size}`);
 
   const diffs = fs.readFileSync(UNION_DIFF, 'utf8').trim().split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
   const byVk = new Map();
@@ -107,17 +107,17 @@ function main() {
   }
 
   const newExcl = [...prevExclSet, ...picked.map(p => p.vk)].sort();
-  fs.writeFileSync(OUT_EXCL, JSON.stringify({ engine: 'Engine v1.47.1', generatedAt: new Date().toISOString(), previousRegistryCount: prevExclSet.size, v1_47_1HoldoutR2Added: picked.length, totalExcluded: newExcl.length, excludedKeys: newExcl }, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(OUT_EXCL, JSON.stringify({ engine: 'Engine v1.47.2', generatedAt: new Date().toISOString(), previousRegistryCount: prevExclSet.size, v1_47_2HoldoutR3Added: picked.length, totalExcluded: newExcl.length, excludedKeys: newExcl }, null, 2) + '\n', 'utf8');
 
   const report = {
-    engine: 'Engine v1.47.1', round: 'R2', targetSampleSize: TARGET_SAMPLE_SIZE,
+    engine: 'Engine v1.47.2', round: 'R3', targetSampleSize: TARGET_SAMPLE_SIZE,
     previousExclusionCount: prevExclSet.size, overlapWithPreviousExclusions: overlapCount,
     eligibleModifiedVerses: eligible.length, sampledVerses: picked.length, totalRowsInSample, cleanBefore, cleanAfter,
     netCleanGainInSample: cleanAfter - cleanBefore, regressedInSample: regressed, totalModifiedRowsInSample: totalModifiedInSample, verses: versesReport
   };
   fs.writeFileSync(OUT_REPORT, JSON.stringify(report, null, 2) + '\n', 'utf8');
 
-  console.log(`\n=== ENGINE v1.47.1 R2 HOLDOUT COMPLETE ===`);
+  console.log(`\n=== ENGINE v1.47.2 R3 HOLDOUT COMPLETE ===`);
   console.log(`Sampled: ${picked.length}/${eligible.length} eligible verses / ${totalRowsInSample} rows | clean ${cleanBefore} -> ${cleanAfter} (+${cleanAfter - cleanBefore}) | regressed=${regressed} | overlap=${overlapCount} | modifiedInSample=${totalModifiedInSample}`);
   console.log(`Updated cumulative exclusions: ${prevExclSet.size} -> ${newExcl.length}`);
 }

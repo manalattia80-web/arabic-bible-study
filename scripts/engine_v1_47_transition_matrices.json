@@ -2,7 +2,7 @@
   "engine": "Engine v1.47",
   "accreditedV418Commit": "a85b10cc2a70acdca743893f3d7a8223cf7b8f32",
   "accreditedV418DbSha256": "70ad4733af1813c2eb19360a3b1458ec4e8663a744b83fe3f0ae02230bf9962d",
-  "elapsedMs": 209026,
+  "elapsedMs": 553001,
   "b20Result": "311/311",
   "automatedDatabaseAudit": "PASS",
   "protectedIdentical": {
@@ -14,18 +14,18 @@
     "track1_whole_verse_exact_triple_chains_and_cycles": {
       "label": "track1_whole_verse_exact_triple_chains_and_cycles",
       "totalRows": 434351,
-      "modifiedRows": 376,
+      "modifiedRows": 337,
       "cleanBefore": 223305,
-      "cleanAfter": 223669,
-      "netCleanDelta": 364,
+      "cleanAfter": 223632,
+      "netCleanDelta": 327,
       "pctBefore": 51.4112,
-      "pctAfter": 51.495,
-      "alertedAfter": 210682,
+      "pctAfter": 51.4865,
+      "alertedAfter": 210719,
       "completeVersesBefore": 3142,
       "completeVersesAfter": 3157,
       "completeVersesDelta": 15,
-      "modifiedPassingAll4": 364,
-      "modifiedStillAlerted": 12,
+      "modifiedPassingAll4": 327,
+      "modifiedStillAlerted": 10,
       "stillAlertSample": [
         {
           "id": "67fb2130-ac3c-40f7-94df-16b12da18c05",
@@ -64,15 +64,6 @@
           "loc": true
         },
         {
-          "id": "c50b6eb9-2b5e-42aa-b2fc-8346c2837e79",
-          "vk": "42:1:41",
-          "lang": "greek",
-          "lex": true,
-          "surf": true,
-          "morph": false,
-          "loc": true
-        },
-        {
           "id": "802c7eee-76d0-4416-bf9b-b27a863674ee",
           "vk": "42:6:7",
           "lang": "greek",
@@ -93,15 +84,6 @@
         {
           "id": "de0daa0b-ab4f-4d53-8bed-fe56ec68002d",
           "vk": "42:17:26",
-          "lang": "greek",
-          "lex": true,
-          "surf": true,
-          "morph": false,
-          "loc": true
-        },
-        {
-          "id": "09c43c23-7f11-4604-bdfc-ad8b44d162af",
-          "vk": "43:1:45",
           "lang": "greek",
           "lex": true,
           "surf": true,
@@ -143,42 +125,42 @@
         "overall": {
           "pp": 223305,
           "pa": 0,
-          "ap": 364,
-          "aa": 210682
+          "ap": 327,
+          "aa": 210719
         },
         "lexical": {
           "pp": 233788,
           "pa": 0,
-          "ap": 376,
-          "aa": 200187
+          "ap": 337,
+          "aa": 200226
         },
         "lemmaSurface": {
           "pp": 229209,
           "pa": 0,
-          "ap": 375,
-          "aa": 204767
+          "ap": 336,
+          "aa": 204806
         },
         "morphology": {
           "pp": 233025,
           "pa": 0,
-          "ap": 356,
-          "aa": 200970
+          "ap": 319,
+          "aa": 201007
         },
         "sourceLocator": {
           "pp": 391686,
           "pa": 0,
-          "ap": 50,
-          "aa": 42615
+          "ap": 48,
+          "aa": 42617
         }
       },
       "byLang": {
         "hebrew": {
           "total": 320227,
           "cleanBefore": 163101,
-          "cleanAfter": 163372,
-          "netDelta": 271,
+          "cleanAfter": 163361,
+          "netDelta": 260,
           "pctBefore": 50.9329,
-          "pctAfter": 51.0176
+          "pctAfter": 51.0141
         },
         "aramaic": {
           "total": 4981,
@@ -191,14 +173,14 @@
         "greek": {
           "total": 109143,
           "cleanBefore": 58378,
-          "cleanAfter": 58471,
-          "netDelta": 93,
+          "cleanAfter": 58445,
+          "netDelta": 67,
           "pctBefore": 53.4876,
-          "pctAfter": 53.5728
+          "pctAfter": 53.549
         }
       },
       "regressions": [],
-      "isolatedDbSha256": "fa426bdd1cf2e571fc10409a0cf1c8f19585e0f613007d97bce2490dd49ba49e"
+      "isolatedDbSha256": "7a98178d07a30762a5fffe22cef1345d4118dc9c3d70d8805e564ba3e5eaa93e"
     },
     "track2_joint_unblock_repeated_and_diff_surface": {
       "label": "track2_joint_unblock_repeated_and_diff_surface",
@@ -293,17 +275,17 @@
     "track3_in_place_null_morph_and_canon_locator": {
       "label": "track3_in_place_null_morph_and_canon_locator",
       "totalRows": 434351,
-      "modifiedRows": 261,
+      "modifiedRows": 250,
       "cleanBefore": 223305,
-      "cleanAfter": 223564,
-      "netCleanDelta": 259,
+      "cleanAfter": 223553,
+      "netCleanDelta": 248,
       "pctBefore": 51.4112,
-      "pctAfter": 51.4708,
-      "alertedAfter": 210787,
+      "pctAfter": 51.4683,
+      "alertedAfter": 210798,
       "completeVersesBefore": 3142,
-      "completeVersesAfter": 3157,
-      "completeVersesDelta": 15,
-      "modifiedPassingAll4": 259,
+      "completeVersesAfter": 3156,
+      "completeVersesDelta": 14,
+      "modifiedPassingAll4": 248,
       "modifiedStillAlerted": 2,
       "stillAlertSample": [
         {
@@ -332,8 +314,8 @@
         "overall": {
           "pp": 223305,
           "pa": 0,
-          "ap": 259,
-          "aa": 210787
+          "ap": 248,
+          "aa": 210798
         },
         "lexical": {
           "pp": 233788,
@@ -344,14 +326,14 @@
         "lemmaSurface": {
           "pp": 229209,
           "pa": 0,
-          "ap": 154,
-          "aa": 204988
+          "ap": 144,
+          "aa": 204998
         },
         "morphology": {
           "pp": 233025,
           "pa": 0,
-          "ap": 253,
-          "aa": 201073
+          "ap": 242,
+          "aa": 201084
         },
         "sourceLocator": {
           "pp": 391686,
@@ -380,30 +362,30 @@
         "greek": {
           "total": 109143,
           "cleanBefore": 58378,
-          "cleanAfter": 58441,
-          "netDelta": 63,
+          "cleanAfter": 58430,
+          "netDelta": 52,
           "pctBefore": 53.4876,
-          "pctAfter": 53.5453
+          "pctAfter": 53.5353
         }
       },
       "regressions": [],
-      "isolatedDbSha256": "be39efc7de11c67102c1b92080372db3f72424244d4ee17a526feb3c0556811b"
+      "isolatedDbSha256": "6e253a38f284c2ed4dce2b106413b610ca77fb1428ae02b0b114f8d570b5b80d"
     },
     "track4_exact_triple_free_singletons": {
       "label": "track4_exact_triple_free_singletons",
       "totalRows": 434351,
-      "modifiedRows": 414,
+      "modifiedRows": 359,
       "cleanBefore": 223305,
-      "cleanAfter": 223712,
-      "netCleanDelta": 407,
+      "cleanAfter": 223658,
+      "netCleanDelta": 353,
       "pctBefore": 51.4112,
-      "pctAfter": 51.5049,
-      "alertedAfter": 210639,
+      "pctAfter": 51.4925,
+      "alertedAfter": 210693,
       "completeVersesBefore": 3142,
       "completeVersesAfter": 3147,
       "completeVersesDelta": 5,
-      "modifiedPassingAll4": 407,
-      "modifiedStillAlerted": 7,
+      "modifiedPassingAll4": 353,
+      "modifiedStillAlerted": 6,
       "stillAlertSample": [
         {
           "id": "4d40d1b6-d11c-46eb-9dd2-251e53092acf",
@@ -451,15 +433,6 @@
           "loc": true
         },
         {
-          "id": "9969b531-ddb0-43c3-8e7c-d8b9dce2a3a3",
-          "vk": "26:8:1",
-          "lang": "hebrew",
-          "lex": true,
-          "surf": true,
-          "morph": false,
-          "loc": true
-        },
-        {
           "id": "69120283-e0a4-4d3b-8ef4-e25a6ae1dabe",
           "vk": "40:10:4",
           "lang": "greek",
@@ -476,42 +449,42 @@
         "overall": {
           "pp": 223305,
           "pa": 0,
-          "ap": 407,
-          "aa": 210639
+          "ap": 353,
+          "aa": 210693
         },
         "lexical": {
           "pp": 233788,
           "pa": 0,
-          "ap": 413,
-          "aa": 200150
+          "ap": 358,
+          "aa": 200205
         },
         "lemmaSurface": {
           "pp": 229209,
           "pa": 0,
-          "ap": 414,
-          "aa": 204728
+          "ap": 359,
+          "aa": 204783
         },
         "morphology": {
           "pp": 233025,
           "pa": 0,
-          "ap": 394,
-          "aa": 200932
+          "ap": 344,
+          "aa": 200982
         },
         "sourceLocator": {
           "pp": 391686,
           "pa": 0,
-          "ap": 125,
-          "aa": 42540
+          "ap": 113,
+          "aa": 42552
         }
       },
       "byLang": {
         "hebrew": {
           "total": 320227,
           "cleanBefore": 163101,
-          "cleanAfter": 163362,
-          "netDelta": 261,
+          "cleanAfter": 163346,
+          "netDelta": 245,
           "pctBefore": 50.9329,
-          "pctAfter": 51.0144
+          "pctAfter": 51.0094
         },
         "aramaic": {
           "total": 4981,
@@ -524,30 +497,30 @@
         "greek": {
           "total": 109143,
           "cleanBefore": 58378,
-          "cleanAfter": 58523,
-          "netDelta": 145,
+          "cleanAfter": 58485,
+          "netDelta": 107,
           "pctBefore": 53.4876,
-          "pctAfter": 53.6205
+          "pctAfter": 53.5857
         }
       },
       "regressions": [],
-      "isolatedDbSha256": "364bc18d200dc85b6f2300370631770c7d6b3f5c8536ec923f91a41395213bf2"
+      "isolatedDbSha256": "c5875027b7e1ca7fef4f6d2f21afbee5d16af41adab555caf8a8546afd0a58ee"
     },
     "union_all_four": {
       "label": "union_all_four",
       "totalRows": 434351,
-      "modifiedRows": 1086,
+      "modifiedRows": 981,
       "cleanBefore": 223305,
-      "cleanAfter": 224369,
-      "netCleanDelta": 1064,
+      "cleanAfter": 224267,
+      "netCleanDelta": 962,
       "pctBefore": 51.4112,
-      "pctAfter": 51.6561,
-      "alertedAfter": 209982,
+      "pctAfter": 51.6327,
+      "alertedAfter": 210084,
       "completeVersesBefore": 3142,
-      "completeVersesAfter": 3177,
-      "completeVersesDelta": 35,
-      "modifiedPassingAll4": 1064,
-      "modifiedStillAlerted": 22,
+      "completeVersesAfter": 3176,
+      "completeVersesDelta": 34,
+      "modifiedPassingAll4": 962,
+      "modifiedStillAlerted": 19,
       "stillAlertSample": [
         {
           "id": "67fb2130-ac3c-40f7-94df-16b12da18c05",
@@ -649,15 +622,6 @@
           "loc": true
         },
         {
-          "id": "9969b531-ddb0-43c3-8e7c-d8b9dce2a3a3",
-          "vk": "26:8:1",
-          "lang": "hebrew",
-          "lex": true,
-          "surf": true,
-          "morph": false,
-          "loc": true
-        },
-        {
           "id": "ecd4c7c5-92e0-4ad9-addb-6f212dc54383",
           "vk": "26:19:4",
           "lang": "hebrew",
@@ -669,15 +633,6 @@
         {
           "id": "69120283-e0a4-4d3b-8ef4-e25a6ae1dabe",
           "vk": "40:10:4",
-          "lang": "greek",
-          "lex": true,
-          "surf": true,
-          "morph": false,
-          "loc": true
-        },
-        {
-          "id": "c50b6eb9-2b5e-42aa-b2fc-8346c2837e79",
-          "vk": "42:1:41",
           "lang": "greek",
           "lex": true,
           "surf": true,
@@ -705,15 +660,6 @@
         {
           "id": "de0daa0b-ab4f-4d53-8bed-fe56ec68002d",
           "vk": "42:17:26",
-          "lang": "greek",
-          "lex": true,
-          "surf": true,
-          "morph": false,
-          "loc": true
-        },
-        {
-          "id": "09c43c23-7f11-4604-bdfc-ad8b44d162af",
-          "vk": "43:1:45",
           "lang": "greek",
           "lex": true,
           "surf": true,
@@ -755,42 +701,42 @@
         "overall": {
           "pp": 223305,
           "pa": 0,
-          "ap": 1064,
-          "aa": 209982
+          "ap": 962,
+          "aa": 210084
         },
         "lexical": {
           "pp": 233788,
           "pa": 0,
-          "ap": 809,
-          "aa": 199754
+          "ap": 715,
+          "aa": 199848
         },
         "lemmaSurface": {
           "pp": 229209,
           "pa": 0,
-          "ap": 968,
-          "aa": 204174
+          "ap": 864,
+          "aa": 204278
         },
         "morphology": {
           "pp": 233025,
           "pa": 0,
-          "ap": 1037,
-          "aa": 200289
+          "ap": 939,
+          "aa": 200387
         },
         "sourceLocator": {
           "pp": 391686,
           "pa": 0,
-          "ap": 302,
-          "aa": 42363
+          "ap": 288,
+          "aa": 42377
         }
       },
       "byLang": {
         "hebrew": {
           "total": 320227,
           "cleanBefore": 163101,
-          "cleanAfter": 163861,
-          "netDelta": 760,
+          "cleanAfter": 163834,
+          "netDelta": 733,
           "pctBefore": 50.9329,
-          "pctAfter": 51.1703
+          "pctAfter": 51.1618
         },
         "aramaic": {
           "total": 4981,
@@ -803,14 +749,14 @@
         "greek": {
           "total": 109143,
           "cleanBefore": 58378,
-          "cleanAfter": 58681,
-          "netDelta": 303,
+          "cleanAfter": 58606,
+          "netDelta": 228,
           "pctBefore": 53.4876,
-          "pctAfter": 53.7652
+          "pctAfter": 53.6965
         }
       },
       "regressions": [],
-      "isolatedDbSha256": "46d98c5446c03789ec721bde74f698581236c50c0a75493b26aa847581ab2bae"
+      "isolatedDbSha256": "def1f8ba3fb7b64d56cbc90c150ee8e6c6063040123d97927dc1494152b8393f"
     }
   }
 }

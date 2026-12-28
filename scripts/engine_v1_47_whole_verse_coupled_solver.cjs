@@ -77,6 +77,36 @@ const HEB_BARE_PREP_STRONGS_EXTRA = {
   'H5704': new Set(['حتي', 'وحتي', 'فحتي', 'الي', 'إلى', 'الى']),
   'H4616': new Set(['لكي', 'ولكي', 'فلكي'])
 };
+const NT_OSIS_TO_BOOK_ID = {
+  Matt: 40, Mark: 41, Luke: 42, John: 43, Acts: 44, Rom: 45, '1Cor': 46, '2Cor': 47, Gal: 48,
+  Eph: 49, Phil: 50, Col: 51, '1Thess': 52, '2Thess': 53, '1Tim': 54, '2Tim': 55, Titus: 56,
+  Phlm: 57, Heb: 58, Jas: 59, '1Pet': 60, '2Pet': 61, '1John': 62, '2John': 63, '3John': 64,
+  Jude: 65, Rev: 66
+};
+let _trStrongsCountByVerse = null;
+function getTrStrongsCountByVerse() {
+  if (_trStrongsCountByVerse) return _trStrongsCountByVerse;
+  const m = new Map();
+  const trPath = path.join(ROOT, 'scripts/data/gnt_scrivener.json');
+  if (fs.existsSync(trPath)) {
+    const arr = JSON.parse(fs.readFileSync(trPath, 'utf8'));
+    for (const v of arr) {
+      const b = NT_OSIS_TO_BOOK_ID[v.book_name_osis];
+      if (!b) continue;
+      const vk = `${b}:${v.chapter}:${v.verse}`;
+      const counts = new Map();
+      for (const w of (v.words || [])) {
+        if (w.strong) {
+          const sk = `G${parseInt(w.strong, 10)}`;
+          counts.set(sk, (counts.get(sk) || 0) + 1);
+        }
+      }
+      m.set(vk, counts);
+    }
+  }
+  _trStrongsCountByVerse = m;
+  return _trStrongsCountByVerse;
+}
 
 function resolveSqliteBin() {
   const winLocal = path.join(ROOT, 'sqlite_dist/sqlite3.exe');
@@ -328,11 +358,50 @@ function validateMemberMove({ r, tok, ctx, book, ch, vs, bhsCh, bhsVs, lang, wit
       return { ok: false, reason: 'DEFERRED_COMPETING_ALERTED_ROWS_SAME_STRONGS_IN_BRACKET' };
     }
   }
-  // General Greek adverbial-kai (D- --------) vs Arabic conjunction mismatch guard (v1.47.1, blocks Acts 24:9 ثُمَّ -> καὶ[D-]):
-  if (ctx.isGreek && normStrongs(r.strongsId) === 'G2532' && String(tok.morph || '').startsWith('D-')) {
+  // General Greek adverbial-kai (D- --------) vs Arabic conjunction & conjunction-kai (C- --------) vs Arabic adverb guards (v1.47.1/v1.47.2):
+  if (ctx.isGreek && normStrongs(r.strongsId) === 'G2532') {
     const arC = canonArabicWord(r.arWord || '');
-    if (/^(?:و|ف|ثم|فان|وان|ولما|فلما|وبعد|فبعد)$/.test(arC)) {
+    if (String(tok.morph || '').startsWith('D-') && /^(?:و|ف|ثم|فان|وان|ولما|فلما|وبعد|فبعد)$/.test(arC)) {
       return { ok: false, reason: 'DEFERRED_GREEK_ADVERBIAL_KAI_MISMATCH' };
+    }
+    if (String(tok.morph || '').startsWith('C-') && /^(?:و|ف)?ايضا$/.test(arC)) {
+      return { ok: false, reason: 'DEFERRED_GREEK_CONJUNCTION_KAI_ON_ARABIC_ADVERB' };
+    }
+  }
+  // General Greek standalone preposition POS-parity guard (v1.47.2, blocks Heb 9:5 #6 أَشْيَاءُ -> περὶ[P-]):
+  if (ctx.isGreek && /^P-/.test(tok.morph || '')) {
+    const arC = canonArabicWord(r.arWord || '');
+    const isArPrep = /^(?:و|ف)?(?:في|من|الي|علي|عن|مع|بعد|قبل|تحت|فوق|عند|بين|حول|نحو|ضد|خارج|داخل|امام|وراء|لاجل|منذ|حتي|لكي|بسبب|بحسب|حسب|عوض|بدل|دون|بدون|بلا|مثل|كمثل|الي(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا|ي)?|علي(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا|ي)?|عن(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا|ي)?|من(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا|ي)?|في(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا|ي)?|مع(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا|ي)?|ب(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا|ي)|ل(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا|ي))$/.test(arC);
+    if (!isArPrep) {
+      return { ok: false, reason: 'DEFERRED_GREEK_BARE_PREP_NON_PREP_ARABIC' };
+    }
+  }
+  // General function-word long relocation & prep/conj verb-crossing guards (v1.47.2, blocks Ezek 21:21 #19, Acts 7:19 #6, Luke 23:15 #3):
+  if (tok.pos !== r.origPos && !isContentWordMorph(ctx.isGreek, tok.morph || '')) {
+    if (Math.abs(tok.pos - r.origPos) > 4) {
+      return { ok: false, reason: 'DEFERRED_FUNCTION_WORD_LONG_RELOCATION_JUMP' };
+    }
+    const isPrepOrConj = ctx.isGreek
+      ? /^(?:P-|C-)/.test(tok.morph || '')
+      : /^(?:[HA](?:R|C)(?:$|\/))/.test(tok.morph || '');
+    if (isPrepOrConj) {
+      const lo = Math.min(r.origPos, tok.pos), hi = Math.max(r.origPos, tok.pos);
+      const crossesVerb = ctx.tokList.some(tk => tk.pos > lo && tk.pos < hi && (ctx.isGreek ? /^V-/.test(tk.morph || '') : /^[HA](?:C\/)?V/.test(tk.morph || '')));
+      if (crossesVerb) {
+        return { ok: false, reason: 'DEFERRED_PREP_OR_CONJ_CROSSES_VERB' };
+      }
+    }
+  }
+  // General Greek TR-vs-SBLGNT Strongs occurrence-count parity guard (v1.47.2, blocks Rev 21:3 #23 إِلهًا TR=3 vs SBLGNT=2):
+  if (ctx.isGreek && (tok.pos !== r.origPos || !r.origMorph)) {
+    const sNorm = normStrongs(r.strongsId);
+    const trCounts = getTrStrongsCountByVerse().get(`${book}:${ch}:${vs}`);
+    if (trCounts && sNorm) {
+      const trCnt = trCounts.get(sNorm) || 0;
+      const sblCnt = ctx.tokList.filter(tk => tokStrongsMatch(tk, sNorm, true)).length;
+      if (trCnt !== sblCnt) {
+        return { ok: false, reason: 'DEFERRED_GREEK_TR_SBLGNT_STRONGS_COUNT_MISMATCH' };
+      }
     }
   }
   // General Hebrew Kaf-prefix ("like/as") parity guard (v1.47.1, blocks Mic 5:8 الأَسَدِ -> כְּאַרְיֵה):
