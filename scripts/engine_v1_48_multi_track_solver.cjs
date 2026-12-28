@@ -358,13 +358,17 @@ function validateMemberMoveV148({ r, tok, ctx, book, ch, vs, bhsCh, bhsVs, lang,
   if (!ctx.isGreek && isOshbKetivUnvocalizedToken(tok, ctx.tokList, r.strongsId)) return { ok: false, reason: 'DEFERRED_OSHB_KETIV_UNVOCALIZED_TOKEN' };
   if (crossesAnyAnchor(r.arPos, tok.pos, ctx.cleanAnchors)) return { ok: false, reason: 'DEFERRED_CROSSES_ANCHOR' };
   const sNorm = normStrongs(r.strongsId);
-  // General verse-wide Pigeonhole Principle guard (v1.48.1, blocks Prov 6:10 #4 قَلِيلُ H4592: 4 rows > 3 tokens):
-  // If more rows in the verse (clean + alerted) claim sNorm than source tokens with sNorm exist in the verse,
-  // at least one clean anchor or peer holds a misassigned/duplicate occurrence; refuse to touch sNorm in this verse.
+  // General verse-wide Pigeonhole Principle & repeated-lemma occurrence-identity guards (v1.48.1 / v1.48.2):
+  // (a) If more rows in the verse claim sNorm than source tokens with sNorm exist, refuse (blocks Prov 6:10).
+  // (b) When relocating or filling NULL morph outside Track 2's full k-to-k matcher, if sNorm occurs >= 2 times
+  //     anywhere in the verse, refuse to rely on inherited clean anchors (blocks 2Sam 6:19, Ezek 32:1, Matt 24:41).
   if (sNorm && (ctx.rows || []).length > 0) {
     const verseRowClaims = ctx.rows.filter(other => normStrongs(other.strongsId) === sNorm && other.relType !== 'ar_syntactic').length;
     const verseTokCount = ctx.tokList.filter(tk => tokStrongsMatch(tk, sNorm, ctx.isGreek)).length;
     if (verseRowClaims > verseTokCount) return { ok: false, reason: 'DEFERRED_VERSE_STRONGS_OVERSUBSCRIBED' };
+    if (!allowRepeatedLemmaInBracket && (tok.pos !== r.origPos || !r.origMorph) && verseTokCount > 1) {
+      return { ok: false, reason: 'DEFERRED_REPEATED_LEMMA_IN_VERSE_UNPROVEN_OCCURRENCE' };
+    }
   }
   if (!allowRepeatedLemmaInBracket) {
     const br = getCleanAnchorBracket(r.arPos, ctx.cleanAnchors, ctx.tokList.length);
@@ -627,6 +631,11 @@ function solveVerseTrack2BracketedRepeatedK2KV148({
     // Also verify NO other alerted row in this bracket claims this Strongs (so k rows === k tokens!)
     const allSameInBr = rows.filter(o => !o.st.overall && o.arPos >= g.br.arMin && o.arPos <= g.br.arMax && normStrongs(o.strongsId) === g.sNorm);
     if (allSameInBr.length !== g.tokHits.length || g.rows.length !== g.tokHits.length) continue;
+    // Verify ALL verse occurrences of sNorm are accounted for in this full k-to-k group (v1.48.2):
+    const verseTokTotal = ctx.tokList.filter(t => tokStrongsMatch(t, g.sNorm, ctx.isGreek)).length;
+    if (verseTokTotal !== g.tokHits.length) {
+      rejected.push({ arPos: g.rows[0].arPos, reason: 'DEFERRED_2A_PARTIAL_VERSE_OCCURRENCE_SET' }); continue;
+    }
     if (g.tokHits.some(t => !isContentWordMorph(ctx.isGreek, t.morph || ''))) {
       rejected.push({ arPos: g.rows[0].arPos, reason: 'DEFERRED_2A_NON_CONTENT_REPEATED' }); continue;
     }
