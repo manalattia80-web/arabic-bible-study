@@ -358,6 +358,14 @@ function validateMemberMoveV148({ r, tok, ctx, book, ch, vs, bhsCh, bhsVs, lang,
   if (!ctx.isGreek && isOshbKetivUnvocalizedToken(tok, ctx.tokList, r.strongsId)) return { ok: false, reason: 'DEFERRED_OSHB_KETIV_UNVOCALIZED_TOKEN' };
   if (crossesAnyAnchor(r.arPos, tok.pos, ctx.cleanAnchors)) return { ok: false, reason: 'DEFERRED_CROSSES_ANCHOR' };
   const sNorm = normStrongs(r.strongsId);
+  // General verse-wide Pigeonhole Principle guard (v1.48.1, blocks Prov 6:10 #4 قَلِيلُ H4592: 4 rows > 3 tokens):
+  // If more rows in the verse (clean + alerted) claim sNorm than source tokens with sNorm exist in the verse,
+  // at least one clean anchor or peer holds a misassigned/duplicate occurrence; refuse to touch sNorm in this verse.
+  if (sNorm && (ctx.rows || []).length > 0) {
+    const verseRowClaims = ctx.rows.filter(other => normStrongs(other.strongsId) === sNorm && other.relType !== 'ar_syntactic').length;
+    const verseTokCount = ctx.tokList.filter(tk => tokStrongsMatch(tk, sNorm, ctx.isGreek)).length;
+    if (verseRowClaims > verseTokCount) return { ok: false, reason: 'DEFERRED_VERSE_STRONGS_OVERSUBSCRIBED' };
+  }
   if (!allowRepeatedLemmaInBracket) {
     const br = getCleanAnchorBracket(r.arPos, ctx.cleanAnchors, ctx.tokList.length);
     const lemmaHitsInBracket = ctx.tokList.filter(tk => tk.pos >= br.srcMin && tk.pos <= br.srcMax && tokStrongsMatch(tk, sNorm, ctx.isGreek));
@@ -624,6 +632,12 @@ function solveVerseTrack2BracketedRepeatedK2KV148({
     }
     const sortedRows = [...g.rows].sort((a, b) => a.arPos - b.arPos);
     const sortedToks = [...g.tokHits].sort((a, b) => a.pos - b.pos);
+    // Guard against wide-span clause reversal when repeated rows share the same origPos (blocks Deut 23:15 #5/#9):
+    const tokSpan = sortedToks[sortedToks.length - 1].pos - sortedToks[0].pos;
+    const strictlyIncOrig = sortedRows.every((r, i) => i === 0 || (r.origPos > 0 && sortedRows[i - 1].origPos > 0 && sortedRows[i - 1].origPos < r.origPos));
+    if (tokSpan > 4 && !strictlyIncOrig) {
+      rejected.push({ arPos: sortedRows[0].arPos, reason: 'DEFERRED_2A_WIDE_SPAN_NON_MONOTONIC_ORIG_POS' }); continue;
+    }
     // Each row must either have NULL morph OR exact morph match with its monotonic token!
     if (sortedRows.some((r, i) => r.origMorph && r.origMorph !== sortedToks[i].morph)) {
       rejected.push({ arPos: sortedRows[0].arPos, reason: 'DEFERRED_2A_NON_NULL_MORPH_MISMATCH' }); continue;

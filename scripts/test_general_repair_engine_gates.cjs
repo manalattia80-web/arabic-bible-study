@@ -8218,6 +8218,29 @@ try {
     'Gate 193 (Engine v1.48 Negative Guards): Ezra 5:1 OSHB Ketiv unvocalized token, Rev 18:2 4B repeated/TR-variant, & Rev 21:3 TR-vs-SBLGNT count mismatch ALL strictly REJECTED',
     JSON.stringify({ ketiv: neg193_ketiv.rejected, rev182: neg193_rev182.rejected, rev213: neg193_rev213.rejected })
   );
+
+  // Gate 194: Engine v1.48.1 Negative Guard (Prov 6:10 Verse-Wide Strongs Oversubscription: 4 rows claiming H4592 > 3 source tokens)
+  const g194Wit = buildGate125RealWitnessIndex(['H4592', 'H8572']);
+  g194Wit.pairCount.set('H4592|قليل', 5);
+  g194Wit.pairCount.set('H8572|نعاس', 5);
+  const neg194_prov610 = v148.solveVerseTrack1UnifiedChainsAndCyclesV148({
+    sliceName: 'track1_unified_coupled_chains_and_cycles', book: 20, ch: 6, vs: 10, bhsCh: 6, bhsVs: 10, lang: 'hebrew',
+    tokens: oshbByBook[20].get('Prov.6.10'),
+    rows: [
+      { id: 'g194-1', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 1, arWord: 'قَلِيلُ', origPos: 1, strongsId: 'H4592', origSurface: 'מְעַט', origMorph: 'HNcmsc', locator: 'OSHB:B20.C6.V10.w1', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1941, origPos: 1, role: 'primary' }], st: { overall: true } },
+      { id: 'g194-3', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 3, arWord: 'بَعْدُ', origPos: 3, strongsId: 'H4592', origSurface: 'מְעַט', origMorph: 'HNcmsc', locator: 'OSHB:B20.C6.V10.w3', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1943, origPos: 3, role: 'primary' }], st: { overall: true } },
+      { id: 'g194-4', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 4, arWord: 'قَلِيلُ', origPos: 4, strongsId: 'H4592', origSurface: 'מְעַט', origMorph: 'HNcmsc', locator: 'OSHB:B20.C6.V10.w4', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1944, origPos: 4, role: 'primary' }], st: { overall: false } },
+      { id: 'g194-5', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 5, arWord: 'نُعَاسٍ', origPos: 5, strongsId: 'H8572', origSurface: 'תְּנוּמ֑וֹת', origMorph: 'HNcfpa', locator: 'OSHB:B20.C6.V10.w5', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1945, origPos: 5, role: 'primary' }], st: { overall: false } },
+      { id: 'g194-6', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 6, arWord: 'وَطَيُّ', origPos: 6, strongsId: 'H2264', origSurface: 'חִבֻּ֖ק', origMorph: 'HNcmsc', locator: 'OSHB:B20.C6.V10.w6', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1946, origPos: 6, role: 'primary' }], st: { overall: true } },
+      { id: 'g194-8', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 8, arWord: 'قَلِيلاً', origPos: 8, strongsId: 'H4592', origSurface: 'מְעַט', origMorph: 'HNcmsc', locator: 'OSHB:B20.C6.V10.w8', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1948, origPos: 8, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g194Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  assert(
+    neg194_prov610.moves.length === 0 && neg194_prov610.rejected.some(x => x.reason === 'DEFERRED_VERSE_STRONGS_OVERSUBSCRIBED'),
+    'Gate 194 (Engine v1.48.1 Negative Guard): Prov 6:10 #4 قَلِيلُ (4 rows claiming H4592 > 3 source tokens) strictly REJECTED by verse-wide Pigeonhole oversubscription guard',
+    JSON.stringify({ prov610: neg194_prov610.rejected })
+  );
 }
 
 console.log('\n================================================================================');
