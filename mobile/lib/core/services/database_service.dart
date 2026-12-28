@@ -39,7 +39,7 @@ class DatabaseService {
 
   Future<Database> _initDatabase() async {
     final databasesPath = await getDatabasesPath();
-    const targetDbVersion = 418; // v1.0.418: 71-part DB (Engine v1.43 + v1.44 combined 125-row frozen batch: 65 v1.43 + 60 v1.44, +125 clean -> 223,193/434,351 [51.39%], Heb 50.90%, Ara 36.60%, Grk 53.49%, +19 complete verses -> 3,131, pa=0, 193/193 gates)
+    const targetDbVersion = 419; // v1.0.419: 71-part DB (Engine v1.47.2 frozen batch: 981 rows / 715 verses, +962 clean -> 224,267/434,351 [51.63%], Heb 51.16%, Ara 36.68%, Grk 53.70%, +34 complete verses -> 3,176, pa=0, 202/202 gates)
     final dbPath = p.join(databasesPath, 'bible_study_v$targetDbVersion.db');
 
     final prefs = await SharedPreferences.getInstance();
