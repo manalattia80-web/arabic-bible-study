@@ -282,7 +282,7 @@ function buildVerseContext(book, ch, vs, bhsCh, bhsVs, lang, tokens, rows) {
     const hits = tokList.filter(t => tokStrongsMatch(t, sNorm, isGreek) && tokSurfMatch(t, r.origSurface, isGreek) && (!r.origMorph || t.morph === r.origMorph));
     if (hits.length === 1 && hits[0].pos !== r.origPos) exactTgtById.set(r.id, hits[0]);
   }
-  return { isGreek, tokList, oshbOsis, mkLoc, cleanAnchors, claimedCount, claimantsByPos, exactTgtById };
+  return { isGreek, tokList, rows, oshbOsis, mkLoc, cleanAnchors, claimedCount, claimantsByPos, exactTgtById };
 }
 
 function isOshbSplitCompoundToken(tok, tokList, strongsId) {
@@ -296,9 +296,52 @@ function isOshbSplitCompoundToken(tok, tokList, strongsId) {
   return false;
 }
 
-function validateMemberMove({ r, tok, ctx, book, ch, vs, bhsCh, bhsVs, lang, witnessIdx, diacWitnessIdx, stemIdx, lexIdx }) {
+function getCleanAnchorBracket(arPos, cleanAnchors, tokenCount) {
+  let arMin = 1, arMax = Infinity, srcMin = 1, srcMax = tokenCount;
+  for (const a of cleanAnchors) {
+    if (a.arPos < arPos) { arMin = Math.max(arMin, a.arPos + 1); srcMin = Math.max(srcMin, a.maxPos + 1); }
+    else if (a.arPos > arPos) { arMax = Math.min(arMax, a.arPos - 1); srcMax = Math.min(srcMax, a.minPos - 1); break; }
+  }
+  return { arMin, arMax, srcMin, srcMax };
+}
+
+function validateMemberMove({ r, tok, ctx, book, ch, vs, bhsCh, bhsVs, lang, witnessIdx, diacWitnessIdx, stemIdx, lexIdx, allowRepeatedLemmaInBracket = false }) {
   if (!ctx.isGreek && isOshbSplitCompoundToken(tok, ctx.tokList, r.strongsId)) return { ok: false, reason: 'DEFERRED_OSHB_SPLIT_COMPOUND_TOKEN' };
   if (crossesAnyAnchor(r.arPos, tok.pos, ctx.cleanAnchors)) return { ok: false, reason: 'DEFERRED_CROSSES_ANCHOR' };
+  // General occurrence-identity & competing-claimant guards (v1.47.1):
+  // (a) When relocating (tok.pos !== r.origPos) or filling NULL morph in place (!r.origMorph),
+  //     if the same Strongs lemma occurs >= 2 times inside the clean-anchor bracket, reject
+  //     (blocks Gen 40:20 H3117, Rom 8:11 G3588, 1Cor 15:10 G1473, Num 14:24 H935).
+  // (b) If >= 2 alerted rows inside the same clean-anchor bracket share the same Strongs lemma,
+  //     reject unilateral assignment (blocks Amos 6:8 H3068, Rev 14:2 G2788, Ps 92:5 H3068).
+  if (!allowRepeatedLemmaInBracket) {
+    const sNorm = normStrongs(r.strongsId);
+    const br = getCleanAnchorBracket(r.arPos, ctx.cleanAnchors, ctx.tokList.length);
+    if (tok.pos !== r.origPos || !r.origMorph) {
+      const lemmaHitsInBracket = ctx.tokList.filter(tk => tk.pos >= br.srcMin && tk.pos <= br.srcMax && tokStrongsMatch(tk, sNorm, ctx.isGreek));
+      if (lemmaHitsInBracket.length > 1) {
+        return { ok: false, reason: 'DEFERRED_REPEATED_LEMMA_IN_BRACKET' };
+      }
+    }
+    const competingRows = (ctx.rows || []).filter(other => !other.st.overall && other.arPos >= br.arMin && other.arPos <= br.arMax && normStrongs(other.strongsId) === sNorm);
+    if (competingRows.length > 1) {
+      return { ok: false, reason: 'DEFERRED_COMPETING_ALERTED_ROWS_SAME_STRONGS_IN_BRACKET' };
+    }
+  }
+  // General Greek adverbial-kai (D- --------) vs Arabic conjunction mismatch guard (v1.47.1, blocks Acts 24:9 ثُمَّ -> καὶ[D-]):
+  if (ctx.isGreek && normStrongs(r.strongsId) === 'G2532' && String(tok.morph || '').startsWith('D-')) {
+    const arC = canonArabicWord(r.arWord || '');
+    if (/^(?:و|ف|ثم|فان|وان|ولما|فلما|وبعد|فبعد)$/.test(arC)) {
+      return { ok: false, reason: 'DEFERRED_GREEK_ADVERBIAL_KAI_MISMATCH' };
+    }
+  }
+  // General Hebrew Kaf-prefix ("like/as") parity guard (v1.47.1, blocks Mic 5:8 الأَسَدِ -> כְּאַרְיֵה):
+  if (!ctx.isGreek && !r.origMorph && /^(?:c\/)?k\//.test(String(tok.lemma || tok.strongs || '')) && /^[HA](?:C\/)?R\//.test(String(tok.morph || ''))) {
+    const arC = canonArabicWord(r.arWord || '');
+    if (!/^(?:[وف])?ك/.test(arC)) {
+      return { ok: false, reason: 'DEFERRED_HEBREW_KAF_PREP_PREFIX_MISMATCH' };
+    }
+  }
   if (validateOldLocatorIdentity(r, { book, ch, vs, bhsCh, bhsVs, isGreek: ctx.isGreek })) return { ok: false, reason: 'DEFERRED_OLD_LOCATOR_IDENTITY' };
   const targetLocator = ctx.mkLoc(tok.pos);
   if (!validateCanonicalLocator({ locator: targetLocator, isSyntactic: false, lang, book, ch, vs, oshbOsis: ctx.oshbOsis, arPos: r.arPos, origPos: tok.pos, morphSource: r.morphSource, tokenCount: ctx.tokList.length }).ok) {
@@ -421,6 +464,19 @@ function solveVerseTrack1ChainsAndCyclesV147({
         if (!ctx.isGreek && (hasHebrewVavMorph(m0.tok.morph) || hasHebrewVavMorph(m1.tok.morph))) {
           rejected.push({ arPos: m0.r.arPos, reason: 'DEFERRED_SWAP_CROSSES_VAV_CLAUSE_BOUNDARY' }); continue;
         }
+        // General negation-crossing-verb 2-cycle swap guard (v1.47.1, blocks Matt 20:13 οὐκ/ἀδικῶ):
+        const isNeg = (m) => /^(?:G3756|G3361|H3808|H408|H369)$/.test(normStrongs(m.r.strongsId) || '');
+        const isVerbTok = (m) => ctx.isGreek ? /^V-/.test(m.tok.morph || '') : /^[HA](?:C\/)?V/.test(m.tok.morph || '');
+        if ((isNeg(m0) && isVerbTok(m1)) || (isNeg(m1) && isVerbTok(m0))) {
+          rejected.push({ arPos: m0.r.arPos, reason: 'DEFERRED_2CYCLE_SWAP_NEGATION_CROSSES_VERB' }); continue;
+        }
+        // General poetic/clause-boundary participle swap guard (v1.47.1, blocks Prov 16:17 נַפְשׁוֹ | נֹצֵר):
+        if (!ctx.isGreek) {
+          const [firstAr, secondAr] = m0.r.arPos < m1.r.arPos ? [m0, m1] : [m1, m0];
+          if (/^[HA]Vqr/.test(firstAr.tok.morph || '') && /^[HA]N[^/]*\/Sp/.test(secondAr.tok.morph || '')) {
+            rejected.push({ arPos: firstAr.r.arPos, reason: 'DEFERRED_2CYCLE_SWAP_PARTICIPLE_AFTER_SUFFIXED_NOUN' }); continue;
+          }
+        }
       } else {
         const arPositions = cyc.map(m => m.r.arPos);
         const span = Math.max(...arPositions) - Math.min(...arPositions);
@@ -432,6 +488,16 @@ function solveVerseTrack1ChainsAndCyclesV147({
         }
         if (!ctx.isGreek && cyc.some(m => hasHebrewVavMorph(m.tok.morph))) {
           rejected.push({ arPos: cyc[0].r.arPos, reason: 'DEFERRED_SWAP_CROSSES_VAV_CLAUSE_BOUNDARY' }); continue;
+        }
+        // General k-cycle pre-verbal clause jump guard (v1.47.1, blocks Jer 4:20 بَغْتَةً jumping past verb+subject to רֶגַע):
+        const isFiniteVerbTok = (m) => ctx.isGreek ? /^V-/.test(m.tok.morph || '') : /^[HA](?:C\/)?V[^r]/.test(m.tok.morph || '');
+        const verbM = cyc.find(isFiniteVerbTok);
+        if (verbM) {
+          const maxPos = Math.max(...cyc.map(m => m.tok.pos));
+          const preVerbJumpsToEnd = cyc.some(m => m !== verbM && m.r.arPos < verbM.r.arPos && m.tok.pos === maxPos && m.tok.pos > verbM.tok.pos);
+          if (preVerbJumpsToEnd) {
+            rejected.push({ arPos: cyc[0].r.arPos, reason: 'DEFERRED_KCYCLE_PREVERBAL_JUMPS_PAST_VERB_CLAUSE' }); continue;
+          }
         }
       }
       const valCyc = [];
@@ -535,7 +601,7 @@ function solveVerseTrack2JointUnblockV147({
       const valList = [];
       let failR = null;
       for (let i = 0; i < sortedRows.length; i++) {
-        const v = validateMemberMove({ r: sortedRows[i], tok: sortedToks[i], ctx, book, ch, vs, bhsCh, bhsVs, lang, witnessIdx, diacWitnessIdx, stemIdx, lexIdx });
+        const v = validateMemberMove({ r: sortedRows[i], tok: sortedToks[i], ctx, book, ch, vs, bhsCh, bhsVs, lang, witnessIdx, diacWitnessIdx, stemIdx, lexIdx, allowRepeatedLemmaInBracket: true });
         if (!v.ok) { failR = v.reason; break; }
         valList.push({ r: sortedRows[i], tok: sortedToks[i], v });
       }
@@ -590,6 +656,9 @@ function solveVerseTrack2JointUnblockV147({
       }
     }
     if (hTok.pos === headBlocker.origPos) continue;
+    if (Math.abs(hTok.pos - headBlocker.origPos) > 4) {
+      rejected.push({ arPos: headBlocker.arPos, reason: 'DEFERRED_2B_HEAD_LONG_JUMP' }); continue;
+    }
     if ((ctx.claimedCount.get(hTok.pos) || 0) !== 0 || !isAvailPos(hTok.pos)) continue;
 
     // Validate headBlocker + longest valid monotonic suffix of rawChain!
@@ -658,6 +727,11 @@ function solveVerseTrack3InPlaceAndLocatorV147({
 
     // 3B: Single-axis sourceLocator-only repair (already passes lexical, lemmaSurface, AND morphology!)
     if (r.st.lexical && r.st.lemmaSurface && r.st.morphology && !r.st.sourceLocator) {
+      const br3b = getCleanAnchorBracket(r.arPos, ctx.cleanAnchors, ctx.tokList.length);
+      const competing3b = (ctx.rows || []).filter(other => !other.st.overall && other.arPos >= br3b.arMin && other.arPos <= br3b.arMax && normStrongs(other.strongsId) === sNorm);
+      if (competing3b.length > 1) {
+        rejected.push({ arPos: r.arPos, reason: 'DEFERRED_COMPETING_ALERTED_ROWS_SAME_STRONGS_IN_BRACKET' }); continue;
+      }
       if (validateOldLocatorIdentity(r, { book, ch, vs, bhsCh, bhsVs, isGreek: ctx.isGreek })) {
         rejected.push({ arPos: r.arPos, reason: 'DEFERRED_3B_OLD_LOCATOR_IDENTITY' }); continue;
       }

@@ -7910,11 +7910,14 @@ try {
     JSON.stringify({ chain: pos187_chain.moves.length, cycle: pos187_cycle.moves.length, rep: pos187_rep.moves.length })
   );
 
-  // Gate 188: Track 3A in-place NULL morph (1Chr 5:1), Track 3B locator-only (Dan 6:7 Ara), Track 4A free singleton (Dan 6:5 Ara)
+  // Gate 188: Track 3A in-place NULL morph (1Chr 5:1 with clean anchor separating w3 & w7), Track 3B locator-only (Dan 6:7 Ara), Track 4A free singleton (Dan 6:5 Ara)
   const pos188_inPlace = v147.solveVerseTrack3InPlaceAndLocatorV147({
     sliceName: 'track3_in_place_null_morph_and_canon_locator', book: 13, ch: 5, vs: 1, bhsCh: 5, bhsVs: 1, lang: 'hebrew',
     tokens: oshbByBook[13].get('1Chr.5.1'),
-    rows: [{ id: 'g188-3a', book: 13, ch: 5, vs: 1, vk: '13:5:1', arPos: 7, arWord: 'الْبِكْرُ', origPos: 7, strongsId: 'H1060', origSurface: 'בְּכוֹר', origMorph: null, locator: 'OSHB:B13.C5.V1.w7', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1881, origPos: 7, role: 'primary' }], st: { overall: false, lexical: true, lemmaSurface: false, morphology: false, sourceLocator: true } }],
+    rows: [
+      { id: 'g188-3a-anc', book: 13, ch: 5, vs: 1, vk: '13:5:1', arPos: 5, arWord: 'إِسْرَائِيلَ', origPos: 4, strongsId: 'H3478', origSurface: 'יִשְׂרָאֵל', origMorph: 'HNp', locator: 'OSHB:B13.C5.V1.w4', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1880, origPos: 4, role: 'primary' }], st: { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true } },
+      { id: 'g188-3a', book: 13, ch: 5, vs: 1, vk: '13:5:1', arPos: 7, arWord: 'الْبِكْرُ', origPos: 7, strongsId: 'H1060', origSurface: 'בְּכוֹר', origMorph: null, locator: 'OSHB:B13.C5.V1.w7', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1881, origPos: 7, role: 'primary' }], st: { overall: false, lexical: true, lemmaSurface: false, morphology: false, sourceLocator: true } }
+    ],
     isProtected: false, witnessIdx: g187Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
   });
   const pos188_locOnly = v147.solveVerseTrack3InPlaceAndLocatorV147({
@@ -7973,6 +7976,97 @@ try {
     neg189_diac.moves.length === 0 && neg189_diac.rejected.some(x => String(x.reason).includes('DEFERRED_DIACRITIZED_LEXICAL_WITNESS_MISMATCH')),
     'Gate 189 (Engine v1.47 Negative Guards): Josh 17:11 OSHB split-compound, 1Kgs 8:43 non-contiguous k-cycle, Jer 2:20 H4480 prefix-only compound, & Jer 28:1 diacritic homograph ALL strictly REJECTED',
     JSON.stringify({ split: neg189_split.rejected, nc: neg189_nonContig.rejected, h4480: neg189_h4480.rejected, diac: neg189_diac.rejected })
+  );
+
+  // Gate 190: Engine v1.47.1 Occurrence-Identity, Clause-Boundary, Competing-Claimant & POS-Parity Negative Guards
+  const g190Wit = buildGate125RealWitnessIndex(['H3117', 'H5341', 'H5315', 'G3588', 'G1473', 'H738', 'G91', 'G3756', 'G2788', 'G2532']);
+  g190Wit.pairCount.set('H3117|اليوم', 5);
+  g190Wit.pairCount.set('H5341|حافظ', 5);
+  g190Wit.pairCount.set('H5315|نفسه', 5);
+  g190Wit.pairCount.set('G3588|الذي', 5);
+  g190Wit.pairCount.set('G1473|انا', 5);
+  g190Wit.pairCount.set('H738|الاسد', 5);
+  g190Wit.pairCount.set('G91|ظلمتك', 5);
+  g190Wit.pairCount.set('G3756|اما', 5);
+  g190Wit.pairCount.set('G2788|بالقيثارة', 5);
+  g190Wit.pairCount.set('G2532|ثم', 5);
+
+  // 1) Gen 40:20 #3 الْيَوْمِ (H3117 repeated in bracket: w2 בַּיּוֹם & w4 יוֹם)
+  const neg190_gen4020 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 1, ch: 40, vs: 20, bhsCh: 40, bhsVs: 20, lang: 'hebrew',
+    tokens: oshbByBook[1].get('Gen.40.20'),
+    rows: [{ id: 'g190-1', book: 1, ch: 40, vs: 20, vk: '1:40:20', arPos: 3, arWord: 'الْيَوْمِ', origPos: 3, strongsId: 'H3117', origSurface: 'יוֹם', origMorph: 'HNcmsc', locator: 'OSHB:B01.C40.V20.w3', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1901, origPos: 3, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, witnessIdx: g190Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 2) Prov 16:17 #6 حَافِظٌ (HVqrmsa) <-> #7 نَفْسَهُ (HNcbsc/Sp3ms) poetic clause-boundary 2-cycle swap
+  const neg190_prov1617 = v147.solveVerseTrack1ChainsAndCyclesV147({
+    sliceName: 'track1_whole_verse_exact_triple_chains_and_cycles', book: 20, ch: 16, vs: 17, bhsCh: 16, bhsVs: 17, lang: 'hebrew',
+    tokens: oshbByBook[20].get('Prov.16.17'),
+    rows: [
+      { id: 'g190-2a', book: 20, ch: 16, vs: 17, vk: '20:16:17', arPos: 6, arWord: 'حَافِظٌ', origPos: 6, strongsId: 'H5341', origSurface: 'נֹצֵ֣ר', origMorph: 'HVqrmsa', locator: 'OSHB:B20.C16.V17.w6', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1902, origPos: 6, role: 'primary' }], st: { overall: false } },
+      { id: 'g190-2b', book: 20, ch: 16, vs: 17, vk: '20:16:17', arPos: 7, arWord: 'نَفْسَهُ', origPos: 7, strongsId: 'H5315', origSurface: 'נַפְשׁ֑וֹ', origMorph: 'HNcbsc/Sp3ms', locator: 'OSHB:B20.C16.V17.w7', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1903, origPos: 7, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g190Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 3) Rom 8:11 #4 الَّذِي (G3588 repeated in bracket)
+  const neg190_rom811 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 45, ch: 8, vs: 11, bhsCh: 8, bhsVs: 11, lang: 'greek',
+    tokens: sblByBook[45].get('8:11'),
+    rows: [{ id: 'g190-3', book: 45, ch: 8, vs: 11, vk: '45:8:11', arPos: 4, arWord: 'الَّذِي', origPos: 4, strongsId: 'G3588', origSurface: 'ὁ', origMorph: 'RA ----NSM-', locator: 'SBLGNT:B45.C8.V11.w4', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1904, origPos: 4, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, witnessIdx: g190Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 4) 1Cor 15:10 #14 أَنَا (G1473 repeated in bracket)
+  const neg190_1cor1510 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 46, ch: 15, vs: 10, bhsCh: 15, bhsVs: 10, lang: 'greek',
+    tokens: sblByBook[46].get('15:10'),
+    rows: [{ id: 'g190-4', book: 46, ch: 15, vs: 10, vk: '46:15:10', arPos: 14, arWord: 'أَنَا', origPos: 14, strongsId: 'G1473', origSurface: 'ἐγὼ', origMorph: 'RP ----NS--', locator: 'SBLGNT:B46.C15.V10.w14', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1905, origPos: 14, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, witnessIdx: g190Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 5) Mic 5:8 #15 الأَسَدِ (bare noun without Kaf prefix targeting w8 כְּאַרְיֵה HR/Ncmsa)
+  const neg190_mic58 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 33, ch: 5, vs: 8, bhsCh: 5, bhsVs: 7, lang: 'hebrew',
+    tokens: oshbByBook[33].get('Mic.5.7'),
+    rows: [{ id: 'g190-5', book: 33, ch: 5, vs: 8, vk: '33:5:8', arPos: 15, arWord: 'الأَسَدِ', origPos: 15, strongsId: 'H738', origSurface: 'כְּאַרְיֵה', origMorph: null, locator: 'OSHB:B33.C5.V7.w15', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1906, origPos: 15, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, witnessIdx: g190Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 6) Matt 20:13 #8 ظَلَمْتُكَ (G91 V-) <-> #9 أَمَا (G3756 negation) 2-cycle swap
+  const neg190_matt2013 = v147.solveVerseTrack1ChainsAndCyclesV147({
+    sliceName: 'track1_whole_verse_exact_triple_chains_and_cycles', book: 40, ch: 20, vs: 13, bhsCh: 20, bhsVs: 13, lang: 'greek',
+    tokens: sblByBook[40].get('20:13'),
+    rows: [
+      { id: 'g190-6a', book: 40, ch: 20, vs: 13, vk: '40:20:13', arPos: 8, arWord: 'ظَلَمْتُكَ', origPos: 8, strongsId: 'G91', origSurface: 'ἀδικῶ', origMorph: 'V- 1PAI-S--', locator: 'SBLGNT:B40.C20.V13.w8', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1907, origPos: 8, role: 'primary' }], st: { overall: false } },
+      { id: 'g190-6b', book: 40, ch: 20, vs: 13, vk: '40:20:13', arPos: 9, arWord: 'أَمَا', origPos: 9, strongsId: 'G3756', origSurface: 'οὐκ', origMorph: 'D- --------', locator: 'SBLGNT:B40.C20.V13.w9', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1908, origPos: 9, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g190Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 7) Rev 14:2 #15 بِالْقِيثَارَةِ & #17 بِقِيثَارَاتِهِمْ competing for single G2788 token w26
+  const neg190_rev142 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 66, ch: 14, vs: 2, bhsCh: 14, bhsVs: 2, lang: 'greek',
+    tokens: sblByBook[66].get('14:2'),
+    rows: [
+      { id: 'g190-7a', book: 66, ch: 14, vs: 2, vk: '66:14:2', arPos: 15, arWord: 'بِالْقِيثَارَةِ', origPos: 15, strongsId: 'G2788', origSurface: 'κιθάραις', origMorph: 'N- ----DPF-', locator: 'SBLGNT:B66.C14.V2.w15', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1909, origPos: 15, role: 'primary' }], st: { overall: false } },
+      { id: 'g190-7b', book: 66, ch: 14, vs: 2, vk: '66:14:2', arPos: 17, arWord: 'بِقِيثَارَاتِهِمْ', origPos: 17, strongsId: 'G2788', origSurface: 'κιθάραις', origMorph: 'N- ----DPF-', locator: 'SBLGNT:B66.C14.V2.w17', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1910, origPos: 17, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g190Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  // 8) Acts 24:9 #1 ثُمَّ (Arabic conjunction) targeting adverbial w3 καὶ (D- --------)
+  const neg190_acts249 = v147.solveVerseTrack4FreeSingletonsV147({
+    sliceName: 'track4_exact_triple_free_singletons', book: 44, ch: 24, vs: 9, bhsCh: 24, bhsVs: 9, lang: 'greek',
+    tokens: sblByBook[44].get('24:9'),
+    rows: [{ id: 'g190-8', book: 44, ch: 24, vs: 9, vk: '44:24:9', arPos: 1, arWord: 'ثُمَّ', origPos: 1, strongsId: 'G2532', origSurface: 'καὶ', origMorph: 'D- --------', locator: 'SBLGNT:B44.C24.V9.w1', morphSource: 'sblgnt', relType: 'direct', wms: [{ id: 1911, origPos: 1, role: 'primary' }], st: { overall: false } }],
+    isProtected: false, witnessIdx: g190Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  assert(
+    neg190_gen4020.moves.length === 0 && neg190_gen4020.rejected.some(x => x.reason === 'DEFERRED_REPEATED_LEMMA_IN_BRACKET') &&
+    neg190_prov1617.moves.length === 0 && neg190_prov1617.rejected.some(x => x.reason === 'DEFERRED_2CYCLE_SWAP_PARTICIPLE_AFTER_SUFFIXED_NOUN') &&
+    neg190_rom811.moves.length === 0 && neg190_rom811.rejected.some(x => x.reason === 'DEFERRED_REPEATED_LEMMA_IN_BRACKET') &&
+    neg190_1cor1510.moves.length === 0 && neg190_1cor1510.rejected.some(x => x.reason === 'DEFERRED_REPEATED_LEMMA_IN_BRACKET') &&
+    neg190_mic58.moves.length === 0 && neg190_mic58.rejected.some(x => x.reason === 'DEFERRED_HEBREW_KAF_PREP_PREFIX_MISMATCH') &&
+    neg190_matt2013.moves.length === 0 && neg190_matt2013.rejected.some(x => x.reason === 'DEFERRED_2CYCLE_SWAP_NEGATION_CROSSES_VERB') &&
+    neg190_rev142.moves.length === 0 && neg190_rev142.rejected.some(x => x.reason === 'DEFERRED_COMPETING_ALERTED_ROWS_SAME_STRONGS_IN_BRACKET') &&
+    neg190_acts249.moves.length === 0 && neg190_acts249.rejected.some(x => x.reason === 'DEFERRED_GREEK_ADVERBIAL_KAI_MISMATCH'),
+    'Gate 190 (Engine v1.47.1 Negative Guards): Gen 40:20, Prov 16:17, Rom 8:11, 1Cor 15:10, Mic 5:8, Matt 20:13, Rev 14:2, & Acts 24:9 ALL strictly REJECTED by general guards',
+    JSON.stringify({ gen: neg190_gen4020.rejected, prov: neg190_prov1617.rejected, rom: neg190_rom811.rejected, cor: neg190_1cor1510.rejected, mic: neg190_mic58.rejected, matt: neg190_matt2013.rejected, rev: neg190_rev142.rejected, acts: neg190_acts249.rejected })
   );
 }
 
