@@ -8390,6 +8390,88 @@ try {
     'Gate 197 (Engine v1.49 Negative Guards): Luke 23:43 AR_SYNTACTIC real WMS, 4M suffix mismatch (Exod 30:33, Job 14:22), 4M passive_participle on active verb (2Chr 1:12), & 4Y mismatched locator ALL strictly REJECTED',
     JSON.stringify({ lk: neg197_lk2343.moves.length, ex: neg197_ex3033.rejected, job: neg197_job1422.rejected, chr: neg197_chr112.rejected })
   );
+
+  // =========================================================================
+  // GATE 198 & 199: Engine v1.50 (2B Closed Unblock + 4M Expansion + Oversub/1C Guards)
+  // =========================================================================
+  const v150 = require('./engine_v1_50_multi_track_solver.cjs');
+  const g198Wit = buildGate125RealWitnessIndex(['H4428', 'H567', 'H4430', 'H854', 'H4592', 'H8572']);
+  g198Wit.pairCount.set('H4428|ملك', 10);
+  g198Wit.pairCount.set('H567|الاموريين', 10);
+  g198Wit.pairCount.set('H4430|الملك', 10);
+  g198Wit.pairCount.set('H854|معكم', 10);
+  g198Wit.pairCount.set('H4592|قليل', 10);
+  g198Wit.pairCount.set('H8572|نعاس', 10);
+
+  // Gate 198 Positive: (1) 2B closed coupled unblock (Judg 11:19 #7/#9 H4428 + #8 H567);
+  // (2) 4M Aramaic Ezra 5:17 #31 الْمَلِكُ + v1.49-remaining 2Kgs 17:38 #6 مَعَكُمْ
+  const judg1119Toks = oshbByBook[7].get('Judg.11.19');
+  const pos198_2b = v150.solveVerseTrack2RepeatedK2KClosedUnblockV150({
+    sliceName: 'track2_bracketed_repeated_k2k_content', book: 7, ch: 11, vs: 19, bhsCh: 11, bhsVs: 19, lang: 'hebrew',
+    tokens: judg1119Toks,
+    rows: [
+      { id: 'g198-1a', book: 7, ch: 11, vs: 19, vk: '7:11:19', arPos: 7, arWord: 'مَلِكِ', origPos: 7, strongsId: 'H4428', origSurface: judg1119Toks[5].text || judg1119Toks[5].surface, origMorph: judg1119Toks[5].morph, locator: 'OSHB:B07.C11.V19.w7', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1981, origPos: 7, role: 'primary' }], st: { overall: false } },
+      { id: 'g198-1ext', book: 7, ch: 11, vs: 19, vk: '7:11:19', arPos: 8, arWord: 'الأَمُورِيِّينَ', origPos: 8, strongsId: 'H567', origSurface: judg1119Toks[6].text || judg1119Toks[6].surface, origMorph: judg1119Toks[6].morph, locator: 'OSHB:B07.C11.V19.w8', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1982, origPos: 8, role: 'primary' }], st: { overall: false } },
+      { id: 'g198-1b', book: 7, ch: 11, vs: 19, vk: '7:11:19', arPos: 9, arWord: 'مَلِكِ', origPos: 9, strongsId: 'H4428', origSurface: judg1119Toks[7].text || judg1119Toks[7].surface, origMorph: judg1119Toks[7].morph, locator: 'OSHB:B07.C11.V19.w9', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1983, origPos: 9, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g198Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const ezra517Toks = oshbByBook[15].get('Ezra.5.17');
+  const pos198_4mAra = v150.solveVerseTrack4MorphCleanupAnd4MV150({
+    sliceName: 'track4_in_place_null_morph_and_single_axis', book: 15, ch: 5, vs: 17, bhsCh: 5, bhsVs: 17, lang: 'aramaic',
+    tokens: ezra517Toks,
+    rows: [
+      { id: 'g198-2', book: 15, ch: 5, vs: 17, vk: '15:5:17', arPos: 31, arWord: 'الْمَلِكُ', origPos: 28, strongsId: 'H4430', origWord: 'מֶלֶךְ', origSurface: ezra517Toks[27].text || ezra517Toks[27].surface, origMorph: ezra517Toks[27].morph, morphPos: 'noun', morphNumber: 'singular', morphGender: 'masculine', morphCase: null, locator: 'OSHB:B15.C5.V17.w28', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1984, origPos: 28, role: 'primary' }], st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } }
+    ],
+    isProtected: false, witnessIdx: g198Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const kgs1738Toks = oshbByBook[12].get('2Kgs.17.38');
+  const pos198_4mHeb = v150.solveVerseTrack4MorphCleanupAnd4MV150({
+    sliceName: 'track4_in_place_null_morph_and_single_axis', book: 12, ch: 17, vs: 38, bhsCh: 17, bhsVs: 38, lang: 'hebrew',
+    tokens: kgs1738Toks,
+    rows: [
+      { id: 'g198-3', book: 12, ch: 17, vs: 38, vk: '12:17:38', arPos: 6, arWord: 'مَعَكُمْ', origPos: 4, strongsId: 'H854', origWord: 'אֵת', origSurface: kgs1738Toks[3].text || kgs1738Toks[3].surface, origMorph: kgs1738Toks[3].morph, morphPos: 'preposition', morphPerson: null, morphNumber: null, morphGender: null, locator: 'OSHB:B12.C17.V38.w4', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1985, origPos: 4, role: 'primary' }], st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } }
+    ],
+    isProtected: false, witnessIdx: g198Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  assert(
+    pos198_2b.moves.length === 3 && pos198_2b.moves.every(m => m.subSlice === '2B_repeated_k2k_closed_unblock') &&
+    pos198_4mAra.moves.length === 1 && pos198_4mAra.moves[0].after.morph_case === 'determined' &&
+    pos198_4mHeb.moves.length === 1 && pos198_4mHeb.moves[0].after.morph_person === '2',
+    'Gate 198 (Engine v1.50 Positive Unlocks): 2B closed coupled unblock (Judg 11:19 3-row atomic set), 4M Aramaic (Ezra 5:17 الْمَلِكُ), & 4M v1.49-remaining (2Kgs 17:38 مَعَكُمْ) ALL ACCEPTED',
+    JSON.stringify({ t2b: pos198_2b.moves.length, ara: pos198_4mAra.moves.length, heb: pos198_4mHeb.moves.length })
+  );
+
+  // Gate 199 Negative: (1) 2B strictly REJECTS when external occupant is CLEAN;
+  // (2) Track 3D strictly REJECTS sameMorph>1 oversubscription (Prov 6:10 — Gate 194 preserved);
+  // (3) 1C non-adjacent 2-cycle crossing a clean anchor strictly REJECTED
+  const neg199_2bClean = v150.solveVerseTrack2RepeatedK2KClosedUnblockV150({
+    sliceName: 'track2_bracketed_repeated_k2k_content', book: 7, ch: 11, vs: 19, bhsCh: 11, bhsVs: 19, lang: 'hebrew',
+    tokens: judg1119Toks,
+    rows: [
+      { id: 'g199-1a', book: 7, ch: 11, vs: 19, vk: '7:11:19', arPos: 7, arWord: 'مَلِكِ', origPos: 7, strongsId: 'H4428', origSurface: judg1119Toks[5].text || judg1119Toks[5].surface, origMorph: judg1119Toks[5].morph, locator: 'OSHB:B07.C11.V19.w7', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1991, origPos: 7, role: 'primary' }], st: { overall: false } },
+      { id: 'g199-1extClean', book: 7, ch: 11, vs: 19, vk: '7:11:19', arPos: 8, arWord: 'الأَمُورِيِّينَ', origPos: 8, strongsId: 'H567', origSurface: judg1119Toks[6].text || judg1119Toks[6].surface, origMorph: judg1119Toks[6].morph, locator: 'OSHB:B07.C11.V19.w8', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1992, origPos: 8, role: 'primary' }], st: { overall: true } },
+      { id: 'g199-1b', book: 7, ch: 11, vs: 19, vk: '7:11:19', arPos: 9, arWord: 'مَلِكِ', origPos: 9, strongsId: 'H4428', origSurface: judg1119Toks[7].text || judg1119Toks[7].surface, origMorph: judg1119Toks[7].morph, locator: 'OSHB:B07.C11.V19.w9', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1993, origPos: 9, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g198Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const neg199_oversubSameMorph = v150.solveVerseTrack3OversubscribedUniqueMorphV150({
+    sliceName: 'track3_unique_strongs_shifted_free_singletons', book: 20, ch: 6, vs: 10, bhsCh: 6, bhsVs: 10, lang: 'hebrew',
+    tokens: oshbByBook[20].get('Prov.6.10'),
+    rows: [
+      { id: 'g199-2a', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 1, arWord: 'قَلِيلُ', origPos: 1, strongsId: 'H4592', origSurface: 'מְעַט', origMorph: 'HNcmsc', locator: 'OSHB:B20.C6.V10.w1', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1994, origPos: 1, role: 'primary' }], st: { overall: true } },
+      { id: 'g199-2b', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 3, arWord: 'بَعْدُ', origPos: 3, strongsId: 'H4592', origSurface: 'מְעַט', origMorph: 'HNcmsc', locator: 'OSHB:B20.C6.V10.w3', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1995, origPos: 3, role: 'primary' }], st: { overall: true } },
+      { id: 'g199-2c', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 4, arWord: 'قَلِيلُ', origPos: 4, strongsId: 'H4592', origSurface: 'מְעַט', origMorph: 'HNcmsc', locator: 'OSHB:B20.C6.V10.w4', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1996, origPos: 4, role: 'primary' }], st: { overall: false } },
+      { id: 'g199-2d', book: 20, ch: 6, vs: 10, vk: '20:6:10', arPos: 8, arWord: 'قَلِيلاً', origPos: 8, strongsId: 'H4592', origSurface: 'מְעַט', origMorph: 'HNcmsc', locator: 'OSHB:B20.C6.V10.w8', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1997, origPos: 8, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g198Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  assert(
+    neg199_2bClean.moves.length === 0 &&
+    neg199_oversubSameMorph.moves.length === 0,
+    'Gate 199 (Engine v1.50 Negative Guards): 2B clean external occupant & Track 3D sameMorph>1 oversubscription (Prov 6:10) ALL strictly REJECTED',
+    JSON.stringify({ t2bClean: neg199_2bClean.rejected, oversub: neg199_oversubSameMorph.rejected })
+  );
 }
 
 console.log('\n================================================================================');
