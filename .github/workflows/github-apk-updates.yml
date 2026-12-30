@@ -3,14 +3,14 @@ name: Build GitHub APK with Verified Direct Updates
 
 on:
   push:
-    branches: ['feat/launch-auto-updates', 'feat/engine-v1-47']
+    branches: ['feat/launch-auto-updates', 'feat/engine-v1-49']
     paths: ['mobile/**', '.github/workflows/github-apk-updates.yml']
   workflow_dispatch:
     inputs:
       build_number:
         description: 'New Android build number, greater than the installed version'
         required: true
-        default: '419'
+        default: '420'
         type: string
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
   build-verified-apk:
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '419' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '420' }}
       REQUIRE_RELEASE_SIGNING: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -54,14 +54,14 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Check database chunks (v419 SHA-256 def1f8ba...)
+      - name: Check database chunks (v420 SHA-256 9e3ba932...)
         run: |
           node scripts/assemble_db.cjs
           node scripts/verify_db_chunks_exact.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "def1f8ba3fb7b64d56cbc90c150ee8e6c6063040123d97927dc1494152b8393f" ]; then
-            echo "FATAL: DB SHA-256 drifted from promoted v419!"
+          if [ "$DB_SHA" != "9e3ba932ea660ff5625455a5ccd681528f4d22e51eca279e6dad47a2b85df5f6" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v420!"
             exit 1
           fi
       - name: Resolve and test both distribution policies
@@ -110,7 +110,7 @@ jobs:
     needs: build-verified-apk
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '419' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '420' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -137,7 +137,7 @@ jobs:
       - name: Run Real Emulator Offline Clean-Install & Upgrade Verification
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '419' }}
+          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '420' }}
         with:
           api-level: 34
           target: google_apis
@@ -159,10 +159,10 @@ jobs:
 
   publish-github-release:
     needs: [build-verified-apk, emulator-runtime-clean-and-upgrade]
-    if: github.ref == 'refs/heads/feat/engine-v1-47'
+    if: github.ref == 'refs/heads/feat/engine-v1-49'
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '419' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '420' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -185,11 +185,11 @@ jobs:
             gh release upload "$TAG" "$APK" "$SHA_TXT" --clobber
             gh release edit "$TAG" --draft=false --prerelease=false --latest \
               --target "$GITHUB_SHA" \
-              --title "Arabic Bible Study ${TAG} (Engine v1.47.2 — 981-Row Whole-Verse Coupled Multi-Track Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v419 بترحيل الدفعة المجمّدة Engine v1.47.2 (٩٨١ سجلًا في ٧١٥ آية عبر المسارات الأربعة المتكاملة مع حراس هوية الورود وتنافس السجلات وحروف الجر والعطف وتكافؤ TR/SBLGNT)، بزيادة +٩٦٢ سجلًا مستوفيًا (٢٢٤٬٢٦٧ / ٤٣٤٬٣٥١ — ٥١٫٦٣٪ إجماليًا، العبرية ٥١٫١٦٪، الآرامية ٣٦٫٦٨٪، اليونانية ٥٣٫٧٠٪) و+٣٤ آية مكتملة (٣٬١٧٦ آية)، مع صفر تراجع pa=0 و٢٠٢/٢٠٢ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢. بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧١ (370,343,936 بايت): def1f8ba3fb7b64d56cbc90c150ee8e6c6063040123d97927dc1494152b8393f."
+              --title "Arabic Bible Study ${TAG} (Engine v1.48.2 + v1.49 — Combined 2,367-Row Direct Update)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v420 بترحيل الدفعة التراكمية المجمّدة Engine v1.48.2 + Engine v1.49 (٢٬٣٦٧ سجلًا: ٦٨ من v1.48.2 + ٢٬٢٩٩ من v1.49؛ تشمل إصلاحات المحاذاة المعجمية والبنيوية وتطبيع بيانات AR_SYNTACTIC)، بزيادة +٢٬٣٦٢ سجلًا مستوفيًا (٢٢٦٬٦٢٩ / ٤٣٤٬٣٥١ — ٥٢٫١٨٪ إجماليًا، العبرية ٥١٫٨٩٪، الآرامية ٣٧٫٠٤٪، اليونانية ٥٣٫٧١٪) و+١٩٨ آية مكتملة (٣٬٣٧٤ آية)، مع صفر تراجع pa=0 و٢٠٨/٢٠٨ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢. بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧١ (370,380,800 بايت): 9e3ba932ea660ff5625455a5ccd681528f4d22e51eca279e6dad47a2b85df5f6."
           else
             gh release create "$TAG" "$APK" "$SHA_TXT" \
               --target "$GITHUB_SHA" \
-              --title "Arabic Bible Study ${TAG} (Engine v1.47.2 — 981-Row Whole-Verse Coupled Multi-Track Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v419 بترحيل الدفعة المجمّدة Engine v1.47.2 (٩٨١ سجلًا في ٧١٥ آية عبر المسارات الأربعة المتكاملة مع حراس هوية الورود وتنافس السجلات وحروف الجر والعطف وتكافؤ TR/SBLGNT)، بزيادة +٩٦٢ سجلًا مستوفيًا (٢٢٤٬٢٦٧ / ٤٣٤٬٣٥١ — ٥١٫٦٣٪ إجماليًا، العبرية ٥١٫١٦٪، الآرامية ٣٦٫٦٨٪، اليونانية ٥٣٫٧٠٪) و+٣٤ آية مكتملة (٣٬١٧٦ آية)، مع صفر تراجع pa=0 و٢٠٢/٢٠٢ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢. بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧١ (370,343,936 بايت): def1f8ba3fb7b64d56cbc90c150ee8e6c6063040123d97927dc1494152b8393f."
+              --title "Arabic Bible Study ${TAG} (Engine v1.48.2 + v1.49 — Combined 2,367-Row Direct Update)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v420 بترحيل الدفعة التراكمية المجمّدة Engine v1.48.2 + Engine v1.49 (٢٬٣٦٧ سجلًا: ٦٨ من v1.48.2 + ٢٬٢٩٩ من v1.49؛ تشمل إصلاحات المحاذاة المعجمية والبنيوية وتطبيع بيانات AR_SYNTACTIC)، بزيادة +٢٬٣٦٢ سجلًا مستوفيًا (٢٢٦٬٦٢٩ / ٤٣٤٬٣٥١ — ٥٢٫١٨٪ إجماليًا، العبرية ٥١٫٨٩٪، الآرامية ٣٧٫٠٤٪، اليونانية ٥٣٫٧١٪) و+١٩٨ آية مكتملة (٣٬٣٧٤ آية)، مع صفر تراجع pa=0 و٢٠٨/٢٠٨ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢. بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧١ (370,380,800 بايت): 9e3ba932ea660ff5625455a5ccd681528f4d22e51eca279e6dad47a2b85df5f6."
           fi
