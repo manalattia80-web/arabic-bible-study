@@ -1,0 +1,3715 @@
+{
+  "engineVersion": "Engine v2.0 — Milestone 1 (Scrivener TR)",
+  "seed": "engine_v2_0_m1_holdout_100_v1",
+  "previousExclusionCount": 5193,
+  "eligibleUnseenVerses": 2685,
+  "sampledVerseCount": 100,
+  "sampledModifiedRowCount": 181,
+  "overlapWithPreviousExclusions": 0,
+  "newCumulativeExclusionCount": 5293,
+  "trackDistributionInSample": {
+    "M1C_tr_unique_lemma_surface_relocation": 54,
+    "M1B_tr_unique_exact_surface_relocation": 53,
+    "M1A_tr_in_place_completion": 24,
+    "M1D_tr_atomic_chain_unblock": 50
+  },
+  "allGrammarNotesPreserved": true,
+  "entries": [
+    {
+      "verseKey": "40:3:16",
+      "ref": "Matt 3:16",
+      "arabicVerse": "فَلَمَّا اعْتَمَدَ يَسُوعُ صَعِدَ لِلْوَقْتِ مِنَ الْمَاءِ، وَإِذَا السَّمَاوَاتُ قَدِ انْفَتَحَتْ لَهُ، فَرَأَى رُوحَ اللهِ نَازِلاً مِثْلَ حَمَامَةٍ وَآتِيًا عَلَيْهِ،",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "9d54e22f-eb21-4595-8b7c-7e3a85a2025f",
+          "arPos": 5,
+          "arWord": "لِلْوَقْتِ",
+          "strongsId": "G2112",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 5,
+          "newPos": 6,
+          "oldSurface": "εὐθέως",
+          "newSurface": "εὐθὺς",
+          "newLemma": "εὐθέως",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B40.C3.V16.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "e53491ac-427a-4da7-b740-300571289c3b",
+          "arPos": 11,
+          "arWord": "انْفَتَحَتْ",
+          "strongsId": "G455",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 11,
+          "newPos": 12,
+          "oldSurface": "ἀνοίγω",
+          "newSurface": "ἀνεῴχθησαν",
+          "newLemma": "ἀνοίγω",
+          "newRobinson": "V-API-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C3.V16.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:9:27",
+      "ref": "Matt 9:27",
+      "arabicVerse": "وَفِيمَا يَسُوعُ مُجْتَازٌ مِنْ هُنَاكَ، تَبِعَهُ أَعْمَيَانِ يَصْرَخَانِ وَيَقُولاَنِ: «ارْحَمْنَا يَا ابْنَ دَاوُدَ!».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "7639af27-0165-49ce-b85a-91bfd7b92f3e",
+          "arPos": 13,
+          "arWord": "دَاوُدَ!».",
+          "strongsId": "G1138",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 13,
+          "newPos": 16,
+          "oldSurface": "Δαβίδ",
+          "newSurface": "Δαβίδ",
+          "newLemma": "Δαυίδ",
+          "newRobinson": "N-PRI",
+          "newMorphPos": "proper_noun",
+          "newLocator": "TR:B40.C9.V27.w16",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:13:23",
+      "ref": "Matt 13:23",
+      "arabicVerse": "وَأَمَّا الْمَزْرُوعُ عَلَى الأَرْضِ الْجَيِّدَةِ فَهُوَ الَّذِي يَسْمَعُ الْكَلِمَةَ وَيَفْهَمُ. وَهُوَ الَّذِي يَأْتِي بِثَمَرٍ، فَيَصْنَعُ بَعْضٌ مِئَةً وَآخَرُ سِتِّينَ وَآخَرُ ثَلاَثِينَ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "4729590f-e63f-46ce-9b0d-4fe23118357f",
+          "arPos": 10,
+          "arWord": "وَيَفْهَمُ.",
+          "strongsId": "G4920",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 10,
+          "newPos": 16,
+          "oldSurface": "συνίημι",
+          "newSurface": "συνιών",
+          "newLemma": "συνίημι",
+          "newRobinson": "V-PAP-NSM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C13.V23.w16",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:20:22",
+      "ref": "Matt 20:22",
+      "arabicVerse": "فَأَجَابَ يَسُوعُ وَقَالَ: «لَسْتُمَا تَعْلَمَانِ مَا تَطْلُبَانِ. أَتَسْتَطِيعَانِ أَنْ تَشْرَبَا الْكَأْسَ الَّتِي سَوْفَ أَشْرَبُهَا أَنَا، وَأَنْ تَصْطَبِغَا بِالصِّبْغَةِ الَّتِي أَصْطَبغُ بِهَا أَنَا؟» قَالاَ لَهُ: «نَسْتَطِيعُ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "b6205186-a29b-4d2b-97d0-03389fabb5a5",
+          "arPos": 18,
+          "arWord": "بِالصِّبْغَةِ",
+          "strongsId": "G908",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 18,
+          "newPos": 20,
+          "oldSurface": "βάπτισμα",
+          "newSurface": "βάπτισμα",
+          "newLemma": "βάπτισμα",
+          "newRobinson": "N-ASN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B40.C20.V22.w20",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:20:28",
+      "ref": "Matt 20:28",
+      "arabicVerse": "كَمَا أَنَّ ابْنَ الإِنْسَانِ لَمْ يَأْتِ لِيُخْدَمَ بَلْ لِيَخْدِمَ، وَلِيَبْذِلَ نَفْسَهُ فِدْيَةً عَنْ كَثِيرِينَ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "111f927d-b829-4644-971a-8b7dc5fa4417",
+          "arPos": 6,
+          "arWord": "يَأْتِ",
+          "strongsId": "G2064",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 6,
+          "newPos": 7,
+          "oldSurface": "ἔρχομαι",
+          "newSurface": "ἦλθε",
+          "newLemma": "ἔρχομαι",
+          "newRobinson": "V-2AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C20.V28.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:23:19",
+      "ref": "Matt 23:19",
+      "arabicVerse": "أَيُّهَا الْجُهَّالُ وَالْعُمْيَانُ! أَيُّمَا أَعْظَمُ: أَلْقُرْبَانُ أَمِ الْمَذْبَحُ الَّذِي يُقَدِّسُ الْقُرْبَانَ؟",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "966183a0-75fa-4ab4-aca4-e6b94ec2cc71",
+          "arPos": 2,
+          "arWord": "الْجُهَّالُ",
+          "strongsId": "G3474",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 2,
+          "newPos": 1,
+          "oldSurface": "μωρός",
+          "newSurface": "μωροὶ",
+          "newLemma": "μωρός",
+          "newRobinson": "A-VPM",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B40.C23.V19.w1",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:24:6",
+      "ref": "Matt 24:6",
+      "arabicVerse": "وَسَوْفَ تَسْمَعُونَ بِحُرُوب وَأَخْبَارِ حُرُوبٍ. اُنْظُرُوا، لاَ تَرْتَاعُوا. لأَنَّهُ لاَ بُدَّ أَنْ تَكُونَ هذِهِ كُلُّهَا، وَلكِنْ لَيْسَ الْمُنْتَهَى بَعْدُ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "4c9dbad8-5492-42f0-995b-f1f334e1f322",
+          "arPos": 8,
+          "arWord": "تَرْتَاعُوا",
+          "strongsId": "G2360",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 8,
+          "newPos": 10,
+          "oldSurface": "θροέω",
+          "newSurface": "θροεῖσθε",
+          "newLemma": "θροέω",
+          "newRobinson": "V-PPM-2P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C24.V6.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "63cd46b7-9335-40c3-91e3-a992799c3f79",
+          "arPos": 15,
+          "arWord": "كُلُّهَا",
+          "strongsId": "G3956",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 15,
+          "newPos": 13,
+          "oldSurface": "πᾶς",
+          "newSurface": "πάντα",
+          "newLemma": "πᾶς",
+          "newRobinson": "A-APN",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B40.C24.V6.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:24:23",
+      "ref": "Matt 24:23",
+      "arabicVerse": "حِينَئِذٍ إِنْ قَالَ لَكُمْ أَحَدٌ: هُوَذَا الْمَسِيحُ هُنَا! أَوْ: هُنَاكَ! فَلاَ تُصَدِّقُوا.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "a8d63502-7958-460d-adb4-75533945d3ac",
+          "arPos": 6,
+          "arWord": "هُوَذَا",
+          "strongsId": "G3708",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 6,
+          "newPos": 6,
+          "oldSurface": "ὁράω",
+          "newSurface": "Ἰδού",
+          "newLemma": "ὁράω",
+          "newRobinson": "V-2AMM-2S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C24.V23.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:24:42",
+      "ref": "Matt 24:42",
+      "arabicVerse": "«اِسْهَرُوا إِذًا لأَنَّكُمْ لاَ تَعْلَمُونَ فِي أَيَّةِ سَاعَةٍ يَأْتِي رَبُّكُمْ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "a281fcd8-7402-4645-ae1d-6dbb80bc3c7d",
+          "arPos": 8,
+          "arWord": "سَاعَةٍ",
+          "strongsId": "G5610",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 8,
+          "newPos": 7,
+          "oldSurface": "ὥρᾳ",
+          "newSurface": "ὥρᾳ",
+          "newLemma": "ὥρα",
+          "newRobinson": "N-DSF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B40.C24.V42.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:25:6",
+      "ref": "Matt 25:6",
+      "arabicVerse": "فَفِي نِصْفِ اللَّيْلِ صَارَ صُرَاخٌ: هُوَذَا الْعَرِيسُ مُقْبِلٌ، فَاخْرُجْنَ لِلِقَائِهِ!",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "3c7237a5-1f31-417d-817d-dc382f89f75f",
+          "arPos": 6,
+          "arWord": "هُوَذَا",
+          "strongsId": "G3708",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 6,
+          "newPos": 6,
+          "oldSurface": "ὁράω",
+          "newSurface": "Ἰδού",
+          "newLemma": "ὁράω",
+          "newRobinson": "V-2AMM-2S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C25.V6.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "26dcc4ad-0e6d-4c44-88b0-6510de8f2e3f",
+          "arPos": 8,
+          "arWord": "مُقْبِلٌ",
+          "strongsId": "G2064",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 8,
+          "newPos": 9,
+          "oldSurface": "ἔρχομαι",
+          "newSurface": "ἔρχεται",
+          "newLemma": "ἔρχομαι",
+          "newRobinson": "V-PNI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C25.V6.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:25:8",
+      "ref": "Matt 25:8",
+      "arabicVerse": "فَقَالَتِ الْجَاهِلاَتُ لِلْحَكِيمَاتِ: أَعْطِينَنَا مِنْ زَيْتِكُنَّ فَإِنَّ مَصَابِيحَنَا تَنْطَفِئُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "f4cb6aed-9643-4ee4-b1d1-aa32d72c882f",
+          "arPos": 1,
+          "arWord": "فَقَالَتِ",
+          "strongsId": "G3004",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 1,
+          "newPos": 6,
+          "oldSurface": "λέγω",
+          "newSurface": "εἶπον",
+          "newLemma": "λέγω",
+          "newRobinson": "V-2AAI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C25.V8.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:25:16",
+      "ref": "Matt 25:16",
+      "arabicVerse": "فَمَضَى الَّذِي أَخَذَ الْخَمْسَ وَزَنَاتٍ وَتَاجَرَ بِهَا، فَرَبحَ خَمْسَ وَزَنَاتٍ أُخَرَ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "6ac768bd-8cda-4f35-9ed8-83750a98f140",
+          "arPos": 6,
+          "arWord": "وَتَاجَرَ",
+          "strongsId": "G2038",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 6,
+          "newPos": 8,
+          "oldSurface": "ἐργάζομαι",
+          "newSurface": "εἰργάσατο",
+          "newLemma": "ἐργάζομαι",
+          "newRobinson": "V-ADI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C25.V16.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "44be7f37-cef9-43f0-87fd-4010ee8b867f",
+          "arPos": 8,
+          "arWord": "فَرَبحَ",
+          "strongsId": "G4160",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 8,
+          "newPos": 12,
+          "oldSurface": "ποιέω",
+          "newSurface": "ἐποίησεν",
+          "newLemma": "ποιέω",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C25.V16.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:26:40",
+      "ref": "Matt 26:40",
+      "arabicVerse": "ثُمَّ جَاءَ إِلَى التَّلاَمِيذِ فَوَجَدَهُمْ نِيَامًا، فَقَالَ لِبُطْرُسَ: «أَهكَذَا مَا قَدَرْتُمْ أَنْ تَسْهَرُوا مَعِي سَاعَةً وَاحِدَةً؟",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "9ee09951-54f1-4dbf-af4d-6898a9703f56",
+          "arPos": 13,
+          "arWord": "تَسْهَرُوا",
+          "strongsId": "G1127",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 13,
+          "newPos": 19,
+          "oldSurface": "γρηγορέω",
+          "newSurface": "γρηγορῆσαι",
+          "newLemma": "γρηγορέω",
+          "newRobinson": "V-AAN",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C26.V40.w19",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:26:65",
+      "ref": "Matt 26:65",
+      "arabicVerse": "فَمَزَّقَ رَئِيسُ الْكَهَنَةِ حِينَئِذٍ ثِيَابَهُ قَائِلاً: «قَدْ جَدَّفَ! مَا حَاجَتُنَا بَعْدُ إِلَى شُهُودٍ؟ هَا قَدْ سَمِعْتُمْ تَجْدِيفَهُ!",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "12737c9d-8a21-4ffd-ae57-f7559b849c48",
+          "arPos": 1,
+          "arWord": "فَمَزَّقَ",
+          "strongsId": "G1284",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 1,
+          "newPos": 4,
+          "oldSurface": "διαρρήσσω",
+          "newSurface": "διέρρηξε",
+          "newLemma": "διαρρήσσω",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C26.V65.w4",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:27:35",
+      "ref": "Matt 27:35",
+      "arabicVerse": "وَلَمَّا صَلَبُوهُ اقْتَسَمُوا ثِيَابَهُ مُقْتَرِعِينَ عَلَيْهَا، لِكَيْ يَتِمَّ مَا قِيلَ بِالنَّبِيِّ: «اقْتَسَمُوا ثِيَابِي بَيْنَهُمْ، وَعَلَى لِبَاسِي أَلْقَوْا قُرْعَةً».",
+      "modifiedRowCount": 4,
+      "edits": [
+        {
+          "id": "e77e6d85-5416-44ad-abe2-cdab9323120a",
+          "arPos": 7,
+          "arWord": "لِكَيْ",
+          "strongsId": "G2443",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 7,
+          "newPos": 10,
+          "oldSurface": "ἵνα",
+          "newSurface": "ἵνα",
+          "newLemma": "ἵνα",
+          "newRobinson": "CONJ",
+          "newMorphPos": "conjunction",
+          "newLocator": "TR:B40.C27.V35.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "cb43bd7c-5e95-47dc-b708-c74a55b3e3ed",
+          "arPos": 8,
+          "arWord": "يَتِمَّ",
+          "strongsId": "G4137",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 8,
+          "newPos": 11,
+          "oldSurface": "πληρωθῇ",
+          "newSurface": "πληρωθῇ",
+          "newLemma": "πληρόω",
+          "newRobinson": "V-APS-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C27.V35.w11",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "3bc9ee8b-960e-4abe-8e7a-7a79f57cc5a9",
+          "arPos": 10,
+          "arWord": "قِيلَ",
+          "strongsId": "G2046",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 10,
+          "newPos": 13,
+          "oldSurface": "ἐρεῶ",
+          "newSurface": "ῥηθὲν",
+          "newLemma": "ἐρεῶ",
+          "newRobinson": "V-APP-NSN",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B40.C27.V35.w13",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "88fc78fd-5c2a-4ff5-8b23-65418b87a435",
+          "arPos": 14,
+          "arWord": "بَيْنَهُمْ،",
+          "strongsId": "G1438",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 13,
+          "newPos": 21,
+          "oldSurface": "ἑαυτοῖς",
+          "newSurface": "ἑαυτοῖς",
+          "newLemma": "ἑαυτοῦ",
+          "newRobinson": "F-3DPM",
+          "newMorphPos": "pronoun",
+          "newLocator": "TR:B40.C27.V35.w21",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:4:40",
+      "ref": "Mark 4:40",
+      "arabicVerse": "وَقَالَ لَهُمْ: «مَا بَالُكُمْ خَائِفِينَ هكَذَا؟ كَيْفَ لاَ إِيمَانَ لَكُمْ؟»",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "291eb299-02ad-4250-a5dd-54d74da63288",
+          "arPos": 6,
+          "arWord": "هكَذَا؟",
+          "strongsId": "G3779",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 6,
+          "newPos": 7,
+          "oldSurface": "οὕτω",
+          "newSurface": "οὕτω",
+          "newLemma": "οὕτως",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B41.C4.V40.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "102fb9cc-f0c4-4b5d-acea-c0c4ee14af62",
+          "arPos": 7,
+          "arWord": "كَيْفَ",
+          "strongsId": "G4459",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 7,
+          "newPos": 8,
+          "oldSurface": "πῶς",
+          "newSurface": "πῶς",
+          "newLemma": "πῶς",
+          "newRobinson": "ADV-I",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B41.C4.V40.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "975e6dae-bafd-48c8-abde-ae53f6318fc4",
+          "arPos": 8,
+          "arWord": "لاَ",
+          "strongsId": "G3756",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 8,
+          "newPos": 9,
+          "oldSurface": "οὐ",
+          "newSurface": "οὐκ",
+          "newLemma": "οὐ",
+          "newRobinson": "PRT-N",
+          "newMorphPos": "particle",
+          "newLocator": "TR:B41.C4.V40.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:6:26",
+      "ref": "Mark 6:26",
+      "arabicVerse": "فَحَزِنَ الْمَلِكُ جِدًّا. وَلأَجْلِ الأَقْسَامِ وَالْمُتَّكِئِينَ لَمْ يُرِدْ أَنْ يَرُدَّهَا.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "9d94c169-50f5-4f0e-9e3c-2e2a07a26879",
+          "arPos": 6,
+          "arWord": "وَالْمُتَّكِئِينَ",
+          "strongsId": "G4873",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 6,
+          "newPos": 11,
+          "oldSurface": "συνανακειμένους",
+          "newSurface": "συνανακειμένους",
+          "newLemma": "συνανάκειμαι",
+          "newRobinson": "V-PNP-APM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C6.V26.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:7:5",
+      "ref": "Mark 7:5",
+      "arabicVerse": "ثُمَّ سَأَلَهُ الْفَرِّيسِيُّونَ وَالْكَتَبَةُ: «لِمَاذَا لاَ يَسْلُكُ تَلاَمِيذُكَ حَسَبَ تَقْلِيدِ الشُّيُوخِ، بَلْ يَأْكُلُونَ خُبْزًا بِأَيْدٍ غَيْرِ مَغْسُولَةٍ؟»",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "8f1e224f-d49d-492a-b711-e1fce1f97c14",
+          "arPos": 7,
+          "arWord": "يَسْلُكُ",
+          "strongsId": "G4043",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 7,
+          "newPos": 14,
+          "oldSurface": "περιπατοῦσι",
+          "newSurface": "περιπατοῦσι",
+          "newLemma": "περιπατέω",
+          "newRobinson": "V-PAI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C7.V5.w14",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:7:8",
+      "ref": "Mark 7:8",
+      "arabicVerse": "لأَنَّكُمْ تَرَكْتُمْ وَصِيَّةَ اللهِ وَتَتَمَسَّكُونَ بِتَقْلِيدِ النَّاسِ: غَسْلَ الأَبَارِيقِ وَالْكُؤُوسِ، وَأُمُورًا أُخَرَ كَثِيرَةً مِثْلَ هذِهِ تَفْعَلُونَ».",
+      "modifiedRowCount": 8,
+      "edits": [
+        {
+          "id": "c5524446-aeec-43c9-afa1-bc0a24c5a322",
+          "arPos": 1,
+          "arWord": "لأَنَّكُمْ",
+          "strongsId": "G1063",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 1,
+          "newPos": 2,
+          "oldSurface": "γὰρ",
+          "newSurface": "γὰρ",
+          "newLemma": "γάρ",
+          "newRobinson": "CONJ",
+          "newMorphPos": "conjunction",
+          "newLocator": "TR:B41.C7.V8.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "f44d1e0b-7c21-432c-ace4-91eafe2f0a4b",
+          "arPos": 8,
+          "arWord": "غَسْلَ",
+          "strongsId": "G909",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 8,
+          "newPos": 12,
+          "oldSurface": "βαπτισμοὺς",
+          "newSurface": "βαπτισμοὺς",
+          "newLemma": "βαπτισμός",
+          "newRobinson": "N-APM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B41.C7.V8.w12",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "f2245519-e17c-43ed-b90d-bc47182e175d",
+          "arPos": 9,
+          "arWord": "الأَبَارِيقِ",
+          "strongsId": "G3582",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 9,
+          "newPos": 13,
+          "oldSurface": "ξεστῶν",
+          "newSurface": "ξεστῶν",
+          "newLemma": "ξέστης",
+          "newRobinson": "N-GPM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B41.C7.V8.w13",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "4ba2ee0e-d783-49c4-b9b3-d6e7d401fd36",
+          "arPos": 10,
+          "arWord": "وَالْكُؤُوسِ",
+          "strongsId": "G4221",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 10,
+          "newPos": 15,
+          "oldSurface": "ποτηρίων",
+          "newSurface": "ποτηρίων",
+          "newLemma": "ποτήριον",
+          "newRobinson": "N-GPN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B41.C7.V8.w15",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d9dcd260-dee2-4696-90d7-5a54f033cc2d",
+          "arPos": 12,
+          "arWord": "أُخَرَ",
+          "strongsId": "G243",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 12,
+          "newPos": 17,
+          "oldSurface": "ἄλλος",
+          "newSurface": "ἄλλα",
+          "newLemma": "ἄλλος",
+          "newRobinson": "A-APN",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B41.C7.V8.w17",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "442c87be-3ddf-4ea7-b0c5-49dd64264550",
+          "arPos": 13,
+          "arWord": "كَثِيرَةً",
+          "strongsId": "G4183",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 13,
+          "newPos": 20,
+          "oldSurface": "πολύς",
+          "newSurface": "πολλὰ",
+          "newLemma": "πολύς",
+          "newRobinson": "A-APN",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B41.C7.V8.w20",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "fba819d9-55e8-4153-ac22-5b239761a966",
+          "arPos": 15,
+          "arWord": "هذِهِ",
+          "strongsId": "G5108",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 15,
+          "newPos": 19,
+          "oldSurface": "τοιοῦτος",
+          "newSurface": "τοιαῦτα",
+          "newLemma": "τοιοῦτος",
+          "newRobinson": "D-APN",
+          "newMorphPos": "demonstrative",
+          "newLocator": "TR:B41.C7.V8.w19",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "e0f39a23-109a-478f-9bd9-2cb469d0498a",
+          "arPos": 16,
+          "arWord": "تَفْعَلُونَ",
+          "strongsId": "G4160",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 16,
+          "newPos": 21,
+          "oldSurface": "ποιέω",
+          "newSurface": "ποιεῖτε",
+          "newLemma": "ποιέω",
+          "newRobinson": "V-PAI-2P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C7.V8.w21",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:7:31",
+      "ref": "Mark 7:31",
+      "arabicVerse": "ثُمَّ خَرَجَ أَيْضًا مِنْ تُخُومِ صُورَ وَصَيْدَاءَ، وَجَاءَ إِلَى بَحْرِ الْجَلِيلِ فِي وَسْطِ حُدُودِ الْمُدُنِ الْعَشْرِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "73754634-dbe6-45c5-9247-9e511337afa9",
+          "arPos": 9,
+          "arWord": "إِلَى",
+          "strongsId": "G4314",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 9,
+          "newPos": 11,
+          "oldSurface": "πρὸς",
+          "newSurface": "πρὸς",
+          "newLemma": "πρός",
+          "newRobinson": "PREP",
+          "newMorphPos": "preposition",
+          "newLocator": "TR:B41.C7.V31.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:7:36",
+      "ref": "Mark 7:36",
+      "arabicVerse": "فَأَوْصَاهُمْ أَنْ لاَ يَقُولُوا لأَحَدٍ. وَلكِنْ عَلَى قَدْرِ مَا أَوْصَاهُمْ كَانُوا يُنَادُونَ أَكْثَرَ كَثِيرًا.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "9bc23ef1-69ab-4d6c-9593-db06adc2afa4",
+          "arPos": 4,
+          "arWord": "يَقُولُوا",
+          "strongsId": "G3004",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 4,
+          "newPos": 6,
+          "oldSurface": "λέγω",
+          "newSurface": "εἴπωσιν",
+          "newLemma": "λέγω",
+          "newRobinson": "V-2AAS-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C7.V36.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:8:36",
+      "ref": "Mark 8:36",
+      "arabicVerse": "لأَنَّهُ مَاذَا يَنْتَفِعُ الإِنْسَانُ لَوْ رَبِحَ الْعَالَمَ كُلَّهُ وَخَسِرَ نَفْسَهُ؟",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "d6870584-f71a-40a1-b0ea-011f5f1498de",
+          "arPos": 5,
+          "arWord": "لَوْ",
+          "strongsId": "G1437",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 5,
+          "newPos": 5,
+          "oldSurface": "ἐὰν",
+          "newSurface": "ἐὰν",
+          "newLemma": "ἐάν",
+          "newRobinson": "COND",
+          "newMorphPos": "conjunction",
+          "newLocator": "TR:B41.C8.V36.w5",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "826fec47-d36b-4930-81fd-5cf2563ac255",
+          "arPos": 6,
+          "arWord": "رَبِحَ",
+          "strongsId": "G2770",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 6,
+          "newPos": 6,
+          "oldSurface": "κερδαίνω",
+          "newSurface": "κερδήσῃ",
+          "newLemma": "κερδαίνω",
+          "newRobinson": "V-AAS-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C8.V36.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "4347049b-2c7c-45ee-851a-de0029415d5e",
+          "arPos": 9,
+          "arWord": "وَخَسِرَ",
+          "strongsId": "G2210",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 9,
+          "newPos": 11,
+          "oldSurface": "ζημιωθῇ",
+          "newSurface": "ζημιωθῇ",
+          "newLemma": "ζημιόω",
+          "newRobinson": "V-APS-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C8.V36.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:10:21",
+      "ref": "Mark 10:21",
+      "arabicVerse": "فَنَظَرَ إِلَيْهِ يَسُوعُ وَأَحَبَّهُ، وَقَالَ لَهُ: «يُعْوِزُكَ شَيْءٌ وَاحِدٌ: اِذْهَبْ بِعْ كُلَّ مَا لَكَ وَأَعْطِ الْفُقَرَاءَ، فَيَكُونَ لَكَ كَنْزٌ فِي السَّمَاءِ، وَتَعَالَ اتْبَعْنِي حَامِلاً الصَّلِيبَ».",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "45358419-f105-4b64-84ca-aab2b519efe3",
+          "arPos": 24,
+          "arWord": "حَامِلاً",
+          "strongsId": "G142",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 23,
+          "newPos": 31,
+          "oldSurface": "αἴρω",
+          "newSurface": "ἄρας",
+          "newLemma": "αἴρω",
+          "newRobinson": "V-AAP-NSM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C10.V21.w31",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "fa5d01d7-7e98-4923-878c-eff6df31572a",
+          "arPos": 25,
+          "arWord": "الصَّلِيبَ».",
+          "strongsId": "G4716",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 24,
+          "newPos": 33,
+          "oldSurface": "σταυρόν",
+          "newSurface": "σταυρόν",
+          "newLemma": "σταυρός",
+          "newRobinson": "N-ASM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B41.C10.V21.w33",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:10:29",
+      "ref": "Mark 10:29",
+      "arabicVerse": "فَأَجَابَ يَسُوعُ وَقَالَ: «الْحَقَّ أَقُولُ لَكُمْ: لَيْسَ أَحَدٌ تَرَكَ بَيْتًا أَوْ إِخْوَةً أَوْ أَخَوَاتٍ أَوْ أَبًا أَوْ أُمًّا أَوِ امْرَأَةً أَوْ أَوْلاَدًا أَوْ حُقُولاً، لأَجْلِي وَلأَجْلِ الإِنْجِيلِ،",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "69024da3-772d-43b5-b2d7-8df55c015213",
+          "arPos": 1,
+          "arWord": "فَأَجَابَ",
+          "strongsId": "G611",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 1,
+          "newPos": 1,
+          "oldSurface": "ἀποκρίνομαι",
+          "newSurface": "ἀποκριθεὶς",
+          "newLemma": "ἀποκρίνομαι",
+          "newRobinson": "V-AOP-NSM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C10.V29.w1",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "b59227d3-94c6-4a44-a39b-0dd3b2bef23b",
+          "arPos": 20,
+          "arWord": "امْرَأَةً",
+          "strongsId": "G1135",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 20,
+          "newPos": 23,
+          "oldSurface": "γυνή",
+          "newSurface": "γυναῖκα",
+          "newLemma": "γυνή",
+          "newRobinson": "N-ASF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B41.C10.V29.w23",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "8044cec4-0763-4cd7-a99c-a40f29805e9d",
+          "arPos": 25,
+          "arWord": "لأَجْلِي",
+          "strongsId": "G1752",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 25,
+          "newPos": 28,
+          "oldSurface": "ἕνεκεν",
+          "newSurface": "ἕνεκεν",
+          "newLemma": "ἕνεκεν",
+          "newRobinson": "PREP",
+          "newMorphPos": "preposition",
+          "newLocator": "TR:B41.C10.V29.w28",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:12:14",
+      "ref": "Mark 12:14",
+      "arabicVerse": "فَلَمَّا جَاءُوا قَالُوا لَهُ: «يَا مُعَلِّمُ، نَعْلَمُ أَنَّكَ صَادِقٌ وَلاَ تُبَالِي بِأَحَدٍ، لأَنَّكَ لاَ تَنْظُرُ إِلَى وُجُوهِ النَّاسِ، بَلْ بِالْحَقِّ تُعَلِّمُ طَرِيقَ اللهِ. أَيَجُوزُ أَنْ تُعْطَى جِزْيَةٌ لِقَيْصَرَ أَمْ لاَ؟ نُعْطِي أَمْ لاَ نُعْطِي؟»",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "06721417-a1e3-4304-b986-2283cd4cd3ff",
+          "arPos": 11,
+          "arWord": "تُبَالِي",
+          "strongsId": "G3199",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 11,
+          "newPos": 13,
+          "oldSurface": "μέλει",
+          "newSurface": "μέλει",
+          "newLemma": "μέλει",
+          "newRobinson": "V-PAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C12.V14.w13",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "e22f73a6-8e39-4e36-8c07-16170f38b73c",
+          "arPos": 24,
+          "arWord": "أَيَجُوزُ",
+          "strongsId": "G1832",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 24,
+          "newPos": 31,
+          "oldSurface": "ἔξεστι",
+          "newSurface": "ἔξεστι",
+          "newLemma": "ἔξεστιν",
+          "newRobinson": "V-PAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C12.V14.w31",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:12:36",
+      "ref": "Mark 12:36",
+      "arabicVerse": "لأَنَّ دَاوُدَ نَفْسَهُ قَالَ بِالرُّوحِ الْقُدُسِ: قَالَ الرَّبُّ لِرَبِّي: اجْلِسْ عَنْ يَمِينِي، حَتَّى أَضَعَ أَعْدَاءَكَ مَوْطِئًا لِقَدَمَيْكَ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "01d3ceb7-0ad2-4ca5-87a4-43e5d10b2a1a",
+          "arPos": 1,
+          "arWord": "لأَنَّ",
+          "strongsId": "G1063",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 1,
+          "newPos": 2,
+          "oldSurface": "γὰρ",
+          "newSurface": "γὰρ",
+          "newLemma": "γάρ",
+          "newRobinson": "CONJ",
+          "newMorphPos": "conjunction",
+          "newLocator": "TR:B41.C12.V36.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "69a99e3d-6675-4a73-9337-c3794786ef61",
+          "arPos": 2,
+          "arWord": "دَاوُدَ",
+          "strongsId": "G1138",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 2,
+          "newPos": 3,
+          "oldSurface": "Δαβὶδ",
+          "newSurface": "Δαβὶδ",
+          "newLemma": "Δαυίδ",
+          "newRobinson": "N-PRI",
+          "newMorphPos": "proper_noun",
+          "newLocator": "TR:B41.C12.V36.w3",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "04238370-8f68-46e9-bb37-a13ce08b9377",
+          "arPos": 16,
+          "arWord": "مَوْطِئًا",
+          "strongsId": "G5286",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 16,
+          "newPos": 26,
+          "oldSurface": "ὑποπόδιον",
+          "newSurface": "ὑποπόδιον",
+          "newLemma": "ὑποπόδιον",
+          "newRobinson": "N-ASN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B41.C12.V36.w26",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:14:25",
+      "ref": "Mark 14:25",
+      "arabicVerse": "اَلْحَقَّ أَقُولُ لَكُمْ: إِنِّي لاَ أَشْرَبُ بَعْدُ مِنْ نِتَاجِ الْكَرْمَةِ إِلَى ذلِكَ الْيَوْمِ حِينَمَا أَشْرَبُهُ جَدِيدًا فِي مَلَكُوتِ اللهِ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "a66cc1cb-4fa4-47c9-a63a-d9b49751b91c",
+          "arPos": 9,
+          "arWord": "نِتَاجِ",
+          "strongsId": "G1081",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 9,
+          "newPos": 11,
+          "oldSurface": "γεννήματος",
+          "newSurface": "γεννήματος",
+          "newLemma": "γέννημα",
+          "newRobinson": "N-GSN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B41.C14.V25.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:15:28",
+      "ref": "Mark 15:28",
+      "arabicVerse": "فَتَمَّ الْكِتَابُ الْقَائِلُ: « وَأُحْصِيَ مَعَ أَثَمَةٍ».",
+      "modifiedRowCount": 6,
+      "edits": [
+        {
+          "id": "19157166-4718-4324-a8de-a54a07131f68",
+          "arPos": 1,
+          "arWord": "فَتَمَّ",
+          "strongsId": "G4137",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 1,
+          "newPos": 2,
+          "oldSurface": "πληρόω",
+          "newSurface": "ἐπληρώθη",
+          "newLemma": "πληρόω",
+          "newRobinson": "V-API-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C15.V28.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "23547c4e-12cc-4589-8a2f-c37643a73be4",
+          "arPos": 2,
+          "arWord": "الْكِتَابُ",
+          "strongsId": "G1124",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 2,
+          "newPos": 4,
+          "oldSurface": "γραφὴ",
+          "newSurface": "γραφὴ",
+          "newLemma": "γραφή",
+          "newRobinson": "N-NSF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B41.C15.V28.w4",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "a687341d-fac8-49c4-b136-b1cf3ccbe3a5",
+          "arPos": 3,
+          "arWord": "الْقَائِلُ",
+          "strongsId": "G3004",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 3,
+          "newPos": 6,
+          "oldSurface": "λέγω",
+          "newSurface": "λέγουσα",
+          "newLemma": "λέγω",
+          "newRobinson": "V-PAP-NSF",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C15.V28.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d388589f-1346-4a85-b6d7-af0aeb490fa2",
+          "arPos": 4,
+          "arWord": "وَأُحْصِيَ",
+          "strongsId": "G3049",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 4,
+          "newPos": 10,
+          "oldSurface": "λογίζομαι",
+          "newSurface": "ἐλογίσθη",
+          "newLemma": "λογίζομαι",
+          "newRobinson": "V-API-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B41.C15.V28.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d11791fc-e9db-4fe4-95f1-950744774923",
+          "arPos": 5,
+          "arWord": "مَعَ",
+          "strongsId": "G3326",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 5,
+          "newPos": 8,
+          "oldSurface": "μετὰ",
+          "newSurface": "μετὰ",
+          "newLemma": "μετά",
+          "newRobinson": "PREP",
+          "newMorphPos": "preposition",
+          "newLocator": "TR:B41.C15.V28.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "a9c7447d-c963-4240-bb38-05ae5c780d6c",
+          "arPos": 6,
+          "arWord": "أَثَمَةٍ",
+          "strongsId": "G459",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 6,
+          "newPos": 9,
+          "oldSurface": "ἀνόμων",
+          "newSurface": "ἀνόμων",
+          "newLemma": "ἄνομος",
+          "newRobinson": "A-GPM",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B41.C15.V28.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:2:37",
+      "ref": "Luke 2:37",
+      "arabicVerse": "وَهِيَ أَرْمَلَةٌ نَحْوَ أَرْبَعٍ وَثَمَانِينَ سَنَةً، لاَ تُفَارِقُ الْهَيْكَلَ، عَابِدَةً بِأَصْوَامٍ وَطَلِبَاتٍ لَيْلاً وَنَهَارًا.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "f46359fc-7ee2-4383-80ea-af649deab29e",
+          "arPos": 5,
+          "arWord": "وَثَمَانِينَ",
+          "strongsId": "G3589",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 5,
+          "newPos": 6,
+          "oldSurface": "ὀγδοηκοντατεσσάρων)",
+          "newSurface": "ὀγδοηκοντατεσσάρων),",
+          "newLemma": "ὀγδοήκοντα",
+          "newRobinson": "A-GPN",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B42.C2.V37.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "e7244780-e068-4ee3-9533-8fcce3d12269",
+          "arPos": 8,
+          "arWord": "تُفَارِقُ",
+          "strongsId": "G868",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 8,
+          "newPos": 9,
+          "oldSurface": "ἀφίστημι",
+          "newSurface": "ἀφίστατο",
+          "newLemma": "ἀφίστημι",
+          "newRobinson": "V-INI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C2.V37.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "cd2ea143-abab-4940-a50b-e1372685fad0",
+          "arPos": 9,
+          "arWord": "الْهَيْكَلَ",
+          "strongsId": "G2411",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 9,
+          "newPos": 12,
+          "oldSurface": "ἱερόν",
+          "newSurface": "ἱεροῦ",
+          "newLemma": "ἱερόν",
+          "newRobinson": "N-GSN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B42.C2.V37.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:4:2",
+      "ref": "Luke 4:2",
+      "arabicVerse": "أَرْبَعِينَ يَوْمًا يُجَرَّبُ مِنْ إِبْلِيسَ. وَلَمْ يَأْكُلْ شَيْئًا فِي تِلْكَ الأَيَّامِ. وَلَمَّا تَمَّتْ جَاعَ أَخِيرًا.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "da5e0430-e4c3-4ce8-bd68-dc5fa728e2d4",
+          "arPos": 1,
+          "arWord": "أَرْبَعِينَ",
+          "strongsId": "G5062",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 1,
+          "newPos": 2,
+          "oldSurface": "τεσσαράκοντα",
+          "newSurface": "τεσσαράκοντα",
+          "newLemma": "τεσσαράκοντα",
+          "newRobinson": "A-NUI",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B42.C4.V2.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "32c9dd5d-6620-4071-9b0f-2ba99252eb94",
+          "arPos": 7,
+          "arWord": "يَأْكُلْ",
+          "strongsId": "G5315",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 7,
+          "newPos": 9,
+          "oldSurface": "φάγω",
+          "newSurface": "ἔφαγεν",
+          "newLemma": "φάγω",
+          "newRobinson": "V-2AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C4.V2.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "e8911037-db70-4307-9182-4171127895ef",
+          "arPos": 15,
+          "arWord": "أَخِيرًا",
+          "strongsId": "G5305",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 15,
+          "newPos": 18,
+          "oldSurface": "ὕστερον",
+          "newSurface": "ὕστερον",
+          "newLemma": "ὕστερον",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B42.C4.V2.w18",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:4:44",
+      "ref": "Luke 4:44",
+      "arabicVerse": "فَكَانَ يَكْرِزُ فِي مَجَامِعِ الْجَلِيلِ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "18d4a5b7-27bb-4df0-b781-daae4dc30703",
+          "arPos": 3,
+          "arWord": "فِي",
+          "strongsId": "G1722",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 3,
+          "newPos": 4,
+          "oldSurface": "ἐν",
+          "newSurface": "ἐν",
+          "newLemma": "ἐν",
+          "newRobinson": "PREP",
+          "newMorphPos": "preposition",
+          "newLocator": "TR:B42.C4.V44.w4",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "4fbacf0f-a843-4069-9ffd-37c5f384c40c",
+          "arPos": 4,
+          "arWord": "مَجَامِعِ",
+          "strongsId": "G4864",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 4,
+          "newPos": 6,
+          "oldSurface": "συναγωγαῖς",
+          "newSurface": "συναγωγαῖς",
+          "newLemma": "συναγωγή",
+          "newRobinson": "N-DPF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B42.C4.V44.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "63cfd00c-34f6-4eaa-afa0-edcc79773068",
+          "arPos": 5,
+          "arWord": "الْجَلِيلِ",
+          "strongsId": "G1056",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 5,
+          "newPos": 8,
+          "oldSurface": "Γαλιλαίας",
+          "newSurface": "Γαλιλαίας",
+          "newLemma": "Γαλιλαία",
+          "newRobinson": "N-GSF",
+          "newMorphPos": "proper_noun",
+          "newLocator": "TR:B42.C4.V44.w8",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:5:8",
+      "ref": "Luke 5:8",
+      "arabicVerse": "فَلَمَّا رَأَى سِمْعَانُ بُطْرُسُ ذلِكَ خَرَّ عِنْدَ رُكْبَتَيْ يَسُوعَ قَائِلاً: «اخْرُجْ مِنْ سَفِينَتِي يَارَبُّ، لأَنِّي رَجُلٌ خَاطِئٌ!».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "82c037e0-6a8a-40b3-8f18-7ff65745d22c",
+          "arPos": 8,
+          "arWord": "رُكْبَتَيْ",
+          "strongsId": "G1119",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 8,
+          "newPos": 7,
+          "oldSurface": "γόνυ",
+          "newSurface": "γόνασι",
+          "newLemma": "γόνυ",
+          "newRobinson": "N-DPN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B42.C5.V8.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:6:48",
+      "ref": "Luke 6:48",
+      "arabicVerse": "يُشْبِهُ إِنْسَانًا بَنَى بَيْتًا، وَحَفَرَ وَعَمَّقَ وَوَضَعَ الأَسَاسَ عَلَى الصَّخْرِ. فَلَمَّا حَدَثَ سَيْلٌ صَدَمَ النَّهْرُ ذلِكَ الْبَيْتَ، فَلَمْ يَقْدِرْ أَنْ يُزَعْزِعَهُ، لأَنَّهُ كَانَ مُؤَسَّسًا عَلَى الصَّخْرِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "91f4c986-f54d-4e64-b618-a5e1f1297f7c",
+          "arPos": 7,
+          "arWord": "وَوَضَعَ",
+          "strongsId": "G5087",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 7,
+          "newPos": 11,
+          "oldSurface": "τίθημι",
+          "newSurface": "ἔθηκε",
+          "newLemma": "τίθημι",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C6.V48.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:8:34",
+      "ref": "Luke 8:34",
+      "arabicVerse": "فَلَمَّا رَأَى الرُّعَاةُ مَا كَانَ هَرَبُوا وَذَهَبُوا وَأَخْبَرُوا فِي الْمَدِينَةِ وَفِي الضِّيَاعِ،",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "2a4978e6-5551-4f72-a832-f96470fd799b",
+          "arPos": 5,
+          "arWord": "كَانَ",
+          "strongsId": "G1096",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 5,
+          "newPos": 6,
+          "oldSurface": "γίνομαι",
+          "newSurface": "γεγενημένον",
+          "newLemma": "γίνομαι",
+          "newRobinson": "V-RPP-ASN",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C8.V34.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "ded5c48d-99eb-479f-9edd-f8633f33d633",
+          "arPos": 7,
+          "arWord": "وَذَهَبُوا",
+          "strongsId": "G565",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 7,
+          "newPos": 9,
+          "oldSurface": "ἀπέρχομαι",
+          "newSurface": "ἀπελθόντες",
+          "newLemma": "ἀπέρχομαι",
+          "newRobinson": "V-2AAP-NPM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C8.V34.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:9:13",
+      "ref": "Luke 9:13",
+      "arabicVerse": "فَقَالَ لَهُمْ: «أَعْطُوهُمْ أَنْتُمْ لِيَأْكُلُوا». فَقَالُوا: «لَيْسَ عِنْدَنَا أَكْثَرُ مِنْ خَمْسَةِ أَرْغِفَةٍ وَسَمَكَتَيْنِ، إِلاَّ أَنْ نَذْهَبَ وَنَبْتَاعَ طَعَامًا لِهذَا الشَّعْبِ كُلِّهِ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "b57b430b-2c15-445d-8346-cc60fad13e2f",
+          "arPos": 5,
+          "arWord": "لِيَأْكُلُوا».",
+          "strongsId": "G5315",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 5,
+          "newPos": 8,
+          "oldSurface": "φάγω",
+          "newSurface": "φαγεῖν",
+          "newLemma": "φάγω",
+          "newRobinson": "V-2AAN",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C9.V13.w8",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:9:15",
+      "ref": "Luke 9:15",
+      "arabicVerse": "فَفَعَلُوا هكَذَا، وَأَتْكَأُوا الْجَمِيعَ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "7d488755-0246-47b0-bf79-fde080c594ba",
+          "arPos": 2,
+          "arWord": "هكَذَا",
+          "strongsId": "G3779",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 2,
+          "newPos": 3,
+          "oldSurface": "οὕτω",
+          "newSurface": "οὕτω",
+          "newLemma": "οὕτως",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B42.C9.V15.w3",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "c40dfbb6-fafd-4ad1-aa79-6253f32a68df",
+          "arPos": 3,
+          "arWord": "وَأَتْكَأُوا",
+          "strongsId": "G347",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 3,
+          "newPos": 5,
+          "oldSurface": "ἀνακλίνω",
+          "newSurface": "ἀνέκλιναν",
+          "newLemma": "ἀνακλίνω",
+          "newRobinson": "V-AAI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C9.V15.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:9:35",
+      "ref": "Luke 9:35",
+      "arabicVerse": "وَصَارَ صَوْتٌ مِنَ السَّحَابَةِ قَائِلاً: «هذَا هُوَ ابْنِي الْحَبِيبُ. لَهُ اسْمَعُوا».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "450f05e6-d6e7-4e85-ad7e-f50ad3fcb240",
+          "arPos": 9,
+          "arWord": "الْحَبِيبُ.",
+          "strongsId": "G27",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 9,
+          "newPos": 14,
+          "oldSurface": "ἀγαπητός",
+          "newSurface": "ἀγαπητός",
+          "newLemma": "ἀγαπητός",
+          "newRobinson": "A-NSM",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B42.C9.V35.w14",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:14:5",
+      "ref": "Luke 14:5",
+      "arabicVerse": "ثُمَّ أجَابَهم وَقَالَ: «مَنْ مِنْكُمْ يَسْقُطُ حِمَارُهُ أَوْ ثَوْرُهُ فِي بِئْرٍ وَلاَ يَنْشُلُهُ حَالاً فِي يَوْمِ السَّبْتِ؟»",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "f6315a09-afdf-4f49-8815-5004b43f3379",
+          "arPos": 2,
+          "arWord": "أجَابَهم",
+          "strongsId": "G611",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 2,
+          "newPos": 2,
+          "oldSurface": "ἀποκρίνομαι",
+          "newSurface": "ἀποκριθεὶς",
+          "newLemma": "ἀποκρίνομαι",
+          "newRobinson": "V-AOP-NSM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C14.V5.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "b07c746b-a84f-4400-8359-7244a1ffd9bf",
+          "arPos": 7,
+          "arWord": "حِمَارُهُ",
+          "strongsId": "G3688",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 7,
+          "newPos": 8,
+          "oldSurface": "ὄνος",
+          "newSurface": "ὄνος",
+          "newLemma": "ὄνος",
+          "newRobinson": "N-NSM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B42.C14.V5.w8",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:16:11",
+      "ref": "Luke 16:11",
+      "arabicVerse": "فَإِنْ لَمْ تَكُونُوا أُمَنَاءَ فِي مَالِ الظُّلْمِ، فَمَنْ يَأْتَمِنُكُمْ عَلَى الْحَقِّ؟",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "7d4dc755-cfc5-4ac1-88d1-1989c830dafb",
+          "arPos": 6,
+          "arWord": "مَالِ",
+          "strongsId": "G3126",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 6,
+          "newPos": 6,
+          "oldSurface": "μαμωνᾶς",
+          "newSurface": "μαμωνᾷ",
+          "newLemma": "μαμωνᾶς",
+          "newRobinson": "N-DSM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B42.C16.V11.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:17:9",
+      "ref": "Luke 17:9",
+      "arabicVerse": "فَهَلْ لِذلِكَ الْعَبْدِ فَضْلٌ لأَنَّهُ فَعَلَ مَا أُمِرَ بِهِ؟ لاَ أَظُنُّ.",
+      "modifiedRowCount": 4,
+      "edits": [
+        {
+          "id": "794a9b82-e1c4-4e33-8584-6aa5f77e95d0",
+          "arPos": 2,
+          "arWord": "لِذلِكَ",
+          "strongsId": "G1565",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 2,
+          "newPos": 6,
+          "oldSurface": "ἐκείνῳ",
+          "newSurface": "ἐκείνῳ",
+          "newLemma": "ἐκεῖνος",
+          "newRobinson": "D-DSM",
+          "newMorphPos": "demonstrative",
+          "newLocator": "TR:B42.C17.V9.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "b81fdbc1-a0f0-4d9a-94e1-120372e86a24",
+          "arPos": 6,
+          "arWord": "فَعَلَ",
+          "strongsId": "G4160",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 6,
+          "newPos": 8,
+          "oldSurface": "ποιέω",
+          "newSurface": "ἐποίησε",
+          "newLemma": "ποιέω",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C17.V9.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "1ea8ffa6-b3e8-4832-bef2-6c3366af1499",
+          "arPos": 10,
+          "arWord": "لاَ",
+          "strongsId": "G3756",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 10,
+          "newPos": 12,
+          "oldSurface": "οὐ",
+          "newSurface": "οὐ",
+          "newLemma": "οὐ",
+          "newRobinson": "PRT-N",
+          "newMorphPos": "particle",
+          "newLocator": "TR:B42.C17.V9.w12",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "b567547b-cc51-4305-a4ef-ff253be965e9",
+          "arPos": 11,
+          "arWord": "أَظُنُّ",
+          "strongsId": "G1380",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 11,
+          "newPos": 13,
+          "oldSurface": "δοκέω",
+          "newSurface": "δοκῶ",
+          "newLemma": "δοκέω",
+          "newRobinson": "V-PAI-1S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C17.V9.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:17:13",
+      "ref": "Luke 17:13",
+      "arabicVerse": "وَرَفَعوُا صَوْتًا قَائِلِينَ: «يَا يَسُوعُ، يَا مُعَلِّمُ، ارْحَمْنَا!».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "ec5e11d2-e691-4958-9c8a-655027588c68",
+          "arPos": 8,
+          "arWord": "ارْحَمْنَا!».",
+          "strongsId": "G1653",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 8,
+          "newPos": 8,
+          "oldSurface": "ἐλεέω",
+          "newSurface": "ἐλέησον",
+          "newLemma": "ἐλεέω",
+          "newRobinson": "V-AAM-2S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C17.V13.w8",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:17:27",
+      "ref": "Luke 17:27",
+      "arabicVerse": "كَانُوا يَأْكُلُونَ وَيَشْرَبُونَ، وَيُزَوِّجُونَ وَيَتَزَوَّجُونَ، إِلَى الْيَوْمِ الَّذِي فِيهِ دَخَلَ نُوحٌ الْفُلْكَ، وَجَاءَ الطُّوفَانُ وَأَهْلَكَ الْجَمِيعَ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "80c08305-3af1-4d03-9baf-2a09eb4f3d72",
+          "arPos": 10,
+          "arWord": "دَخَلَ",
+          "strongsId": "G1525",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 10,
+          "newPos": 8,
+          "oldSurface": "εἰσέρχομαι",
+          "newSurface": "εἰσῆλθε",
+          "newLemma": "εἰσέρχομαι",
+          "newRobinson": "V-2AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C17.V27.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "4e4e767f-9236-4c14-a800-26751d630690",
+          "arPos": 16,
+          "arWord": "الْجَمِيعَ",
+          "strongsId": "G537",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 16,
+          "newPos": 19,
+          "oldSurface": "ἅπας",
+          "newSurface": "ἅπαντας",
+          "newLemma": "ἅπας",
+          "newRobinson": "A-APM",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B42.C17.V27.w19",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:18:15",
+      "ref": "Luke 18:15",
+      "arabicVerse": "فَقَدَّمُوا إِلَيْهِ الأَطْفَالَ أَيْضًا لِيَلْمِسَهُمْ، فَلَمَّا رَآهُمُ التَّلاَمِيذُ انْتَهَرُوهُمْ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "37737312-158a-4130-8814-f6f5d3ac76c1",
+          "arPos": 5,
+          "arWord": "لِيَلْمِسَهُمْ",
+          "strongsId": "G680",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 5,
+          "newPos": 9,
+          "oldSurface": "ἅπτομαι",
+          "newSurface": "ἅπτηται",
+          "newLemma": "ἅπτομαι",
+          "newRobinson": "V-PMS-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C18.V15.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "84bc645b-1d25-4f6b-8d97-8657ad094751",
+          "arPos": 9,
+          "arWord": "انْتَهَرُوهُمْ",
+          "strongsId": "G2008",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 9,
+          "newPos": 14,
+          "oldSurface": "ἐπιτιμάω",
+          "newSurface": "ἐπετίμησαν",
+          "newLemma": "ἐπιτιμάω",
+          "newRobinson": "V-AAI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C18.V15.w14",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:19:20",
+      "ref": "Luke 19:20",
+      "arabicVerse": "ثُمَّ جَاءَ آخَرُ قَائِلاً: يَا سَيِّدُ، هُوَذَا مَنَاكَ الَّذِي كَانَ عِنْدِي مَوْضُوعًا فِي مِنْدِيل،",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "c1bac48c-cd06-4e80-aef1-ca8d8f8c1855",
+          "arPos": 2,
+          "arWord": "جَاءَ",
+          "strongsId": "G2064",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 2,
+          "newPos": 3,
+          "oldSurface": "ἔρχομαι",
+          "newSurface": "ἦλθε",
+          "newLemma": "ἔρχομαι",
+          "newRobinson": "V-2AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C19.V20.w3",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d3e5bea6-d4f7-45f4-ace0-29d30132caa8",
+          "arPos": 7,
+          "arWord": "هُوَذَا",
+          "strongsId": "G3708",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 7,
+          "newPos": 6,
+          "oldSurface": "ὁράω",
+          "newSurface": "ἰδού",
+          "newLemma": "ὁράω",
+          "newRobinson": "V-2AMM-2S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C19.V20.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:22:53",
+      "ref": "Luke 22:53",
+      "arabicVerse": "إِذْ كُنْتُ مَعَكُمْ كُلَّ يَوْمٍ فِي الْهَيْكَلِ لَمْ تَمُدُّوا عَلَيَّ الأَيَادِيَ. وَلكِنَّ هذِهِ سَاعَتُكُمْ وَسُلْطَانُ الظُّلْمَةِ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "4db7a288-4281-4ada-a0f9-ca9476e2a498",
+          "arPos": 7,
+          "arWord": "الْهَيْكَلِ",
+          "strongsId": "G2411",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 7,
+          "newPos": 9,
+          "oldSurface": "ἱερόν",
+          "newSurface": "ἱερῷ",
+          "newLemma": "ἱερόν",
+          "newRobinson": "N-DSN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B42.C22.V53.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:23:54",
+      "ref": "Luke 23:54",
+      "arabicVerse": "وَكَانَ يَوْمُ الاسْتِعْدَادِ وَالسَّبْتُ يَلُوحُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "589a4a6f-bab1-4be8-973c-140a529f72a8",
+          "arPos": 3,
+          "arWord": "الاسْتِعْدَادِ",
+          "strongsId": "G3904",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 3,
+          "newPos": 4,
+          "oldSurface": "Παρασκευή",
+          "newSurface": "Παρασκευή",
+          "newLemma": "παρασκευή",
+          "newRobinson": "N-NSF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B42.C23.V54.w4",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:24:3",
+      "ref": "Luke 24:3",
+      "arabicVerse": "فَدَخَلْنَ وَلَمْ يَجِدْنَ جَسَدَ الرَّبِّ يَسُوعَ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "a607673e-3f03-45e7-b29e-a66d520bca0d",
+          "arPos": 5,
+          "arWord": "الرَّبِّ",
+          "strongsId": "G2962",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 5,
+          "newPos": 8,
+          "oldSurface": "Κυρίου",
+          "newSurface": "Κυρίου",
+          "newLemma": "κύριος",
+          "newRobinson": "N-GSM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B42.C24.V3.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "c8ff2aa8-3aa9-4c3b-9bea-3c8b5a36ebb8",
+          "arPos": 6,
+          "arWord": "يَسُوعَ",
+          "strongsId": "G2424",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 6,
+          "newPos": 9,
+          "oldSurface": "Ἰησοῦ",
+          "newSurface": "Ἰησοῦ",
+          "newLemma": "Ἰησοῦς",
+          "newRobinson": "N-GSM",
+          "newMorphPos": "proper_noun",
+          "newLocator": "TR:B42.C24.V3.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:24:27",
+      "ref": "Luke 24:27",
+      "arabicVerse": "ثُمَّ ابْتَدَأَ مِنْ مُوسَى وَمِنْ جَمِيعِ الأَنْبِيَاءِ يُفَسِّرُ لَهُمَا الأُمُورَ الْمُخْتَصَّةَ بِهِ فِي جَمِيعِ الْكُتُبِ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "5ca309c2-a710-46cf-9af7-f9e5a145dd6f",
+          "arPos": 2,
+          "arWord": "ابْتَدَأَ",
+          "strongsId": "G756",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 2,
+          "newPos": 2,
+          "oldSurface": "ἄρχομαι",
+          "newSurface": "ἀρξάμενος",
+          "newLemma": "ἄρχομαι",
+          "newRobinson": "V-AMP-NSM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C24.V27.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "91526e2c-1b95-43b1-8b5a-8a964a5d14a5",
+          "arPos": 8,
+          "arWord": "يُفَسِّرُ",
+          "strongsId": "G1329",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 8,
+          "newPos": 10,
+          "oldSurface": "διερμηνεύω",
+          "newSurface": "διηρμήνευεν",
+          "newLemma": "διερμηνεύω",
+          "newRobinson": "V-IAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C24.V27.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:24:43",
+      "ref": "Luke 24:43",
+      "arabicVerse": "فَأَخَذَ وَأَكَلَ قُدَّامَهُمْ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "4004a895-ec5d-4066-a415-513d42dbb049",
+          "arPos": 2,
+          "arWord": "وَأَكَلَ",
+          "strongsId": "G5315",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 2,
+          "newPos": 5,
+          "oldSurface": "φάγω",
+          "newSurface": "ἔφαγεν",
+          "newLemma": "φάγω",
+          "newRobinson": "V-2AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C24.V43.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:24:49",
+      "ref": "Luke 24:49",
+      "arabicVerse": "وَهَا أَنَا أُرْسِلُ إِلَيْكُمْ مَوْعِدَ أَبِي. فَأَقِيمُوا فِي مَدِينَةِ أُورُشَلِيمَ إِلَى أَنْ تُلْبَسُوا قُوَّةً مِنَ الأَعَالِي».",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "864cc464-acd6-40df-930a-2d04fffa0367",
+          "arPos": 3,
+          "arWord": "أُرْسِلُ",
+          "strongsId": "G649",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 3,
+          "newPos": 4,
+          "oldSurface": "ἀποστέλλω",
+          "newSurface": "ἀποστέλλω",
+          "newLemma": "ἀποστέλλω",
+          "newRobinson": "V-PAI-1S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B42.C24.V49.w4",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "5d3fef4d-9d41-40e8-acc4-688fa99efdcd",
+          "arPos": 10,
+          "arWord": "أُورُشَلِيمَ",
+          "strongsId": "G2419",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 10,
+          "newPos": 18,
+          "oldSurface": "Ἱερουσαλήμ",
+          "newSurface": "Ἱερουσαλήμ",
+          "newLemma": "Ἱερουσαλήμ",
+          "newRobinson": "N-PRI",
+          "newMorphPos": "proper_noun",
+          "newLocator": "TR:B42.C24.V49.w18",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:4:51",
+      "ref": "John 4:51",
+      "arabicVerse": "وَفِيمَا هُوَ نَازِلٌ اسْتَقْبَلَهُ عَبِيدُهُ وَأَخْبَرُوهُ قَائِلِينَ: «إِنَّ ابْنَكَ حَيٌّ».",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "bcfb5bf6-dad8-42f9-a57c-f993a12e61b0",
+          "arPos": 4,
+          "arWord": "اسْتَقْبَلَهُ",
+          "strongsId": "G528",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 4,
+          "newPos": 8,
+          "oldSurface": "ἀπαντάω",
+          "newSurface": "ἀπήντησαν",
+          "newLemma": "ἀπαντάω",
+          "newRobinson": "V-AAI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B43.C4.V51.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "56d160c5-14f4-430b-9846-cb17050e20ef",
+          "arPos": 6,
+          "arWord": "وَأَخْبَرُوهُ",
+          "strongsId": "G518",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 6,
+          "newPos": 11,
+          "oldSurface": "ἀπαγγέλλω",
+          "newSurface": "ἀπήγγειλαν",
+          "newLemma": "ἀπαγγέλλω",
+          "newRobinson": "V-AAI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B43.C4.V51.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:6:24",
+      "ref": "John 6:24",
+      "arabicVerse": "فَلَمَّا رَأَى الْجَمْعُ أَنَّ يَسُوعَ لَيْسَ هُوَ هُنَاكَ وَلاَ تَلاَمِيذُهُ، دَخَلُوا هُمْ أَيْضًا السُّفُنَ وَجَاءُوا إِلَى كَفْرِنَاحُومَ يَطْلُبُونَ يَسُوعَ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "288854f4-a387-4cd1-b5dd-144f56eea168",
+          "arPos": 14,
+          "arWord": "السُّفُنَ",
+          "strongsId": "G4143",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 14,
+          "newPos": 20,
+          "oldSurface": "πλοῖα",
+          "newSurface": "πλοῖα",
+          "newLemma": "πλοῖον",
+          "newRobinson": "N-APN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B43.C6.V24.w20",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "4e776fac-057d-4478-9355-0d8dc95b4dc9",
+          "arPos": 17,
+          "arWord": "كَفْرِنَاحُومَ",
+          "strongsId": "G2584",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 17,
+          "newPos": 24,
+          "oldSurface": "Καπερναούμ",
+          "newSurface": "Καπερναούμ",
+          "newLemma": "Καπερναούμ",
+          "newRobinson": "N-PRI",
+          "newMorphPos": "proper_noun",
+          "newLocator": "TR:B43.C6.V24.w24",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:8:10",
+      "ref": "John 8:10",
+      "arabicVerse": "فَلَمَّا انْتَصَبَ يَسُوعُ وَلَمْ يَنْظُرْ أَحَدًا سِوَى الْمَرْأَةِ، قَالَ لَهَا: «يَاامْرَأَةُ، أَيْنَ هُمْ أُولئِكَ الْمُشْتَكُونَ عَلَيْكِ؟ أَمَا دَانَكِ أَحَدٌ؟»",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "c48ba8e0-4c77-4aa7-9517-dc43775b5c67",
+          "arPos": 15,
+          "arWord": "الْمُشْتَكُونَ",
+          "strongsId": "G2725",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 16,
+          "newPos": 19,
+          "oldSurface": "κατήγοροί",
+          "newSurface": "κατήγοροί",
+          "newLemma": "κατήγορος",
+          "newRobinson": "N-NPM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B43.C8.V10.w19",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "6255f3af-7d3f-417b-aed9-943b5d2584b9",
+          "arPos": 18,
+          "arWord": "دَانَكِ",
+          "strongsId": "G2632",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 19,
+          "newPos": 23,
+          "oldSurface": "κατακρίνω",
+          "newSurface": "κατέκρινεν",
+          "newLemma": "κατακρίνω",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B43.C8.V10.w23",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "2b25e519-a3ad-4e45-8807-4dc709ea8bdb",
+          "arPos": 19,
+          "arWord": "أَحَدٌ؟»",
+          "strongsId": "G3762",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 20,
+          "newPos": 21,
+          "oldSurface": "οὐδείς",
+          "newSurface": "οὐδείς",
+          "newLemma": "οὐδείς",
+          "newRobinson": "A-NSM-N",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B43.C8.V10.w21",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:8:20",
+      "ref": "John 8:20",
+      "arabicVerse": "هذَا الْكَلاَمُ قَالَهُ يَسُوعُ فِي الْخِزَانَةِ وَهُوَ يُعَلِّمُ فِي الْهَيْكَلِ. وَلَمْ يُمْسِكْهُ أَحَدٌ، لأَنَّ سَاعَتَهُ لَمْ تَكُنْ قَدْ جَاءَتْ بَعْدُ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "3e40cd65-abdb-4d2d-a3e2-cab60e0c5b61",
+          "arPos": 4,
+          "arWord": "يَسُوعُ",
+          "strongsId": "G2424",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 4,
+          "newPos": 6,
+          "oldSurface": "Ἰησοῦς",
+          "newSurface": "Ἰησοῦς",
+          "newLemma": "Ἰησοῦς",
+          "newRobinson": "N-NSM",
+          "newMorphPos": "proper_noun",
+          "newLocator": "TR:B43.C8.V20.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "2ecf6c06-5965-4c15-bb70-2a10ed77d7ad",
+          "arPos": 10,
+          "arWord": "الْهَيْكَلِ",
+          "strongsId": "G2411",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 10,
+          "newPos": 13,
+          "oldSurface": "ἱερόν",
+          "newSurface": "ἱερῷ",
+          "newLemma": "ἱερόν",
+          "newRobinson": "N-DSN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B43.C8.V20.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:13:2",
+      "ref": "John 13:2",
+      "arabicVerse": "فَحِينَ كَانَ الْعَشَاءُ، وَقَدْ أَلْقَى الشَّيْطَانُ فِي قَلْبِ يَهُوذَا سِمْعَانَ الإِسْخَرْيُوطِيِّ أَنْ يُسَلِّمَهُ،",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "5a944a46-4bd6-4425-9e4f-718ddb4c48d8",
+          "arPos": 9,
+          "arWord": "يَهُوذَا",
+          "strongsId": "G2455",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 9,
+          "newPos": 11,
+          "oldSurface": "Ἰούδα",
+          "newSurface": "Ἰούδα",
+          "newLemma": "Ἰούδας",
+          "newRobinson": "N-GSM",
+          "newMorphPos": "proper_noun",
+          "newLocator": "TR:B43.C13.V2.w11",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "1b28f8b6-5a16-4a30-9169-6c7c9662d19d",
+          "arPos": 13,
+          "arWord": "يُسَلِّمَهُ",
+          "strongsId": "G3860",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 13,
+          "newPos": 16,
+          "oldSurface": "παραδίδωμι",
+          "newSurface": "παραδῷ",
+          "newLemma": "παραδίδωμι",
+          "newRobinson": "V-2AAS-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B43.C13.V2.w16",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:20:19",
+      "ref": "John 20:19",
+      "arabicVerse": "وَلَمَّا كَانَتْ عَشِيَّةُ ذلِكَ الْيَوْمِ، وَهُوَ أَوَّلُ الأُسْبُوعِ، وَكَانَتِ الأَبْوَابُ مُغَلَّقَةً حَيْثُ كَانَ التَّلاَمِيذُ مُجْتَمِعِينَ لِسَبَبِ الْخَوْفِ مِنَ الْيَهُودِ، جَاءَ يَسُوعُ وَوَقَفَ فِي الْوَسْطِ، وَقَالَ لَهُمْ: «سَلاَمٌ لَكُمْ!»",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "f95df72e-56d1-495c-82e2-2cbaffe9a608",
+          "arPos": 3,
+          "arWord": "عَشِيَّةُ",
+          "strongsId": "G3798",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 3,
+          "newPos": 3,
+          "oldSurface": "ὄψιος",
+          "newSurface": "ὀψίας",
+          "newLemma": "ὄψιος",
+          "newRobinson": "A-GSF",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B43.C20.V19.w3",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "c1acda04-6395-42c5-af4a-0b53e353ace1",
+          "arPos": 7,
+          "arWord": "أَوَّلُ",
+          "strongsId": "G1520",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 7,
+          "newPos": 8,
+          "oldSurface": "εἰς",
+          "newSurface": "μιᾷ",
+          "newLemma": "εἷς",
+          "newRobinson": "A-DSF",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B43.C20.V19.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d31268fd-97bc-4dbb-82a3-69551f38bb61",
+          "arPos": 15,
+          "arWord": "مُجْتَمِعِينَ",
+          "strongsId": "G4863",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 15,
+          "newPos": 19,
+          "oldSurface": "συνάγω",
+          "newSurface": "συνηγμένοι",
+          "newLemma": "συνάγω",
+          "newRobinson": "V-RPP-NPM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B43.C20.V19.w19",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:1:1",
+      "ref": "Acts 1:1",
+      "arabicVerse": "اَلْكَلاَمُ الأَوَّلُ أَنْشَأْتُهُ يَا ثَاوُفِيلُسُ، عَنْ جَمِيعِ مَا ابْتَدَأَ يَسُوعُ يَفْعَلُهُ وَيُعَلِّمُ بِهِ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "f37331e6-990e-4550-8095-795297358bb4",
+          "arPos": 9,
+          "arWord": "ابْتَدَأَ",
+          "strongsId": "G756",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 9,
+          "newPos": 11,
+          "oldSurface": "ἄρχομαι",
+          "newSurface": "ἤρξατο",
+          "newLemma": "ἄρχομαι",
+          "newRobinson": "V-AMI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C1.V1.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:2:33",
+      "ref": "Acts 2:33",
+      "arabicVerse": "وَإِذِ ارْتَفَعَ بِيَمِينِ اللهِ، وَأَخَذَ مَوْعِدَ الرُّوحِ الْقُدُسِ مِنَ الآبِ، سَكَبَ هذَا الَّذِي أَنْتُمُ الآنَ تُبْصِرُونَهُ وَتَسْمَعُونَهُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "06bd9456-2f0b-4ffb-82ba-f09f11f68125",
+          "arPos": 15,
+          "arWord": "الآنَ",
+          "strongsId": "G3568",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 15,
+          "newPos": 20,
+          "oldSurface": "νῦν",
+          "newSurface": "νῦν",
+          "newLemma": "νῦν",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B44.C2.V33.w20",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:2:47",
+      "ref": "Acts 2:47",
+      "arabicVerse": "مُسَبِّحِينَ اللهَ، وَلَهُمْ نِعْمَةٌ لَدَى جَمِيعِ الشَّعْبِ. وَكَانَ الرَّبُّ كُلَّ يَوْمٍ يَضُمُّ إِلَى الْكَنِيسَةِ الَّذِينَ يَخْلُصُونَ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "c9f97315-233b-4c4c-8701-16c915001972",
+          "arPos": 14,
+          "arWord": "الْكَنِيسَةِ",
+          "strongsId": "G1577",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 14,
+          "newPos": 20,
+          "oldSurface": "ἐκκλησίᾳ",
+          "newSurface": "ἐκκλησίᾳ",
+          "newLemma": "ἐκκλησία",
+          "newRobinson": "N-DSF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B44.C2.V47.w20",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:4:22",
+      "ref": "Acts 4:22",
+      "arabicVerse": "لأَنَّ الإِنْسَانَ الَّذِي صَارَتْ فِيهِ آيَةُ الشِّفَاءِ هذِهِ، كَانَ لَهُ أَكْثَرُ مِنْ أَرْبَعِينَ سَنَةً.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "e1317551-de37-4e5b-b537-9b8cd5b912f1",
+          "arPos": 4,
+          "arWord": "صَارَتْ",
+          "strongsId": "G1096",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 4,
+          "newPos": 10,
+          "oldSurface": "γίνομαι",
+          "newSurface": "ἐγεγόνει",
+          "newLemma": "γίνομαι",
+          "newRobinson": "V-2LAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C4.V22.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "1bf7c946-f381-41b4-96d2-9c3dd1ce9659",
+          "arPos": 13,
+          "arWord": "أَرْبَعِينَ",
+          "strongsId": "G5062",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 13,
+          "newPos": 5,
+          "oldSurface": "τεσσαράκοντα",
+          "newSurface": "τεσσαράκοντα",
+          "newLemma": "τεσσαράκοντα",
+          "newRobinson": "A-NUI",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B44.C4.V22.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:7:12",
+      "ref": "Acts 7:12",
+      "arabicVerse": "وَلَمَّا سَمِعَ يَعْقُوبُ أَنَّ فِي مِصْرَ قَمْحًا، أَرْسَلَ آبَاءَنَا أَوَّلَ مَرَّةٍ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "d7840e56-664a-4b72-9d48-f3d0923dcff8",
+          "arPos": 5,
+          "arWord": "فِي",
+          "strongsId": "G1722",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 5,
+          "newPos": 6,
+          "oldSurface": "ἐν",
+          "newSurface": "ἐν",
+          "newLemma": "ἐν",
+          "newRobinson": "PREP",
+          "newMorphPos": "preposition",
+          "newLocator": "TR:B44.C7.V12.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "53ef990d-91ac-493a-94b0-42a2ef36297a",
+          "arPos": 6,
+          "arWord": "مِصْرَ",
+          "strongsId": "G125",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 6,
+          "newPos": 7,
+          "oldSurface": "Αἰγύπτῳ",
+          "newSurface": "Αἰγύπτῳ",
+          "newLemma": "Αἴγυπτος",
+          "newRobinson": "N-DSF",
+          "newMorphPos": "proper_noun",
+          "newLocator": "TR:B44.C7.V12.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "adbf7c47-996c-45c6-806f-8ef71cfdd0aa",
+          "arPos": 7,
+          "arWord": "قَمْحًا",
+          "strongsId": "G4621",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 7,
+          "newPos": 5,
+          "oldSurface": "σῖτος",
+          "newSurface": "σῖτα",
+          "newLemma": "σῖτος",
+          "newRobinson": "N-APN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B44.C7.V12.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:7:48",
+      "ref": "Acts 7:48",
+      "arabicVerse": "لكِنَّ الْعَلِيَّ لاَ يَسْكُنُ فِي هَيَاكِلَ مَصْنُوعَاتِ الأَيَادِي، كَمَا يَقُولُ النَّبِيُّ:",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "e0759fe4-38fa-482d-9290-8b29479a34c4",
+          "arPos": 6,
+          "arWord": "هَيَاكِلَ",
+          "strongsId": "G3485",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 6,
+          "newPos": 7,
+          "oldSurface": "ναός",
+          "newSurface": "ναοῖς",
+          "newLemma": "ναός",
+          "newRobinson": "N-DPM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B44.C7.V48.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:7:55",
+      "ref": "Acts 7:55",
+      "arabicVerse": "وَأَمَّا هُوَ فَشَخَصَ إِلَى السَّمَاءِ وَهُوَ مُمْتَلِئٌ مِنَ الرُّوحِ الْقُدُسِ، فَرَأَى مَجْدَ اللهِ، وَيَسُوعَ قَائِمًا عَنْ يَمِينِ اللهِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "fc94b962-cfbf-4c7e-aeeb-8b394bc6fba3",
+          "arPos": 11,
+          "arWord": "فَرَأَى",
+          "strongsId": "G3708",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 11,
+          "newPos": 10,
+          "oldSurface": "ὁράω",
+          "newSurface": "εἶδε",
+          "newLemma": "ὁράω",
+          "newRobinson": "V-2AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C7.V55.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:9:40",
+      "ref": "Acts 9:40",
+      "arabicVerse": "فَأَخْرَجَ بُطْرُسُ الْجَمِيعَ خَارِجًا، وَجَثَا عَلَى رُكْبَتَيْهِ وَصَلَّى، ثُمَّ الْتَفَتَ إِلَى الْجَسَدِ وَقَالَ: «يَا طَابِيثَا، قُومِي!» فَفَتَحَتْ عَيْنَيْهَا. وَلَمَّا أَبْصَرَتْ بُطْرُسَ جَلَسَتْ،",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "f5687c06-c839-4ece-b903-a96af6708646",
+          "arPos": 13,
+          "arWord": "وَقَالَ",
+          "strongsId": "G3004",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 13,
+          "newPos": 16,
+          "oldSurface": "λέγω",
+          "newSurface": "εἶπε",
+          "newLemma": "λέγω",
+          "newRobinson": "V-2AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C9.V40.w16",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "c756fb8b-6353-491d-9ed3-e5c79f651ec9",
+          "arPos": 17,
+          "arWord": "فَفَتَحَتْ",
+          "strongsId": "G455",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 17,
+          "newPos": 21,
+          "oldSurface": "ἀνοίγω",
+          "newSurface": "ἤνοιξε",
+          "newLemma": "ἀνοίγω",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C9.V40.w21",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:13:47",
+      "ref": "Acts 13:47",
+      "arabicVerse": "لأَنْ هكَذَا أَوْصَانَا الرَّبُّ: قَدْ أَقَمْتُكَ نُورًا لِلأُمَمِ، لِتَكُونَ أَنْتَ خَلاَصًا إِلَى أَقْصَى الأَرْضِ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "a88af2b8-8e1f-4244-b7f0-11bb7e3310e2",
+          "arPos": 2,
+          "arWord": "هكَذَا",
+          "strongsId": "G3779",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 2,
+          "newPos": 1,
+          "oldSurface": "οὕτω",
+          "newSurface": "οὕτω",
+          "newLemma": "οὕτως",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B44.C13.V47.w1",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:17:26",
+      "ref": "Acts 17:26",
+      "arabicVerse": "وَصَنَعَ مِنْ دَمٍ وَاحِدٍ كُلَّ أُمَّةٍ مِنَ النَّاسِ يَسْكُنُونَ عَلَى كُلِّ وَجْهِ الأَرْضِ، وَحَتَمَ بِالأَوْقَاتِ الْمُعَيَّنَةِ وَبِحُدُودِ مَسْكَنِهِمْ،",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "7e143d81-ab6b-46b1-ab55-509afb5abb75",
+          "arPos": 3,
+          "arWord": "دَمٍ",
+          "strongsId": "G129",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 3,
+          "newPos": 5,
+          "oldSurface": "αἵματος",
+          "newSurface": "αἵματος",
+          "newLemma": "αἷμα",
+          "newRobinson": "N-GSN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B44.C17.V26.w5",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d675e0d6-6634-4e27-873a-9964ca3dcd17",
+          "arPos": 12,
+          "arWord": "وَجْهِ",
+          "strongsId": "G4383",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 12,
+          "newPos": 13,
+          "oldSurface": "πρόσωπον",
+          "newSurface": "πρόσωπον",
+          "newLemma": "πρόσωπον",
+          "newRobinson": "N-ASN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B44.C17.V26.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:19:3",
+      "ref": "Acts 19:3",
+      "arabicVerse": "فَقَالَ لَهُمْ: « فَبِمَاذَا اعْتَمَدْتُمْ؟» فَقَالُوا: « بِمَعْمُودِيَّةِ يُوحَنَّا».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "4644e72e-4937-4997-b843-b26c0a7d9c35",
+          "arPos": 2,
+          "arWord": "لَهُمْ",
+          "strongsId": "G846",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 2,
+          "newPos": 4,
+          "oldSurface": "αὐτός",
+          "newSurface": "αὐτούς",
+          "newLemma": "αὐτός",
+          "newRobinson": "P-APM",
+          "newMorphPos": "pronoun",
+          "newLocator": "TR:B44.C19.V3.w4",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:19:27",
+      "ref": "Acts 19:27",
+      "arabicVerse": "فَلَيْسَ نَصِيبُنَا هذَا وَحْدَهُ فِي خَطَرٍ مِنْ أَنْ يَحْصُلَ فِي إِهَانَةٍ، بَلْ أَيْضًا هَيْكَلُ أَرْطَامِيسَ، الإِلهَةِ الْعَظِيمَةِ، أَنْ يُحْسَبَ لاَ شَيْءَ، وَأَنْ سَوْفَ تُهْدَمُ عَظَمَتُهَا، هِيَ الَّتِي يَعْبُدُهَا جَمِيعُ أَسِيَّا وَالْمَسْكُونَةِ».",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "b8e42481-fc7f-4d49-a4df-a3781804d0e5",
+          "arPos": 14,
+          "arWord": "هَيْكَلُ",
+          "strongsId": "G2411",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 13,
+          "newPos": 19,
+          "oldSurface": "ἱερὸν",
+          "newSurface": "ἱερὸν",
+          "newLemma": "ἱερόν",
+          "newRobinson": "N-ASN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B44.C19.V27.w19",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "856c5308-f66b-4b22-a72c-885e370c9ee0",
+          "arPos": 21,
+          "arWord": "شَيْءَ،",
+          "strongsId": "G3762",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 19,
+          "newPos": 21,
+          "oldSurface": "οὐδὲν",
+          "newSurface": "οὐδὲν",
+          "newLemma": "οὐδείς",
+          "newRobinson": "A-ASN-N",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B44.C19.V27.w21",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "15f1025a-93c0-4186-8221-124ae9c1cf56",
+          "arPos": 25,
+          "arWord": "عَظَمَتُهَا،",
+          "strongsId": "G3168",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 23,
+          "newPos": 28,
+          "oldSurface": "μεγαλειότητα",
+          "newSurface": "μεγαλειότητα",
+          "newLemma": "μεγαλειότης",
+          "newRobinson": "N-ASF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B44.C19.V27.w28",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:19:41",
+      "ref": "Acts 19:41",
+      "arabicVerse": "وَلَمَّا قَالَ هذَا صَرَفَ الْمَحْفِلَ.",
+      "modifiedRowCount": 5,
+      "edits": [
+        {
+          "id": "1001e4d3-0185-49a6-9c55-c3c5a755f7fc",
+          "arPos": 1,
+          "arWord": "وَلَمَّا",
+          "strongsId": "G2532",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 1,
+          "newPos": 1,
+          "oldSurface": "καὶ",
+          "newSurface": "καὶ",
+          "newLemma": "καί",
+          "newRobinson": "CONJ",
+          "newMorphPos": "conjunction",
+          "newLocator": "TR:B44.C19.V41.w1",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "254664b9-78bf-4864-ab25-b58ad19c4b5c",
+          "arPos": 2,
+          "arWord": "قَالَ",
+          "strongsId": "G3004",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 2,
+          "newPos": 3,
+          "oldSurface": "λέγω",
+          "newSurface": "εἰπών",
+          "newLemma": "λέγω",
+          "newRobinson": "V-2AAP-NSM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C19.V41.w3",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "ce943b35-6520-4012-82b6-1e7df4771b20",
+          "arPos": 3,
+          "arWord": "هذَا",
+          "strongsId": "G3778",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 3,
+          "newPos": 2,
+          "oldSurface": "οὗτος",
+          "newSurface": "ταῦτα",
+          "newLemma": "οὗτος",
+          "newRobinson": "D-APN",
+          "newMorphPos": "demonstrative",
+          "newLocator": "TR:B44.C19.V41.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "1c6db84a-e4f4-40ba-9641-526c483ae783",
+          "arPos": 4,
+          "arWord": "صَرَفَ",
+          "strongsId": "G630",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 4,
+          "newPos": 4,
+          "oldSurface": "ἀπολύω",
+          "newSurface": "ἀπέλυσε",
+          "newLemma": "ἀπολύω",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C19.V41.w4",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "c31d2ac2-66a5-44d8-a8d1-a9246400bc2e",
+          "arPos": 5,
+          "arWord": "الْمَحْفِلَ",
+          "strongsId": "G1577",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 5,
+          "newPos": 6,
+          "oldSurface": "ἐκκλησίαν",
+          "newSurface": "ἐκκλησίαν",
+          "newLemma": "ἐκκλησία",
+          "newRobinson": "N-ASF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B44.C19.V41.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:22:8",
+      "ref": "Acts 22:8",
+      "arabicVerse": "فَأَجَبْتُ: مَنْ أَنْتَ يَا سَيِّدُ؟ فَقَالَ لِي: أَنَا يَسُوعُ النَّاصِرِيُّ الَّذِي أَنْتَ تَضْطَهِدُهُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "ca0b00df-3c74-466a-b3b5-6d8680aec07a",
+          "arPos": 6,
+          "arWord": "فَقَالَ",
+          "strongsId": "G3004",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 6,
+          "newPos": 7,
+          "oldSurface": "λέγω",
+          "newSurface": "εἶπέ",
+          "newLemma": "λέγω",
+          "newRobinson": "V-2AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C22.V8.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:23:4",
+      "ref": "Acts 23:4",
+      "arabicVerse": "فَقَالَ الْوَاقِفُونَ: «أَتَشْتِمُ رَئِيسَ كَهَنَةِ اللهِ؟»",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "7b6611f7-f3e2-475e-8dff-c489b5ce62d6",
+          "arPos": 1,
+          "arWord": "فَقَالَ",
+          "strongsId": "G3004",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 1,
+          "newPos": 4,
+          "oldSurface": "λέγω",
+          "newSurface": "εἶπον",
+          "newLemma": "λέγω",
+          "newRobinson": "V-2AAI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C23.V4.w4",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:23:10",
+      "ref": "Acts 23:10",
+      "arabicVerse": "وَلَمَّا حَدَثَتْ مُنَازَعَةٌ كَثِيرَةٌ اخْتَشَى الأَمِيرُ أَنْ يَفْسَخُوا بُولُسَ، فَأَمَرَ الْعَسْكَرَ أَنْ يَنْزِلُوا وَيَخْتَطِفُوهُ مِنْ وَسْطِهِمْ وَيَأْتُوا بِهِ إِلَى الْمُعَسْكَرِ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "5f9819ea-2f5a-4757-8bf0-4fb6453705c4",
+          "arPos": 5,
+          "arWord": "اخْتَشَى",
+          "strongsId": "G2125",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 5,
+          "newPos": 5,
+          "oldSurface": "εὐλαβέομαι",
+          "newSurface": "εὐλαβηθεὶς",
+          "newLemma": "εὐλαβέομαι",
+          "newRobinson": "V-AOP-NSM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C23.V10.w5",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "9494662c-537d-4797-a032-dac159a8712e",
+          "arPos": 10,
+          "arWord": "فَأَمَرَ",
+          "strongsId": "G2753",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 10,
+          "newPos": 14,
+          "oldSurface": "κελεύω",
+          "newSurface": "ἐκέλευσε",
+          "newLemma": "κελεύω",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C23.V10.w14",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:23:20",
+      "ref": "Acts 23:20",
+      "arabicVerse": "فَقَالَ: «إِنَّ الْيَهُودَ تَعَاهَدُوا أَنْ يَطْلُبُوا مِنْكَ أَنْ تُنْزِلَ بُولُسَ غَدًا إِلَى الْمَجْمَعِ، كَأَنَّهُمْ مُزْمِعُونَ أَنْ يَسْتَخْبِرُوا عَنْهُ بِأَكْثَرِ تَدْقِيق.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "75a70213-3346-4b2b-bc1c-aa04fc7d3ce7",
+          "arPos": 15,
+          "arWord": "مُزْمِعُونَ",
+          "strongsId": "G3195",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 14,
+          "newPos": 19,
+          "oldSurface": "μέλλω",
+          "newSurface": "μέλλοντές",
+          "newLemma": "μέλλω",
+          "newRobinson": "V-PAP-NPM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C23.V20.w19",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:24:13",
+      "ref": "Acts 24:13",
+      "arabicVerse": "وَلاَ يَسْتَطِيعُونَ أَنْ يُثْبِتُوا مَا يَشْتَكُونَ بِهِ الآنَ عَلَيَّ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "701e813d-a0c0-460a-8f34-19c7b80233ce",
+          "arPos": 1,
+          "arWord": "وَلاَ",
+          "strongsId": "G3777",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 1,
+          "newPos": 1,
+          "oldSurface": "οὔτε",
+          "newSurface": "οὔτε",
+          "newLemma": "οὔτε",
+          "newRobinson": "CONJ-N",
+          "newMorphPos": "conjunction",
+          "newLocator": "TR:B44.C24.V13.w1",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "17970394-369c-4379-82a3-f21c34ab9975",
+          "arPos": 6,
+          "arWord": "يَشْتَكُونَ",
+          "strongsId": "G2723",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 6,
+          "newPos": 7,
+          "oldSurface": "κατηγοροῦσί",
+          "newSurface": "κατηγοροῦσί",
+          "newLemma": "κατηγορέω",
+          "newRobinson": "V-PAI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B44.C24.V13.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "c2ac62f2-675c-4ffd-a3b7-cbd52b7235f1",
+          "arPos": 8,
+          "arWord": "الآنَ",
+          "strongsId": "G3568",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 8,
+          "newPos": 6,
+          "oldSurface": "νῦν",
+          "newSurface": "νῦν",
+          "newLemma": "νῦν",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B44.C24.V13.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "45:1:20",
+      "ref": "Rom 1:20",
+      "arabicVerse": "لأَنَّ أُمُورَهُ غَيْرَ الْمَنْظُورَةِ تُرىَ مُنْذُ خَلْقِ الْعَالَمِ مُدْرَكَةً بِالْمَصْنُوعَاتِ، قُدْرَتَهُ السَّرْمَدِيَّةَ وَلاَهُوتَهُ، حَتَّى إِنَّهُمْ بِلاَ عُذْرٍ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "8b22550d-9b4f-49dd-9082-a49a511e08c9",
+          "arPos": 9,
+          "arWord": "مُدْرَكَةً",
+          "strongsId": "G3539",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 9,
+          "newPos": 10,
+          "oldSurface": "νοέω",
+          "newSurface": "νοούμενα",
+          "newLemma": "νοέω",
+          "newRobinson": "V-PPP-NPN",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B45.C1.V20.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "1e425d0d-ae26-441e-9788-0e075d8ca0ef",
+          "arPos": 10,
+          "arWord": "بِالْمَصْنُوعَاتِ",
+          "strongsId": "G4161",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 10,
+          "newPos": 9,
+          "oldSurface": "ποιήμασι",
+          "newSurface": "ποιήμασι",
+          "newLemma": "ποίημα",
+          "newRobinson": "N-DPN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B45.C1.V20.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "45:4:22",
+      "ref": "Rom 4:22",
+      "arabicVerse": "لِذلِكَ أَيْضاً: حُسِبَ لَهُ بِرًّا».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "e59d4af7-321c-4cbd-b482-085e0b1d9dc8",
+          "arPos": 2,
+          "arWord": "أَيْضاً",
+          "strongsId": "G2532",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 2,
+          "newPos": 2,
+          "oldSurface": "καὶ",
+          "newSurface": "καὶ",
+          "newLemma": "καί",
+          "newRobinson": "CONJ",
+          "newMorphPos": "conjunction",
+          "newLocator": "TR:B45.C4.V22.w2",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "45:6:11",
+      "ref": "Rom 6:11",
+      "arabicVerse": "كَذلِكَ أَنْتُمْ أَيْضًا احْسِبُوا أَنْفُسَكُمْ أَمْوَاتًا عَنِ الْخَطِيَّةِ، وَلكِنْ أَحْيَاءً ِللهِ بِالْمَسِيحِ يَسُوعَ رَبِّنَا.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "102118e0-3c43-42bb-b97c-27fd94721225",
+          "arPos": 1,
+          "arWord": "كَذلِكَ",
+          "strongsId": "G3779",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 1,
+          "newPos": 1,
+          "oldSurface": "οὕτω",
+          "newSurface": "οὕτω",
+          "newLemma": "οὕτως",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B45.C6.V11.w1",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "b9d0f706-d518-4639-bafb-69d90298ab86",
+          "arPos": 14,
+          "arWord": "رَبِّنَا",
+          "strongsId": "G2962",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 14,
+          "newPos": 19,
+          "oldSurface": "Κυρίῳ",
+          "newSurface": "Κυρίῳ",
+          "newLemma": "κύριος",
+          "newRobinson": "N-DSM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B45.C6.V11.w19",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "45:11:19",
+      "ref": "Rom 11:19",
+      "arabicVerse": "فَسَتَقُولُ: «قُطِعَتِ الأَغْصَانُ لأُطَعَّمَ أَنَا!».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "8a2e5889-96ba-4d84-ae24-e3ea28087566",
+          "arPos": 1,
+          "arWord": "فَسَتَقُولُ",
+          "strongsId": "G2046",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 1,
+          "newPos": 1,
+          "oldSurface": "ἐρεῶ",
+          "newSurface": "ἐρεῖς",
+          "newLemma": "ἐρεῶ",
+          "newRobinson": "V-FAI-2S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B45.C11.V19.w1",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "46:11:2",
+      "ref": "1Cor 11:2",
+      "arabicVerse": "فَأَمْدَحُكُمْ أَيُّهَا الإِخْوَةُ عَلَى أَنَّكُمْ تَذْكُرُونَنِي فِي كُلِّ شَيْءٍ، وَتَحْفَظُونَ التَّعَالِيمَ كَمَا سَلَّمْتُهَا إِلَيْكُمْ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "1c83d7a3-fdae-46a4-9f3c-d834a574d7b5",
+          "arPos": 3,
+          "arWord": "الإِخْوَةُ",
+          "strongsId": "G80",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 3,
+          "newPos": 4,
+          "oldSurface": "ἀδελφοί",
+          "newSurface": "ἀδελφοί",
+          "newLemma": "ἀδελφός",
+          "newRobinson": "N-VPM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B46.C11.V2.w4",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "47:6:17",
+      "ref": "2Cor 6:17",
+      "arabicVerse": "لِذلِكَ اخْرُجُوا مِنْ وَسْطِهِمْ وَاعْتَزِلُوا، يَقُولُ الرَّبُّ. وَلاَ تَمَسُّوا نَجِسًا فَأَقْبَلَكُمْ،",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "a41e33c2-c053-49ab-8021-cfbca0847c8d",
+          "arPos": 2,
+          "arWord": "اخْرُجُوا",
+          "strongsId": "G1831",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 2,
+          "newPos": 2,
+          "oldSurface": "ἐξέρχομαι",
+          "newSurface": "Ἐξέλθετε",
+          "newLemma": "ἐξέρχομαι",
+          "newRobinson": "V-2AAM-2P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B47.C6.V17.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "63655d58-4241-4561-a860-36da272738d3",
+          "arPos": 9,
+          "arWord": "تَمَسُّوا",
+          "strongsId": "G680",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 9,
+          "newPos": 13,
+          "oldSurface": "ἅπτομαι",
+          "newSurface": "ἅπτεσθε",
+          "newLemma": "ἅπτομαι",
+          "newRobinson": "V-PMM-2P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B47.C6.V17.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "48:5:7",
+      "ref": "Gal 5:7",
+      "arabicVerse": "كُنْتُمْ تَسْعَوْنَ حَسَنًا. فَمَنْ صَدَّكُمْ حَتَّى لاَ تُطَاوِعُوا لِلْحَقِّ؟",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "f543f9b6-1699-4873-a688-a8a78094648f",
+          "arPos": 5,
+          "arWord": "صَدَّكُمْ",
+          "strongsId": "G348",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 5,
+          "newPos": 5,
+          "oldSurface": "ἀνακόπτω",
+          "newSurface": "ἀνέκοψε",
+          "newLemma": "ἀνακόπτω",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B48.C5.V7.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "49:3:7",
+      "ref": "Eph 3:7",
+      "arabicVerse": "الَّذِي صِرْتُ أَنَا خَادِمًا لَهُ حَسَبَ مَوْهِبَةِ نِعْمَةِ اللهِ الْمُعْطَاةِ لِي حَسَبَ فِعْلِ قُوَّتِهِ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "efa0e2c1-c7cf-4b56-81e5-d0d30e78d357",
+          "arPos": 2,
+          "arWord": "صِرْتُ",
+          "strongsId": "G1096",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 2,
+          "newPos": 2,
+          "oldSurface": "γίνομαι",
+          "newSurface": "ἐγενόμην",
+          "newLemma": "γίνομαι",
+          "newRobinson": "V-2ADI-1S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B49.C3.V7.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "720742f7-095a-49c9-a1ee-f40fdfd12632",
+          "arPos": 10,
+          "arWord": "الْمُعْطَاةِ",
+          "strongsId": "G1325",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 10,
+          "newPos": 12,
+          "oldSurface": "δίδωμι",
+          "newSurface": "δοθεῖσάν",
+          "newLemma": "δίδωμι",
+          "newRobinson": "V-APP-ASF",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B49.C3.V7.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "49:6:6",
+      "ref": "Eph 6:6",
+      "arabicVerse": "لاَ بِخِدْمَةِ الْعَيْنِ كَمَنْ يُرْضِي النَّاسَ، بَلْ كَعَبِيدِ الْمَسِيحِ، عَامِلِينَ مَشِيئَةَ اللهِ مِنَ الْقَلْبِ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "285cc543-906c-499b-a31f-a2dd662775f5",
+          "arPos": 3,
+          "arWord": "الْعَيْنِ",
+          "strongsId": "G3787",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 3,
+          "newPos": 3,
+          "oldSurface": "ὀφθαλμοδουλείαν",
+          "newSurface": "ὀφθαλμοδουλείαν",
+          "newLemma": "ὀφθαλμοδουλεία",
+          "newRobinson": "N-ASF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B49.C6.V6.w3",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "51:2:20",
+      "ref": "Col 2:20",
+      "arabicVerse": "إِذًا إِنْ كُنْتُمْ قَدْ مُتُّمْ مَعَ الْمَسِيحِ عَنْ أَرْكَانِ الْعَالَمِ، فَلِمَاذَا كَأَنَّكُمْ عَائِشُونَ فِي الْعَالَمِ؟ تُفْرَضُ عَلَيْكُمْ فَرَائِضُ:",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "40e81215-ea11-45b8-be53-a3e743b7516e",
+          "arPos": 1,
+          "arWord": "إِذًا",
+          "strongsId": "G3767",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 1,
+          "newPos": 2,
+          "oldSurface": "οὖν",
+          "newSurface": "οὖν",
+          "newLemma": "οὖν",
+          "newRobinson": "CONJ",
+          "newMorphPos": "conjunction",
+          "newLocator": "TR:B51.C2.V20.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "ae973b1d-2ed6-40cc-a5a5-7923f7024a60",
+          "arPos": 16,
+          "arWord": "تُفْرَضُ",
+          "strongsId": "G1379",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 16,
+          "newPos": 17,
+          "oldSurface": "δογματίζεσθε",
+          "newSurface": "δογματίζεσθε",
+          "newLemma": "δογματίζω",
+          "newRobinson": "V-PPI-2P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B51.C2.V20.w17",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "54:4:1",
+      "ref": "1Tim 4:1",
+      "arabicVerse": "وَلكِنَّ الرُّوحَ يَقُولُ صَرِيحًا: إِنَّهُ فِي الأَزْمِنَةِ الأَخِيرَةِ يَرْتَدُّ قَوْمٌ عَنِ الإِيمَانِ، تَابِعِينَ أَرْوَاحًا مُضِلَّةً وَتَعَالِيمَ شَيَاطِينَ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "80e2f9c1-cb2a-4b8b-b60e-a3a8aacd6a81",
+          "arPos": 9,
+          "arWord": "يَرْتَدُّ",
+          "strongsId": "G868",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 9,
+          "newPos": 10,
+          "oldSurface": "ἀφίστημι",
+          "newSurface": "ἀποστήσονταί",
+          "newLemma": "ἀφίστημι",
+          "newRobinson": "V-FDI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B54.C4.V1.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "54:6:21",
+      "ref": "1Tim 6:21",
+      "arabicVerse": "الَّذِي إِذْ تَظَاهَرَ بِهِ قَوْمٌ زَاغُوا مِنْ جِهَةِ الإِيمَانِ. اَلنِّعْمَةُ مَعَكَ. آمِينَ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "0a64201e-842d-40f8-b427-1a7c8d7706df",
+          "arPos": 11,
+          "arWord": "مَعَكَ",
+          "strongsId": "G3326",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 11,
+          "newPos": 10,
+          "oldSurface": "μετὰ",
+          "newSurface": "μετὰ",
+          "newLemma": "μετά",
+          "newRobinson": "PREP",
+          "newMorphPos": "preposition",
+          "newLocator": "TR:B54.C6.V21.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "55bf7b84-1cbc-4ff4-90a6-2b40e7160db4",
+          "arPos": 12,
+          "arWord": "آمِينَ",
+          "strongsId": "G281",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 12,
+          "newPos": 12,
+          "oldSurface": "ἀμήν",
+          "newSurface": "ἀμήν",
+          "newLemma": "ἀμήν",
+          "newRobinson": "HEB",
+          "newMorphPos": "particle",
+          "newLocator": "TR:B54.C6.V21.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "58:3:6",
+      "ref": "Heb 3:6",
+      "arabicVerse": "وَأَمَّا الْمَسِيحُ فَكَابْنٍ عَلَى بَيْتِهِ. وَبَيْتُهُ نَحْنُ إِنْ تَمَسَّكْنَا بِثِقَةِ الرَّجَاءِ وَافْتِخَارِهِ ثَابِتَةً إِلَى النِّهَايَةِ.",
+      "modifiedRowCount": 4,
+      "edits": [
+        {
+          "id": "63dc58fb-e66e-4ebe-b466-17efb2fbff28",
+          "arPos": 8,
+          "arWord": "إِنْ",
+          "strongsId": "G1437",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 8,
+          "newPos": 13,
+          "oldSurface": "ἐάν",
+          "newSurface": "ἐάνπερ",
+          "newLemma": "ἐάν",
+          "newRobinson": "COND",
+          "newMorphPos": "conjunction",
+          "newLocator": "TR:B58.C3.V6.w13",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "933a9ab5-33ed-4ef4-9b5b-70353c6aeb91",
+          "arPos": 13,
+          "arWord": "ثَابِتَةً",
+          "strongsId": "G949",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 13,
+          "newPos": 23,
+          "oldSurface": "βεβαίαν",
+          "newSurface": "βεβαίαν",
+          "newLemma": "βέβαιος",
+          "newRobinson": "A-ASF",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B58.C3.V6.w23",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "19f03b02-f1b6-4aed-9446-efc536e75280",
+          "arPos": 14,
+          "arWord": "إِلَى",
+          "strongsId": "G3360",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 14,
+          "newPos": 21,
+          "oldSurface": "μέχρι",
+          "newSurface": "μέχρι",
+          "newLemma": "μέχρι",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B58.C3.V6.w21",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "e5a746a1-c5be-40c6-a7b8-060236b936e1",
+          "arPos": 15,
+          "arWord": "النِّهَايَةِ",
+          "strongsId": "G5056",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 15,
+          "newPos": 22,
+          "oldSurface": "τέλος",
+          "newSurface": "τέλους",
+          "newLemma": "τέλος",
+          "newRobinson": "N-GSN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B58.C3.V6.w22",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "58:7:16",
+      "ref": "Heb 7:16",
+      "arabicVerse": "قَدْ صَارَ لَيْسَ بِحَسَبِ نَامُوسِ وَصِيَّةٍ جَسَدِيَّةٍ، بَلْ بِحَسَبِ قُوَّةِ حَيَاةٍ لاَ تَزُولُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "d7a32b59-25c4-4bff-8cc6-f60bbeb57997",
+          "arPos": 7,
+          "arWord": "جَسَدِيَّةٍ",
+          "strongsId": "G4559",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 7,
+          "newPos": 6,
+          "oldSurface": "σαρκικῆς",
+          "newSurface": "σαρκικῆς",
+          "newLemma": "σαρκικός",
+          "newRobinson": "A-GSF",
+          "newMorphPos": "adjective",
+          "newLocator": "TR:B58.C7.V16.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "58:10:37",
+      "ref": "Heb 10:37",
+      "arabicVerse": "لأَنَّهُ بَعْدَ قَلِيل جِدًّا «سَيَأْتِي الآتِي وَلاَ يُبْطِئُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "7ac06faf-e5b1-449a-83d7-84a30a71296e",
+          "arPos": 8,
+          "arWord": "يُبْطِئُ",
+          "strongsId": "G5549",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 8,
+          "newPos": 11,
+          "oldSurface": "χρονιεῖ",
+          "newSurface": "χρονιεῖ",
+          "newLemma": "χρονίζω",
+          "newRobinson": "V-FAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B58.C10.V37.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "58:11:3",
+      "ref": "Heb 11:3",
+      "arabicVerse": "بِالإِيمَانِ نَفْهَمُ أَنَّ الْعَالَمِينَ أُتْقِنَتْ بِكَلِمَةِ اللهِ، حَتَّى لَمْ يَتَكَوَّنْ مَا يُرَى مِمَّا هُوَ ظَاهِرٌ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "6f70c93e-06de-4243-bc6f-9e5dddee056f",
+          "arPos": 2,
+          "arWord": "نَفْهَمُ",
+          "strongsId": "G3539",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 2,
+          "newPos": 2,
+          "oldSurface": "νοέω",
+          "newSurface": "νοοῦμεν",
+          "newLemma": "νοέω",
+          "newRobinson": "V-PAI-1P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B58.C11.V3.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "91acecf3-8ded-4d8b-a844-1a568bb51722",
+          "arPos": 12,
+          "arWord": "يُرَى",
+          "strongsId": "G991",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 12,
+          "newPos": 14,
+          "oldSurface": "βλέπω",
+          "newSurface": "βλεπόμενα",
+          "newLemma": "βλέπω",
+          "newRobinson": "V-PPP-APN",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B58.C11.V3.w14",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "59:1:20",
+      "ref": "Jas 1:20",
+      "arabicVerse": "لأَنَّ غَضَبَ الإِنْسَانِ لاَ يَصْنَعُ بِرَّ اللهِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "fafca9e6-e849-4bc1-b164-d2fd83fe54a7",
+          "arPos": 4,
+          "arWord": "لاَ",
+          "strongsId": "G3756",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 4,
+          "newPos": 6,
+          "oldSurface": "οὐ",
+          "newSurface": "οὐ",
+          "newLemma": "οὐ",
+          "newRobinson": "PRT-N",
+          "newMorphPos": "particle",
+          "newLocator": "TR:B59.C1.V20.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "59:3:12",
+      "ref": "Jas 3:12",
+      "arabicVerse": "هَلْ تَقْدِرُ يَا إِخْوَتِي تِينَةٌ أَنْ تَصْنَعَ زَيْتُونًا، أَوْ كَرْمَةٌ تِينًا؟ وَلاَ كَذلِكَ يَنْبُوعٌ يَصْنَعُ مَاءً مَالِحًا وَعَذْبًا!",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "c33eabc9-61e2-4f3c-9b33-904f8ee9a4ba",
+          "arPos": 13,
+          "arWord": "كَذلِكَ",
+          "strongsId": "G3779",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 13,
+          "newPos": 11,
+          "oldSurface": "οὕτως",
+          "newSurface": "οὕτως",
+          "newLemma": "οὕτως",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B59.C3.V12.w11",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "ec85f43c-407b-4cfb-b472-a9a4471cdf7e",
+          "arPos": 14,
+          "arWord": "يَنْبُوعٌ",
+          "strongsId": "G4077",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 14,
+          "newPos": 13,
+          "oldSurface": "πηγὴ",
+          "newSurface": "πηγὴ",
+          "newLemma": "πηγή",
+          "newRobinson": "N-NSF",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B59.C3.V12.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "59:5:9",
+      "ref": "Jas 5:9",
+      "arabicVerse": "لاَ يَئِنَّ بَعْضُكُمْ عَلَى بَعْضٍ أَيُّهَا الإِخْوَةُ لِئَلاَّ تُدَانُوا. هُوَذَا الدَّيَّانُ وَاقِفٌ قُدَّامَ الْبَابِ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "f0b52522-e47b-48fd-96b6-58c5f73bb391",
+          "arPos": 9,
+          "arWord": "تُدَانُوا",
+          "strongsId": "G2632",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 9,
+          "newPos": 8,
+          "oldSurface": "κατακριθῆτε",
+          "newSurface": "κατακριθῆτε",
+          "newLemma": "κατακρίνω",
+          "newRobinson": "V-APS-2P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B59.C5.V9.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d8072273-d1ab-43fa-a703-3aabc069f7d2",
+          "arPos": 10,
+          "arWord": "هُوَذَا",
+          "strongsId": "G3708",
+          "track": "M1D_tr_atomic_chain_unblock",
+          "oldPos": 10,
+          "newPos": 9,
+          "oldSurface": "ὁράω",
+          "newSurface": "ἰδού",
+          "newLemma": "ὁράω",
+          "newRobinson": "V-2AMM-2S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B59.C5.V9.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "60:4:17",
+      "ref": "1Pet 4:17",
+      "arabicVerse": "لأَنَّهُ الْوَقْتُ لابْتِدَاءِ الْقَضَاءِ مِنْ بَيْتِ اللهِ. فَإِنْ كَانَ أَوَّلاً مِنَّا، فَمَا هِيَ نِهَايَةُ الَّذِينَ لاَ يُطِيعُونَ إِنْجِيلَ اللهِ؟",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "f59587f5-ac06-4f2f-b17d-6207cf194a77",
+          "arPos": 3,
+          "arWord": "لابْتِدَاءِ",
+          "strongsId": "G756",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 3,
+          "newPos": 5,
+          "oldSurface": "ἄρχομαι",
+          "newSurface": "ἄρξασθαι",
+          "newLemma": "ἄρχομαι",
+          "newRobinson": "V-AMN",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B60.C4.V17.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "63:1:7",
+      "ref": "2John 1:7",
+      "arabicVerse": "لأَنَّهُ قَدْ دَخَلَ إِلَى الْعَالَمِ مُضِلُّونَ كَثِيرُونَ، لاَ يَعْتَرِفُونَ بِيَسُوعَ الْمَسِيحِ آتِيًا فِي الْجَسَدِ. هذَا هُوَ الْمُضِلُّ، وَالضِّدُّ لِلْمَسِيحِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "d1472f84-dff2-4879-b97e-f187ebbb6bed",
+          "arPos": 3,
+          "arWord": "دَخَلَ",
+          "strongsId": "G1525",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 3,
+          "newPos": 4,
+          "oldSurface": "εἰσέρχομαι",
+          "newSurface": "εἰσῆλθον",
+          "newLemma": "εἰσέρχομαι",
+          "newRobinson": "V-2AAI-3P",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B63.C1.V7.w4",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "66:2:13",
+      "ref": "Rev 2:13",
+      "arabicVerse": "أَنَا عَارِفٌ أَعْمَالَكَ، وَأَيْنَ تَسْكُنُ حَيْثُ كُرْسِيُّ الشَّيْطَانِ، وَأَنْتَ مُتَمَسِّكٌ بِاسْمِي، وَلَمْ تُنْكِرْ إِيمَانِي حَتَّى فِي الأَيَّامِ الَّتِي فِيهَا كَانَ أَنْتِيبَاسُ شَهِيدِي الأَمِينُ الَّذِي قُتِلَ عِنْدَكُمْ حَيْثُ الشَّيْطَانُ يَسْكُنُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "ebf500ea-1565-4bf3-96bb-fc5403094e3b",
+          "arPos": 3,
+          "arWord": "أَعْمَالَكَ",
+          "strongsId": "G2041",
+          "track": "M1A_tr_in_place_completion",
+          "oldPos": 3,
+          "newPos": 3,
+          "oldSurface": "ἔργον",
+          "newSurface": "ἔργα",
+          "newLemma": "ἔργον",
+          "newRobinson": "N-APN",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B66.C2.V13.w3",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "66:4:11",
+      "ref": "Rev 4:11",
+      "arabicVerse": "«أَنْتَ مُسْتَحِقٌّ أَيُّهَا الرَّبُّ أَنْ تَأْخُذَ الْمَجْدَ وَالْكَرَامَةَ وَالْقُدْرَةَ، لأَنَّكَ أَنْتَ خَلَقْتَ كُلَّ الأَشْيَاءِ، وَهِيَ بِإِرَادَتِكَ كَائِنَةٌ وَخُلِقَتْ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "60b68dd4-cf59-4b63-9a5a-0e9cecd43181",
+          "arPos": 4,
+          "arWord": "الرَّبُّ",
+          "strongsId": "G2962",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 4,
+          "newPos": 3,
+          "oldSurface": "Κύριε",
+          "newSurface": "Κύριε",
+          "newLemma": "κύριος",
+          "newRobinson": "N-VSM",
+          "newMorphPos": "noun",
+          "newLocator": "TR:B66.C4.V11.w3",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "66:7:3",
+      "ref": "Rev 7:3",
+      "arabicVerse": "قَائِلاً: «لاَ تَضُرُّوا الأَرْضَ وَلاَ الْبَحْرَ وَلاَ الأَشْجَارَ، حَتَّى نَخْتِمَ عَبِيدَ إِلهِنَا عَلَى جِبَاهِهِمْ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "171f6647-c1f8-42c9-bf14-2cfa2c361711",
+          "arPos": 9,
+          "arWord": "حَتَّى",
+          "strongsId": "G891",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 9,
+          "newPos": 12,
+          "oldSurface": "ἄχρις",
+          "newSurface": "ἄχρις",
+          "newLemma": "ἄχρι",
+          "newRobinson": "ADV",
+          "newMorphPos": "adverb",
+          "newLocator": "TR:B66.C7.V3.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "66:11:17",
+      "ref": "Rev 11:17",
+      "arabicVerse": "قَائِلِينَ: «نَشْكُرُكَ أَيُّهَا الرَّبُّ الإِلهُ الْقَادِرُ عَلَى كُلِّ شَيْءٍ، الْكَائِنُ وَالَّذِي كَانَ وَالَّذِي يَأْتِي، لأَنَّكَ أَخَذْتَ قُدْرَتَكَ الْعَظِيمَةَ وَمَلَكْتَ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "e963a0f8-d1df-4144-9a39-3dc61bebeeff",
+          "arPos": 14,
+          "arWord": "يَأْتِي،",
+          "strongsId": "G2064",
+          "track": "M1B_tr_unique_exact_surface_relocation",
+          "oldPos": 14,
+          "newPos": 16,
+          "oldSurface": "ἐρχόμενος",
+          "newSurface": "ἐρχόμενος",
+          "newLemma": "ἔρχομαι",
+          "newRobinson": "V-PNP-NSM",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B66.C11.V17.w16",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "66:19:6",
+      "ref": "Rev 19:6",
+      "arabicVerse": "وَسَمِعْتُ كَصَوْتِ جَمْعٍ كَثِيرٍ، وَكَصَوْتِ مِيَاهٍ كَثِيرَةٍ، وَكَصَوْتِ رُعُودٍ شَدِيدَةٍ قَائِلَةً: «هَلِّلُويَا! فَإِنَّهُ قَدْ مَلَكَ الرَّبُّ الإِلهُ الْقَادِرُ عَلَى كُلِّ شَيْءٍ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "0ef8a712-417c-4a90-aa0f-a7a92950c5d3",
+          "arPos": 15,
+          "arWord": "مَلَكَ",
+          "strongsId": "G936",
+          "track": "M1C_tr_unique_lemma_surface_relocation",
+          "oldPos": 15,
+          "newPos": 20,
+          "oldSurface": "βασιλεύω",
+          "newSurface": "ἐβασίλευσε",
+          "newLemma": "βασιλεύω",
+          "newRobinson": "V-AAI-3S",
+          "newMorphPos": "verb",
+          "newLocator": "TR:B66.C19.V6.w20",
+          "grammarNotesPreserved": true
+        }
+      ]
+    }
+  ]
+}

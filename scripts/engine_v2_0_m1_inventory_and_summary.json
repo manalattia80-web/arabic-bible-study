@@ -1,0 +1,203 @@
+{
+  "engineVersion": "Engine v2.0 — Milestone 1 (Scrivener TR)",
+  "baseVersion": "v1.0.421+421",
+  "baseCommit": "fe79d6a2be53894ee49c3ecf83cb3478457fa9dc",
+  "baseDbSha256": "c8115c932a2db79a4f773895c80cf7006594a5bca31f391090dff679749e03b5",
+  "baseStats": {
+    "totalRecords": 434351,
+    "cleanRecords": 226709,
+    "cleanPct": 52.1949,
+    "completeVerses": 3376,
+    "hebrewClean": 166240,
+    "hebrewTotal": 320227,
+    "aramaicClean": 1848,
+    "aramaicTotal": 4981,
+    "greekClean": 58621,
+    "greekTotal": 109143
+  },
+  "unionStats": {
+    "totalRecords": 434351,
+    "cleanRecords": 231255,
+    "cleanDelta": 4546,
+    "cleanPct": 53.2415,
+    "completeVerses": 3550,
+    "completeVersesDelta": 174,
+    "byLanguage": {
+      "hebrew": {
+        "clean": 166240,
+        "total": 320227,
+        "delta": 0,
+        "pct": 51.9132
+      },
+      "aramaic": {
+        "clean": 1848,
+        "total": 4981,
+        "delta": 0,
+        "pct": 37.101
+      },
+      "greek": {
+        "clean": 63167,
+        "total": 109143,
+        "delta": 4546,
+        "pct": 57.8754
+      }
+    },
+    "unionDbSha256": "49c2e64c9df14e46f4b31271321b4903f547da844971316155fdbecaa8efc7c3"
+  },
+  "checks": {
+    "paZeroAllTracksAndUnion": true,
+    "unmodifiedNeighborsZeroAllTracks": true,
+    "protected92IdenticalAllTracks": true,
+    "b20Pass": true,
+    "b20Summary": "311/311",
+    "automatedDatabaseAuditPass": true,
+    "automatedDatabaseAuditTail": "  ✓ [PASS] 1Thess 5:16 & Mark 12:30 Repeated-Clause Context Anti-Collision Non-Regression\n  ✓ [PASS] Scrivener TR Robinson Morphology Literal + All Derived Fields (Mark 12:30 pos 16,18,19)\n  ✓ [PASS] Holdout Batch 1 Greek Non-Regression (Luke 19:10, Rom 12:1, Eph 6:11, 1Pet 2:9) + Exod 20:13 Control\n  ✓ [PASS] Holdout Batch 2 Hebrew Lev 19:18, Deut 8:3, Josh 24:15 Non-Regression\n  ✓ [PASS] Holdout Batch 2 Hebrew Prov 16:9 Alignment & Control Exod 20:13 Untouched\n  ✓ [PASS] Holdout Batch 3 Aramaic Ezra 4:12 Qere/Peil & Zero strongs_lexicon Provenance\n  ✓ [PASS] Holdout Batch 3 Aramaic Ezra 6:14, Ezra 7:12 & Dan 2:44 Alignment Non-Regression\n\n========================================================================\n              ALL QUALITY GATE CHECKS PASSED (0 FAILURES)               \n========================================================================\n"
+  },
+  "tracks": {
+    "track1_in_place": {
+      "trackName": "M1A_tr_in_place_completion",
+      "diffFile": "scripts/engine_v2_0_m1_track1_in_place_frozen_diff.jsonl",
+      "diffSha256": "a8a7d84b4cf1d4a58c9e37c0aba1befdb95a07a50a5115242f30360df93a434a",
+      "rowsModified": 546,
+      "convertedToClean": 546,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 227255,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 52.3206,
+      "afterCompleteVerses": 3413,
+      "afterGreekClean": 59167,
+      "afterGreekTotal": 109143,
+      "afterGreekPct": 54.2105,
+      "afterDbSha256": "7ad4d485c47fd32339d29ec6346659677302efc076ca8fafc49e1cb83759959d",
+      "regressionsSample": []
+    },
+    "track2_exact_surf": {
+      "trackName": "M1B_tr_unique_exact_surface_relocation",
+      "diffFile": "scripts/engine_v2_0_m1_track2_exact_surf_frozen_diff.jsonl",
+      "diffSha256": "cd002ff60f3ce4d7b326884afae86225fc50ec142607ba90c4e9e522f46fa815",
+      "rowsModified": 1571,
+      "convertedToClean": 1571,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 228280,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 52.5566,
+      "afterCompleteVerses": 3421,
+      "afterGreekClean": 60192,
+      "afterGreekTotal": 109143,
+      "afterGreekPct": 55.1497,
+      "afterDbSha256": "80c88922b9f90ee5aa8305dade1fb3f79c5cac387638a45c626452546773cf7a",
+      "regressionsSample": []
+    },
+    "track3_lemma_surf": {
+      "trackName": "M1C_tr_unique_lemma_surface_relocation",
+      "diffFile": "scripts/engine_v2_0_m1_track3_lemma_surf_frozen_diff.jsonl",
+      "diffSha256": "c5caa951447fef19c96cbfbb9f4f07bb5099dd61bdaa5274b56c10c60c2e66d3",
+      "rowsModified": 1879,
+      "convertedToClean": 1879,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 228588,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 52.6275,
+      "afterCompleteVerses": 3439,
+      "afterGreekClean": 60500,
+      "afterGreekTotal": 109143,
+      "afterGreekPct": 55.4319,
+      "afterDbSha256": "3b2e54e4c376dd6f2e2277d13b7797b804a44c8d619bb9999321b985d5a22c74",
+      "regressionsSample": []
+    },
+    "track4_atomic_chain": {
+      "trackName": "M1D_tr_atomic_chain_unblock",
+      "diffFile": "scripts/engine_v2_0_m1_track4_atomic_chain_frozen_diff.jsonl",
+      "diffSha256": "e6b2718396337d572c2d41a6e8b37d501afa38cdc278f5d75c082c8c82efef4e",
+      "rowsModified": 550,
+      "convertedToClean": 550,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 227259,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 52.3215,
+      "afterCompleteVerses": 3388,
+      "afterGreekClean": 59171,
+      "afterGreekTotal": 109143,
+      "afterGreekPct": 54.2142,
+      "afterDbSha256": "a69632fa9650ee7a05d03643f76bde915f760870cf03ea23b12d5d9639bfb951",
+      "regressionsSample": []
+    },
+    "union_all_four": {
+      "trackName": "union_all_four",
+      "diffFile": "scripts/engine_v2_0_m1_union_frozen_diff.jsonl",
+      "diffSha256": "6a77e077d5333e2454d56f94c6d441bd1e02eedd1d2b434838cf2a7316c9907b",
+      "rowsModified": 4546,
+      "convertedToClean": 4546,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 231255,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 53.2415,
+      "afterCompleteVerses": 3550,
+      "afterGreekClean": 63167,
+      "afterGreekTotal": 109143,
+      "afterGreekPct": 57.8754,
+      "afterDbSha256": "49c2e64c9df14e46f4b31271321b4903f547da844971316155fdbecaa8efc7c3",
+      "regressionsSample": []
+    }
+  }
+}
