@@ -8284,6 +8284,112 @@ try {
     'Gate 195 (Engine v1.48.2 Negative Guard): 2Sam 6:19 H3605, Ezek 32:1 H8147, & Matt 24:41 G1520 ALL strictly REJECTED by verse-wide repeated-lemma occurrence-identity guard',
     JSON.stringify({ sam: neg195_2sam619.rejected, ezek: neg195_ezek321.rejected, matt: neg195_matt2441.rejected })
   );
+
+  // =========================================================================
+  // GATE 196 & 197: Engine v1.49 AR_SYNTACTIC Non-Occupancy + 4M/4Y Positive & Negative Guards
+  // =========================================================================
+  const v149 = require('./engine_v1_49_multi_track_solver.cjs');
+  const g196Wit = buildGate125RealWitnessIndex(['H3490', 'H490', 'H6213', 'H854', 'H4480', 'H5921', 'H5414', 'G846']);
+  g196Wit.pairCount.set('H3490|واليتيم', 10);
+  g196Wit.pairCount.set('H490|والارمله', 10);
+  g196Wit.pairCount.set('H6213|فعلت', 10);
+  g196Wit.pairCount.set('H854|معك', 10);
+  g196Wit.pairCount.set('H4480|منه', 10);
+  g196Wit.pairCount.set('H5921|وعلي', 10);
+  g196Wit.pairCount.set('H5414|اعطيتك', 10);
+  g196Wit.pairCount.set('G846|له', 10);
+
+  // Gate 196 Positive: (1) Pure AR_SYNTACTIC (wms=[]) does not block Deut 26:13 chain;
+  // (2) Exact-triple root-letter ف (Josh 24:7 فَعَلْتُ) passes; (3) 4Y AR_SYNTACTIC metadata norm; (4) 4M Lev 10:15 مَعَكَ
+  const deut2613Toks = oshbByBook[5].get('Deut.26.13');
+  const pos196_chain = v149.solveVerseTrack1UnifiedChainsAndCyclesV149({
+    sliceName: 'track1_unified_coupled_chains_and_cycles', book: 5, ch: 26, vs: 13, bhsCh: 26, bhsVs: 13, lang: 'hebrew',
+    tokens: deut2613Toks,
+    rows: [
+      { id: 'g196-syn', book: 5, ch: 26, vs: 13, vk: '5:26:13', arPos: 13, arWord: 'وَلِ', origPos: 13, strongsId: null, origSurface: null, origMorph: null, morphPos: 'syntactic_ar', locator: 'AR_SYNTACTIC:B5.C26.V13.w13', morphSource: 'syntactic_ar', verifiedSource: 'syntactic_ar', relType: 'ar_syntactic', wms: [], st: { overall: true } },
+      { id: 'g196-1a', book: 5, ch: 26, vs: 13, vk: '5:26:13', arPos: 14, arWord: 'وَالْيَتِيمِ', origPos: 14, strongsId: 'H3490', origSurface: deut2613Toks[12].text || deut2613Toks[12].surface, origMorph: deut2613Toks[12].morph, locator: 'OSHB:B5.C26.V13.w14', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1961, origPos: 14, role: 'primary' }], st: { overall: false } },
+      { id: 'g196-1b', book: 5, ch: 26, vs: 13, vk: '5:26:13', arPos: 15, arWord: 'وَالأَرْمَلَةِ', origPos: 15, strongsId: 'H490', origSurface: deut2613Toks[13].text || deut2613Toks[13].surface, origMorph: deut2613Toks[13].morph, locator: 'OSHB:B5.C26.V13.w15', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1962, origPos: 15, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g196Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const josh247Toks = oshbByBook[6].get('Josh.24.7');
+  const pos196_rootFa = v149.solveVerseTrack3UniqueStrongsFreeSingletonsV149({
+    sliceName: 'track3_unique_strongs_shifted_free_singletons', book: 6, ch: 24, vs: 7, bhsCh: 24, bhsVs: 7, lang: 'hebrew',
+    tokens: josh247Toks,
+    rows: [
+      { id: 'g196-2', book: 6, ch: 24, vs: 7, vk: '6:24:7', arPos: 16, arWord: 'فَعَلْتُ', origPos: 16, strongsId: 'H6213', origSurface: josh247Toks[17].text || josh247Toks[17].surface, origMorph: josh247Toks[17].morph, locator: 'OSHB:B6.C24.V7.w16', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1963, origPos: 16, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g196Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const lev1015Toks = oshbByBook[3].get('Lev.10.15');
+  const pos196_t4 = v149.solveVerseTrack4InPlaceV149({
+    sliceName: 'track4_in_place_null_morph_and_single_axis', book: 3, ch: 10, vs: 15, bhsCh: 10, bhsVs: 15, lang: 'hebrew',
+    tokens: lev1015Toks,
+    rows: [
+      { id: 'g196-4y', book: 3, ch: 10, vs: 15, vk: '3:10:15', arPos: 12, arWord: 'بِهَا', origPos: 12, strongsId: null, origWord: '—', origSurface: null, origMorph: null, morphPos: 'syntactic_ar', locator: 'AR_SYNTACTIC:B3.C10.V15.w12', morphSource: 'oshb_wlc', verifiedSource: 'syntactic_audit_v36', relType: 'preposition_pronoun_compound', wms: [], st: { overall: false, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: false } },
+      { id: 'g196-4m', book: 3, ch: 10, vs: 15, vk: '3:10:15', arPos: 17, arWord: 'مَعَكَ', origPos: 16, strongsId: 'H854', origWord: 'אֵת', origSurface: lev1015Toks[15].surface, origMorph: lev1015Toks[15].morph, morphPos: 'preposition', morphPerson: null, morphNumber: null, morphGender: null, locator: 'OSHB:B03.C10.V15.w16', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1964, origPos: 16, role: 'primary', origMorph: lev1015Toks[15].morph, origComponent: lev1015Toks[15].surface }], st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } }
+    ],
+    isProtected: false, witnessIdx: g196Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  assert(
+    pos196_chain.moves.length === 2 &&
+    pos196_rootFa.moves.length === 1 && pos196_rootFa.moves[0].wmsPrimaryNewPos === 18 &&
+    pos196_t4.moves.some(m => m.subSlice === '4Y_ar_syntactic_metadata_normalization' && m.after.morph_source === 'syntactic_ar' && m.after.verified_source === 'syntactic_ar') &&
+    pos196_t4.moves.some(m => m.subSlice === '4M_in_place_structured_morph_sync' && m.after.morph_person === '2'),
+    'Gate 196 (Engine v1.49 Positive Unlocks): Pure AR_SYNTACTIC unblocked Deut 26:13 chain, exact-triple root-letter ف (Josh 24:7 فَعَلْتُ), 4Y AR_SYNTACTIC metadata norm, & 4M Lev 10:15 مَعَكَ ALL ACCEPTED',
+    JSON.stringify({ chain: pos196_chain.moves.length, rootFa: pos196_rootFa.moves.length, t4: pos196_t4.moves.map(m => m.subSlice) })
+  );
+
+  // Gate 197 Negative: (1) Luke 23:43 AR_SYNTACTIC with real WMS G2424@w3 STILL blocks #2 لَهُ;
+  // (2) 4M suffix person mismatch (Exod 30:33 مِنْهُ vs Sp1cp, Job 14:22 وَعَلَى vs Sp3ms);
+  // (3) 4M passive_participle on active finite Arabic verb (2Chr 1:12 أَعْطَيْتُكَ);
+  // (4) 4Y mismatched AR_SYNTACTIC locator position (w99 != arPos 12)
+  const lk2343Toks = sblByBook[42].get('23:43');
+  const neg197_lk2343 = v149.solveVerseTrack3UniqueStrongsFreeSingletonsV149({
+    sliceName: 'track3_unique_strongs_shifted_free_singletons', book: 42, ch: 23, vs: 43, bhsCh: 23, bhsVs: 43, lang: 'greek',
+    tokens: lk2343Toks,
+    rows: [
+      { id: 'g197-1a', book: 42, ch: 23, vs: 43, vk: '42:23:43', arPos: 2, arWord: 'لَهُ', origPos: 2, strongsId: 'G846', origSurface: lk2343Toks[2].surfaceClean || lk2343Toks[2].surface, origMorph: lk2343Toks[2].morph, locator: 'SBLGNT:B42.C23.V43.w2', morphSource: 'morphgnt_sblgnt', relType: 'direct', wms: [{ id: 1971, origPos: 2, role: 'primary' }], st: { overall: false } },
+      { id: 'g197-1syn', book: 42, ch: 23, vs: 43, vk: '42:23:43', arPos: 3, arWord: 'يَسُوعُ:', origPos: 3, strongsId: null, origSurface: null, origMorph: null, morphPos: 'syntactic_ar', locator: 'AR_SYNTACTIC:B42.C23.V43.w3', morphSource: 'syntactic_ar', relType: 'ar_syntactic', wms: [{ id: 1972, strongsId: 'G2424', origPos: 3, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g196Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const ex3033Toks = oshbByBook[2].get('Exod.30.33');
+  const job1422Toks = oshbByBook[18].get('Job.14.22');
+  const chr112Toks = oshbByBook[14].get('2Chr.1.12');
+  const neg197_ex3033 = v149.solveVerseTrack4InPlaceV149({
+    sliceName: 'track4_in_place_null_morph_and_single_axis', book: 2, ch: 30, vs: 33, bhsCh: 30, bhsVs: 33, lang: 'hebrew',
+    tokens: ex3033Toks,
+    rows: [
+      { id: 'g197-2', book: 2, ch: 30, vs: 33, vk: '2:30:33', arPos: 7, arWord: 'مِنْهُ', origPos: 8, strongsId: 'H4480', origWord: 'מִן', origSurface: ex3033Toks[7].surface, origMorph: ex3033Toks[7].morph, morphPos: 'preposition', morphPerson: null, morphNumber: null, morphGender: null, locator: 'OSHB:B02.C30.V33.w8', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1973, origPos: 8, role: 'primary' }], st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } },
+      { id: 'g197-4ybad', book: 2, ch: 30, vs: 33, vk: '2:30:33', arPos: 12, arWord: 'بِهَا', origPos: 12, strongsId: null, origWord: '—', origSurface: null, origMorph: null, morphPos: 'syntactic_ar', locator: 'AR_SYNTACTIC:B2.C30.V33.w99', morphSource: 'oshb_wlc', verifiedSource: 'syntactic_audit_v36', relType: 'preposition_pronoun_compound', wms: [], st: { overall: false, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: false } }
+    ],
+    isProtected: false, witnessIdx: g196Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const neg197_job1422 = v149.solveVerseTrack4InPlaceV149({
+    sliceName: 'track4_in_place_null_morph_and_single_axis', book: 18, ch: 14, vs: 22, bhsCh: 14, bhsVs: 22, lang: 'hebrew',
+    tokens: job1422Toks,
+    rows: [
+      { id: 'g197-3', book: 18, ch: 14, vs: 22, vk: '18:14:22', arPos: 6, arWord: 'وَعَلَى', origPos: 5, strongsId: 'H5921', origWord: 'עַל', origSurface: job1422Toks[4].surface, origMorph: job1422Toks[4].morph, morphPos: 'preposition', morphPerson: null, morphNumber: null, morphGender: null, locator: 'OSHB:B18.C14.V22.w5', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1974, origPos: 5, role: 'primary' }], st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } }
+    ],
+    isProtected: false, witnessIdx: g196Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const neg197_chr112 = v149.solveVerseTrack4InPlaceV149({
+    sliceName: 'track4_in_place_null_morph_and_single_axis', book: 14, ch: 1, vs: 12, bhsCh: 1, bhsVs: 12, lang: 'hebrew',
+    tokens: chr112Toks,
+    rows: [
+      { id: 'g197-4', book: 14, ch: 1, vs: 12, vk: '14:1:12', arPos: 2, arWord: 'أَعْطَيْتُكَ', origPos: 3, strongsId: 'H5414', origWord: 'נָתַן', origSurface: chr112Toks[2].surface, origMorph: chr112Toks[2].morph, morphPos: 'verb', morphMood: 'participle', locator: 'OSHB:B14.C1.V12.w3', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 1975, origPos: 3, role: 'primary' }], st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } }
+    ],
+    isProtected: false, witnessIdx: g196Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  assert(
+    neg197_lk2343.moves.length === 0 &&
+    neg197_ex3033.moves.length === 0 &&
+    neg197_job1422.moves.length === 0 &&
+    neg197_chr112.moves.length === 0,
+    'Gate 197 (Engine v1.49 Negative Guards): Luke 23:43 AR_SYNTACTIC real WMS, 4M suffix mismatch (Exod 30:33, Job 14:22), 4M passive_participle on active verb (2Chr 1:12), & 4Y mismatched locator ALL strictly REJECTED',
+    JSON.stringify({ lk: neg197_lk2343.moves.length, ex: neg197_ex3033.rejected, job: neg197_job1422.rejected, chr: neg197_chr112.rejected })
+  );
 }
 
 console.log('\n================================================================================');
