@@ -8472,6 +8472,65 @@ try {
     'Gate 199 (Engine v1.50 Negative Guards): 2B clean external occupant & Track 3D sameMorph>1 oversubscription (Prov 6:10) ALL strictly REJECTED',
     JSON.stringify({ t2bClean: neg199_2bClean.rejected, oversub: neg199_oversubSameMorph.rejected })
   );
+
+  // =========================================================================
+  // GATE 200 & 201: Engine v1.51 Multi-Hop 2B Closed Unblock + 4M Expansion + Negative Guards
+  // =========================================================================
+  const v151 = require('./engine_v1_51_multi_track_solver.cjs');
+  const g200Wit = buildGate125RealWitnessIndex(['H5892', 'H3068', 'H6635', 'H5921', 'H5975']);
+  g200Wit.pairCount.set('H5892|مدينه', 10);
+  g200Wit.pairCount.set('H3068|رب', 10);
+  g200Wit.pairCount.set('H6635|الجنود', 10);
+  g200Wit.pairCount.set('H5921|علي', 10);
+  g200Wit.pairCount.set('H5975|واوقف', 10);
+
+  // Gate 200 Positive: (1) 2B multi-hop 4-row closed unblock (Ps 48:8 #6/#10 H5892 + #7 H3068 + #8 H6635);
+  // (2) 4M in-place exact-triple rare/Vav-prefixed (Ezra 7:28 #3 عَلَيَّ)
+  const ps488Toks = oshbByBook[19].get('Ps.48.9');
+  const pos200_multihop = v151.solveVerseTrack2RepeatedK2KMultiHopV151({
+    sliceName: 'track2_bracketed_repeated_k2k_content', book: 19, ch: 48, vs: 8, bhsCh: 48, bhsVs: 9, lang: 'hebrew',
+    tokens: ps488Toks,
+    rows: [
+      { id: 'g200-1a', book: 19, ch: 48, vs: 8, vk: '19:48:8', arPos: 6, arWord: 'مَدِينَةِ', origPos: 6, strongsId: 'H5892', origSurface: 'עִיר', origMorph: null, locator: 'OSHB:B19.C48.V8.w6', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 2001, origPos: 6, role: 'primary' }], st: { overall: false } },
+      { id: 'g200-1b', book: 19, ch: 48, vs: 8, vk: '19:48:8', arPos: 7, arWord: 'رَبِّ', origPos: 7, strongsId: 'H3068', origSurface: 'יְהֹוָה', origMorph: null, locator: 'OSHB:B19.C48.V8.w7', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 2002, origPos: 7, role: 'primary' }], st: { overall: false } },
+      { id: 'g200-1c', book: 19, ch: 48, vs: 8, vk: '19:48:8', arPos: 8, arWord: 'الْجُنُودِ', origPos: 8, strongsId: 'H6635', origSurface: 'צָבָא', origMorph: null, locator: 'OSHB:B19.C48.V8.w8', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 2003, origPos: 8, role: 'primary' }], st: { overall: false } },
+      { id: 'g200-1d', book: 19, ch: 48, vs: 8, vk: '19:48:8', arPos: 10, arWord: 'مَدِينَةِ', origPos: 10, strongsId: 'H5892', origSurface: 'עִיר', origMorph: null, locator: 'OSHB:B19.C48.V8.w10', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 2004, origPos: 10, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g200Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  const ezra728Toks = oshbByBook[15].get('Ezra.7.28');
+  const pos200_4m = v151.solveVerseTrack4Morph4MExpansionV151({
+    sliceName: 'track4_in_place_null_morph_and_single_axis', book: 15, ch: 7, vs: 28, bhsCh: 7, bhsVs: 28, lang: 'hebrew',
+    tokens: ezra728Toks,
+    rows: [
+      { id: 'g200-2', book: 15, ch: 7, vs: 28, vk: '15:7:28', arPos: 3, arWord: 'عَلَيَّ', origPos: 1, strongsId: 'H5921', origWord: 'עַל', origSurface: ezra728Toks[0].text || ezra728Toks[0].surface, origMorph: ezra728Toks[0].morph, morphPos: 'preposition', morphPerson: null, morphNumber: null, morphGender: null, locator: 'OSHB:B15.C7.V28.w1', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 2005, origPos: 1, role: 'primary' }], st: { overall: false, lexical: true, lemmaSurface: true, morphology: false, sourceLocator: true } }
+    ],
+    isProtected: false, witnessIdx: g200Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  assert(
+    pos200_multihop.moves.length === 4 && pos200_multihop.moves.every(m => m.subSlice === '2B_repeated_k2k_closed_unblock_multihop') &&
+    pos200_4m.moves.length === 1 && pos200_4m.moves[0].after.morph_person === '1',
+    'Gate 200 (Engine v1.51 Positive Unlocks): 2B multi-hop 4-row closed unblock (Ps 48:8) & 4M in-place expansion (Ezra 7:28 عَلَيَّ) ALL ACCEPTED',
+    JSON.stringify({ mh: pos200_multihop.moves.length, m4: pos200_4m.moves.length })
+  );
+
+  // Gate 201 Negative: 2B multi-hop MUST strictly REJECT if ANY downstream hop hits a CLEAN occupant!
+  const neg201_mhClean = v151.solveVerseTrack2RepeatedK2KMultiHopV151({
+    sliceName: 'track2_bracketed_repeated_k2k_content', book: 19, ch: 48, vs: 8, bhsCh: 48, bhsVs: 9, lang: 'hebrew',
+    tokens: ps488Toks,
+    rows: [
+      { id: 'g201-1a', book: 19, ch: 48, vs: 8, vk: '19:48:8', arPos: 6, arWord: 'مَدِينَةِ', origPos: 6, strongsId: 'H5892', origSurface: 'עִיר', origMorph: null, locator: 'OSHB:B19.C48.V8.w6', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 2011, origPos: 6, role: 'primary' }], st: { overall: false } },
+      { id: 'g201-1b', book: 19, ch: 48, vs: 8, vk: '19:48:8', arPos: 7, arWord: 'رَبِّ', origPos: 7, strongsId: 'H3068', origSurface: 'יְהֹוָה', origMorph: null, locator: 'OSHB:B19.C48.V8.w7', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 2012, origPos: 7, role: 'primary' }], st: { overall: true } },
+      { id: 'g201-1c', book: 19, ch: 48, vs: 8, vk: '19:48:8', arPos: 8, arWord: 'الْجُنُودِ', origPos: 8, strongsId: 'H6635', origSurface: 'צָבָא', origMorph: null, locator: 'OSHB:B19.C48.V8.w8', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 2013, origPos: 8, role: 'primary' }], st: { overall: false } },
+      { id: 'g201-1d', book: 19, ch: 48, vs: 8, vk: '19:48:8', arPos: 10, arWord: 'مَدِينَةِ', origPos: 10, strongsId: 'H5892', origSurface: 'עִיר', origMorph: null, locator: 'OSHB:B19.C48.V8.w10', morphSource: 'oshb_wlc', relType: 'direct', wms: [{ id: 2014, origPos: 10, role: 'primary' }], st: { overall: false } }
+    ],
+    isProtected: false, witnessIdx: g200Wit, diacWitnessIdx: null, stemIdx: g155Stem, lexIdx: g155Lex
+  });
+  assert(
+    neg201_mhClean.moves.length === 0,
+    'Gate 201 (Engine v1.51 Negative Guard): 2B multi-hop closed unblock strictly REJECTS when any downstream hop hits a CLEAN occupant',
+    JSON.stringify({ mhClean: neg201_mhClean.rejected })
+  );
 }
 
 console.log('\n================================================================================');
