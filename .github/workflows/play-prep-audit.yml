@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 jobs:
-  build-and-verify-play-v420:
+  build-and-verify-play-v421:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -82,14 +82,14 @@ jobs:
           fi
           echo "REQUIRE_RELEASE_SIGNING=true" >> "$GITHUB_ENV"
 
-      - name: Verify Promoted v420 DB Chunks (SHA-256 9e3ba932...)
+      - name: Verify Promoted v421 DB Chunks (SHA-256 c8115c93...)
         run: |
           node scripts/assemble_db.cjs
           node scripts/verify_db_chunks_exact.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "9e3ba932ea660ff5625455a5ccd681528f4d22e51eca279e6dad47a2b85df5f6" ]; then
-            echo "FATAL: DB SHA-256 drifted from promoted v420!"
+          if [ "$DB_SHA" != "c8115c932a2db79a4f773895c80cf7006594a5bca31f391090dff679749e03b5" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v421!"
             exit 1
           fi
 
@@ -107,64 +107,64 @@ jobs:
           flutter analyze --no-fatal-warnings --no-fatal-infos
           flutter test --dart-define=DISABLE_AUTO_UPDATE=true
 
-      - name: Build Play-Ready AAB & APK (v1.0.420+420, API 36, DISABLE_AUTO_UPDATE=true, Offline Bundled Fonts)
+      - name: Build Play-Ready AAB & APK (v1.0.421+421, API 36, DISABLE_AUTO_UPDATE=true, Offline Bundled Fonts)
         working-directory: ./mobile
         run: |
           flutter build appbundle --release --no-tree-shake-icons \
-            --build-name=1.0.420 --build-number=420 \
-            --dart-define=APP_BUILD_NUMBER=420 \
+            --build-name=1.0.421 --build-number=421 \
+            --dart-define=APP_BUILD_NUMBER=421 \
             --dart-define=DISABLE_AUTO_UPDATE=true
           flutter build apk --release --no-tree-shake-icons \
-            --build-name=1.0.420 --build-number=420 \
-            --dart-define=APP_BUILD_NUMBER=420 \
+            --build-name=1.0.421 --build-number=421 \
+            --dart-define=APP_BUILD_NUMBER=421 \
             --dart-define=DISABLE_AUTO_UPDATE=true
-          cp build/app/outputs/bundle/release/app-release.aab ../play-store-bundle-v420.aab
-          cp build/app/outputs/flutter-apk/app-release.apk ../arabic-bible-study-v420.apk
-          ls -lh ../play-store-bundle-v420.aab ../arabic-bible-study-v420.apk
-          sha256sum ../play-store-bundle-v420.aab ../arabic-bible-study-v420.apk
+          cp build/app/outputs/bundle/release/app-release.aab ../play-store-bundle-v421.aab
+          cp build/app/outputs/flutter-apk/app-release.apk ../arabic-bible-study-v421.apk
+          ls -lh ../play-store-bundle-v421.aab ../arabic-bible-study-v421.apk
+          sha256sum ../play-store-bundle-v421.aab ../arabic-bible-study-v421.apk
 
-      - name: Verify Compressed APK Chunks Reassemble Bitwise to v420 DB
-        run: node scripts/verify_apk_asset_integrity.cjs arabic-bible-study-v420.apk
+      - name: Verify Compressed APK Chunks Reassemble Bitwise to v421 DB
+        run: node scripts/verify_apk_asset_integrity.cjs arabic-bible-study-v421.apk
 
       - name: Full Play Store Readiness Verification (bundletool 1.18.3, API 36, 16KB ELF & ZIP)
         run: |
           curl -sSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
 
-          echo "=== PLAY PREP v420 REPORT (SIGNING_MODE=$SIGNING_MODE) ==="
-          stat -c "v420_aab_bytes=%s" play-store-bundle-v420.aab
-          stat -c "v420_apk_bytes=%s" arabic-bible-study-v420.apk
+          echo "=== PLAY PREP v421 REPORT (SIGNING_MODE=$SIGNING_MODE) ==="
+          stat -c "v421_aab_bytes=%s" play-store-bundle-v421.aab
+          stat -c "v421_apk_bytes=%s" arabic-bible-study-v421.apk
 
-          java -jar bundletool.jar validate --bundle=play-store-bundle-v420.aab | tail -n 10
+          java -jar bundletool.jar validate --bundle=play-store-bundle-v421.aab | tail -n 10
           java -jar bundletool.jar build-apks \
-            --bundle=play-store-bundle-v420.aab \
-            --output=v420_splits.apks \
+            --bundle=play-store-bundle-v421.aab \
+            --output=v421_splits.apks \
             --ks="$ANDROID_KEYSTORE_PATH" \
             --ks-pass="pass:$ANDROID_KEYSTORE_PASSWORD" \
             --ks-key-alias="$ANDROID_KEY_ALIAS" \
             --key-pass="pass:$ANDROID_KEY_PASSWORD"
-          java -jar bundletool.jar get-size total --apks=v420_splits.apks
-          java -jar bundletool.jar get-size total --apks=v420_splits.apks --dimensions=ABI
+          java -jar bundletool.jar get-size total --apks=v421_splits.apks
+          java -jar bundletool.jar get-size total --apks=v421_splits.apks --dimensions=ABI
 
-          mkdir -p extracted_v420
-          unzip -q v420_splits.apks -d extracted_v420
+          mkdir -p extracted_v421
+          unzip -q v421_splits.apks -d extracted_v421
           BT_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools/36.0.0"
 
-          "$BT_DIR/aapt2" dump badging extracted_v420/splits/base-master.apk | head -n 25
-          "$BT_DIR/zipalign" -c -P 16 -v 4 extracted_v420/splits/base-arm64_v8a.apk
-          "$BT_DIR/zipalign" -c -P 16 -v 4 arabic-bible-study-v420.apk
-          "$BT_DIR/apksigner" verify --verbose --print-certs arabic-bible-study-v420.apk | head -n 10
+          "$BT_DIR/aapt2" dump badging extracted_v421/splits/base-master.apk | head -n 25
+          "$BT_DIR/zipalign" -c -P 16 -v 4 extracted_v421/splits/base-arm64_v8a.apk
+          "$BT_DIR/zipalign" -c -P 16 -v 4 arabic-bible-study-v421.apk
+          "$BT_DIR/apksigner" verify --verbose --print-certs arabic-bible-study-v421.apk | head -n 10
           if [ "$SIGNING_MODE" = "PLAY_SECRETS" ]; then
-            if "$BT_DIR/apksigner" verify --print-certs arabic-bible-study-v420.apk | grep -q "CI Ephemeral Verification"; then
+            if "$BT_DIR/apksigner" verify --print-certs arabic-bible-study-v421.apk | grep -q "CI Ephemeral Verification"; then
               echo "FATAL: PLAY_SECRETS build must NEVER be signed with CI Ephemeral Verification!"
               exit 1
             fi
             echo "Confirmed: Signed with private Play Upload Keystore (non-ephemeral)."
           fi
 
-          mkdir -p v420_libs
-          unzip -q play-store-bundle-v420.aab "base/lib/*" -d v420_libs
+          mkdir -p v421_libs
+          unzip -q play-store-bundle-v421.aab "base/lib/*" -d v421_libs
           FAIL_16K=0
-          for so in $(find v420_libs -name "*.so" | sort); do
+          for so in $(find v421_libs -name "*.so" | sort); do
             aligns=$(readelf -lW "$so" | awk '$1=="LOAD" {print $NF}' | sort -u | tr '\n' ' ')
             echo "  $so -> LOAD Align: $aligns"
             if echo "$so" | grep -qE "arm64-v8a|x86_64"; then
@@ -180,16 +180,16 @@ jobs:
           if [ "$FAIL_16K" -ne 0 ]; then exit 1; fi
           echo "ALL 64-bit native libraries verified 16KB ELF aligned!"
 
-      - name: Upload Play-Ready v420 AAB & APK Artifacts
+      - name: Upload Play-Ready v421 AAB & APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: play-internal-prep-v1.0.420
+          name: play-internal-prep-v1.0.421
           path: |
-            play-store-bundle-v420.aab
-            arabic-bible-study-v420.apk
+            play-store-bundle-v421.aab
+            arabic-bible-study-v421.apk
 
   emulator-runtime-clean-and-upgrade:
-    needs: build-and-verify-play-v420
+    needs: build-and-verify-play-v421
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -198,7 +198,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: play-internal-prep-v1.0.420
+          name: play-internal-prep-v1.0.421
           path: artifacts
 
       - name: Enable KVM for Android Emulator
@@ -224,6 +224,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: emulator-runtime-evidence-v1.0.420
+          name: emulator-runtime-evidence-v1.0.421
           if-no-files-found: warn
           path: emulator_evidence/
