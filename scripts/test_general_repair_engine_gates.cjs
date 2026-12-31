@@ -8652,6 +8652,125 @@ try {
     'Gate 204 (Engine v2.0 M1 Full Verification & 100-Verse Blind Holdout): pa=0 all tracks, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, 100-verse blind holdout 0-overlap (5,293 cumulative)',
     JSON.stringify({ checks: g204Inv.checks, hold: { n: g204Hold.sampledVerseCount, ov: g204Hold.overlapWithPreviousExclusions, cum: g204Hold.newCumulativeExclusionCount } })
   );
+
+  // =========================================================================
+  // GATE 205, 206 & 207: Engine v2.0 — Milestone 2 (Whole-Verse Monotonic DP)
+  // =========================================================================
+  const v20m2 = require('./engine_v2_0_m2_dp_solver.cjs');
+
+  // Gate 205: Positive unique monotonic DP + Negative ambiguity, 1Sam 25:13 split, H4480 compound, OSHB split 2nd-half, TR-lock & Greek NULL G1510/G3588
+  const pos205_dp = v20m2.solveBracketMonotonicDp('hebrew',
+    [
+      { id: 'p1', arPos: 1, arWord: 'يَوْمٍ', strongsId: 'H3117', origSurface: 'יוֹם', origMorph: '', morphPos: 'noun', morphCase: null },
+      { id: 'p2', arPos: 2, arWord: 'أَمْرَ', strongsId: 'H1697', origSurface: 'דָּבָר', origMorph: 'HNcmsc', morphPos: 'noun', morphCase: 'construct' }
+    ],
+    [
+      { index: 1, text: 'י֤וֹם', lemma: '3117', morph: 'HNcmsa' },
+      { index: 2, text: 'דְּבַר', lemma: '1697', morph: 'HNcmsc' }
+    ],
+    { oshbSplitSecondHalf: new Set() }
+  );
+  const neg205_ambig = v20m2.solveBracketMonotonicDp('hebrew',
+    [{ id: 'a1', arPos: 1, arWord: 'يَوْمٍ', strongsId: 'H3117', origSurface: 'יוֹם', origMorph: 'HNcmsa', morphPos: 'noun', morphCase: 'absolute' }],
+    [
+      { index: 1, text: 'י֤וֹם', lemma: '3117', morph: 'HNcmsa' },
+      { index: 2, text: 'י֥וֹם', lemma: '3117', morph: 'HNcmsa' }
+    ],
+    { oshbSplitSecondHalf: new Set() }
+  );
+  const neg205_1sam2513 = v20m2.solveBracketMonotonicDp('hebrew',
+    [
+      { id: 's1', arPos: 5, arWord: 'كُلُّ', strongsId: 'H376', origSurface: 'אִישׁ', origMorph: '', morphPos: 'noun', morphCase: null },
+      { id: 's2', arPos: 6, arWord: 'وَاحِدٍ', strongsId: 'H376', origSurface: 'אִישׁ', origMorph: '', morphPos: 'noun', morphCase: null }
+    ],
+    [
+      { index: 5, text: 'אִ֣ישׁ', lemma: '376', morph: 'HNcmsa' },
+      { index: 9, text: 'אִ֣ישׁ', lemma: '376', morph: 'HNcmsa' }
+    ],
+    { oshbSplitSecondHalf: new Set() }
+  );
+  const neg205_h4480Comp = v20m2.checkDpTokenCompatibility('hebrew',
+    { arWord: 'بِجَانِبِ', strongsId: 'H4480', origSurface: 'מִן', origMorph: '' },
+    { index: 7, text: 'מִצַּ֥ד', lemma: 'm/6654', morph: 'HR/Ncmsc' },
+    { oshbSplitSecondHalf: new Set() }
+  );
+  const neg205_oshb2nd = v20m2.checkDpTokenCompatibility('hebrew',
+    { arWord: 'إِيشْبُوشَثَ', strongsId: 'H378', origSurface: 'בֹּשֶׁת', origMorph: 'HNp' },
+    { index: 7, text: 'בֹּ֣שֶׁת', lemma: '378', morph: 'HNp' },
+    { oshbSplitSecondHalf: new Set([7]) }
+  );
+  const neg205_trLocked = v20m2.checkDpTokenCompatibility('greek',
+    { arWord: 'إِيمَانًا', strongsId: 'G4102', origSurface: 'πίστεως', origMorph: '', locator: 'TR:B44.C6.V8.w4', morphSource: 'morphgnt_tr' },
+    { index: 4, surfaceClean: 'πίστεως', lemma: 'πίστις', morph: 'N- ----GSF-' },
+    {}
+  );
+  const neg205_grG1510 = v20m2.checkDpTokenCompatibility('greek',
+    { arWord: 'كُنَّ', strongsId: 'G1510', origSurface: 'εἰμί', origMorph: '', locator: 'SBLGNT:B46.C14.V35.w3', morphSource: 'morphgnt_sblgnt' },
+    { index: 14, surfaceClean: 'ἐστιν', lemma: 'εἰμί', morph: 'V- 3PAI-S--' },
+    {}
+  );
+  assert(
+    pos205_dp.status === 'SOLVED_UNIQUE' && pos205_dp.track === 'DP2_exact_bijection_with_null_morph' &&
+    neg205_ambig.status === 'DEFERRED_DP_AMBIGUOUS_MULTI_WAYS' &&
+    neg205_1sam2513.status === 'DEFERRED_DP_ADJACENT_SAME_STRONGS_SPLIT_ACROSS_CLAUSE' &&
+    neg205_h4480Comp === 'DEFERRED_DP_H4480_PREFIX_ON_COMPOUND_TOKEN' &&
+    neg205_oshb2nd === 'DEFERRED_OSHB_SPLIT_COMPOUND_SECOND_HALF' &&
+    neg205_trLocked === 'DEFERRED_TR_LOCKED' &&
+    neg205_grG1510 === 'DEFERRED_DP_GREEK_NULL_G1510',
+    'Gate 205 (Engine v2.0 M2 Whole-Verse Monotonic DP Positive & Negative Guards): unique bijection ACCEPTED; multi-way ambiguity, 1Sam 25:13 split, H4480 compound, OSHB split 2nd-half, TR-lock, & Greek NULL G1510 ALL REJECTED',
+    JSON.stringify({ pos: pos205_dp.status, ambig: neg205_ambig.status, s25: neg205_1sam2513.status, h4480: neg205_h4480Comp, oshb2: neg205_oshb2nd, tr: neg205_trLocked, g1510: neg205_grG1510 })
+  );
+
+  // Gate 206: Engine v2.0 M2 Frozen Diff Integrity & SHA-256 Lock (3,119 union = 710+371+1506+532)
+  const g206Files = [
+    ['engine_v2_0_m2_track1_dp1_bijection_exact_frozen_diff.jsonl', 710, 'f44c133532ed7fb5c27a6de141edadbfd52d06425650baeec36225811765424d'],
+    ['engine_v2_0_m2_track2_dp2_bijection_null_frozen_diff.jsonl', 371, 'd9267c3506b2bf3464e1892db5bb88f1a9d3eaa078400542f96a8c23839f9f37'],
+    ['engine_v2_0_m2_track3_dp3_subseq_exact_frozen_diff.jsonl', 1506, '6ca454bddc1b9cc0204bb6544dabf74fcb9ee45e7a09a4efa2b14bcb591f3839'],
+    ['engine_v2_0_m2_track4_dp4_subseq_null_frozen_diff.jsonl', 532, 'f7a68298611b09f53d665c8a8d5e7d926a3d7c527941859116a8358bca61b19a'],
+    ['engine_v2_0_m2_union_frozen_diff.jsonl', 3119, '09cb36acc91de56b7a3769a58f4ffcf56fe70d42319247f3cf83e79532915136']
+  ];
+  let g206Ok = true;
+  const g206TrackIds = new Set();
+  for (const [fn, expCount, expSha] of g206Files) {
+    const fp = path.join(__dirname, fn);
+    if (!fs.existsSync(fp) || g203Sha(fp) !== expSha) { g206Ok = false; break; }
+    const rows = fs.readFileSync(fp, 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
+    if (rows.length !== expCount) { g206Ok = false; break; }
+    for (const d of rows) {
+      if (d.before.grammar_notes !== d.after.grammar_notes) g206Ok = false;
+      if (d.before.verified_locator && d.before.verified_locator.startsWith('TR:')) g206Ok = false;
+      if (fn !== 'engine_v2_0_m2_union_frozen_diff.jsonl') {
+        if (g206TrackIds.has(d.id)) g206Ok = false;
+        g206TrackIds.add(d.id);
+      }
+    }
+  }
+  assert(
+    g206Ok && g206TrackIds.size === 3119,
+    'Gate 206 (Engine v2.0 M2 Frozen Diff Integrity): all 5 JSONL digests match (3,119 union = 710+371+1506+532), 0 overlap, 100% grammar_notes preserved, 0 TR rows touched',
+    `g206Ok=${g206Ok}, uniqueTrackIds=${g206TrackIds.size}`
+  );
+
+  // Gate 207: Engine v2.0 M2 Full-DB Verification, Remaining TR Counter & 100-Verse Blind Holdout
+  const g207Inv = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m2_inventory_and_summary.json'), 'utf8'));
+  const g207Hold = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m2_holdout_and_review_report.json'), 'utf8'));
+  const g207Excl = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m2_holdout_exclusion_list.json'), 'utf8'));
+  assert(
+    g207Inv.checks.paZeroAllTracksAndUnion === true &&
+    g207Inv.checks.unmodifiedNeighborsZeroAllTracks === true &&
+    g207Inv.checks.protected92IdenticalAllTracks === true &&
+    g207Inv.checks.b20Pass === true &&
+    g207Inv.checks.automatedDatabaseAuditPass === true &&
+    g207Inv.unionStats.cleanDelta === 3119 &&
+    g207Inv.remainingTrDiagnostic.totalRemainingTrAlerted === 7662 &&
+    g207Hold.sampledVerseCount === 100 &&
+    g207Hold.overlapWithPreviousExclusions === 0 &&
+    g207Hold.newCumulativeExclusionCount === 5393 &&
+    g207Hold.allGrammarNotesPreserved === true &&
+    g207Excl.totalExcluded === 5393,
+    'Gate 207 (Engine v2.0 M2 Full Verification, TR Counter & 100-Verse Holdout): pa=0 all tracks, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, remTR=7,662, 100-verse blind holdout 0-overlap (5,393 cumulative)',
+    JSON.stringify({ checks: g207Inv.checks, remTr: g207Inv.remainingTrDiagnostic.totalRemainingTrAlerted, hold: { n: g207Hold.sampledVerseCount, ov: g207Hold.overlapWithPreviousExclusions, cum: g207Hold.newCumulativeExclusionCount } })
+  );
 }
 
 console.log('\n================================================================================');
