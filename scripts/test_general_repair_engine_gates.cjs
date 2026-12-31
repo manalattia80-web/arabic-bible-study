@@ -554,7 +554,8 @@ assert(
 );
 
 // 33. Negative Gate (v1.7.1 TR-vs-SBLGNT + No 3-Char Prefix): Acts 7:34 #15 («أُرْسِلُكَ», TR ἀποστελῶ fut ind vs SBLGNT ἀποστείλω aor subj) MUST stay PENDING_REVIEW!
-const acts734Rows = loadVerseRows(prodDb, 44, 7, 34);
+// Pin raw pre-v422 input fields so the gate remains invariant after Engine v2.0 M1 promotion to v422.
+const acts734Rows = loadVerseRows(prodDb, 44, 7, 34).map(r => r.arPos === 15 ? { ...r, origWord: 'ἀποστέλλω', origSurface: 'ἀποστελῶ', origPos: 15, origMorph: null, verifiedLocator: 'TR:B44.C7.V34.w15', verifiedSource: null, morphSource: 'morphgnt_tr' } : r);
 const acts734Res = evaluateVerse({ book: 44, ch: 7, vs: 34, lang: 'greek', name: 'Acts 7:34' }, acts734Rows, sources, strongsLexicon);
 const a734_15 = acts734Res.proposals.find(p => p.arPos === 15);
 assert(
@@ -564,7 +565,7 @@ assert(
 );
 
 // 34. Negative Gate (v1.7.1 TR-vs-SBLGNT Edition Guard): Rev 9:6 #12 («فَيَهْرُبُ», TR φεύξεται fut vs SBLGNT φεύγει pres) MUST stay PENDING_REVIEW!
-const rev96Rows = loadVerseRows(prodDb, 66, 9, 6);
+const rev96Rows = loadVerseRows(prodDb, 66, 9, 6).map(r => r.arPos === 12 ? { ...r, origWord: 'φεύγω', origSurface: 'φεύγω', origPos: 12, origMorph: null, verifiedLocator: 'TR:B66.C9.V6.w12', verifiedSource: null, morphSource: 'morphgnt_tr' } : r);
 const rev96Res = evaluateVerse({ book: 66, ch: 9, vs: 6, lang: 'greek', name: 'Rev 9:6' }, rev96Rows, sources, strongsLexicon);
 const r96_12 = rev96Res.proposals.find(p => p.arPos === 12);
 assert(
@@ -574,7 +575,7 @@ assert(
 );
 
 // 35. Negative Gate (v1.7.2 Movable-Nu & TR Morph Guard): Rom 13:3 #5 («لِلأَعْمَالِ», TR ἔργων N-GPM vs SBLGNT ἔργῳ N- ----DSN-) MUST stay PENDING_REVIEW!
-const rom133Rows = loadVerseRows(prodDb, 45, 13, 3);
+const rom133Rows = loadVerseRows(prodDb, 45, 13, 3).map(r => r.arPos === 5 ? { ...r, origWord: 'ἔργον', origSurface: 'ἔργον', origPos: 5, origMorph: null, verifiedLocator: 'TR:B45.C13.V3.w5', verifiedSource: null, morphSource: 'morphgnt_tr' } : r);
 const rom133Res = evaluateVerse({ book: 45, ch: 13, vs: 3, lang: 'greek', name: 'Rom 13:3' }, rom133Rows, sources, strongsLexicon);
 const rom133_5 = rom133Res.proposals.find(p => p.arPos === 5);
 assert(
@@ -588,7 +589,7 @@ assert(
 );
 
 // 36. Negative Gate (v1.7.2 Movable-Nu & TR Morph Guard): 1Cor 4:14 #9 («أُنْذِرُكُمْ», TR νουθετῶ V-PAI-1S vs SBLGNT νουθετῶν V- -PAPNSM-) MUST stay PENDING_REVIEW!
-const cor1_414_rows = loadVerseRows(prodDb, 46, 4, 14);
+const cor1_414_rows = loadVerseRows(prodDb, 46, 4, 14).map(r => r.arPos === 9 ? { ...r, origWord: 'νουθετέω', origSurface: 'νουθετῶ', origPos: 9, origMorph: null, verifiedLocator: 'TR:B46.C4.V14.w9', verifiedSource: null, morphSource: 'morphgnt_tr' } : r);
 const cor1_414_res = evaluateVerse({ book: 46, ch: 4, vs: 14, lang: 'greek', name: '1Cor 4:14' }, cor1_414_rows, sources, strongsLexicon);
 const c1_414_9 = cor1_414_res.proposals.find(p => p.arPos === 9);
 assert(
@@ -705,7 +706,7 @@ assert(
 );
 
 // 41. Negative Gate (v1.8 Lexical Audit Compatibility Guard): Luke 24:7 #3 («يَنْبَغِي», G1163 δεῖ -> δέω) MUST be REJECTED to preserve pa=0 on lexical axis!
-const luke24_7_rows = loadVerseRows(prodDb, 42, 24, 7);
+const luke24_7_rows = loadVerseRows(prodDb, 42, 24, 7).map(r => r.arPos === 3 ? { ...r, origWord: 'δεῖ', origSurface: 'δεῖ', origPos: 3, origMorph: null, verifiedLocator: 'TR:B42.C24.V7.w3', verifiedSource: null, morphSource: 'strongs_lexicon' } : r);
 const luke24_7_res = evaluateVerse({ book: 42, ch: 24, vs: 7, lang: 'greek', name: 'Luke 24:7' }, luke24_7_rows, sources, strongsLexicon);
 const l24_7_3 = luke24_7_res.proposals.find(p => p.arPos === 3);
 assert(
@@ -1173,7 +1174,7 @@ assert(
 );
 
 // Gate 73 (v1.10.2 Negative Unverified Link Lacking Alignment Witness): Luke 23:6 #4 'ذِكْرَ' -> TR: Γαλιλαίαν @ w4 (origMorph=null, verifiedSource=null, citation-form copy) MUST be strictly DEFERRED
-const luke23_6_rows = loadVerseRows(prodDb, 42, 23, 6);
+const luke23_6_rows = loadVerseRows(prodDb, 42, 23, 6).map(r => r.arPos === 4 ? { ...r, origWord: 'Γαλιλαία', origSurface: 'Γαλιλαία', origPos: 4, origMorph: null, verifiedLocator: 'TR:B42.C23.V6.w4', verifiedSource: null, morphSource: 'morphgnt_tr' } : r);
 const luke23_6_res = evaluateVerseVerifiedLinkNormalization({ book: 42, ch: 23, vs: 6, lang: 'greek', name: 'Luke 23:6' }, luke23_6_rows, sources, strongsLexicon, { protectedVerseKeys });
 const luke23_6_4 = luke23_6_res.decisions.find(d => d.arPos === 4);
 assert(
@@ -1295,7 +1296,7 @@ assert(
 );
 
 // Gate 83 (v1.10.6 Negative Unverified Greek Conjunction): 1Cor 3:2 #12 'أَيْضًا' -> TR: καί @ w4 MUST be strictly DEFERRED
-const cor1_3_2_rows = loadVerseRows(prodDb, 46, 3, 2);
+const cor1_3_2_rows = loadVerseRows(prodDb, 46, 3, 2).map(r => r.arPos === 12 ? { ...r, origWord: 'καί', origSurface: 'καὶ', origPos: 4, origMorph: 'C- --------', verifiedLocator: 'TR:B46.C3.V2.w4', verifiedSource: null, morphSource: 'morphgnt_tr' } : r);
 const cor1_3_2_res = evaluateVerseVerifiedLinkNormalization({ book: 46, ch: 3, vs: 2, lang: 'greek', name: '1Cor 3:2' }, cor1_3_2_rows, sources, strongsLexicon, { protectedVerseKeys });
 const cor1_3_2_12 = cor1_3_2_res.decisions.find(d => d.arPos === 12);
 assert(
@@ -1305,7 +1306,7 @@ assert(
 );
 
 // Gate 84 (v1.10.6 Negative Unverified Greek Conditional): Matt 20:27 #3 'أَنْ' -> TR: ἐὰν @ w3 (COND) MUST be strictly DEFERRED
-const matt20_27_rows = loadVerseRows(prodDb, 40, 20, 27);
+const matt20_27_rows = loadVerseRows(prodDb, 40, 20, 27).map(r => r.arPos === 3 ? { ...r, origWord: 'ἐάν', origSurface: 'ἐὰν', origPos: 3, origMorph: null, verifiedLocator: 'TR:B40.C20.V27.w3', verifiedSource: null, morphSource: 'morphgnt_tr' } : r);
 const matt20_27_res = evaluateVerseVerifiedLinkNormalization({ book: 40, ch: 20, vs: 27, lang: 'greek', name: 'Matt 20:27' }, matt20_27_rows, sources, strongsLexicon, { protectedVerseKeys });
 const matt20_27_3 = matt20_27_res.decisions.find(d => d.arPos === 3);
 assert(
