@@ -8992,6 +8992,98 @@ try {
     'Gate 213 (Engine v2.0 M4 Full Verification, 117k Diagnostic & 100-Verse Holdout): pa=0 all tracks, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, +8,409 clean (56.28%), 117,103 diagnosed, 100-verse blind holdout 0-overlap (5,593 cumulative)',
     JSON.stringify({ checks: g213Inv.checks, cleanDelta: g213Inv.unionStats.cleanDelta, diag117k: g213Inv.exactMorphUnique117kDiagnosticOnV424.total, hold: { n: g213Hold.sampledVerseCount, ov: g213Hold.overlapWithPreviousExclusions, cum: g213Hold.newCumulativeExclusionCount } })
   );
+
+  // =========================================================================
+  // GATE 214, 215 & 216: Engine v2.0 — Milestone 5 (Multi-Head k2k + VSO + Contention + M5D)
+  // =========================================================================
+  const v20m5 = require('./engine_v2_0_m5_solver.cjs');
+
+  // Gate 214: Engine v2.0 M5 Negative Guards (Vocative/Conj on Content) + Positive M5D Pure Conj/Prep + Rich Suffixed POS
+  const neg214_vocOnProperNoun = v20m5.checkM5NonTrCompatibility('hebrew',
+    { arWord: 'يَا', strongsId: 'H3068', origPos: 1, origSurface: 'יְהוָה', origMorph: 'HNp' },
+    { index: 1, text: 'יְהוָה', lemma: '3068', morph: 'HNp' },
+    { oshbSplitSecondHalf: new Set() }, false
+  );
+  const neg214_conjOnAdj = v20m5.checkM5NonTrCompatibility('hebrew',
+    { arWord: 'وَلكِنْ', strongsId: 'H7138', origPos: 6, origSurface: 'קָרוֹב', origMorph: 'HAamsa' },
+    { index: 6, text: 'קָרוֹב', lemma: '7138', morph: 'HAamsa' },
+    { oshbSplitSecondHalf: new Set() }, false
+  );
+  const pos214_m5dPureConj = v20m5.checkM5NonTrCompatibility('greek',
+    { arWord: 'لأَنِّي', strongsId: 'G1063', origPos: 1, origSurface: 'γὰρ', origMorph: 'C- --------' },
+    { index: 3, surfaceClean: 'γὰρ', lemma: 'γάρ', morph: 'C- --------' },
+    {}, true
+  );
+  const neg214_m5dVerbStillBlocked = v20m5.checkM5NonTrCompatibility('greek',
+    { arWord: 'وَكَانَ', strongsId: 'G2532', origPos: 1, origSurface: 'καὶ', origMorph: 'C- --------' },
+    { index: 2, surfaceClean: 'καὶ', lemma: 'καί', morph: 'C- --------' },
+    {}, true
+  );
+  const pos214_richSuff = v20m5.isRichSuffixedOrPronounMorph('hebrew', 'HR/Sp3ms');
+  const neg214_barePrep = v20m5.isRichSuffixedOrPronounMorph('hebrew', 'HR');
+  assert(
+    neg214_vocOnProperNoun === 'DEFERRED_M5_BARE_AR_VOC_CONJ_ON_CONTENT' &&
+    neg214_conjOnAdj === 'DEFERRED_M5_BARE_AR_VOC_CONJ_ON_CONTENT' &&
+    pos214_m5dPureConj === null &&
+    neg214_m5dVerbStillBlocked === 'DEFERRED_M4_GREEK_BARE_CONJ_NO_AR_WITNESS' &&
+    pos214_richSuff === true && neg214_barePrep === false,
+    'Gate 214 (Engine v2.0 M5 Negative Guards & M5D Refined Witnesses): Vocative/conj on content & verb-on-conj REJECTED; pure Arabic conj witness (لأَنِّي) & rich suffixed POS ACCEPTED',
+    JSON.stringify({ neg214_vocOnProperNoun, neg214_conjOnAdj, pos214_m5dPureConj, neg214_m5dVerbStillBlocked, pos214_richSuff, neg214_barePrep })
+  );
+
+  // Gate 215: Engine v2.0 M5 Frozen Diff Integrity & SHA-256 Lock (2,581 union = 1,658+732+50+141)
+  const g215Files = [
+    ['engine_v2_0_m5_track1_multi_head_k2k_frozen_diff.jsonl', 1658, '6b8d66752f6bc96e96da545e6419459428926ba92c1e4b77cf74a059cb420266'],
+    ['engine_v2_0_m5_track2_content_vso_expanded_frozen_diff.jsonl', 732, '7c944a6f093c2ff0003627b35f20cfc7d4373f020ab6d7de9824bd17098921bc'],
+    ['engine_v2_0_m5_track3_contention_winner_frozen_diff.jsonl', 50, '71de251260abc5a68768ec2585ce2d97364dfb179be9ba05ce1adc607bbab646'],
+    ['engine_v2_0_m5_track4_refined_conj_prep_frozen_diff.jsonl', 141, '115d260501fa02bbb0c122306262839827ae2be1407915311330b0709c9cd873'],
+    ['engine_v2_0_m5_union_frozen_diff.jsonl', 2581, '92f312b7d005ce8d34dc0ac9619a4c356173a173d41d4b49f31ffd2ed9080fc0']
+  ];
+  let g215Ok = true;
+  const g215TrackIds = new Set();
+  const g215BannedRefs = new Set(['Num 24:17 #6', 'Ps 102:1 #1', 'Jer 46:28 #3', 'Num 31:16 #6', '2Kgs 4:18 #4', 'Isa 19:16 #12', 'Mark 11:11 #18', 'Isa 29:17 #2']);
+  let g215BannedFound = 0;
+  for (const [fn, expCount, expSha] of g215Files) {
+    const fp = path.join(__dirname, fn);
+    if (!fs.existsSync(fp) || g203Sha(fp) !== expSha) { g215Ok = false; break; }
+    const rows = fs.readFileSync(fp, 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
+    if (rows.length !== expCount) { g215Ok = false; break; }
+    for (const d of rows) {
+      if (d.before.grammar_notes !== d.after.grammar_notes) g215Ok = false;
+      if (g215BannedRefs.has(d.ref)) g215BannedFound++;
+      if (fn !== 'engine_v2_0_m5_union_frozen_diff.jsonl') {
+        if (g215TrackIds.has(d.id)) g215Ok = false;
+        g215TrackIds.add(d.id);
+      }
+    }
+  }
+  assert(
+    g215Ok && g215TrackIds.size === 2581 && g215BannedFound === 0,
+    'Gate 215 (Engine v2.0 M5 Frozen Diff Integrity): all 5 JSONL digests match (2,581 union = 1,658+732+50+141), 0 overlap, 100% grammar_notes preserved, 0 banned contextual cases',
+    `g215Ok=${g215Ok}, uniqueTrackIds=${g215TrackIds.size}, bannedFound=${g215BannedFound}`
+  );
+
+  // Gate 216: Engine v2.0 M5 Full Verification, M6 Companion Diagnostics & 100-Verse Blind Holdout
+  const g216Inv = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m5_inventory_and_summary.json'), 'utf8'));
+  const g216Hold = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m5_holdout_and_review_report.json'), 'utf8'));
+  const g216Excl = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m5_holdout_exclusion_list.json'), 'utf8'));
+  assert(
+    g216Inv.checks.paZeroAllTracksAndUnion === true &&
+    g216Inv.checks.unmodifiedNeighborsZeroAllTracks === true &&
+    g216Inv.checks.protected92IdenticalAllTracks === true &&
+    g216Inv.checks.b20Pass === true &&
+    g216Inv.checks.automatedDatabaseAuditPass === true &&
+    g216Inv.unionStats.cleanDelta === 2581 &&
+    g216Inv.unionStats.cleanRecords === 247050 &&
+    g216Inv.m5CompanionDiagnosticForM6.strongsZeroMatchesInSource.total === 35449 &&
+    g216Hold.sampledVerseCount === 100 &&
+    g216Hold.overlapWithPreviousExclusions === 0 &&
+    g216Hold.newCumulativeExclusionCount === 5693 &&
+    g216Hold.allGrammarNotesPreserved === true &&
+    g216Excl.totalExcluded === 5693,
+    'Gate 216 (Engine v2.0 M5 Full Verification, M6 Companion Diagnostics & 100-Verse Holdout): pa=0 all tracks, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, +2,581 clean (56.88%), 100-verse blind holdout 0-overlap (5,693 cumulative)',
+    JSON.stringify({ checks: g216Inv.checks, cleanDelta: g216Inv.unionStats.cleanDelta, hold: { n: g216Hold.sampledVerseCount, ov: g216Hold.overlapWithPreviousExclusions, cum: g216Hold.newCumulativeExclusionCount } })
+  );
 }
 
 console.log('\n================================================================================');

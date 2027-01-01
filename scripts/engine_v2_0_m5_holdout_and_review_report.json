@@ -1,0 +1,3519 @@
+{
+  "engineVersion": "Engine v2.0 — Milestone 5 (Multi-Head k-to-k & Suffixed-Chain Unblock + Expanded Content VSO + Contention Winner + Refined Pure Arabic Conj/Prep Witness)",
+  "seed": "engine_v2_0_m5_holdout_100_v2",
+  "previousExclusionCount": 5593,
+  "eligibleUnseenVerses": 1076,
+  "sampledVerseCount": 100,
+  "sampledModifiedRowCount": 173,
+  "overlapWithPreviousExclusions": 0,
+  "newCumulativeExclusionCount": 5693,
+  "trackDistributionInSample": {
+    "M5A_multi_head_k2k_and_suffixed_chain": 72,
+    "M5C_contention_winner_and_peer_isolation": 25,
+    "M5B_content_vso_expanded_unblock": 44,
+    "M5D_refined_conj_prep_witness_unblock": 32
+  },
+  "langDistributionInSample": {
+    "hebrew": 68,
+    "aramaic": 7,
+    "greek": 98
+  },
+  "allGrammarNotesPreserved": true,
+  "entries": [
+    {
+      "verseKey": "1:26:28",
+      "ref": "Gen 26:28",
+      "lang": "hebrew",
+      "arabicVerse": "فَقَالُوا: «إِنَّنَا قَدْ رَأَيْنَا أَنَّ الرَّبَّ كَانَ مَعَكَ، فَقُلْنَا: لِيَكُنْ بَيْنَنَا حَلْفٌ، بَيْنَنَا وَبَيْنَكَ، وَنَقْطَعُ مَعَكَ عَهْدًا:",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "b56217b0-35bd-4b99-9508-11d40e6bfad7",
+          "arPos": 16,
+          "arWord": "مَعَكَ",
+          "lang": "hebrew",
+          "strongsId": "H5973",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 16,
+          "newPos": 17,
+          "wasNullMorph": false,
+          "newMorph": "HR/Sp3fs",
+          "newSurface": "עִמָּֽךְ",
+          "newLocator": "OSHB:B1.C26.V28.w17",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "63485faf-97fe-49f4-970a-e46f9a19d210",
+          "arPos": 17,
+          "arWord": "عَهْدًا",
+          "lang": "hebrew",
+          "strongsId": "H1285",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 17,
+          "newPos": 16,
+          "wasNullMorph": false,
+          "newMorph": "HNcfsa",
+          "newSurface": "בְרִ֖ית",
+          "newLocator": "OSHB:B1.C26.V28.w16",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "1:31:52",
+      "ref": "Gen 31:52",
+      "lang": "hebrew",
+      "arabicVerse": "شَاهِدَةٌ هذِهِ الرُّجْمَةُ وَشَاهِدٌ الْعَمُودُ أَنِّي لاَ أَتَجَاوَزُ هذِهِ الرُّجْمَةَ إِلَيْكَ، وَأَنَّكَ لاَ تَتَجَاوَزُ هذِهِ الرُّجْمَةَ وَهذَا الْعَمُودَ إِلَيَّ لِلشَّرِّ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "4b1b7173-0d51-4595-8092-9b72a2dd88b2",
+          "arPos": 16,
+          "arWord": "الرُّجْمَةَ",
+          "lang": "hebrew",
+          "strongsId": "H1530",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 16,
+          "newPos": 20,
+          "wasNullMorph": false,
+          "newMorph": "HTd/Ncmsa",
+          "newSurface": "הַגַּ֥ל",
+          "newLocator": "OSHB:B1.C31.V52.w20",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "1:41:32",
+      "ref": "Gen 41:32",
+      "lang": "hebrew",
+      "arabicVerse": "وَأَمَّا عَنْ تَكْرَارِ الْحُلْمِ عَلَى فِرْعَوْنَ مَرَّتَيْنِ، فَلأَنَّ الأَمْرَ مُقَرَّرٌ مِنْ قِبَلِ اللهِ، وَاللهُ مُسْرِعٌ لِيَصْنَعَهُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "d6840922-9545-4516-98d5-8fe52bd66b4c",
+          "arPos": 12,
+          "arWord": "قِبَلِ",
+          "lang": "hebrew",
+          "strongsId": "H5973",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 12,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "HR/R",
+          "newSurface": "מֵעִ֣ם",
+          "newLocator": "OSHB:B1.C41.V32.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "2:26:24",
+      "ref": "Exod 26:24",
+      "lang": "hebrew",
+      "arabicVerse": "وَيَكُونَانِ مُزْدَوِجَيْنِ مِنْ أَسْفَلُ. وَعَلَى سَوَاءٍ يَكُونَانِ مُزْدَوِجَيْنِ إِلَى رَأْسِهِ إِلَى الْحَلَْقَةِ الْوَاحِدَةِ. هكَذَا يَكُونُ لِكِلَيْهِمَا. يَكُونَانِ لِلزَّاوِيَتَيْنِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "ed6962fa-152e-4275-81c0-d733a7a76812",
+          "arPos": 6,
+          "arWord": "سَوَاءٍ",
+          "lang": "hebrew",
+          "strongsId": "H3162",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 6,
+          "newPos": 4,
+          "wasNullMorph": false,
+          "newMorph": "HC/D",
+          "newSurface": "וְיַחְדָּ֗ו",
+          "newLocator": "OSHB:B2.C26.V24.w4",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "4:11:6",
+      "ref": "Num 11:6",
+      "lang": "hebrew",
+      "arabicVerse": "وَالآنَ قَدْ يَبِسَتْ أَنْفُسُنَا. لَيْسَ شَيْءٌ غَيْرَ أَنَّ أَعْيُنَنَا إِلَى هذَا الْمَنِّ!».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "44bfa42d-1f56-4a59-85a5-94168e18b43c",
+          "arPos": 12,
+          "arWord": "الْمَنِّ",
+          "lang": "hebrew",
+          "strongsId": "H4478",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 12,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "HTd/Ncmsa",
+          "newSurface": "הַמָּ֥ן",
+          "newLocator": "OSHB:B4.C11.V6.w8",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "4:14:9",
+      "ref": "Num 14:9",
+      "lang": "hebrew",
+      "arabicVerse": "إِنَّمَا لاَ تَتَمَرَّدُوا عَلَى الرَّبِّ، وَلاَ تَخَافُوا مِنْ شَعْبِ الأَرْضِ لأَنَّهُمْ خُبْزُنَا. قَدْ زَالَ عَنْهُمْ ظِلُّهُمْ، وَالرَّبُّ مَعَنَا. لاَ تَخَافُوهُمْ».",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "f988f5a4-7764-44e7-b952-f358a1936ccc",
+          "arPos": 15,
+          "arWord": "عَنْهُمْ",
+          "lang": "hebrew",
+          "strongsId": "H5921",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 15,
+          "newPos": 16,
+          "wasNullMorph": false,
+          "newMorph": "HR/R/Sp3mp",
+          "newSurface": "מֵעֲלֵיהֶ֛ם",
+          "newLocator": "OSHB:B4.C14.V9.w16",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "89d109d2-c898-413a-ac34-cd23105ba54e",
+          "arPos": 16,
+          "arWord": "ظِلُّهُمْ",
+          "lang": "hebrew",
+          "strongsId": "H6738",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 16,
+          "newPos": 15,
+          "wasNullMorph": false,
+          "newMorph": "HNcmsc/Sp3mp",
+          "newSurface": "צִלָּ֧ם",
+          "newLocator": "OSHB:B4.C14.V9.w15",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "4:20:12",
+      "ref": "Num 20:12",
+      "lang": "hebrew",
+      "arabicVerse": "فَقَالَ الرَّبُّ لِمُوسَى وَهَارُونَ: «مِنْ أَجْلِ أَنَّكُمَا لَمْ تُؤْمِنَا بِي حَتَّى تُقَدِّسَانِي أَمَامَ أَعْيُنِ بَنِي إِسْرَائِيلَ، لِذلِكَ لاَ تُدْخِلاَنِ هذِهِ الْجَمَاعَةَ إِلَى الأَرْضِ الَّتِي أَعْطَيْتُهُمْ إِيَّاهَا».",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "73ad9ddf-d7bd-4570-9095-7ae7e8f0940b",
+          "arPos": 3,
+          "arWord": "لِمُوسَى",
+          "lang": "hebrew",
+          "strongsId": "H4872",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 3,
+          "newPos": 4,
+          "wasNullMorph": false,
+          "newMorph": "HNp",
+          "newSurface": "מֹשֶׁ֣ה",
+          "newLocator": "OSHB:B4.C20.V12.w4",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "fc7c670a-0465-45f6-bf18-2ee3749c759c",
+          "arPos": 4,
+          "arWord": "وَهَارُونَ",
+          "lang": "hebrew",
+          "strongsId": "H175",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 4,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "HNp",
+          "newSurface": "אַהֲרֹן֒",
+          "newLocator": "OSHB:B4.C20.V12.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "ee99671d-308f-4527-9ef8-187f78f25377",
+          "arPos": 6,
+          "arWord": "أَجْلِ",
+          "lang": "hebrew",
+          "strongsId": "H3282",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 6,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "HC",
+          "newSurface": "יַ֚עַן",
+          "newLocator": "OSHB:B4.C20.V12.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "4:21:30",
+      "ref": "Num 21:30",
+      "lang": "hebrew",
+      "arabicVerse": "لكِنْ قَدْ رَمَيْنَاهُمْ. هَلَكَتْ حَشْبُونُ إِلَى دِيبُونَ. وَأَخْرَبْنَا إِلَى نُوفَحَ الَّتِي إِلَى مِيدَبَا».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "28a22ab2-8f46-466b-b61d-9e5248d5be9c",
+          "arPos": 6,
+          "arWord": "إِلَى",
+          "lang": "hebrew",
+          "strongsId": "H5704",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 6,
+          "newPos": 4,
+          "wasNullMorph": false,
+          "newMorph": "HR",
+          "newSurface": "עַד",
+          "newLocator": "OSHB:B4.C21.V30.w4",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "5:15:7",
+      "ref": "Deut 15:7",
+      "lang": "hebrew",
+      "arabicVerse": "«إِنْ كَانَ فِيكَ فَقِيرٌ، أَحَدٌ مِنْ إِخْوَتِكَ فِي أَحَدِ أَبْوَابِكَ فِي أَرْضِكَ الَّتِي يُعْطِيكَ الرَّبُّ إِلهُكَ، فَلاَ تُقَسِّ قَلْبَكَ، وَلاَ تَقْبِضْ يَدَكَ عَنْ أَخِيكَ الْفَقِيرِ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "bd9b987c-a73f-4168-a6e2-8ba4703a7aff",
+          "arPos": 17,
+          "arWord": "فَلاَ",
+          "lang": "hebrew",
+          "strongsId": "H3808",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 17,
+          "newPos": 15,
+          "wasNullMorph": false,
+          "newMorph": "HTn",
+          "newSurface": "לֹ֧א",
+          "newLocator": "OSHB:B5.C15.V7.w15",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "5:19:5",
+      "ref": "Deut 19:5",
+      "lang": "hebrew",
+      "arabicVerse": "وَمَنْ ذَهَبَ مَعَ صَاحِبِهِ فِي الْوَعْرِ لِيَحْتَطِبَ حَطَبًا، فَانْدَفَعَتْ يَدُهُ بِالْفَأْسِ لِيَقْطَعَ الْحَطَبَ، وَأَفْلَتَ الْحَدِيدُ مِنَ الْخَشَبِ وَأَصَابَ صَاحِبَهُ فَمَاتَ، فَهُوَ يَهْرُبُ إِلَى إِحْدَى تِلْكَ الْمُدُنِ فَيَحْيَا.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "fe8a8adc-160e-445f-955a-ae87b9929e66",
+          "arPos": 13,
+          "arWord": "الْحَطَبَ",
+          "lang": "hebrew",
+          "strongsId": "H6086",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 13,
+          "newPos": 12,
+          "wasNullMorph": false,
+          "newMorph": "HTd/Ncmsa",
+          "newSurface": "הָעֵ֔ץ",
+          "newLocator": "OSHB:B5.C19.V5.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "5:24:18",
+      "ref": "Deut 24:18",
+      "lang": "hebrew",
+      "arabicVerse": "وَاذْكُرْ أَنَّكَ كُنْتَ عَبْدًا فِي مِصْرَ فَفَدَاكَ الرَّبُّ إِلهُكَ مِنْ هُنَاكَ. لِذلِكَ أَنَا أُوصِيكَ أَنْ تَعْمَلَ هذَا الأَمْرَ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "b00e80b2-a663-46fb-a80d-26eb99b5ed03",
+          "arPos": 11,
+          "arWord": "هُنَاكَ",
+          "lang": "hebrew",
+          "strongsId": "H8033",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 11,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "HR/D",
+          "newSurface": "מִשָּׁ֑ם",
+          "newLocator": "OSHB:B5.C24.V18.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "6:21:27",
+      "ref": "Josh 21:27",
+      "lang": "hebrew",
+      "arabicVerse": "وَلِبَنِي جَرْشُونَ مِنْ عَشَائِرِ اللاَّوِيِّينَ: مَدِينَةُ مَلْجَإِ الْقَاتِلِ مِنْ نِصْفِ سِبْطِ مَنَسَّى جُولاَنُ فِي بَاشَانَ وَمَسْرَحَهَا، وَبَعَشْتَرَةُ وَمَسْرَحَهَا، مَدِينَتَانِ ثِنْتاَنِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "b88af5c9-c159-4768-9cef-e7a781ac9cdb",
+          "arPos": 18,
+          "arWord": "وَمَسْرَحَهَا",
+          "lang": "hebrew",
+          "strongsId": "H4054",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 18,
+          "newPos": 21,
+          "wasNullMorph": false,
+          "newMorph": "HNcmpc/Sp3fs",
+          "newSurface": "מִגְרָשֶׁ֑הָ",
+          "newLocator": "OSHB:B6.C21.V27.w21",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "9:25:25",
+      "ref": "1Sam 25:25",
+      "lang": "hebrew",
+      "arabicVerse": "لاَ يَضَعَنَّ سَيِّدِي قَلْبَهُ عَلَى الرَّجُلِ اللَّئِيمِ هذَا، عَلَى نَابَالَ، لأَنَّ كَاسْمِهِ هكَذَا هُوَ. نَابَالُ اسْمُهُ وَالْحَمَاقَةُ عِنْدَهُ. وَأَنَا أَمَتَكَ لَمْ أَرَ غِلْمَانَ سَيِّدِي الَّذِينَ أَرْسَلْتَهُمْ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "dbbb78d7-d315-44f2-99e8-eae0a1d2954a",
+          "arPos": 16,
+          "arWord": "اسْمُهُ",
+          "lang": "hebrew",
+          "strongsId": "H8034",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 18,
+          "newPos": 14,
+          "wasNullMorph": false,
+          "newMorph": "HR/Ncmsc/Sp3ms",
+          "newSurface": "כִשְׁמוֹ֙",
+          "newLocator": "OSHB:B9.C25.V25.w14",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "10:2:22",
+      "ref": "2Sam 2:22",
+      "lang": "hebrew",
+      "arabicVerse": "ثُمَّ عَادَ أَبْنَيْرُ وَقَالَ لِعَسَائِيلَ: «مِلْ مِنْ وَرَائِي. لِمَاذَا أَضْرِبُكَ إِلَى الأَرْضِ؟ فَكَيْفَ أَرْفَعُ وَجْهِي لَدَى يُوآبَ أَخِيكَ؟»",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "1641614b-fe45-4562-a292-15e5dcc63f82",
+          "arPos": 8,
+          "arWord": "وَرَائِي",
+          "lang": "hebrew",
+          "strongsId": "H310",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 8,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "HR/R/Sp1cs",
+          "newSurface": "מֵאַֽחֲרָ֑י",
+          "newLocator": "OSHB:B10.C2.V22.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "11:8:2",
+      "ref": "1Kgs 8:2",
+      "lang": "hebrew",
+      "arabicVerse": "فَاجْتَمَعَ إِلَى الْمَلِكِ سُلَيْمَانَ جَمِيعُ رِجَالِ إِسْرَائِيلَ فِي الْعِيدِ فِي شَهْرِ أَيْثَانِيمَ، هُوَ الشَّهْرُ السَّابعُ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "ae204c28-2254-41fc-acca-ad634b2a63c6",
+          "arPos": 12,
+          "arWord": "أَيْثَانِيمَ",
+          "lang": "hebrew",
+          "strongsId": "H388",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 12,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "HTd/Aampa",
+          "newSurface": "הָאֵֽתָנִ֖ים",
+          "newLocator": "OSHB:B11.C8.V2.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "3d8e2b1d-fa2a-4ba2-ac53-fbdebbfbcc61",
+          "arPos": 14,
+          "arWord": "الشَّهْرُ",
+          "lang": "hebrew",
+          "strongsId": "H2320",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 14,
+          "newPos": 12,
+          "wasNullMorph": false,
+          "newMorph": "HTd/Ncmsa",
+          "newSurface": "הַחֹ֥דֶשׁ",
+          "newLocator": "OSHB:B11.C8.V2.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "11:16:18",
+      "ref": "1Kgs 16:18",
+      "lang": "hebrew",
+      "arabicVerse": "وَلَمَّا رَأَى زِمْرِي أَنَّ الْمَدِينَةَ قَدْ أُخِذَتْ، دَخَلَ إِلَى قَصْرِ بَيْتِ الْمَلِكِ وَأَحْرَقَ عَلَى نَفْسِهِ بَيْتَ الْمَلِكِ بِالنَّارِ، فَمَاتَ",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "ec3746e1-65bf-4e72-afa2-76014cfa1253",
+          "arPos": 11,
+          "arWord": "بَيْتِ",
+          "lang": "hebrew",
+          "strongsId": "H1004",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 11,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "HNcmsc",
+          "newSurface": "בֵּית",
+          "newLocator": "OSHB:B11.C16.V18.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "93a9954d-db58-40ed-b248-1b2ac2b09452",
+          "arPos": 12,
+          "arWord": "الْمَلِكِ",
+          "lang": "hebrew",
+          "strongsId": "H4428",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 12,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "HTd/Ncmsa",
+          "newSurface": "הַמֶּ֑לֶךְ",
+          "newLocator": "OSHB:B11.C16.V18.w11",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "5e2a53fa-f10f-4b6b-baaa-63e304c37adc",
+          "arPos": 13,
+          "arWord": "وَأَحْرَقَ",
+          "lang": "hebrew",
+          "strongsId": "H8313",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 13,
+          "newPos": 12,
+          "wasNullMorph": false,
+          "newMorph": "HC/Vqw3ms",
+          "newSurface": "וַיִּשְׂרֹ֨ף",
+          "newLocator": "OSHB:B11.C16.V18.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "12:9:5",
+      "ref": "2Kgs 9:5",
+      "lang": "hebrew",
+      "arabicVerse": "وَدَخَلَ وَإِذَا قُوَّادُ الْجَيْشِ جُلُوسٌ. فَقَالَ: «لِي كَلاَمٌ مَعَكَ يَا قَائِدُ». فَقَالَ يَاهُو: «مَعَ مَنْ مِنَّا كُلِّنَا؟». فَقَالَ: «مَعَكَ أَيُّهَا الْقَائِدُ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "0b01a7c6-0e9c-4712-a21a-87d5a03d66fb",
+          "arPos": 11,
+          "arWord": "قَائِدُ",
+          "lang": "hebrew",
+          "strongsId": "H8269",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 11,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "HTd/Ncmsa",
+          "newSurface": "הַשָּׂ֑ר",
+          "newLocator": "OSHB:B12.C9.V5.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "12:10:2",
+      "ref": "2Kgs 10:2",
+      "lang": "hebrew",
+      "arabicVerse": "«فَالآنَ عِنْدَ وُصُولِ هذِهِ الرِّسَالَةِ إِلَيْكُمْ، إِذْ عِنْدَكُمْ بَنُو سَيِّدِكُمْ، وَعِنْدَكُمْ مَرْكَبَاتٌ وَخَيْلٌ وَمَدِينَةٌ مُحَصَّنَةٌ وَسِلاَحٌ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "563559ca-0660-4b4d-94cf-f351bc21fc88",
+          "arPos": 8,
+          "arWord": "عِنْدَكُمْ",
+          "lang": "hebrew",
+          "strongsId": "H854",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 8,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "HC/R/Sp2mp",
+          "newSurface": "וְאִתְּכֶ֖ם",
+          "newLocator": "OSHB:B12.C10.V2.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "12:21:11",
+      "ref": "2Kgs 21:11",
+      "lang": "hebrew",
+      "arabicVerse": "«مِنْ أَجْلِ أَنَّ مَنَسَّى مَلِكَ يَهُوذَا قَدْ عَمِلَ هذِهِ الأَرْجَاسَ، وَأَسَاءَ أَكْثَرَ مِنْ جَمِيعِ الَّذِي عَمِلَهُ الأَمُورِيُّونَ الَّذِينَ قَبْلَهُ، وَجَعَلَ أَيْضًا يَهُوذَا يُخْطِئُ بِأَصْنَامِهِ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "7cb618d7-2446-46fe-9d4b-7e39a71c4a44",
+          "arPos": 18,
+          "arWord": "الَّذِينَ",
+          "lang": "hebrew",
+          "strongsId": "H834",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 18,
+          "newPos": 14,
+          "wasNullMorph": false,
+          "newMorph": "HTr",
+          "newSurface": "אֲשֶׁ֣ר",
+          "newLocator": "OSHB:B12.C21.V11.w14",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "13:17:9",
+      "ref": "1Chr 17:9",
+      "lang": "hebrew",
+      "arabicVerse": "وَعَيَّنْتُ مَكَانًا لِشَعْبِي إِسْرَائِيلَ وَغَرَسْتُهُ فَسَكَنَ فِي مَكَانِهِ، وَلاَ يَضْطَرِبُ بَعْدُ، وَلاَ يَعُودُ بَنُو الإِثْمِ يَبْلُونَهُ كَمَا فِي الأَوَّلِ،",
+      "modifiedRowCount": 6,
+      "edits": [
+        {
+          "id": "acde0f86-e5d4-404b-89da-eb1d4a610959",
+          "arPos": 9,
+          "arWord": "وَلاَ",
+          "lang": "hebrew",
+          "strongsId": "H3808",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 9,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "HC/Tn",
+          "newSurface": "וְלֹ֥א",
+          "newLocator": "OSHB:B13.C17.V9.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "c072eb18-c694-44ee-a0e8-617f1852d98e",
+          "arPos": 10,
+          "arWord": "يَضْطَرِبُ",
+          "lang": "hebrew",
+          "strongsId": "H7264",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 10,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "HVqi3ms",
+          "newSurface": "יִרְגַּ֖ז",
+          "newLocator": "OSHB:B13.C17.V9.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "26cc4fb0-138a-458e-aae9-2b1f8f4eeb85",
+          "arPos": 11,
+          "arWord": "بَعْدُ",
+          "lang": "hebrew",
+          "strongsId": "H5750",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 11,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "HD",
+          "newSurface": "ע֑וֹד",
+          "newLocator": "OSHB:B13.C17.V9.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "339f3d0a-71b8-4889-8a47-b74f91c5a5aa",
+          "arPos": 12,
+          "arWord": "وَلاَ",
+          "lang": "hebrew",
+          "strongsId": "H3808",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 12,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "HC/Tn",
+          "newSurface": "וְלֹא",
+          "newLocator": "OSHB:B13.C17.V9.w11",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "e49517a2-23f8-4b81-8a06-7761b7ba4b38",
+          "arPos": 13,
+          "arWord": "يَعُودُ",
+          "lang": "hebrew",
+          "strongsId": "H3254",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 13,
+          "newPos": 12,
+          "wasNullMorph": false,
+          "newMorph": "HVhi3mp",
+          "newSurface": "יוֹסִ֤יפוּ",
+          "newLocator": "OSHB:B13.C17.V9.w12",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "2e811576-75fa-4d01-a143-bba2ffa03530",
+          "arPos": 14,
+          "arWord": "بَنُو",
+          "lang": "hebrew",
+          "strongsId": "H1121",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 14,
+          "newPos": 13,
+          "wasNullMorph": false,
+          "newMorph": "HNcmpc",
+          "newSurface": "בְנֵי",
+          "newLocator": "OSHB:B13.C17.V9.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "13:29:3",
+      "ref": "1Chr 29:3",
+      "lang": "hebrew",
+      "arabicVerse": "وَأَيْضًا لأَنِّي قَدْ سُرِرْتُ بِبَيْتِ إِلهِي، لِي خَاصَّةٌ مِنْ ذَهَبٍ وَفِضَّةٍ قَدْ دَفَعْتُهَا لِبَيْتِ إِلهِي فَوْقَ جَمِيعِ مَا هَيَّأْتُهُ لِبَيْتِ الْقُدْسِ:",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "ac75d5ee-28f4-44f3-99e4-0c01cf34638a",
+          "arPos": 15,
+          "arWord": "إِلهِي",
+          "lang": "hebrew",
+          "strongsId": "H430",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 15,
+          "newPos": 12,
+          "wasNullMorph": false,
+          "newMorph": "HNcmpc/Sp1cs",
+          "newSurface": "אֱלֹהַי֙",
+          "newLocator": "OSHB:B13.C29.V3.w12",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "094fde39-935c-4c96-a512-28eb667023d7",
+          "arPos": 19,
+          "arWord": "هَيَّأْتُهُ",
+          "lang": "hebrew",
+          "strongsId": "H3559",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 19,
+          "newPos": 15,
+          "wasNullMorph": false,
+          "newMorph": "HVhp1cs",
+          "newSurface": "הֲכִינ֖וֹתִי",
+          "newLocator": "OSHB:B13.C29.V3.w15",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "14:20:12",
+      "ref": "2Chr 20:12",
+      "lang": "hebrew",
+      "arabicVerse": "يَا إِلهَنَا أَمَا تَقْضِي عَلَيْهِمْ، لأَنَّهُ لَيْسَ فِينَا قُوَّةٌ أَمَامَ هذَا الْجُمْهُورِ الْكَثِيرِ الآتِي عَلَيْنَا، وَنَحْنُ لاَ نَعْلَمُ مَاذَا نَعْمَلُ وَلكِنْ نَحْوَكَ أَعْيُنُنَا».",
+      "modifiedRowCount": 5,
+      "edits": [
+        {
+          "id": "d17c067d-3a1a-4789-a5dd-863ac08654e6",
+          "arPos": 17,
+          "arWord": "لاَ",
+          "lang": "hebrew",
+          "strongsId": "H3808",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 17,
+          "newPos": 16,
+          "wasNullMorph": false,
+          "newMorph": "HTn",
+          "newSurface": "לֹ֤א",
+          "newLocator": "OSHB:B14.C20.V12.w16",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "33232731-3609-45f8-97ef-7aaab806115d",
+          "arPos": 18,
+          "arWord": "نَعْلَمُ",
+          "lang": "hebrew",
+          "strongsId": "H3045",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 18,
+          "newPos": 17,
+          "wasNullMorph": false,
+          "newMorph": "HVqi1cp",
+          "newSurface": "נֵדַע֙",
+          "newLocator": "OSHB:B14.C20.V12.w17",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "0bc11f95-55f5-4600-9d60-94f6cc342ed4",
+          "arPos": 19,
+          "arWord": "مَاذَا",
+          "lang": "hebrew",
+          "strongsId": "H4100",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 19,
+          "newPos": 18,
+          "wasNullMorph": false,
+          "newMorph": "HTi",
+          "newSurface": "מַֽה",
+          "newLocator": "OSHB:B14.C20.V12.w18",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "aa073331-1bfe-4c5d-8283-d5ab7f28dd6a",
+          "arPos": 20,
+          "arWord": "نَعْمَلُ",
+          "lang": "hebrew",
+          "strongsId": "H6213",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 20,
+          "newPos": 19,
+          "wasNullMorph": false,
+          "newMorph": "HVqi1cp",
+          "newSurface": "נַּעֲשֶׂ֔ה",
+          "newLocator": "OSHB:B14.C20.V12.w19",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "60b5746f-bc67-42cd-b28b-d4b333e934f8",
+          "arPos": 21,
+          "arWord": "وَلكِنْ",
+          "lang": "hebrew",
+          "strongsId": "H3588",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 21,
+          "newPos": 20,
+          "wasNullMorph": false,
+          "newMorph": "HC",
+          "newSurface": "כִּ֥י",
+          "newLocator": "OSHB:B14.C20.V12.w20",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "14:32:31",
+      "ref": "2Chr 32:31",
+      "lang": "hebrew",
+      "arabicVerse": "وَهكَذَا فِي أَمْرِ تَرَاجِمِ رُؤَسَاءِ بَابِلَ الَّذِينَ أَرْسَلُوا إِلَيْهِ لِيَسْأَلُوا عَنِ الأُعْجُوبَةِ الَّتِي كَانَتْ فِي الأَرْضِ، تَرَكَهُ اللهُ لِيُجَرِّبَهُ لِيَعْلَمَ كُلَّ مَا فِي قَلْبِهِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "346641c7-8dbc-47ba-8aba-28783fe6a17f",
+          "arPos": 9,
+          "arWord": "إِلَيْهِ",
+          "lang": "hebrew",
+          "strongsId": "H5921",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 9,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "HR/Sp3ms",
+          "newSurface": "עָלָיו֙",
+          "newLocator": "OSHB:B14.C32.V31.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "17:4:11",
+      "ref": "Esth 4:11",
+      "lang": "hebrew",
+      "arabicVerse": "«إِنَّ كُلَّ عَبِيدِ الْمَلِكِ وَشُعُوبِ بِلاَدِ الْمَلِكِ يَعْلَمُونَ أَنَّ كُلَّ رَجُل دَخَلَ أَوِ امْرَأَةٍ إِلَى الْمَلِكِ، إِلَى الدَّارِ الدَّاخِلِيَّةِ وَلَمْ يُدْعَ، فَشَرِيعَتُهُ وَاحِدَةٌ أَنْ يُقْتَلَ، إِلاَّ الَّذِي يَمُدُّ لَهُ الْمَلِكُ قَضِيبَ الذَّهَبِ فَإِنَّهُ يَحْيَا. وَأَنَا لَمْ أُدْعَ لأَدْخُلَ إِلَى الْمَلِكِ هذِهِ الثَّلاَثِينَ يَوْمًا».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "650c9e1e-aeed-4447-bbd7-012c68208fc5",
+          "arPos": 14,
+          "arWord": "امْرَأَةٍ",
+          "lang": "hebrew",
+          "strongsId": "H802",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 14,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "HC/Ncfsa",
+          "newSurface": "וְאִשָּׁ֡ה",
+          "newLocator": "OSHB:B17.C4.V11.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "19:138:6",
+      "ref": "Ps 138:6",
+      "lang": "hebrew",
+      "arabicVerse": "لأَنَّ الرَّبَّ عَال وَيَرَى الْمُتَوَاضِعَ، أَمَّا الْمُتَكَبِّرُ فَيَعْرِفُهُ مِنْ بَعِيدٍ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "9ba913db-9b70-44bd-9ed9-2d57dec1868b",
+          "arPos": 10,
+          "arWord": "بَعِيدٍ",
+          "lang": "hebrew",
+          "strongsId": "H4801",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 10,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "HR/Ncmsa",
+          "newSurface": "מִמֶּרְחָ֥ק",
+          "newLocator": "OSHB:B19.C138.V6.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "19:139:3",
+      "ref": "Ps 139:3",
+      "lang": "hebrew",
+      "arabicVerse": "مَسْلَكِي وَمَرْبَضِي ذَرَّيْتَ، وَكُلَّ طُرُقِي عَرَفْتَ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "7b834b42-aaf4-4da8-a7d9-db067503157e",
+          "arPos": 5,
+          "arWord": "طُرُقِي",
+          "lang": "hebrew",
+          "strongsId": "H734",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 5,
+          "newPos": 1,
+          "wasNullMorph": false,
+          "newMorph": "HVqc/Sp1cs",
+          "newSurface": "אָרְחִ֣י",
+          "newLocator": "OSHB:B19.C139.V3.w1",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "20:23:2",
+      "ref": "Prov 23:2",
+      "lang": "hebrew",
+      "arabicVerse": "وَضَعْ سِكِّينًا لِحَنْجَرَتِكَ إِنْ كُنْتَ شَرِهًا.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "63ae1604-3036-4154-b9ed-b25df453fe27",
+          "arPos": 5,
+          "arWord": "كُنْتَ",
+          "lang": "hebrew",
+          "strongsId": "H859",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 5,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "HPp2ms",
+          "newSurface": "אָֽתָּה",
+          "newLocator": "OSHB:B20.C23.V2.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "8dad3f02-eb9d-4951-ae74-2060b23098e7",
+          "arPos": 6,
+          "arWord": "شَرِهًا",
+          "lang": "hebrew",
+          "strongsId": "H1167",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 6,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "HNcmsc",
+          "newSurface": "בַּ֖עַל",
+          "newLocator": "OSHB:B20.C23.V2.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "23:51:4",
+      "ref": "Isa 51:4",
+      "lang": "hebrew",
+      "arabicVerse": "«اُنْصُتُوا إِلَيَّ يَا شَعْبِي، وَيَا أُمَّتِي اصْغِي إِلَيَّ: لأَنَّ شَرِيعَةً مِنْ عِنْدِي تَخْرُجُ، وَحَقِّي أُثَبِّتُهُ نُورًا لِلشُّعُوبِ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "a88891e1-fc7e-4221-b048-a0a2de7e8d50",
+          "arPos": 2,
+          "arWord": "إِلَيَّ",
+          "lang": "hebrew",
+          "strongsId": "H413",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 2,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "HR/Sp1cs",
+          "newSurface": "אֵלַי֙",
+          "newLocator": "OSHB:B23.C51.V4.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "8d0c6fa9-e9e5-4968-8a75-b5009e5a3d9e",
+          "arPos": 12,
+          "arWord": "عِنْدِي",
+          "lang": "hebrew",
+          "strongsId": "H854",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 12,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "HR/R/Sp1cs",
+          "newSurface": "מֵאִתִּ֣י",
+          "newLocator": "OSHB:B23.C51.V4.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "8fc8dd70-b75f-4da2-9cf1-5acb1cce997f",
+          "arPos": 16,
+          "arWord": "نُورًا",
+          "lang": "hebrew",
+          "strongsId": "H216",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 16,
+          "newPos": 12,
+          "wasNullMorph": false,
+          "newMorph": "HR/Ncbsc",
+          "newSurface": "לְא֥וֹר",
+          "newLocator": "OSHB:B23.C51.V4.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "23:58:6",
+      "ref": "Isa 58:6",
+      "lang": "hebrew",
+      "arabicVerse": "أَلَيْسَ هذَا صَوْمًا أَخْتَارُهُ: حَلَّ قُيُودِ الشَّرِّ. فَكَّ عُقَدِ النِّيرِ، وَإِطْلاَقَ الْمَسْحُوقِينَ أَحْرَارًا، وَقَطْعَ كُلِّ نِيرٍ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "73dc844b-ea4f-46d6-be44-318a9e3e223b",
+          "arPos": 8,
+          "arWord": "فَكَّ",
+          "lang": "hebrew",
+          "strongsId": "H6605",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 8,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "HVpa",
+          "newSurface": "פַּתֵּ֨חַ֙",
+          "newLocator": "OSHB:B23.C58.V6.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "24:4:1",
+      "ref": "Jer 4:1",
+      "lang": "hebrew",
+      "arabicVerse": "«إِنْ رَجَعْتَ يَا إِسْرَائِيلُ، يَقُولُ الرَّبُّ، إِنْ رَجَعْتَ إِلَيَّ وَإِنْ نَزَعْتَ مَكْرُهَاتِكَ مِنْ أَمَامِي، فَلاَ تَتِيهُ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "21617ca0-1763-4f17-9816-cfc8452f1401",
+          "arPos": 9,
+          "arWord": "إِلَيَّ",
+          "lang": "hebrew",
+          "strongsId": "H413",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 9,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "HR/Sp1cs",
+          "newSurface": "אֵלַ֖י",
+          "newLocator": "OSHB:B24.C4.V1.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "680a1422-df0b-4a44-bb45-70308326406a",
+          "arPos": 11,
+          "arWord": "نَزَعْتَ",
+          "lang": "hebrew",
+          "strongsId": "H5493",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 11,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "HVhi2ms",
+          "newSurface": "תָּסִ֧יר",
+          "newLocator": "OSHB:B24.C4.V1.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "3d3478a3-8449-4872-a9af-317d22da2417",
+          "arPos": 14,
+          "arWord": "أَمَامِي",
+          "lang": "hebrew",
+          "strongsId": "H6440",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 14,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "HR/Ncbpc/Sp1cs",
+          "newSurface": "מִפָּנַ֖י",
+          "newLocator": "OSHB:B24.C4.V1.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "24:4:29",
+      "ref": "Jer 4:29",
+      "lang": "hebrew",
+      "arabicVerse": "مِنْ صَوْتِ الْفَارِسِ وَرَامِي الْقَوْسِ كُلُّ الْمَدِينَةِ هَارِبَةٌ. دَخَلُوا الْغَابَاتِ وَصَعِدُوا عَلَى الصُّخُورِ. كُلُّ الْمُدُنِ مَتْرُوكَةٌ، وَلاَ إِنْسَانَ سَاكِنٌ فِيهَا.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "25fd4e68-6e98-41c9-b999-7a6974b46901",
+          "arPos": 8,
+          "arWord": "هَارِبَةٌ",
+          "lang": "hebrew",
+          "strongsId": "H1272",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 8,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "HVqrfsa",
+          "newSurface": "בֹּרַ֨חַת֙",
+          "newLocator": "OSHB:B24.C4.V29.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "24:25:34",
+      "ref": "Jer 25:34",
+      "lang": "hebrew",
+      "arabicVerse": "وَلْوِلُوا أَيُّهَا الرُّعَاةُ وَاصْرُخُوا، وَتَمَرَّغُوا يَا رُؤَسَاءَ الْغَنَمِ، لأَنَّ أَيَّامَكُمْ قَدْ كَمَلَتْ لِلذَّبْحِ. وَأُبَدِّدُكُمْ فَتَسْقُطُونَ كَإِنَاءٍ شَهِيٍّ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "6e2ee0bd-f8ec-4184-b4ad-cd5ddcfbd80a",
+          "arPos": 10,
+          "arWord": "أَيَّامَكُمْ",
+          "lang": "hebrew",
+          "strongsId": "H3117",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 10,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "HNcmpc/Sp2mp",
+          "newSurface": "יְמֵיכֶ֖ם",
+          "newLocator": "OSHB:B24.C25.V34.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "24:36:21",
+      "ref": "Jer 36:21",
+      "lang": "hebrew",
+      "arabicVerse": "فَأَرْسَلَ الْمَلِكُ يَهُودِيَ لِيَأْخُذَ الدَّرْجَ، فَأَخَذَهُ مِنْ مِخْدَعِ أَلِيشَامَاعَ الْكَاتِبِ، وَقَرَأَهُ يَهُودِيَ فِي أُذُنَيِ الْمَلِكِ، وَفِي آذَانِ كُلِّ الرُّؤَسَاءِ الْوَاقِفِينَ لَدَى الْمَلِكِ.",
+      "modifiedRowCount": 4,
+      "edits": [
+        {
+          "id": "f5f25a47-1c75-40ee-8c3d-0957cbbe638a",
+          "arPos": 17,
+          "arWord": "آذَانِ",
+          "lang": "hebrew",
+          "strongsId": "H241",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 17,
+          "newPos": 14,
+          "wasNullMorph": false,
+          "newMorph": "HR/Ncfdc",
+          "newSurface": "בְּאָזְנֵ֣י",
+          "newLocator": "OSHB:B24.C36.V21.w14",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "6c94f152-2bee-4732-b94e-fd0dc37530f1",
+          "arPos": 18,
+          "arWord": "كُلِّ",
+          "lang": "hebrew",
+          "strongsId": "H3605",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 18,
+          "newPos": 17,
+          "wasNullMorph": false,
+          "newMorph": "HNcmsc",
+          "newSurface": "כָּל",
+          "newLocator": "OSHB:B24.C36.V21.w17",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d82ef6db-befd-4288-9c4c-e8a1de3246be",
+          "arPos": 19,
+          "arWord": "الرُّؤَسَاءِ",
+          "lang": "hebrew",
+          "strongsId": "H8269",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 19,
+          "newPos": 18,
+          "wasNullMorph": false,
+          "newMorph": "HTd/Ncmpa",
+          "newSurface": "הַשָּׂרִ֔ים",
+          "newLocator": "OSHB:B24.C36.V21.w18",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "1fce4521-83cf-4e2e-bcd2-a436388eaf6a",
+          "arPos": 20,
+          "arWord": "الْوَاقِفِينَ",
+          "lang": "hebrew",
+          "strongsId": "H5975",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 20,
+          "newPos": 19,
+          "wasNullMorph": false,
+          "newMorph": "HTd/Vqrmpa",
+          "newSurface": "הָעֹמְדִ֖ים",
+          "newLocator": "OSHB:B24.C36.V21.w19",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "24:48:44",
+      "ref": "Jer 48:44",
+      "lang": "hebrew",
+      "arabicVerse": "الَّذِي يَهْرُبُ مِنْ وَجْهِ الْخَوْفِ يَسْقُطُ فِي الْحُفْرَةِ، وَالَّذِي يَصْعَدُ مِنَ الْحُفْرَةِ يَعْلَقُ فِي الْفَخِّ، لأَنِّي أَجْلِبُ عَلَيْهَا، أيْ عَلَى مُوآبَ، سَنَةَ عِقَابِهِمْ، يَقُولُ الرَّبُّ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "6c85bfd8-eb0c-462f-8892-1ad2c46e625b",
+          "arPos": 16,
+          "arWord": "لأَنِّي",
+          "lang": "hebrew",
+          "strongsId": "H3588",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 16,
+          "newPos": 13,
+          "wasNullMorph": false,
+          "newMorph": "HC",
+          "newSurface": "כִּֽי",
+          "newLocator": "OSHB:B24.C48.V44.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "24:51:53",
+      "ref": "Jer 51:53",
+      "lang": "hebrew",
+      "arabicVerse": "فَلَوْ صَعِدَتْ بَابِلُ إِلَى السَّمَاوَاتِ، وَلَوْ حَصَّنَتْ عَلْيَاءَ عِزِّهَا، فَمِنْ عِنْدِي يَأْتِي عَلَيْهَا النَّاهِبُونَ، يَقُولُ الرَّبُّ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "b433cc12-5efd-4ecd-81db-3b3f46ab9857",
+          "arPos": 11,
+          "arWord": "عِنْدِي",
+          "lang": "hebrew",
+          "strongsId": "H854",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 11,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "HR/R/Sp1cs",
+          "newSurface": "מֵאִתִּ֗י",
+          "newLocator": "OSHB:B24.C51.V53.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "7bcb91f4-a6d8-492a-9f33-f3f43b4a245c",
+          "arPos": 14,
+          "arWord": "النَّاهِبُونَ",
+          "lang": "hebrew",
+          "strongsId": "H7703",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 14,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "HVqrmpa",
+          "newSurface": "שֹׁדְדִ֛ים",
+          "newLocator": "OSHB:B24.C51.V53.w11",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "b27cecc0-363c-46d1-b9ee-15955d5cb95f",
+          "arPos": 16,
+          "arWord": "الرَّبُّ",
+          "lang": "hebrew",
+          "strongsId": "H3068",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 16,
+          "newPos": 14,
+          "wasNullMorph": false,
+          "newMorph": "HNp",
+          "newSurface": "יְהוָֽה",
+          "newLocator": "OSHB:B24.C51.V53.w14",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "26:3:9",
+      "ref": "Ezek 3:9",
+      "lang": "hebrew",
+      "arabicVerse": "قَدْ جَعَلْتُ جَبْهَتَكَ كَالْمَاسِ أَصْلَبَ مِنَ الصَّوَّانِ، فَلاَ تَخَفْهُمْ وَلاَ تَرْتَعِبْ مِنْ وُجُوهِهِمْ لأَنَّهُمْ بَيْتٌ مُتَمَرِّدٌ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "1d1550b3-345b-4f49-a9ec-5a6ec29c0ca6",
+          "arPos": 5,
+          "arWord": "أَصْلَبَ",
+          "lang": "hebrew",
+          "strongsId": "H2389",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 5,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "HAamsa",
+          "newSurface": "חָזָ֥ק",
+          "newLocator": "OSHB:B26.C3.V9.w2",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "26:23:2",
+      "ref": "Ezek 23:2",
+      "lang": "hebrew",
+      "arabicVerse": "«يَا ابْنَ آدَمَ، كَانَ امْرَأَتَانِ ابْنَتَا أُمٍّ وَاحِدَةٍ،",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "d572d688-fc48-4579-a0da-507f5727a1bd",
+          "arPos": 4,
+          "arWord": "كَانَ",
+          "lang": "hebrew",
+          "strongsId": "H1961",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 4,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "HVqp3cp",
+          "newSurface": "הָיֽוּ",
+          "newLocator": "OSHB:B26.C23.V2.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "9dec9f1f-598d-4e2b-9325-3c1f3c4d8a20",
+          "arPos": 5,
+          "arWord": "امْرَأَتَانِ",
+          "lang": "hebrew",
+          "strongsId": "H802",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 5,
+          "newPos": 4,
+          "wasNullMorph": false,
+          "newMorph": "HNcfpa",
+          "newSurface": "נָשִׁ֔ים",
+          "newLocator": "OSHB:B26.C23.V2.w4",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "72517484-e66c-4d80-8439-ddee197a8d98",
+          "arPos": 6,
+          "arWord": "ابْنَتَا",
+          "lang": "hebrew",
+          "strongsId": "H1323",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 6,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "HNcfpc",
+          "newSurface": "בְּנ֥וֹת",
+          "newLocator": "OSHB:B26.C23.V2.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "26:28:23",
+      "ref": "Ezek 28:23",
+      "lang": "hebrew",
+      "arabicVerse": "وَأُرْسِلُ عَلَيْهَا وَبَأً وَدَمًا إِلَى أَزِقَّتِهَا، وَيُسْقَطُ الْجَرْحَى فِي وَسْطِهَا بِالسَّيْفِ الَّذِي عَلَيْهَا مِنْ كُلِّ جَانِبٍ، فَيَعْلَمُونَ أَنِّي أَنَا الرَّبُّ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "4591108b-1f98-4c92-877e-d9128212b3f3",
+          "arPos": 18,
+          "arWord": "أَنِّي",
+          "lang": "hebrew",
+          "strongsId": "H3588",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 18,
+          "newPos": 13,
+          "wasNullMorph": false,
+          "newMorph": "HC",
+          "newSurface": "כִּֽי",
+          "newLocator": "OSHB:B26.C28.V23.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "27:2:20",
+      "ref": "Dan 2:20",
+      "lang": "aramaic",
+      "arabicVerse": "أَجَابَ دَانِيآلُ وَقَالَ: «لِيَكُنِ اسْمُ اللهِ مُبَارَكًا مِنَ الأَزَلِ وَإِلَى الأَبَدِ، لأَنَّ لَهُ الْحِكْمَةَ وَالْجَبَرُوتَ.",
+      "modifiedRowCount": 4,
+      "edits": [
+        {
+          "id": "dae212d0-23c3-4f22-9c4f-11e123006433",
+          "arPos": 6,
+          "arWord": "اللهِ",
+          "lang": "aramaic",
+          "strongsId": "H426",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 6,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "ANcmsd/Td",
+          "newSurface": "אֱלָהָא֙",
+          "newLocator": "OSHB:B27.C2.V20.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "b1c2e3ba-4095-403e-bd64-4cea76f61862",
+          "arPos": 7,
+          "arWord": "مُبَارَكًا",
+          "lang": "aramaic",
+          "strongsId": "H1289",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 7,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "AVpsmsa",
+          "newSurface": "מְבָרַ֔ךְ",
+          "newLocator": "OSHB:B27.C2.V20.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "c333c635-b343-4a0e-97f7-103b3fe284f6",
+          "arPos": 8,
+          "arWord": "مِنَ",
+          "lang": "aramaic",
+          "strongsId": "H4481",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 8,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "AR",
+          "newSurface": "מִן",
+          "newLocator": "OSHB:B27.C2.V20.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "ddaa308d-525f-4013-912e-f36859fdf40a",
+          "arPos": 9,
+          "arWord": "الأَزَلِ",
+          "lang": "aramaic",
+          "strongsId": "H5957",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 9,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "ANcmsd/Td",
+          "newSurface": "עָלְמָ֖א",
+          "newLocator": "OSHB:B27.C2.V20.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "27:3:18",
+      "ref": "Dan 3:18",
+      "lang": "aramaic",
+      "arabicVerse": "وَإِلاَّ فَلِْيَكُنْ مَعْلُومًا لَكَ أَيُّهَا الْمَلِكُ، أَنَّنَا لاَ نَعْبُدُ آلِهَتَكَ وَلاَ نَسْجُدُ لِتِمْثَالِ الذَّهَبِ الَّذِي نَصَبْتَهُ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "9981c4b3-9c58-4c68-b990-df6c87566511",
+          "arPos": 11,
+          "arWord": "وَلاَ",
+          "lang": "aramaic",
+          "strongsId": "H3809",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 11,
+          "newPos": 18,
+          "wasNullMorph": false,
+          "newMorph": "ATn",
+          "newSurface": "לָ֥א",
+          "newLocator": "OSHB:B27.C3.V18.w18",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "27:5:19",
+      "ref": "Dan 5:19",
+      "lang": "aramaic",
+      "arabicVerse": "وَلِلْعَظَمَةِ الَّتِي أَعْطَاهُ إِيَّاهَا كَانَتْ تَرْتَعِدُ وَتَفْزَعُ قُدَّامَهُ جَمِيعُ الشُّعُوبِ وَالأُمَمِ وَالأَلْسِنَةِ. فَأَيًّا شَاءَ قَتَلَ، وَأَيًّا شَاءَ اسْتَحْيَا، وَأَيًّا شَاءَ رَفَعَ، وَأَيًّا شَاءَ وَضَعَ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "a687ff35-bcc0-4ce2-ad7f-45b2726f4b3e",
+          "arPos": 19,
+          "arWord": "وَأَيًّا",
+          "lang": "aramaic",
+          "strongsId": "H1768",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 19,
+          "newPos": 26,
+          "wasNullMorph": false,
+          "newMorph": "AC/Tr",
+          "newSurface": "וְדִֽי",
+          "newLocator": "OSHB:B27.C5.V19.w26",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "634a8cfd-1816-4d05-989d-713585f2ebd6",
+          "arPos": 22,
+          "arWord": "وَأَيًّا",
+          "lang": "aramaic",
+          "strongsId": "H1768",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 22,
+          "newPos": 31,
+          "wasNullMorph": false,
+          "newMorph": "AC/Tr",
+          "newSurface": "וְדִֽי",
+          "newLocator": "OSHB:B27.C5.V19.w31",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "38:5:2",
+      "ref": "Zech 5:2",
+      "lang": "hebrew",
+      "arabicVerse": "فَقَالَ لِي: «مَاذَا تَرَى؟» فَقُلْتُ: «إِنِّي أَرَى دَرْجًا طَائِرًا، طُولُهُ عِشْرُونَ ذِرَاعًا، وَعَرْضُهُ عَشَرُ أَذْرُعٍ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "deccd7bd-2dc2-400c-91a0-830c4bb2a985",
+          "arPos": 7,
+          "arWord": "أَرَى",
+          "lang": "hebrew",
+          "strongsId": "H7200",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 7,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "HVqrmsa",
+          "newSurface": "רֹאֶה֙",
+          "newLocator": "OSHB:B38.C5.V2.w8",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:10:2",
+      "ref": "Matt 10:2",
+      "lang": "greek",
+      "arabicVerse": "وَأَمَّا أَسْمَاءُ الاثْنَيْ عَشَرَ رَسُولاً فَهِيَ هذِهِ: اَلأَوَّلُ سِمْعَانُ الَّذِي يُقَالُ لَهُ بُطْرُسُ، وَأَنْدَرَاوُسُ أَخُوهُ. يَعْقُوبُ بْنُ زَبْدِي، وَيُوحَنَّا أَخُوهُ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "d10a9dc0-ed41-4dc3-9063-e17fa2fc5154",
+          "arPos": 1,
+          "arWord": "وَأَمَّا",
+          "lang": "greek",
+          "strongsId": "G1161",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 1,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "δὲ",
+          "newLocator": "SBLGNT:B40.C10.V2.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "2221dc9a-4efd-445b-b820-0b1f2a938622",
+          "arPos": 2,
+          "arWord": "أَسْمَاءُ",
+          "lang": "greek",
+          "strongsId": "G3686",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 2,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "N- ----NPN-",
+          "newSurface": "ὀνόματά",
+          "newLocator": "SBLGNT:B40.C10.V2.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:11:8",
+      "ref": "Matt 11:8",
+      "lang": "greek",
+      "arabicVerse": "لكِنْ مَاذَا خَرَجْتُمْ لِتَنْظُرُوا؟ أَإِنْسَانًا لاَبِسًا ثِيَابًا نَاعِمَةً؟ هُوَذَا الَّذِينَ يَلْبَسُونَ الثِّيَابَ النَّاعِمَةَ هُمْ فِي بُيُوتِ الْمُلُوكِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "b4d6988c-be21-4572-b40c-0103b129d585",
+          "arPos": 15,
+          "arWord": "فِي",
+          "lang": "greek",
+          "strongsId": "G1722",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 15,
+          "newPos": 14,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "ἐν",
+          "newLocator": "SBLGNT:B40.C11.V8.w14",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:15:20",
+      "ref": "Matt 15:20",
+      "lang": "greek",
+      "arabicVerse": "هذِهِ هِيَ الَّتِي تُنَجِّسُ الإِنْسَانَ. وَأَمَّا الأَ كْلُ بِأَيْدٍ غَيْرِ مَغْسُولَةٍ فَلاَ يُنَجِّسُ الإِنْسَانَ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "75de47f2-bc3e-44cc-89cc-cc65fed70a1e",
+          "arPos": 5,
+          "arWord": "الإِنْسَانَ.",
+          "lang": "greek",
+          "strongsId": "G444",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 5,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "N- ----ASM-",
+          "newSurface": "ἄνθρωπον",
+          "newLocator": "SBLGNT:B40.C15.V20.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "40:18:9",
+      "ref": "Matt 18:9",
+      "lang": "greek",
+      "arabicVerse": "وَإِنْ أَعْثَرَتْكَ عَيْنُكَ فَاقْلَعْهَا وَأَلْقِهَا عَنْكَ. خَيْرٌ لَكَ أَنْ تَدْخُلَ الْحَيَاةَ أَعْوَرَ مِنْ أَنْ تُلْقَى فِي جَهَنَّمِ النَّارِ وَلَكَ عَيْنَانِ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "d7458ece-dddc-4e84-8f55-0ea92b7d682c",
+          "arPos": 1,
+          "arWord": "وَإِنْ",
+          "lang": "greek",
+          "strongsId": "G1487",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 1,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "εἰ",
+          "newLocator": "SBLGNT:B40.C18.V9.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "a98de67f-2f83-4779-8f53-48bae4cbe9d5",
+          "arPos": 2,
+          "arWord": "أَعْثَرَتْكَ",
+          "lang": "greek",
+          "strongsId": "G4624",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 2,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "V- 3PAI-S--",
+          "newSurface": "σκανδαλίζει",
+          "newLocator": "SBLGNT:B40.C18.V9.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:10:1",
+      "ref": "Mark 10:1",
+      "lang": "greek",
+      "arabicVerse": "وَقَامَ مِنْ هُنَاكَ وَجَاءَ إِلَى تُخُومِ الْيَهُودِيَّةِ مِنْ عَبْرِ الأُرْدُنِّ. فَاجْتَمَعَ إِلَيْهِ جُمُوعٌ أَيْضًا، وَكَعَادَتِهِ كَانَ أَيْضًا يُعَلِّمُهُمْ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "488e94a0-bd60-4368-981b-ca962782340e",
+          "arPos": 6,
+          "arWord": "تُخُومِ",
+          "lang": "greek",
+          "strongsId": "G3725",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 6,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "N- ----APN-",
+          "newSurface": "ὅρια",
+          "newLocator": "SBLGNT:B41.C10.V1.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "3212a7ef-b966-4730-9232-844d8f937767",
+          "arPos": 7,
+          "arWord": "الْيَهُودِيَّةِ",
+          "lang": "greek",
+          "strongsId": "G2449",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 7,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "N- ----GSF-",
+          "newSurface": "Ἰουδαίας",
+          "newLocator": "SBLGNT:B41.C10.V1.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d5847b6a-5470-4fee-8a07-3c5533500f5f",
+          "arPos": 9,
+          "arWord": "عَبْرِ",
+          "lang": "greek",
+          "strongsId": "G4008",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 9,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "πέραν",
+          "newLocator": "SBLGNT:B41.C10.V1.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:10:13",
+      "ref": "Mark 10:13",
+      "lang": "greek",
+      "arabicVerse": "وَقَدَّمُوا إِلَيْهِ أَوْلاَدًا لِكَيْ يَلْمِسَهُمْ. وَأَمَّا التَّلاَمِيذُ فَانْتَهَرُوا الَّذِينَ قَدَّمُوهُمْ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "5cef29d2-df63-4726-bb67-ac516f1817be",
+          "arPos": 3,
+          "arWord": "أَوْلاَدًا",
+          "lang": "greek",
+          "strongsId": "G3813",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 3,
+          "newPos": 4,
+          "wasNullMorph": false,
+          "newMorph": "N- ----APN-",
+          "newSurface": "παιδία",
+          "newLocator": "SBLGNT:B41.C10.V13.w4",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d7f9d854-382e-4c6e-a22d-eba7af3768b2",
+          "arPos": 4,
+          "arWord": "لِكَيْ",
+          "lang": "greek",
+          "strongsId": "G2443",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 4,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ἵνα",
+          "newLocator": "SBLGNT:B41.C10.V13.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:11:25",
+      "ref": "Mark 11:25",
+      "lang": "greek",
+      "arabicVerse": "وَمَتَى وَقَفْتُمْ تُصَلُّونَ، فَاغْفِرُوا إِنْ كَانَ لَكُمْ عَلَى أَحَدٍ شَيْءٌ، لِكَيْ يَغْفِرَ لَكُمْ أَيْضًا أَبُوكُمُ الَّذِي فِي السَّمَاوَاتِ زَّلاَتِكُمْ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "2d1764ba-e449-408f-bd12-5c51ce7865a2",
+          "arPos": 1,
+          "arWord": "وَمَتَى",
+          "lang": "greek",
+          "strongsId": "G3752",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 1,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ὅταν",
+          "newLocator": "SBLGNT:B41.C11.V25.w2",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:11:27",
+      "ref": "Mark 11:27",
+      "lang": "greek",
+      "arabicVerse": "وَجَاءُوا أَيْضًا إِلَى أُورُشَلِيمَ. وَفِيمَا هُوَ يَمْشِي فِي الْهَيْكَلِ، أَقْبَلَ إِلَيْهِ رُؤَسَاءُ الْكَهَنَةِ وَالْكَتَبَةُ وَالشُّيُوخُ،",
+      "modifiedRowCount": 5,
+      "edits": [
+        {
+          "id": "1ea6927e-d8f6-4593-9d2b-7292f7cb27c1",
+          "arPos": 1,
+          "arWord": "وَجَاءُوا",
+          "lang": "greek",
+          "strongsId": "G2064",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 1,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "V- 3PMI-P--",
+          "newSurface": "ἔρχονται",
+          "newLocator": "SBLGNT:B41.C11.V27.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "45f009b8-6052-424b-97fb-5941eb33547d",
+          "arPos": 2,
+          "arWord": "أَيْضًا",
+          "lang": "greek",
+          "strongsId": "G3825",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 2,
+          "newPos": 3,
+          "wasNullMorph": false,
+          "newMorph": "D- --------",
+          "newSurface": "πάλιν",
+          "newLocator": "SBLGNT:B41.C11.V27.w3",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "7e588903-5362-42e5-b482-12cf6cb21401",
+          "arPos": 3,
+          "arWord": "إِلَى",
+          "lang": "greek",
+          "strongsId": "G1519",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 3,
+          "newPos": 4,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "εἰς",
+          "newLocator": "SBLGNT:B41.C11.V27.w4",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "8f69ade2-682c-4b51-aae3-92988ecd56da",
+          "arPos": 4,
+          "arWord": "أُورُشَلِيمَ",
+          "lang": "greek",
+          "strongsId": "G2414",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 4,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "N- ----APN-",
+          "newSurface": "Ἱεροσόλυμα",
+          "newLocator": "SBLGNT:B41.C11.V27.w5",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "6b49f83a-9359-4fe9-bbc3-cc56549a3612",
+          "arPos": 5,
+          "arWord": "وَفِيمَا",
+          "lang": "greek",
+          "strongsId": "G1722",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 5,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "ἐν",
+          "newLocator": "SBLGNT:B41.C11.V27.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:12:1",
+      "ref": "Mark 12:1",
+      "lang": "greek",
+      "arabicVerse": "وَابْتَدَأَ يَقُولُ لَهُمْ بِأَمْثَال: «إِنْسَانٌ غَرَسَ كَرْمًا وَأَحَاطَهُ بِسِيَاجٍ، وَحَفَرَ حَوْضَ مَعْصَرَةٍ، وَبَنَى بُرْجًا، وَسَلَّمَهُ إِلَى كَرَّامِينَ وَسَافَرَ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "38520207-4ad5-4df5-ac8d-ffd83196f94d",
+          "arPos": 6,
+          "arWord": "غَرَسَ",
+          "lang": "greek",
+          "strongsId": "G5452",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 6,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "V- 3AAI-S--",
+          "newSurface": "ἐφύτευσεν",
+          "newLocator": "SBLGNT:B41.C12.V1.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:13:14",
+      "ref": "Mark 13:14",
+      "lang": "greek",
+      "arabicVerse": "فَمَتَى نَظَرْتُمْ «رِجْسَةَ الْخَرَابِ» الَّتِي قَالَ عَنْهَا دَانِيآلُ النَّبِيُّ، قَائِمَةً حَيْثُ لاَ يَنْبَغِي. لِيَفْهَمِ الْقَارِئُ فَحِينَئِذٍ لِيَهْرُبِ الَّذِينَ فِي الْيَهُودِيَّةِ إِلَى الْجِبَالِ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "f6bd6263-8852-4069-9ebb-6f84eed8e214",
+          "arPos": 11,
+          "arWord": "حَيْثُ",
+          "lang": "greek",
+          "strongsId": "G3699",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 11,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ὅπου",
+          "newLocator": "SBLGNT:B41.C13.V14.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "41:14:11",
+      "ref": "Mark 14:11",
+      "lang": "greek",
+      "arabicVerse": "وَلَمَّا سَمِعُوا فَرِحُوا، وَوَعَدُوهُ أَنْ يُعْطُوهُ فِضَّةً. وَكَانَ يَطْلُبُ كَيْفَ يُسَلِّمُهُ فِي فُرْصَةٍ مُوافِقَةٍ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "16e975e7-2743-4435-a8de-71765edb3edb",
+          "arPos": 6,
+          "arWord": "يُعْطُوهُ",
+          "lang": "greek",
+          "strongsId": "G1325",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 6,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "V- -AAN----",
+          "newSurface": "δοῦναι",
+          "newLocator": "SBLGNT:B41.C14.V11.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:2:27",
+      "ref": "Luke 2:27",
+      "lang": "greek",
+      "arabicVerse": "فَأَتَى بِالرُّوحِ إِلَى الْهَيْكَلِ. وَعِنْدَمَا دَخَلَ بِالصَّبِيِّ يَسُوعَ أَبَوَاهُ، لِيَصْنَعَا لَهُ حَسَبَ عَادَةِ النَّامُوسِ،",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "a1c28481-e070-479f-b9b1-c5deb457455b",
+          "arPos": 1,
+          "arWord": "فَأَتَى",
+          "lang": "greek",
+          "strongsId": "G2064",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 1,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "V- 3AAI-S--",
+          "newSurface": "ἦλθεν",
+          "newLocator": "SBLGNT:B42.C2.V27.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "7a34ff76-2c12-49d3-afd8-129c6def2ccd",
+          "arPos": 2,
+          "arWord": "بِالرُّوحِ",
+          "lang": "greek",
+          "strongsId": "G4151",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 2,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "N- ----DSN-",
+          "newSurface": "πνεύματι",
+          "newLocator": "SBLGNT:B42.C2.V27.w5",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "b6e22ef1-45cf-403f-82fd-d049c9cea4ca",
+          "arPos": 5,
+          "arWord": "وَعِنْدَمَا",
+          "lang": "greek",
+          "strongsId": "G1722",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 5,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "ἐν",
+          "newLocator": "SBLGNT:B42.C2.V27.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:6:17",
+      "ref": "Luke 6:17",
+      "lang": "greek",
+      "arabicVerse": "وَنَزَلَ مَعَهُمْ وَوَقَفَ فِي مَوْضِعٍ سَهْل، هُوَ وَجَمْعٌ مِنْ تَلاَمِيذِهِ، وَجُمْهُورٌ كَثِيرٌ مِنَ الشَّعْبِ، مِنْ جَمِيعِ الْيَهُودِيَّةِ وَأُورُشَلِيمَ وَسَاحِلِ صُورَ وَصَيْدَاءَ، الَّذِينَ جَاءُوا لِيَسْمَعُوهُ وَيُشْفَوْا مِنْ أَمْرَاضِهِمْ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "19ba6a2f-f6bd-4e98-b1b9-11fc2653640c",
+          "arPos": 14,
+          "arWord": "الشَّعْبِ",
+          "lang": "greek",
+          "strongsId": "G2992",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 14,
+          "newPos": 18,
+          "wasNullMorph": false,
+          "newMorph": "N- ----GSM-",
+          "newSurface": "λαοῦ",
+          "newLocator": "SBLGNT:B42.C6.V17.w18",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:8:13",
+      "ref": "Luke 8:13",
+      "lang": "greek",
+      "arabicVerse": "وَالَّذِينَ عَلَى الصَّخْرِ هُمُ الَّذِينَ مَتَى سَمِعُوا يَقْبَلُونَ الْكَلِمَةَ بِفَرَحٍ، وَهؤُلاَءِ لَيْسَ لَهُمْ أَصْلٌ، فَيُؤْمِنُونَ إِلَى حِينٍ، وَفِي وَقْتِ التَّجْرِبَةِ يَرْتَدُّونَ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "27c3a60c-09a6-4557-af90-26bdc7004862",
+          "arPos": 6,
+          "arWord": "مَتَى",
+          "lang": "greek",
+          "strongsId": "G3752",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 6,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ὅταν",
+          "newLocator": "SBLGNT:B42.C8.V13.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "71d4c224-c975-4c26-aa1c-04d310c83b7e",
+          "arPos": 12,
+          "arWord": "لَيْسَ",
+          "lang": "greek",
+          "strongsId": "G3756",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 12,
+          "newPos": 17,
+          "wasNullMorph": false,
+          "newMorph": "D- --------",
+          "newSurface": "οὐκ",
+          "newLocator": "SBLGNT:B42.C8.V13.w17",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "e279f5dd-d2a0-4b23-9865-8f6c563e248e",
+          "arPos": 17,
+          "arWord": "حِينٍ",
+          "lang": "greek",
+          "strongsId": "G2540",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 17,
+          "newPos": 21,
+          "wasNullMorph": false,
+          "newMorph": "N- ----ASM-",
+          "newSurface": "καιρὸν",
+          "newLocator": "SBLGNT:B42.C8.V13.w21",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:8:17",
+      "ref": "Luke 8:17",
+      "lang": "greek",
+      "arabicVerse": "لأَنَّهُ لَيْسَ خَفِيٌّ لاَ يُظْهَرُ، وَلاَ مَكْتُومٌ لاَ يُعْلَمُ وَيُعْلَنُ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "2fcee1ea-a286-4ac4-a9ad-604f10711c44",
+          "arPos": 5,
+          "arWord": "يُظْهَرُ",
+          "lang": "greek",
+          "strongsId": "G1096",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 5,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "V- 3FMI-S--",
+          "newSurface": "γενήσεται",
+          "newLocator": "SBLGNT:B42.C8.V17.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "0bcf1da3-76fd-46a9-9e91-ab4eaa4c040f",
+          "arPos": 6,
+          "arWord": "وَلاَ",
+          "lang": "greek",
+          "strongsId": "G3761",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 6,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "οὐδὲ",
+          "newLocator": "SBLGNT:B42.C8.V17.w9",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "a9854eb3-7144-41ee-ad9d-2da91a53b03c",
+          "arPos": 8,
+          "arWord": "لاَ",
+          "lang": "greek",
+          "strongsId": "G3756",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 8,
+          "newPos": 12,
+          "wasNullMorph": false,
+          "newMorph": "D- --------",
+          "newSurface": "οὐ",
+          "newLocator": "SBLGNT:B42.C8.V17.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:9:51",
+      "ref": "Luke 9:51",
+      "lang": "greek",
+      "arabicVerse": "وَحِينَ تَمَّتِ الأَيَّامُ لارْتِفَاعِهِ ثَبَّتَ وَجْهَهُ لِيَنْطَلِقَ إِلَى أُورُشَلِيمَ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "d7837ddc-a1bf-4c79-850f-957a28b7fb71",
+          "arPos": 2,
+          "arWord": "تَمَّتِ",
+          "lang": "greek",
+          "strongsId": "G4845",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 2,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "V- -PPN----",
+          "newSurface": "συμπληροῦσθαι",
+          "newLocator": "SBLGNT:B42.C9.V51.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:12:15",
+      "ref": "Luke 12:15",
+      "lang": "greek",
+      "arabicVerse": "وَقَالَ لَهُمُ: «انْظُرُوا وَتَحَفَّظُوا مِنَ الطَّمَعِ، فَإِنَّهُ مَتَى كَانَ لأَحَدٍ كَثِيرٌ فَلَيْسَتْ حَيَاتُهُ مِنْ أَمْوَالِهِ».",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "da97a423-381e-4998-bc03-cdf429fc453b",
+          "arPos": 4,
+          "arWord": "وَتَحَفَّظُوا",
+          "lang": "greek",
+          "strongsId": "G5442",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 4,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "V- 2PMD-P--",
+          "newSurface": "φυλάσσεσθε",
+          "newLocator": "SBLGNT:B42.C12.V15.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "96b5e55c-78e0-4824-bd20-538f14d0d7b2",
+          "arPos": 7,
+          "arWord": "فَإِنَّهُ",
+          "lang": "greek",
+          "strongsId": "G3754",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 7,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ὅτι",
+          "newLocator": "SBLGNT:B42.C12.V15.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:19:7",
+      "ref": "Luke 19:7",
+      "lang": "greek",
+      "arabicVerse": "فَلَمَّا رَأَى الْجَمِيعُ ذلِكَ تَذَمَّرُوا قَائِلِينَ: «إِنَّهُ دَخَلَ لِيَبِيتَ عِنْدَ رَجُل خَاطِئٍ».",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "36641da4-aaf6-42dc-b939-6dd49010c7ad",
+          "arPos": 7,
+          "arWord": "إِنَّهُ",
+          "lang": "greek",
+          "strongsId": "G3754",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 7,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ὅτι",
+          "newLocator": "SBLGNT:B42.C19.V7.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "9479ae8e-0e36-4122-b552-8e8fb15c4a93",
+          "arPos": 12,
+          "arWord": "خَاطِئٍ",
+          "lang": "greek",
+          "strongsId": "G268",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 12,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "A- ----DSM-",
+          "newSurface": "ἁμαρτωλῷ",
+          "newLocator": "SBLGNT:B42.C19.V7.w8",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "42:20:28",
+      "ref": "Luke 20:28",
+      "lang": "greek",
+      "arabicVerse": "قَائِلِيِنَ: «يَامُعَلِّمُ، كَتَبَ لَنَا مُوسَى: إِنْ مَاتَ لأَحَدٍ أَخٌ وَلَهُ امْرَأَةٌ، وَمَاتَ بِغَيْرِ وَلَدٍ، يَأْخُذُ أَخُوهُ الْمَرْأَةَ وَيُقِيمُ نَسْلاً لأَخِيهِ.",
+      "modifiedRowCount": 4,
+      "edits": [
+        {
+          "id": "f23d805b-392d-460e-bd68-9f69a6392e6e",
+          "arPos": 8,
+          "arWord": "لأَحَدٍ",
+          "lang": "greek",
+          "strongsId": "G5100",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 9,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "RI ----GSM-",
+          "newSurface": "τινος",
+          "newLocator": "SBLGNT:B42.C20.V28.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "5c3f4b81-3e7a-47bc-9c02-c707d908a978",
+          "arPos": 15,
+          "arWord": "يَأْخُذُ",
+          "lang": "greek",
+          "strongsId": "G2983",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 16,
+          "newPos": 17,
+          "wasNullMorph": false,
+          "newMorph": "V- 3AAS-S--",
+          "newSurface": "λάβῃ",
+          "newLocator": "SBLGNT:B42.C20.V28.w17",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "ce01c730-800b-45ff-93fc-42ba1ee5a3ea",
+          "arPos": 16,
+          "arWord": "أَخُوهُ",
+          "lang": "greek",
+          "strongsId": "G80",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 17,
+          "newPos": 19,
+          "wasNullMorph": false,
+          "newMorph": "N- ----NSM-",
+          "newSurface": "ἀδελφὸς",
+          "newLocator": "SBLGNT:B42.C20.V28.w19",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "ea88a6f6-04de-4905-b912-65e7e7c00083",
+          "arPos": 17,
+          "arWord": "الْمَرْأَةَ",
+          "lang": "greek",
+          "strongsId": "G1135",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 18,
+          "newPos": 22,
+          "wasNullMorph": false,
+          "newMorph": "N- ----ASF-",
+          "newSurface": "γυναῖκα",
+          "newLocator": "SBLGNT:B42.C20.V28.w22",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:3:14",
+      "ref": "John 3:14",
+      "lang": "greek",
+      "arabicVerse": "«وَكَمَا رَفَعَ مُوسَى الْحَيَّةَ فِي الْبَرِّيَّةِ هكَذَا يَنْبَغِي أَنْ يُرْفَعَ ابْنُ الإِنْسَانِ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "87745b26-e752-4c32-9a0e-d0fb58f77b15",
+          "arPos": 5,
+          "arWord": "فِي",
+          "lang": "greek",
+          "strongsId": "G1722",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 5,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "ἐν",
+          "newLocator": "SBLGNT:B43.C3.V14.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:9:23",
+      "ref": "John 9:23",
+      "lang": "greek",
+      "arabicVerse": "لِذلِكَ قَالَ أَبَوَاهُ: « إِنَّهُ كَامِلُ السِّنِّ، اسْأَلُوهُ».",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "8f6fd2ac-fea0-4e1a-beb6-b3b8eb23e067",
+          "arPos": 3,
+          "arWord": "أَبَوَاهُ",
+          "lang": "greek",
+          "strongsId": "G1118",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 3,
+          "newPos": 4,
+          "wasNullMorph": false,
+          "newMorph": "N- ----NPM-",
+          "newSurface": "γονεῖς",
+          "newLocator": "SBLGNT:B43.C9.V23.w4",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "44f65bcc-b35b-408b-b696-334efb670157",
+          "arPos": 4,
+          "arWord": "إِنَّهُ",
+          "lang": "greek",
+          "strongsId": "G3754",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 4,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ὅτι",
+          "newLocator": "SBLGNT:B43.C9.V23.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:12:16",
+      "ref": "John 12:16",
+      "lang": "greek",
+      "arabicVerse": "وَهذِهِ الأُمُورُ لَمْ يَفْهَمْهَا تَلاَمِيذُهُ أَوَّلاً، وَلكِنْ لَمَّا تَمَجَّدَ يَسُوعُ، حِينَئِذٍ تَذَكَّرُوا أَنَّ هذِهِ كَانَتْ مَكْتُوبَةً عَنْهُ، وَأَنَّهُمْ صَنَعُوا هذِهِ لَهُ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "33e13e80-9ba7-4799-9fba-be2b83439a85",
+          "arPos": 5,
+          "arWord": "تَلاَمِيذُهُ",
+          "lang": "greek",
+          "strongsId": "G3101",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 5,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "N- ----NPM-",
+          "newSurface": "μαθηταὶ",
+          "newLocator": "SBLGNT:B43.C12.V16.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "98b116cc-2399-462f-8652-3710923cc018",
+          "arPos": 6,
+          "arWord": "أَوَّلاً",
+          "lang": "greek",
+          "strongsId": "G4413",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 6,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "A- ----ASN-",
+          "newSurface": "πρῶτον",
+          "newLocator": "SBLGNT:B43.C12.V16.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "5f71faf1-efcf-4ab5-8b4d-8c4e2e0aaeb4",
+          "arPos": 8,
+          "arWord": "لَمَّا",
+          "lang": "greek",
+          "strongsId": "G3753",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 8,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ὅτε",
+          "newLocator": "SBLGNT:B43.C12.V16.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:18:28",
+      "ref": "John 18:28",
+      "lang": "greek",
+      "arabicVerse": "ثُمَّ جَاءُوا بِيَسُوعَ مِنْ عِنْدِ قَيَافَا إِلَى دَارِ الْوِلاَيَةِ، وَكَانَ صُبْحٌ. وَلَمْ يَدْخُلُوا هُمْ إِلَى دَارِ الْوِلاَيَةِ لِكَيْ لاَ يَتَنَجَّسُوا، فَيَأْكُلُونَ الْفِصْحَ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "f7173a6b-6d2e-4b51-8811-10c6096a6f98",
+          "arPos": 14,
+          "arWord": "هُمْ",
+          "lang": "greek",
+          "strongsId": "G846",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 14,
+          "newPos": 15,
+          "wasNullMorph": false,
+          "newMorph": "RP ----NPM-",
+          "newSurface": "αὐτοὶ",
+          "newLocator": "SBLGNT:B43.C18.V28.w15",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "dbb3b1de-f97c-4294-be21-bd8dcc30b73d",
+          "arPos": 15,
+          "arWord": "إِلَى",
+          "lang": "greek",
+          "strongsId": "G1519",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 15,
+          "newPos": 18,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "εἰς",
+          "newLocator": "SBLGNT:B43.C18.V28.w18",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "43:20:31",
+      "ref": "John 20:31",
+      "lang": "greek",
+      "arabicVerse": "وَأَمَّا هذِهِ فَقَدْ كُتِبَتْ لِتُؤْمِنُوا أَنَّ يَسُوعَ هُوَ الْمَسِيحُ ابْنُ اللهِ، وَلِكَيْ تَكُونَ لَكُمْ إِذَا آمَنْتُمْ حَيَاةٌ بِاسْمِهِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "2dc5856f-a00d-401b-9179-0ccd537a91c9",
+          "arPos": 15,
+          "arWord": "إِذَا",
+          "lang": "greek",
+          "strongsId": "G2443",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 15,
+          "newPos": 16,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ἵνα",
+          "newLocator": "SBLGNT:B43.C20.V31.w16",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:2:17",
+      "ref": "Acts 2:17",
+      "lang": "greek",
+      "arabicVerse": "يَقُولُ اللهُ: وَيَكُونُ فِي الأَيَّامِ الأَخِيرَةِ أَنِّي أَسْكُبُ مِنْ رُوحِي عَلَى كُلِّ بَشَرٍ، فَيَتَنَبَّأُ بَنُوكُمْ وَبَنَاتُكُمْ، وَيَرَى شَبَابُكُمْ رُؤًى وَيَحْلُمُ شُيُوخُكُمْ أَحْلاَمًا.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "14eceb49-797c-473c-85af-e3dba0ec6072",
+          "arPos": 4,
+          "arWord": "فِي",
+          "lang": "greek",
+          "strongsId": "G1722",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 4,
+          "newPos": 3,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "ἐν",
+          "newLocator": "SBLGNT:B44.C2.V17.w3",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:4:3",
+      "ref": "Acts 4:3",
+      "lang": "greek",
+      "arabicVerse": "فَأَلْقَوْا عَلَيْهِمَا الأَيَادِيَ وَوَضَعُوهُمَا فِي حَبْسٍ إِلَى الْغَدِ، لأَنَّهُ كَانَ قَدْ صَارَ الْمَسَاءُ.",
+      "modifiedRowCount": 5,
+      "edits": [
+        {
+          "id": "593e35bf-d429-4c35-963c-a9c646d5f4b6",
+          "arPos": 3,
+          "arWord": "الأَيَادِيَ",
+          "lang": "greek",
+          "strongsId": "G5495",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 3,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "N- ----APF-",
+          "newSurface": "χεῖρας",
+          "newLocator": "SBLGNT:B44.C4.V3.w5",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "6cb8da6b-0d62-40e9-bda0-3a5bc2c043f2",
+          "arPos": 4,
+          "arWord": "وَوَضَعُوهُمَا",
+          "lang": "greek",
+          "strongsId": "G5087",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 4,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "V- 3AMI-P--",
+          "newSurface": "ἔθεντο",
+          "newLocator": "SBLGNT:B44.C4.V3.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "4b9901f7-4eb6-489f-96b9-16653236e49a",
+          "arPos": 5,
+          "arWord": "فِي",
+          "lang": "greek",
+          "strongsId": "G1519",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 5,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "εἰς",
+          "newLocator": "SBLGNT:B44.C4.V3.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "1a81bcff-a0e4-4312-a466-b486dbc6d8f6",
+          "arPos": 7,
+          "arWord": "إِلَى",
+          "lang": "greek",
+          "strongsId": "G1519",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 7,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "εἰς",
+          "newLocator": "SBLGNT:B44.C4.V3.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "972aac01-6567-44ae-a4f6-b85358714b69",
+          "arPos": 10,
+          "arWord": "كَانَ",
+          "lang": "greek",
+          "strongsId": "G1510",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 10,
+          "newPos": 13,
+          "wasNullMorph": false,
+          "newMorph": "V- 3IAI-S--",
+          "newSurface": "ἦν",
+          "newLocator": "SBLGNT:B44.C4.V3.w13",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:7:31",
+      "ref": "Acts 7:31",
+      "lang": "greek",
+      "arabicVerse": "فَلَمَّا رَأَى مُوسَى ذلِكَ تَعَجَّبَ مِنَ الْمَنْظَرِ. وَفِيمَا هُوَ يَتَقَدَّمُ لِيَتَطَلَّعَ، صَارَ إِلَيْهِ صَوْتُ الرَّبِّ:",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "004c1337-78b5-4c73-ab36-97435babb419",
+          "arPos": 8,
+          "arWord": "وَفِيمَا",
+          "lang": "greek",
+          "strongsId": "G1161",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 8,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "δὲ",
+          "newLocator": "SBLGNT:B44.C7.V31.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:13:20",
+      "ref": "Acts 13:20",
+      "lang": "greek",
+      "arabicVerse": "وَبَعْدَ ذلِكَ فِي نَحْوِ أَرْبَعَمِئَةٍ وَخَمْسِينَ سَنَةً أَعْطَاهُمْ قُضَاةً حَتَّى صَمُوئِيلَ النَّبِيِّ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "daec05f6-7156-4b47-ba49-357494f458d3",
+          "arPos": 4,
+          "arWord": "نَحْوِ",
+          "lang": "greek",
+          "strongsId": "G5613",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 4,
+          "newPos": 1,
+          "wasNullMorph": false,
+          "newMorph": "D- --------",
+          "newSurface": "ὡς",
+          "newLocator": "SBLGNT:B44.C13.V20.w1",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:15:1",
+      "ref": "Acts 15:1",
+      "lang": "greek",
+      "arabicVerse": "وَانْحَدَرَ قَوْمٌ مِنَ الْيَهُودِيَّةِ، وَجَعَلُوا يُعَلِّمُونَ الإِخْوَةَ أَنَّهُ «إِنْ لَمْ تَخْتَتِنُوا حَسَبَ عَادَةِ مُوسَى، لاَ يُمْكِنُكُمْ أَنْ تَخْلُصُوا».",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "6aebde57-bb9b-4ef1-bb6b-a55f1744a622",
+          "arPos": 1,
+          "arWord": "وَانْحَدَرَ",
+          "lang": "greek",
+          "strongsId": "G2718",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 1,
+          "newPos": 3,
+          "wasNullMorph": false,
+          "newMorph": "V- -AAPNPM-",
+          "newSurface": "κατελθόντες",
+          "newLocator": "SBLGNT:B44.C15.V1.w3",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "bb0173e1-879c-40d8-9b66-d3bbfb3a8723",
+          "arPos": 8,
+          "arWord": "أَنَّهُ",
+          "lang": "greek",
+          "strongsId": "G3754",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 8,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ὅτι",
+          "newLocator": "SBLGNT:B44.C15.V1.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:21:35",
+      "ref": "Acts 21:35",
+      "lang": "greek",
+      "arabicVerse": "وَلَمَّا صَارَ عَلَى الدَّرَجِ اتَّفَقَ أَنَّ الْعَسْكَرَ حَمَلَهُ بِسَبَبِ عُنْفِ الْجَمْعِ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "0f43cdd6-1102-43ce-b854-56c02c1a05ec",
+          "arPos": 3,
+          "arWord": "عَلَى",
+          "lang": "greek",
+          "strongsId": "G1909",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 3,
+          "newPos": 4,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "ἐπὶ",
+          "newLocator": "SBLGNT:B44.C21.V35.w4",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:22:25",
+      "ref": "Acts 22:25",
+      "lang": "greek",
+      "arabicVerse": "فَلَمَّا مَدُّوهُ لِلسِّيَاطِ، قَالَ بُولُسُ لِقَائِدِ الْمِئَةِ الْوَاقِفِ: «أَيَجُوزُ لَكُمْ أَنْ تَجْلِدُوا إِنْسَانًا رُومَانِيًّا غَيْرَ مَقْضِيٍّ عَلَيْهِ؟»",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "3d9b3eab-1478-4feb-89b5-bc113afdab0c",
+          "arPos": 7,
+          "arWord": "الْمِئَةِ",
+          "lang": "greek",
+          "strongsId": "G1543",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 7,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "N- ----ASM-",
+          "newSurface": "ἑκατόνταρχον",
+          "newLocator": "SBLGNT:B44.C22.V25.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:22:26",
+      "ref": "Acts 22:26",
+      "lang": "greek",
+      "arabicVerse": "فَإِذْ سَمِعَ قَائِدُ الْمِئَةِ ذَهَبَ إِلَى الأَمِيرِ، وَأَخْبَرَهُ قَائِلاً: «انْظُرْ مَاذَا أَنْتَ مُزْمِعٌ أَنْ تَفْعَلَ! لأَنَّ هذَا الرَّجُلَ رُومَانِيٌّ».",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "691d86ef-77ab-4976-8c9e-8e647a19739c",
+          "arPos": 18,
+          "arWord": "الرَّجُلَ",
+          "lang": "greek",
+          "strongsId": "G444",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 18,
+          "newPos": 15,
+          "wasNullMorph": false,
+          "newMorph": "N- ----NSM-",
+          "newSurface": "ἄνθρωπος",
+          "newLocator": "SBLGNT:B44.C22.V26.w15",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:26:26",
+      "ref": "Acts 26:26",
+      "lang": "greek",
+      "arabicVerse": "لأَنَّهُ مِنْ جِهَةِ هذِهِ الأُمُورِ، عَالِمٌ الْمَلِكُ الَّذِي أُكَلِّمُهُ جِهَارًا، إِذْ أَنَا لَسْتُ أُصَدِّقُ أَنْ يَخْفَى عَلَيْهِ شَيْءٌ مِنْ ذلِكَ، لأَنَّ هذَا لَمْ يُفْعَلْ فِي زَاوِيَةٍ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "9755945e-22cc-43b2-82da-a226a958be99",
+          "arPos": 26,
+          "arWord": "زَاوِيَةٍ",
+          "lang": "greek",
+          "strongsId": "G1137",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 26,
+          "newPos": 23,
+          "wasNullMorph": false,
+          "newMorph": "N- ----DSF-",
+          "newSurface": "γωνίᾳ",
+          "newLocator": "SBLGNT:B44.C26.V26.w23",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:27:8",
+      "ref": "Acts 27:8",
+      "lang": "greek",
+      "arabicVerse": "وَلَمَّا تَجَاوَزْنَاهَا بِالْجَهْدِ جِئْنَا إِلَى مَكَانٍ يُقَالُ لَهُ «الْمَوَانِي الْحَسَنَةُ» الَّتِي بِقُرْبِهَا مَدِينَةُ لَسَائِيَةَ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "692feb5e-35c1-455a-8613-2fe52ab856f8",
+          "arPos": 4,
+          "arWord": "جِئْنَا",
+          "lang": "greek",
+          "strongsId": "G2064",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 4,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "V- 1AAI-P--",
+          "newSurface": "ἤλθομεν",
+          "newLocator": "SBLGNT:B44.C27.V8.w5",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "2f6476a4-f386-4ea9-ad4b-ed30b08973d4",
+          "arPos": 5,
+          "arWord": "إِلَى",
+          "lang": "greek",
+          "strongsId": "G1519",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 5,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "εἰς",
+          "newLocator": "SBLGNT:B44.C27.V8.w6",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "44:27:27",
+      "ref": "Acts 27:27",
+      "lang": "greek",
+      "arabicVerse": "فَلَمَّا كَانَتِ اللَّيْلَةُ الرَّابِعَةَ عَشْرَةَ، وَنَحْنُ نُحْمَلُ تَائِهِينَ فِي بَحْرِ أَدْرِيَا، ظَنَّ النُّوتِيَّةُ، نَحْوَ نِصْفِ اللَّيْلِ، أَنَّهُمُ اقْتَرَبُوا إِلَى بَرّ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "a3734f5c-923b-4898-af80-ab7a9e79e995",
+          "arPos": 17,
+          "arWord": "أَنَّهُمُ",
+          "lang": "greek",
+          "strongsId": "G846",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 17,
+          "newPos": 20,
+          "wasNullMorph": false,
+          "newMorph": "RP ----DPM-",
+          "newSurface": "αὐτοῖς",
+          "newLocator": "SBLGNT:B44.C27.V27.w20",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "45:11:31",
+      "ref": "Rom 11:31",
+      "lang": "greek",
+      "arabicVerse": "هكَذَاهؤُلاَءِ أَيْضًا الآنَ، لَمْ يُطِيعُوا لِكَيْ يُرْحَمُوا هُمْ أَيْضًا بِرَحْمَتِكُمْ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "ec0ad781-771d-4fd6-8cca-a91d14b7f219",
+          "arPos": 2,
+          "arWord": "أَيْضًا",
+          "lang": "greek",
+          "strongsId": "G3778",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 2,
+          "newPos": 3,
+          "wasNullMorph": false,
+          "newMorph": "RD ----NPM-",
+          "newSurface": "οὗτοι",
+          "newLocator": "SBLGNT:B45.C11.V31.w3",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "d649b9d9-1b78-4859-9d2b-76f1ee99c37d",
+          "arPos": 3,
+          "arWord": "الآنَ",
+          "lang": "greek",
+          "strongsId": "G2532",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 3,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "D- --------",
+          "newSurface": "καὶ",
+          "newLocator": "SBLGNT:B45.C11.V31.w2",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "45:16:18",
+      "ref": "Rom 16:18",
+      "lang": "greek",
+      "arabicVerse": "لأَنَّ مِثْلَ هؤُلاَءِ لاَ يَخْدِمُونَ رَبَّنَا يَسُوعَ الْمَسِيحَ بَلْ بُطُونَهُمْ. وَبِالْكَلاَمِ الطَّيِّبِ وَالأَقْوَالِ الْحَسَنَةِ يَخْدَعُونَ قُلُوبَ السُّلَمَاءِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "509f0dba-d057-4fe7-af54-eded76f924a2",
+          "arPos": 5,
+          "arWord": "يَخْدِمُونَ",
+          "lang": "greek",
+          "strongsId": "G1398",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 5,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "V- 3PAI-P--",
+          "newSurface": "δουλεύουσιν",
+          "newLocator": "SBLGNT:B45.C16.V18.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "46:2:10",
+      "ref": "1Cor 2:10",
+      "lang": "greek",
+      "arabicVerse": "فَأَعْلَنَهُ اللهُ لَنَا نَحْنُ بِرُوحِهِ. لأَنَّ الرُّوحَ يَفْحَصُ كُلَّ شَيْءٍ حَتَّى أَعْمَاقَ اللهِ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "5099fc3b-e655-45ae-a809-e0f12bc4e8d2",
+          "arPos": 6,
+          "arWord": "لأَنَّ",
+          "lang": "greek",
+          "strongsId": "G1063",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 6,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "γὰρ",
+          "newLocator": "SBLGNT:B46.C2.V10.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "46:6:7",
+      "ref": "1Cor 6:7",
+      "lang": "greek",
+      "arabicVerse": "فَالآنَ فِيكُمْ عَيْبٌ مُطْلَقًا، لأَنَّ عِنْدَكُمْ مُحَاكَمَاتٍ بَعْضِكُمْ مَعَ بَعْضٍ. لِمَاذَا لاَ تُظْلَمُونَ بِالْحَرِيِّ؟ لِمَاذَا لاَ تُسْلَبُونَ بِالْحَرِيِّ؟",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "e47d46e1-edf5-4a1b-addd-8b6280dd1a26",
+          "arPos": 9,
+          "arWord": "مَعَ",
+          "lang": "greek",
+          "strongsId": "G3326",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 9,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "μεθ’",
+          "newLocator": "SBLGNT:B46.C6.V7.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "46:7:5",
+      "ref": "1Cor 7:5",
+      "lang": "greek",
+      "arabicVerse": "لاَ يَسْلُبْ أَحَدُكُمُ الآخَرَ، إِلاَّ أَنْ يَكُونَ عَلَى مُوافَقَةٍ، إِلَى حِينٍ، لِكَيْ تَتَفَرَّغُوا لِلصَّوْمِ وَالصَّلاَةِ، ثُمَّ تَجْتَمِعُوا أَيْضًا مَعًا لِكَيْ لاَ يُجَرِّبَكُمُ الشَّيْطَانُ لِسَبَبِ عَدَمِ نَزَاهَتِكُمْ.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "0a908bb1-153d-4032-b5d9-bd360702c5ef",
+          "arPos": 12,
+          "arWord": "لِكَيْ",
+          "lang": "greek",
+          "strongsId": "G2443",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 12,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ἵνα",
+          "newLocator": "SBLGNT:B46.C7.V5.w11",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "50560464-1b36-4325-9f69-b5d85045ebd6",
+          "arPos": 20,
+          "arWord": "لِكَيْ",
+          "lang": "greek",
+          "strongsId": "G2443",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 20,
+          "newPos": 21,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ἵνα",
+          "newLocator": "SBLGNT:B46.C7.V5.w21",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "ecd59f67-1b25-459a-a04e-767ede8d6eee",
+          "arPos": 21,
+          "arWord": "لاَ",
+          "lang": "greek",
+          "strongsId": "G3361",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 21,
+          "newPos": 22,
+          "wasNullMorph": false,
+          "newMorph": "D- --------",
+          "newSurface": "μὴ",
+          "newLocator": "SBLGNT:B46.C7.V5.w22",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "46:9:13",
+      "ref": "1Cor 9:13",
+      "lang": "greek",
+      "arabicVerse": "أَلَسْتُمْ تَعْلَمُونَ أَنَّ الَّذِينَ يَعْمَلُونَ فِي الأَشْيَاءِ الْمُقَدَّسَةِ، مِنَ الْهَيْكَلِ يَأْكُلُونَ؟ الَّذِينَ يُلاَزِمُونَ الْمَذْبَحَ يُشَارِكُونَ الْمَذْبَحَ؟",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "73a0a192-850a-47bd-a1c3-2fb1121f3733",
+          "arPos": 14,
+          "arWord": "الْمَذْبَحَ",
+          "lang": "greek",
+          "strongsId": "G2379",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 14,
+          "newPos": 15,
+          "wasNullMorph": false,
+          "newMorph": "N- ----DSN-",
+          "newSurface": "θυσιαστηρίῳ",
+          "newLocator": "SBLGNT:B46.C9.V13.w15",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "6da61647-9059-4168-b99e-60c96acd6b64",
+          "arPos": 16,
+          "arWord": "الْمَذْبَحَ",
+          "lang": "greek",
+          "strongsId": "G2379",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 16,
+          "newPos": 18,
+          "wasNullMorph": false,
+          "newMorph": "N- ----DSN-",
+          "newSurface": "θυσιαστηρίῳ",
+          "newLocator": "SBLGNT:B46.C9.V13.w18",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "46:16:7",
+      "ref": "1Cor 16:7",
+      "lang": "greek",
+      "arabicVerse": "لأَنِّي لَسْتُ أُرِيدُ الآنَ أَنْ أَرَاكُمْ فِي الْعُبُورِ، لأَنِّي أَرْجُو أَنْ أَمْكُثَ عِنْدَكُمْ زَمَانًا إِنْ أَذِنَ الرَّبُّ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "9dbfcab5-9b08-4c26-b897-62b8bc237f61",
+          "arPos": 7,
+          "arWord": "فِي",
+          "lang": "greek",
+          "strongsId": "G1722",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 7,
+          "newPos": 6,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "ἐν",
+          "newLocator": "SBLGNT:B46.C16.V7.w6",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "28fcae23-3437-49eb-919d-aab592f88915",
+          "arPos": 8,
+          "arWord": "الْعُبُورِ",
+          "lang": "greek",
+          "strongsId": "G3938",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 8,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "N- ----DSF-",
+          "newSurface": "παρόδῳ",
+          "newLocator": "SBLGNT:B46.C16.V7.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "47:8:9",
+      "ref": "2Cor 8:9",
+      "lang": "greek",
+      "arabicVerse": "فَإِنَّكُمْ تَعْرِفُونَ نِعْمَةَ رَبِّنَا يَسُوعَ الْمَسِيحِ، أَنَّهُ مِنْ أَجْلِكُمُ افْتَقَرَ وَهُوَ غَنِيٌّ، لِكَيْ تَسْتَغْنُوا أَنْتُمْ بِفَقْرِهِ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "ed70c7a0-2829-477d-a9c4-41a7a56db3bb",
+          "arPos": 13,
+          "arWord": "لِكَيْ",
+          "lang": "greek",
+          "strongsId": "G2443",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 13,
+          "newPos": 16,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "ἵνα",
+          "newLocator": "SBLGNT:B47.C8.V9.w16",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "3e63260a-2429-4379-98b0-116a2b5e7d4b",
+          "arPos": 16,
+          "arWord": "بِفَقْرِهِ",
+          "lang": "greek",
+          "strongsId": "G4432",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 16,
+          "newPos": 20,
+          "wasNullMorph": false,
+          "newMorph": "N- ----DSF-",
+          "newSurface": "πτωχείᾳ",
+          "newLocator": "SBLGNT:B47.C8.V9.w20",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "47:12:11",
+      "ref": "2Cor 12:11",
+      "lang": "greek",
+      "arabicVerse": "قَدْ صِرْتُ غَبِيًّا وَأَنَا أَفْتَخِرُ. أَنْتُمْ أَلْزَمْتُمُونِي! لأَنَّهُ كَانَ يَنْبَغِي أَنْ أُمْدَحَ مِنْكُمْ، إِذْ لَمْ أَنْقُصْ شَيْئًا عَنْ فَائِقِي الرُّسُلِ، وَإِنْ كُنْتُ لَسْتُ شَيْئًا.",
+      "modifiedRowCount": 3,
+      "edits": [
+        {
+          "id": "a9f01f3d-f686-41b7-a954-132cf2a2cad8",
+          "arPos": 8,
+          "arWord": "لأَنَّهُ",
+          "lang": "greek",
+          "strongsId": "G1063",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 8,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "γὰρ",
+          "newLocator": "SBLGNT:B47.C12.V11.w7",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "c3f1be5e-4ec9-46b3-9010-7a9eb95be584",
+          "arPos": 10,
+          "arWord": "يَنْبَغِي",
+          "lang": "greek",
+          "strongsId": "G3784",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 10,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "V- 1IAI-S--",
+          "newSurface": "ὤφειλον",
+          "newLocator": "SBLGNT:B47.C12.V11.w8",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "92ae2bf3-729b-4c28-b5d5-a1aa2f395a5b",
+          "arPos": 21,
+          "arWord": "وَإِنْ",
+          "lang": "greek",
+          "strongsId": "G1487",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 21,
+          "newPos": 18,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "εἰ",
+          "newLocator": "SBLGNT:B47.C12.V11.w18",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "48:2:18",
+      "ref": "Gal 2:18",
+      "lang": "greek",
+      "arabicVerse": "فَإِنِّي إِنْ كُنْتُ أَبْنِي أَيْضًا هذَا الَّذِي قَدْ هَدَمْتُهُ، فَإِنِّي أُظْهِرُ نَفْسِي مُتَعَدِّيًا.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "f355cb9b-c178-484e-9c7d-6015f09f021b",
+          "arPos": 1,
+          "arWord": "فَإِنِّي",
+          "lang": "greek",
+          "strongsId": "G1063",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 1,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "γὰρ",
+          "newLocator": "SBLGNT:B48.C2.V18.w2",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "50:1:16",
+      "ref": "Phil 1:16",
+      "lang": "greek",
+      "arabicVerse": "فَهؤُلاَءِ عَنْ تَحَزُّبٍ يُنَادُونَ بِالْمَسِيحِ لاَ عَنْ إِخْلاَصٍ، ظَانِّينَ أَنَّهُمْ يُضِيفُونَ إِلَى وُثُقِي ضِيقًا.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "0f4f4ba2-8780-4908-945c-6edd55ccce55",
+          "arPos": 10,
+          "arWord": "أَنَّهُمْ",
+          "lang": "greek",
+          "strongsId": "G3588",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 10,
+          "newPos": 1,
+          "wasNullMorph": false,
+          "newMorph": "RA ----NPM-",
+          "newSurface": "οἱ",
+          "newLocator": "SBLGNT:B50.C1.V16.w1",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "50:3:5",
+      "ref": "Phil 3:5",
+      "lang": "greek",
+      "arabicVerse": "مِنْ جِهَةِ الْخِتَانِ مَخْتُونٌ فِي الْيَوْمِ الثَّامِنِ، مِنْ جِنْسِ إِسْرَائِيلَ، مِنْ سِبْطِ بِنْيَامِينَ، عِبْرَانِيٌّ مِنَ الْعِبْرَانِيِّينَ. مِنْ جِهَةِ النَّامُوسِ فَرِّيسِيٌّ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "fd439cee-f8d9-46ea-8ce2-e61dcefe868e",
+          "arPos": 15,
+          "arWord": "مِنَ",
+          "lang": "greek",
+          "strongsId": "G1537",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 15,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "ἐξ",
+          "newLocator": "SBLGNT:B50.C3.V5.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "50:3:17",
+      "ref": "Phil 3:17",
+      "lang": "greek",
+      "arabicVerse": "كُونُوا مُتَمَثِّلِينَ بِي مَعًا أَيُّهَا الإِخْوَةُ، وَلاَحِظُوا الَّذِينَ يَسِيرُونَ هكَذَا كَمَا نَحْنُ عِنْدَكُمْ قُدْوَةٌ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "430dc91e-19ac-44e1-b268-4364811f9c15",
+          "arPos": 8,
+          "arWord": "الَّذِينَ",
+          "lang": "greek",
+          "strongsId": "G3588",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 8,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "RA ----APM-",
+          "newSurface": "τοὺς",
+          "newLocator": "SBLGNT:B50.C3.V17.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "54:3:8",
+      "ref": "1Tim 3:8",
+      "lang": "greek",
+      "arabicVerse": "كَذلِكَ يَجِبُ أَنْ يَكُونَ الشَّمَامِسَةُ ذَوِي وَقَارٍ، لاَ ذَوِي لِسَانَيْنِ، غَيْرَ مُولَعِينَ بِالْخَمْرِ الْكَثِيرِ، وَلاَ طَامِعِينَ بِالرِّبْحِ الْقَبِيحِ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "76f64e08-01a3-48a3-a0de-3fb0060ae181",
+          "arPos": 15,
+          "arWord": "وَلاَ",
+          "lang": "greek",
+          "strongsId": "G3361",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 15,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "D- --------",
+          "newSurface": "μὴ",
+          "newLocator": "SBLGNT:B54.C3.V8.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "54:6:10",
+      "ref": "1Tim 6:10",
+      "lang": "greek",
+      "arabicVerse": "لأَنَّ مَحَبَّةَ الْمَالِ أَصْلٌ لِكُلِّ الشُّرُورِ، الَّذِي إِذِ ابْتَغَاهُ قَوْمٌ ضَلُّوا عَنِ الإِيمَانِ، وَطَعَنُوا أَنْفُسَهُمْ بِأَوْجَاعٍ كَثِيرَةٍ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "c58692d4-0827-48f7-bfde-990295547116",
+          "arPos": 7,
+          "arWord": "الَّذِي",
+          "lang": "greek",
+          "strongsId": "G3739",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 7,
+          "newPos": 9,
+          "wasNullMorph": false,
+          "newMorph": "RR ----GSF-",
+          "newSurface": "ἧς",
+          "newLocator": "SBLGNT:B54.C6.V10.w9",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "58:5:13",
+      "ref": "Heb 5:13",
+      "lang": "greek",
+      "arabicVerse": "لأَنَّ كُلَّ مَنْ يَتَنَاوَلُ اللَّبَنَ هُوَ عَدِيمُ الْخِبْرَةِ فِي كَلاَمِ الْبِرِّ لأَنَّهُ طِفْلٌ،",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "38bbf146-e593-4648-aac1-b8ea4ba64a9a",
+          "arPos": 10,
+          "arWord": "كَلاَمِ",
+          "lang": "greek",
+          "strongsId": "G3056",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 10,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "N- ----GSM-",
+          "newSurface": "λόγου",
+          "newLocator": "SBLGNT:B58.C5.V13.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "58:6:16",
+      "ref": "Heb 6:16",
+      "lang": "greek",
+      "arabicVerse": "فَإِنَّ النَّاسَ يُقْسِمُونَ بِالأَعْظَمِ، وَنِهَايَةُ كُلِّ مُشَاجَرَةٍ عِنْدَهُمْ لأَجْلِ التَّثْبِيتِ هِيَ الْقَسَمُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "1bf3a29a-3dc5-481f-acc4-cfd28adaaad9",
+          "arPos": 7,
+          "arWord": "مُشَاجَرَةٍ",
+          "lang": "greek",
+          "strongsId": "G485",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 7,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "N- ----GSF-",
+          "newSurface": "ἀντιλογίας",
+          "newLocator": "SBLGNT:B58.C6.V16.w10",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "58:7:14",
+      "ref": "Heb 7:14",
+      "lang": "greek",
+      "arabicVerse": "فَإِنَّهُ وَاضِحٌ أَنَّ رَبَّنَا قَدْ طَلَعَ مِنْ سِبْطِ يَهُوذَا، الَّذِي لَمْ يَتَكَلَّمْ عَنْهُ مُوسَى شَيْئًا مِنْ جِهَةِ الْكَهَنُوتِ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "af59b0d3-297c-49e4-8828-25371732e3ca",
+          "arPos": 1,
+          "arWord": "فَإِنَّهُ",
+          "lang": "greek",
+          "strongsId": "G1063",
+          "track": "M5D_refined_conj_prep_witness_unblock",
+          "oldPos": 1,
+          "newPos": 2,
+          "wasNullMorph": false,
+          "newMorph": "C- --------",
+          "newSurface": "γὰρ",
+          "newLocator": "SBLGNT:B58.C7.V14.w2",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "e1115272-94ec-48bc-9615-c05d6735e73b",
+          "arPos": 4,
+          "arWord": "رَبَّنَا",
+          "lang": "greek",
+          "strongsId": "G2962",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 4,
+          "newPos": 8,
+          "wasNullMorph": false,
+          "newMorph": "N- ----NSM-",
+          "newSurface": "κύριος",
+          "newLocator": "SBLGNT:B58.C7.V14.w8",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "60:1:12",
+      "ref": "1Pet 1:12",
+      "lang": "greek",
+      "arabicVerse": "الَّذِينَ أُعْلِنَ لَهُمْ أَنَّهُمْ لَيْسَ لأَنْفُسِهِمْ، بَلْ لَنَا كَانُوا يَخْدِمُونَ بِهذِهِ الأُمُورِ الَّتِي أُخْبِرْتُمْ بِهَا أَنْتُمُ الآنَ، بِوَاسِطَةِ الَّذِينَ بَشَّرُوكُمْ فِي الرُّوحِ الْقُدُسِ الْمُرْسَلِ مِنَ السَّمَاءِ. الَّتِي تَشْتَهِي الْمَلاَئِكَةُ أَنْ تَطَّلِعَ عَلَيْهَا.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "0e41b6e0-a0fb-4fde-9e67-fd4f3c2c2160",
+          "arPos": 25,
+          "arWord": "مِنَ",
+          "lang": "greek",
+          "strongsId": "G575",
+          "track": "M5C_contention_winner_and_peer_isolation",
+          "oldPos": 25,
+          "newPos": 21,
+          "wasNullMorph": false,
+          "newMorph": "P- --------",
+          "newSurface": "ἀπ’",
+          "newLocator": "SBLGNT:B60.C1.V12.w21",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "61:2:3",
+      "ref": "2Pet 2:3",
+      "lang": "greek",
+      "arabicVerse": "وَهُمْ فِي الطَّمَعِ يَتَّجِرُونَ بِكُمْ بِأَقْوَال مُصَنَّعَةٍ، الَّذِينَ دَيْنُونَتُهُمْ مُنْذُ الْقَدِيمِ لاَ تَتَوَانَى، وَهَلاَكُهُمْ لاَ يَنْعَسُ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "4dcd2c96-5dd9-4e72-956a-2469a9a83492",
+          "arPos": 4,
+          "arWord": "يَتَّجِرُونَ",
+          "lang": "greek",
+          "strongsId": "G1710",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 4,
+          "newPos": 7,
+          "wasNullMorph": false,
+          "newMorph": "V- 3FMI-P--",
+          "newSurface": "ἐμπορεύσονται",
+          "newLocator": "SBLGNT:B61.C2.V3.w7",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "66:3:2",
+      "ref": "Rev 3:2",
+      "lang": "greek",
+      "arabicVerse": "كُنْ سَاهِرًا وَشَدِّدْ مَا بَقِيَ، الَّذِي هُوَ عَتِيدٌ أَنْ يَمُوتَ، لأَنِّي لَمْ أَجِدْ أَعْمَالَكَ كَامِلَةً أَمَامَ اللهِ.",
+      "modifiedRowCount": 2,
+      "edits": [
+        {
+          "id": "51411dd5-8ab4-4f2d-8ba2-fd7154f6c9ad",
+          "arPos": 12,
+          "arWord": "لَمْ",
+          "lang": "greek",
+          "strongsId": "G3756",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 12,
+          "newPos": 10,
+          "wasNullMorph": false,
+          "newMorph": "D- --------",
+          "newSurface": "οὐ",
+          "newLocator": "SBLGNT:B66.C3.V2.w10",
+          "grammarNotesPreserved": true
+        },
+        {
+          "id": "7371c097-f1bc-4159-b49f-f5d611f83070",
+          "arPos": 13,
+          "arWord": "أَجِدْ",
+          "lang": "greek",
+          "strongsId": "G2147",
+          "track": "M5B_content_vso_expanded_unblock",
+          "oldPos": 13,
+          "newPos": 12,
+          "wasNullMorph": false,
+          "newMorph": "V- 1XAI-S--",
+          "newSurface": "εὕρηκά",
+          "newLocator": "SBLGNT:B66.C3.V2.w12",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "66:3:9",
+      "ref": "Rev 3:9",
+      "lang": "greek",
+      "arabicVerse": "هنَذَا أَجْعَلُ الَّذِينَ مِنْ مَجْمَعِ الشَّيْطَانِ، مِنَ الْقَائِلِينَ إِنَّهُمْ يَهُودٌ وَلَيْسُوا يَهُودًا، بَلْ يَكْذِبُونَ هنَذَا أُصَيِّرُهُمْ يَأْتُونَ وَيَسْجُدُونَ أَمَامَ رِجْلَيْكَ، وَيَعْرِفُونَ أَنِّي أَنَا أَحْبَبْتُكَ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "321e0f0c-a926-48b4-af4d-26d0496ffc42",
+          "arPos": 10,
+          "arWord": "يَهُودٌ",
+          "lang": "greek",
+          "strongsId": "G2453",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 10,
+          "newPos": 11,
+          "wasNullMorph": false,
+          "newMorph": "A- ----APM-",
+          "newSurface": "Ἰουδαίους",
+          "newLocator": "SBLGNT:B66.C3.V9.w11",
+          "grammarNotesPreserved": true
+        }
+      ]
+    },
+    {
+      "verseKey": "66:7:5",
+      "ref": "Rev 7:5",
+      "lang": "greek",
+      "arabicVerse": "مِنْ سِبْطِ يَهُوذَا اثْنَا عَشَرَ أَلْفَ مَخْتُومٍ. مِنْ سِبْطِ رَأُوبِينَ اثْنَا عَشَرَ أَلْفَ مَخْتُومٍ. مِنْ سِبْطِ جَادَ اثْنَا عَشَرَ أَلْفَ مَخْتُومٍ.",
+      "modifiedRowCount": 1,
+      "edits": [
+        {
+          "id": "a66532cd-4331-4407-8409-d3fa498cc9a3",
+          "arPos": 6,
+          "arWord": "أَلْفَ",
+          "lang": "greek",
+          "strongsId": "G5505",
+          "track": "M5A_multi_head_k2k_and_suffixed_chain",
+          "oldPos": 6,
+          "newPos": 5,
+          "wasNullMorph": false,
+          "newMorph": "N- ----NPF-",
+          "newSurface": "χιλιάδες",
+          "newLocator": "SBLGNT:B66.C7.V5.w5",
+          "grammarNotesPreserved": true
+        }
+      ]
+    }
+  ]
+}

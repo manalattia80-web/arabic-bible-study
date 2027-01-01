@@ -1,0 +1,276 @@
+{
+  "engineVersion": "Engine v2.0 — Milestone 5 (Multi-Head k-to-k & Suffixed-Chain Unblock + Expanded Content VSO + Contention Winner + Refined Pure Arabic Conj/Prep Witness)",
+  "baseVersion": "v1.0.425+425",
+  "baseCommit": "a22ed8402f06e104ef65d9095e3ccbb7fd7a7ed0",
+  "baseDbSha256": "e73b7b547dbc4c6fd980d415fbc3c64172ec14184ca9089cf36b9f8bd0d0bcb1",
+  "baseStats": {
+    "totalRecords": 434351,
+    "cleanRecords": 244469,
+    "cleanPct": 56.2837,
+    "completeVerses": 4169,
+    "hebrewClean": 170922,
+    "hebrewTotal": 320227,
+    "aramaicClean": 1914,
+    "aramaicTotal": 4981,
+    "greekClean": 71633,
+    "greekTotal": 109143
+  },
+  "unionStats": {
+    "totalRecords": 434351,
+    "cleanRecords": 247050,
+    "cleanDelta": 2581,
+    "cleanPct": 56.878,
+    "completeVerses": 4214,
+    "completeVersesDelta": 45,
+    "byLanguage": {
+      "hebrew": {
+        "clean": 171900,
+        "total": 320227,
+        "delta": 978,
+        "pct": 53.6807
+      },
+      "aramaic": {
+        "clean": 1926,
+        "total": 4981,
+        "delta": 12,
+        "pct": 38.6669
+      },
+      "greek": {
+        "clean": 73224,
+        "total": 109143,
+        "delta": 1591,
+        "pct": 67.09
+      }
+    },
+    "unionDbSha256": "6ca9cbd1f80bb602313c0100ba94e05aa1db38acaf4ff82d407194f540782018"
+  },
+  "m5CompanionDiagnosticForM6": {
+    "multipleAlertedClaimSameTarget": {
+      "totalRows": 17370,
+      "sameStrongsGroups": 7641,
+      "diffStrongsGroups": 3
+    },
+    "occupiedByClean": {
+      "total": 12053,
+      "byLanguage": {
+        "hebrew": 8900,
+        "aramaic": 49,
+        "greek": 3104
+      },
+      "cleanHasSameStrongs": 11807,
+      "cleanHasDiffStrongs": 246
+    },
+    "strongsZeroMatchesInSource": {
+      "total": 35449,
+      "byLanguage": {
+        "hebrew": 33320,
+        "aramaic": 1315,
+        "greek": 814
+      },
+      "hasExactConsonantSurfaceInVerse": 5603,
+      "hasOshbCompoundPlusMatch": 50,
+      "noSurfaceMatchInVerse": 29796
+    }
+  },
+  "remainingTrAfterM5": {
+    "totalRemainingTrAlerted": 7235,
+    "byCategory": {
+      "STRONGS_MULTI_MATCHES_IN_TR": 415,
+      "STRONGS_0_MATCHES_IN_TR": 5471,
+      "UNIQUE_STRONGS_DEFERRED_BY_GUARDS_OR_OCC": 1347,
+      "AR_SYNTACTIC": 2
+    }
+  },
+  "remainingNonTrParetoAfterM5": {
+    "totalRemainingNonTrAlerted": 180066,
+    "byLanguage": {
+      "hebrew": 148327,
+      "aramaic": 3055,
+      "greek": 28684
+    },
+    "byCategory": {
+      "EMPTY_WMS": 91,
+      "EXACT_MORPH_UNIQUE_BLOCKED_BY_ORDER_OR_OCC": 108146,
+      "EXACT_MORPH_MULTI_SAME_MORPH_IN_VERSE": 15469,
+      "STRONGS_0_MATCHES_IN_SOURCE": 35449,
+      "NULL_MORPH_UNIQUE_LEX_IN_VERSE": 9852,
+      "NULL_MORPH_MULTI_LEX_IN_VERSE": 9591,
+      "MULTI_WMS_COMPOUND": 288,
+      "PROTECTED_92_VERSE": 339,
+      "EXACT_MORPH_0_MATCHES_MORPH_DIFF": 753,
+      "AR_SYNTACTIC_ALERTED": 88
+    }
+  },
+  "byTrackAndLang": {
+    "M5A_multi_head_k2k_and_suffixed_chain": {
+      "hebrew": 763,
+      "aramaic": 10,
+      "greek": 885,
+      "total": 1658
+    },
+    "M5B_content_vso_expanded_unblock": {
+      "hebrew": 171,
+      "aramaic": 1,
+      "greek": 560,
+      "total": 732
+    },
+    "M5C_contention_winner_and_peer_isolation": {
+      "hebrew": 18,
+      "aramaic": 1,
+      "greek": 31,
+      "total": 50
+    },
+    "M5D_refined_conj_prep_witness_unblock": {
+      "hebrew": 26,
+      "aramaic": 0,
+      "greek": 115,
+      "total": 141
+    }
+  },
+  "checks": {
+    "paZeroAllTracksAndUnion": true,
+    "unmodifiedNeighborsZeroAllTracks": true,
+    "protected92IdenticalAllTracks": true,
+    "b20Pass": true,
+    "b20Summary": "311/311",
+    "automatedDatabaseAuditPass": true,
+    "automatedDatabaseAuditTail": "  ✓ [PASS] 1Thess 5:16 & Mark 12:30 Repeated-Clause Context Anti-Collision Non-Regression\n  ✓ [PASS] Scrivener TR Robinson Morphology Literal + All Derived Fields (Mark 12:30 pos 16,18,19)\n  ✓ [PASS] Holdout Batch 1 Greek Non-Regression (Luke 19:10, Rom 12:1, Eph 6:11, 1Pet 2:9) + Exod 20:13 Control\n  ✓ [PASS] Holdout Batch 2 Hebrew Lev 19:18, Deut 8:3, Josh 24:15 Non-Regression\n  ✓ [PASS] Holdout Batch 2 Hebrew Prov 16:9 Alignment & Control Exod 20:13 Untouched\n  ✓ [PASS] Holdout Batch 3 Aramaic Ezra 4:12 Qere/Peil & Zero strongs_lexicon Provenance\n  ✓ [PASS] Holdout Batch 3 Aramaic Ezra 6:14, Ezra 7:12 & Dan 2:44 Alignment Non-Regression\n\n========================================================================\n              ALL QUALITY GATE CHECKS PASSED (0 FAILURES)               \n========================================================================\n"
+  },
+  "tracks": {
+    "track1_multi_head_k2k": {
+      "trackName": "M5A_multi_head_k2k_and_suffixed_chain",
+      "diffFile": "scripts/engine_v2_0_m5_track1_multi_head_k2k_frozen_diff.jsonl",
+      "diffSha256": "6b8d66752f6bc96e96da545e6419459428926ba92c1e4b77cf74a059cb420266",
+      "rowsModified": 1658,
+      "convertedToClean": 1658,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 246127,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 56.6655,
+      "afterCompleteVerses": 4181,
+      "afterDbSha256": "6207345699283e30d99bf9a576fc18b1334326df475f0b61a998ea624d7f1767",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    },
+    "track2_content_vso_expanded": {
+      "trackName": "M5B_content_vso_expanded_unblock",
+      "diffFile": "scripts/engine_v2_0_m5_track2_content_vso_expanded_frozen_diff.jsonl",
+      "diffSha256": "7c944a6f093c2ff0003627b35f20cfc7d4373f020ab6d7de9824bd17098921bc",
+      "rowsModified": 732,
+      "convertedToClean": 732,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 245201,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 56.4523,
+      "afterCompleteVerses": 4201,
+      "afterDbSha256": "6c99a47d2c2d34850a3d9f77407740858522af43879ff24ccb1c9f5dfd93f0e5",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    },
+    "track3_contention_winner": {
+      "trackName": "M5C_contention_winner_and_peer_isolation",
+      "diffFile": "scripts/engine_v2_0_m5_track3_contention_winner_frozen_diff.jsonl",
+      "diffSha256": "71de251260abc5a68768ec2585ce2d97364dfb179be9ba05ce1adc607bbab646",
+      "rowsModified": 50,
+      "convertedToClean": 50,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 244519,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 56.2953,
+      "afterCompleteVerses": 4169,
+      "afterDbSha256": "1dc9176cad41bcbce1c7cc2804233bbfa2c59aba6baf866bd8af83a4a2becf4f",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    },
+    "track4_refined_conj_prep": {
+      "trackName": "M5D_refined_conj_prep_witness_unblock",
+      "diffFile": "scripts/engine_v2_0_m5_track4_refined_conj_prep_frozen_diff.jsonl",
+      "diffSha256": "115d260501fa02bbb0c122306262839827ae2be1407915311330b0709c9cd873",
+      "rowsModified": 141,
+      "convertedToClean": 141,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 244610,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 56.3162,
+      "afterCompleteVerses": 4169,
+      "afterDbSha256": "e3651bbf2a4f53f68c7a3bf3eaa5b349d48b527b66442f028a19c2d65589a354",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    },
+    "union_all_four": {
+      "trackName": "union_all_four",
+      "diffFile": "scripts/engine_v2_0_m5_union_frozen_diff.jsonl",
+      "diffSha256": "92f312b7d005ce8d34dc0ac9619a4c356173a173d41d4b49f31ffd2ed9080fc0",
+      "rowsModified": 2581,
+      "convertedToClean": 2581,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 247050,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 56.878,
+      "afterCompleteVerses": 4214,
+      "afterDbSha256": "6ca9cbd1f80bb602313c0100ba94e05aa1db38acaf4ff82d407194f540782018",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    }
+  }
+}

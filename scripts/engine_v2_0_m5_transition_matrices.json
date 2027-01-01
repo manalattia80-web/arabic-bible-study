@@ -1,0 +1,193 @@
+{
+  "engineVersion": "Engine v2.0 — Milestone 5 (Multi-Head k-to-k & Suffixed-Chain Unblock + Expanded Content VSO + Contention Winner + Refined Pure Arabic Conj/Prep Witness)",
+  "baseVersion": "v1.0.425+425",
+  "baseDbSha256": "e73b7b547dbc4c6fd980d415fbc3c64172ec14184ca9089cf36b9f8bd0d0bcb1",
+  "unionDbSha256": "6ca9cbd1f80bb602313c0100ba94e05aa1db38acaf4ff82d407194f540782018",
+  "matrices": {
+    "track1_multi_head_k2k": {
+      "rowsModified": 1658,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 244469,
+          "pa": 0,
+          "ap": 1658,
+          "aa": 188224
+        },
+        "lexical": {
+          "pp": 250783,
+          "pa": 0,
+          "ap": 1598,
+          "aa": 181970
+        },
+        "lemmaSurface": {
+          "pp": 247533,
+          "pa": 0,
+          "ap": 1643,
+          "aa": 185175
+        },
+        "morphology": {
+          "pp": 251323,
+          "pa": 0,
+          "ap": 1582,
+          "aa": 181446
+        },
+        "sourceLocator": {
+          "pp": 396941,
+          "pa": 0,
+          "ap": 143,
+          "aa": 37267
+        }
+      }
+    },
+    "track2_content_vso_expanded": {
+      "rowsModified": 732,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 244469,
+          "pa": 0,
+          "ap": 732,
+          "aa": 189150
+        },
+        "lexical": {
+          "pp": 250783,
+          "pa": 0,
+          "ap": 726,
+          "aa": 182842
+        },
+        "lemmaSurface": {
+          "pp": 247533,
+          "pa": 0,
+          "ap": 732,
+          "aa": 186086
+        },
+        "morphology": {
+          "pp": 251323,
+          "pa": 0,
+          "ap": 715,
+          "aa": 182313
+        },
+        "sourceLocator": {
+          "pp": 396941,
+          "pa": 0,
+          "ap": 54,
+          "aa": 37356
+        }
+      }
+    },
+    "track3_contention_winner": {
+      "rowsModified": 50,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 244469,
+          "pa": 0,
+          "ap": 50,
+          "aa": 189832
+        },
+        "lexical": {
+          "pp": 250783,
+          "pa": 0,
+          "ap": 49,
+          "aa": 183519
+        },
+        "lemmaSurface": {
+          "pp": 247533,
+          "pa": 0,
+          "ap": 50,
+          "aa": 186768
+        },
+        "morphology": {
+          "pp": 251323,
+          "pa": 0,
+          "ap": 50,
+          "aa": 182978
+        },
+        "sourceLocator": {
+          "pp": 396941,
+          "pa": 0,
+          "ap": 6,
+          "aa": 37404
+        }
+      }
+    },
+    "track4_refined_conj_prep": {
+      "rowsModified": 141,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 244469,
+          "pa": 0,
+          "ap": 141,
+          "aa": 189741
+        },
+        "lexical": {
+          "pp": 250783,
+          "pa": 0,
+          "ap": 141,
+          "aa": 183427
+        },
+        "lemmaSurface": {
+          "pp": 247533,
+          "pa": 0,
+          "ap": 141,
+          "aa": 186677
+        },
+        "morphology": {
+          "pp": 251323,
+          "pa": 0,
+          "ap": 130,
+          "aa": 182898
+        },
+        "sourceLocator": {
+          "pp": 396941,
+          "pa": 0,
+          "ap": 9,
+          "aa": 37401
+        }
+      }
+    },
+    "union_all_four": {
+      "rowsModified": 2581,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 244469,
+          "pa": 0,
+          "ap": 2581,
+          "aa": 187301
+        },
+        "lexical": {
+          "pp": 250783,
+          "pa": 0,
+          "ap": 2514,
+          "aa": 181054
+        },
+        "lemmaSurface": {
+          "pp": 247533,
+          "pa": 0,
+          "ap": 2566,
+          "aa": 184252
+        },
+        "morphology": {
+          "pp": 251323,
+          "pa": 0,
+          "ap": 2477,
+          "aa": 180551
+        },
+        "sourceLocator": {
+          "pp": 396941,
+          "pa": 0,
+          "ap": 212,
+          "aa": 37198
+        }
+      }
+    }
+  }
+}
