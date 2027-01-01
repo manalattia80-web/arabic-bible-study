@@ -3,14 +3,14 @@ name: Build GitHub APK with Verified Direct Updates
 
 on:
   push:
-    branches: ['feat/launch-auto-updates', 'feat/engine-v2-0-m2-dp']
+    branches: ['feat/launch-auto-updates', 'feat/engine-v2-0-m3']
     paths: ['mobile/**', '.github/workflows/github-apk-updates.yml']
   workflow_dispatch:
     inputs:
       build_number:
         description: 'New Android build number, greater than the installed version'
         required: true
-        default: '423'
+        default: '424'
         type: string
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
   build-verified-apk:
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '423' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '424' }}
       REQUIRE_RELEASE_SIGNING: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -54,14 +54,14 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Check database chunks (v423 SHA-256 208ea027...)
+      - name: Check database chunks (v424 SHA-256 732339f2...)
         run: |
           node scripts/assemble_db.cjs
           node scripts/verify_db_chunks_exact.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "208ea0275c5c0fa5037a0830a0f0062c44d4f72a58fec9cd4d0d08ac0448ba78" ]; then
-            echo "FATAL: DB SHA-256 drifted from promoted v423!"
+          if [ "$DB_SHA" != "732339f2831fe9feeafda689e8d34541bd978b7fc3c4937e7f4673c02543f67c" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v424!"
             exit 1
           fi
       - name: Resolve and test both distribution policies
@@ -110,7 +110,7 @@ jobs:
     needs: build-verified-apk
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '423' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '424' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -137,7 +137,7 @@ jobs:
       - name: Run Real Emulator Offline Clean-Install & Upgrade Verification
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '423' }}
+          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '424' }}
         with:
           api-level: 34
           target: google_apis
@@ -159,10 +159,10 @@ jobs:
 
   publish-github-release:
     needs: [build-verified-apk, emulator-runtime-clean-and-upgrade]
-    if: github.ref == 'refs/heads/feat/engine-v2-0-m2-dp'
+    if: github.ref == 'refs/heads/feat/engine-v2-0-m3'
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '423' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '424' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -185,11 +185,11 @@ jobs:
             gh release upload "$TAG" "$APK" "$SHA_TXT" --clobber
             gh release edit "$TAG" --draft=false --prerelease=false --latest \
               --target "$GITHUB_SHA" \
-              --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 2 — 3,119-Row Whole-Verse Monotonic DP Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v423 بترحيل دفعة Engine v2.0 — Milestone 2 المجمّدة (٣٬١١٩ سجلًا عبر محاذاة الآية الكاملة Whole-Verse Monotonic Alignment DP: ٧١٠ من DP1 + ٣٧١ من DP2 + ١٬٥٠٦ من DP3 + ٥٣٢ من DP4 بنسبة تحويل ١٠٠٪)، بزيادة +٣٬١١٩ سجلًا مستوفيًا (٢٣٤٬٣٧٤ / ٤٣٤٬٣٥١ — ٥٣٫٩٦٪ إجماليًا، العبرية ٥٢٫٤٨٪، الآرامية ٣٧٫٥٢٪، اليونانية ٥٩٫٠٤٪) و+٢٩٠ آية مكتملة (٣٬٨٤٠ آية)، مع صفر تراجع pa=0 و٢١٨/٢١٨ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٣٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 208ea0275c5c0fa5037a0830a0f0062c44d4f72a58fec9cd4d0d08ac0448ba78."
+              --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 3 — 1,686-Row TR-DP & Joint/LIS Expanded-DP Direct Update)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v424 بترحيل دفعة Engine v2.0 — Milestone 3 المجمّدة (١٬٦٨٦ سجلًا عبر DP الرتيب لـScrivener TR وفكّ الإشغال المشترك بالآية ومراسي LIS والحواف الضرورية: ٢٥٢ M3A + ٥٤٠ M3B + ٨٨٣ M3C + ١١ M3D بنسبة تحويل ١٠٠٪)، بزيادة +١٬٦٨٦ سجلًا مستوفيًا (٢٣٦٬٠٦٠ / ٤٣٤٬٣٥١ — ٥٤٫٣٥٪ إجماليًا، العبرية ٥٢٫٥٨٪، الآرامية ٣٧٫٥٢٪، اليونانية ٦٠٫٣١٪ متجاوزةً ٦٠٪!) و+٢٥١ آية مكتملة (٤٬٠٩١ آية متجاوزةً ٤٬٠٠٠ آية!)، مع صفر تراجع pa=0 و٢٢١/٢٢١ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٤٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 732339f2831fe9feeafda689e8d34541bd978b7fc3c4937e7f4673c02543f67c."
           else
             gh release create "$TAG" "$APK" "$SHA_TXT" \
               --target "$GITHUB_SHA" \
-              --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 2 — 3,119-Row Whole-Verse Monotonic DP Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v423 بترحيل دفعة Engine v2.0 — Milestone 2 المجمّدة (٣٬١١٩ سجلًا عبر محاذاة الآية الكاملة Whole-Verse Monotonic Alignment DP: ٧١٠ من DP1 + ٣٧١ من DP2 + ١٬٥٠٦ من DP3 + ٥٣٢ من DP4 بنسبة تحويل ١٠٠٪)، بزيادة +٣٬١١٩ سجلًا مستوفيًا (٢٣٤٬٣٧٤ / ٤٣٤٬٣٥١ — ٥٣٫٩٦٪ إجماليًا، العبرية ٥٢٫٤٨٪، الآرامية ٣٧٫٥٢٪، اليونانية ٥٩٫٠٤٪) و+٢٩٠ آية مكتملة (٣٬٨٤٠ آية)، مع صفر تراجع pa=0 و٢١٨/٢١٨ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٣٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 208ea0275c5c0fa5037a0830a0f0062c44d4f72a58fec9cd4d0d08ac0448ba78."
+              --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 3 — 1,686-Row TR-DP & Joint/LIS Expanded-DP Direct Update)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v424 بترحيل دفعة Engine v2.0 — Milestone 3 المجمّدة (١٬٦٨٦ سجلًا عبر DP الرتيب لـScrivener TR وفكّ الإشغال المشترك بالآية ومراسي LIS والحواف الضرورية: ٢٥٢ M3A + ٥٤٠ M3B + ٨٨٣ M3C + ١١ M3D بنسبة تحويل ١٠٠٪)، بزيادة +١٬٦٨٦ سجلًا مستوفيًا (٢٣٦٬٠٦٠ / ٤٣٤٬٣٥١ — ٥٤٫٣٥٪ إجماليًا، العبرية ٥٢٫٥٨٪، الآرامية ٣٧٫٥٢٪، اليونانية ٦٠٫٣١٪ متجاوزةً ٦٠٪!) و+٢٥١ آية مكتملة (٤٬٠٩١ آية متجاوزةً ٤٬٠٠٠ آية!)، مع صفر تراجع pa=0 و٢٢١/٢٢١ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٤٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 732339f2831fe9feeafda689e8d34541bd978b7fc3c4937e7f4673c02543f67c."
           fi

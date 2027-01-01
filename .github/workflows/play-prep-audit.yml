@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 jobs:
-  build-and-verify-play-v423:
+  build-and-verify-play-v424:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -82,14 +82,14 @@ jobs:
           fi
           echo "REQUIRE_RELEASE_SIGNING=true" >> "$GITHUB_ENV"
 
-      - name: Verify Promoted v423 DB Chunks (SHA-256 208ea027...)
+      - name: Verify Promoted v424 DB Chunks (SHA-256 732339f2...)
         run: |
           node scripts/assemble_db.cjs
           node scripts/verify_db_chunks_exact.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "208ea0275c5c0fa5037a0830a0f0062c44d4f72a58fec9cd4d0d08ac0448ba78" ]; then
-            echo "FATAL: DB SHA-256 drifted from promoted v423!"
+          if [ "$DB_SHA" != "732339f2831fe9feeafda689e8d34541bd978b7fc3c4937e7f4673c02543f67c" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v424!"
             exit 1
           fi
 
@@ -107,64 +107,64 @@ jobs:
           flutter analyze --no-fatal-warnings --no-fatal-infos
           flutter test --dart-define=DISABLE_AUTO_UPDATE=true
 
-      - name: Build Play-Ready AAB & APK (v1.0.423+423, API 36, DISABLE_AUTO_UPDATE=true, Offline Bundled Fonts)
+      - name: Build Play-Ready AAB & APK (v1.0.424+424, API 36, DISABLE_AUTO_UPDATE=true, Offline Bundled Fonts)
         working-directory: ./mobile
         run: |
           flutter build appbundle --release --no-tree-shake-icons \
-            --build-name=1.0.423 --build-number=423 \
-            --dart-define=APP_BUILD_NUMBER=423 \
+            --build-name=1.0.424 --build-number=424 \
+            --dart-define=APP_BUILD_NUMBER=424 \
             --dart-define=DISABLE_AUTO_UPDATE=true
           flutter build apk --release --no-tree-shake-icons \
-            --build-name=1.0.423 --build-number=423 \
-            --dart-define=APP_BUILD_NUMBER=423 \
+            --build-name=1.0.424 --build-number=424 \
+            --dart-define=APP_BUILD_NUMBER=424 \
             --dart-define=DISABLE_AUTO_UPDATE=true
-          cp build/app/outputs/bundle/release/app-release.aab ../play-store-bundle-v423.aab
-          cp build/app/outputs/flutter-apk/app-release.apk ../arabic-bible-study-v423.apk
-          ls -lh ../play-store-bundle-v423.aab ../arabic-bible-study-v423.apk
-          sha256sum ../play-store-bundle-v423.aab ../arabic-bible-study-v423.apk
+          cp build/app/outputs/bundle/release/app-release.aab ../play-store-bundle-v424.aab
+          cp build/app/outputs/flutter-apk/app-release.apk ../arabic-bible-study-v424.apk
+          ls -lh ../play-store-bundle-v424.aab ../arabic-bible-study-v424.apk
+          sha256sum ../play-store-bundle-v424.aab ../arabic-bible-study-v424.apk
 
-      - name: Verify Compressed APK Chunks Reassemble Bitwise to v423 DB
-        run: node scripts/verify_apk_asset_integrity.cjs arabic-bible-study-v423.apk
+      - name: Verify Compressed APK Chunks Reassemble Bitwise to v424 DB
+        run: node scripts/verify_apk_asset_integrity.cjs arabic-bible-study-v424.apk
 
       - name: Full Play Store Readiness Verification (bundletool 1.18.3, API 36, 16KB ELF & ZIP)
         run: |
           curl -sSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
 
-          echo "=== PLAY PREP v423 REPORT (SIGNING_MODE=$SIGNING_MODE) ==="
-          stat -c "v423_aab_bytes=%s" play-store-bundle-v423.aab
-          stat -c "v423_apk_bytes=%s" arabic-bible-study-v423.apk
+          echo "=== PLAY PREP v424 REPORT (SIGNING_MODE=$SIGNING_MODE) ==="
+          stat -c "v424_aab_bytes=%s" play-store-bundle-v424.aab
+          stat -c "v424_apk_bytes=%s" arabic-bible-study-v424.apk
 
-          java -jar bundletool.jar validate --bundle=play-store-bundle-v423.aab | tail -n 10
+          java -jar bundletool.jar validate --bundle=play-store-bundle-v424.aab | tail -n 10
           java -jar bundletool.jar build-apks \
-            --bundle=play-store-bundle-v423.aab \
-            --output=v423_splits.apks \
+            --bundle=play-store-bundle-v424.aab \
+            --output=v424_splits.apks \
             --ks="$ANDROID_KEYSTORE_PATH" \
             --ks-pass="pass:$ANDROID_KEYSTORE_PASSWORD" \
             --ks-key-alias="$ANDROID_KEY_ALIAS" \
             --key-pass="pass:$ANDROID_KEY_PASSWORD"
-          java -jar bundletool.jar get-size total --apks=v423_splits.apks
-          java -jar bundletool.jar get-size total --apks=v423_splits.apks --dimensions=ABI
+          java -jar bundletool.jar get-size total --apks=v424_splits.apks
+          java -jar bundletool.jar get-size total --apks=v424_splits.apks --dimensions=ABI
 
-          mkdir -p extracted_v423
-          unzip -q v423_splits.apks -d extracted_v423
+          mkdir -p extracted_v424
+          unzip -q v424_splits.apks -d extracted_v424
           BT_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools/36.0.0"
 
-          "$BT_DIR/aapt2" dump badging extracted_v423/splits/base-master.apk | head -n 25
-          "$BT_DIR/zipalign" -c -P 16 -v 4 extracted_v423/splits/base-arm64_v8a.apk
-          "$BT_DIR/zipalign" -c -P 16 -v 4 arabic-bible-study-v423.apk
-          "$BT_DIR/apksigner" verify --verbose --print-certs arabic-bible-study-v423.apk | head -n 10
+          "$BT_DIR/aapt2" dump badging extracted_v424/splits/base-master.apk | head -n 25
+          "$BT_DIR/zipalign" -c -P 16 -v 4 extracted_v424/splits/base-arm64_v8a.apk
+          "$BT_DIR/zipalign" -c -P 16 -v 4 arabic-bible-study-v424.apk
+          "$BT_DIR/apksigner" verify --verbose --print-certs arabic-bible-study-v424.apk | head -n 10
           if [ "$SIGNING_MODE" = "PLAY_SECRETS" ]; then
-            if "$BT_DIR/apksigner" verify --print-certs arabic-bible-study-v423.apk | grep -q "CI Ephemeral Verification"; then
+            if "$BT_DIR/apksigner" verify --print-certs arabic-bible-study-v424.apk | grep -q "CI Ephemeral Verification"; then
               echo "FATAL: PLAY_SECRETS build must NEVER be signed with CI Ephemeral Verification!"
               exit 1
             fi
             echo "Confirmed: Signed with private Play Upload Keystore (non-ephemeral)."
           fi
 
-          mkdir -p v423_libs
-          unzip -q play-store-bundle-v423.aab "base/lib/*" -d v423_libs
+          mkdir -p v424_libs
+          unzip -q play-store-bundle-v424.aab "base/lib/*" -d v424_libs
           FAIL_16K=0
-          for so in $(find v423_libs -name "*.so" | sort); do
+          for so in $(find v424_libs -name "*.so" | sort); do
             aligns=$(readelf -lW "$so" | awk '$1=="LOAD" {print $NF}' | sort -u | tr '\n' ' ')
             echo "  $so -> LOAD Align: $aligns"
             if echo "$so" | grep -qE "arm64-v8a|x86_64"; then
@@ -180,16 +180,16 @@ jobs:
           if [ "$FAIL_16K" -ne 0 ]; then exit 1; fi
           echo "ALL 64-bit native libraries verified 16KB ELF aligned!"
 
-      - name: Upload Play-Ready v423 AAB & APK Artifacts
+      - name: Upload Play-Ready v424 AAB & APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: play-internal-prep-v1.0.423
+          name: play-internal-prep-v1.0.424
           path: |
-            play-store-bundle-v423.aab
-            arabic-bible-study-v423.apk
+            play-store-bundle-v424.aab
+            arabic-bible-study-v424.apk
 
   emulator-runtime-clean-and-upgrade:
-    needs: build-and-verify-play-v423
+    needs: build-and-verify-play-v424
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -198,7 +198,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: play-internal-prep-v1.0.423
+          name: play-internal-prep-v1.0.424
           path: artifacts
 
       - name: Enable KVM for Android Emulator
@@ -224,6 +224,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: emulator-runtime-evidence-v1.0.423
+          name: emulator-runtime-evidence-v1.0.424
           if-no-files-found: warn
           path: emulator_evidence/
