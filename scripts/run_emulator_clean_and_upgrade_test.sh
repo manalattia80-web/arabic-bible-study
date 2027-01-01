@@ -46,7 +46,7 @@ echo "=== TEST A: CLEAN INSTALL OFFLINE (v1.0.425 Compressed .dat Assembly) ==="
 adb shell svc wifi disable
 adb shell svc data disable
 adb logcat -c
-adb install artifacts/arabic-bible-study-v425.apk
+adb install --no-incremental artifacts/arabic-bible-study-v425.apk
 adb shell am start -n "$PKG/.MainActivity"
 
 READY=0
@@ -97,10 +97,10 @@ curl -sSL -o /tmp/v382.apk https://github.com/manalattia80-web/arabic-bible-stud
 keytool -genkeypair -v -keystore /tmp/upg_test.jks -storepass testpass123 -keypass testpass123 \
   -alias upgtest -keyalg RSA -keysize 2048 -validity 1 \
   -dname "CN=Emulator Upgrade Test" >/dev/null 2>&1
-"$BT_DIR/apksigner" sign --ks /tmp/upg_test.jks --ks-pass pass:testpass123 --key-pass pass:testpass123 --ks-key-alias upgtest --out /tmp/v382_resigned.apk /tmp/v382.apk
-"$BT_DIR/apksigner" sign --ks /tmp/upg_test.jks --ks-pass pass:testpass123 --key-pass pass:testpass123 --ks-key-alias upgtest --out /tmp/v425_resigned.apk artifacts/arabic-bible-study-v425.apk
+"$BT_DIR/apksigner" sign --v4-signing-enabled false --ks /tmp/upg_test.jks --ks-pass pass:testpass123 --key-pass pass:testpass123 --ks-key-alias upgtest --out /tmp/v382_resigned.apk /tmp/v382.apk
+"$BT_DIR/apksigner" sign --v4-signing-enabled false --ks /tmp/upg_test.jks --ks-pass pass:testpass123 --key-pass pass:testpass123 --ks-key-alias upgtest --out /tmp/v425_resigned.apk artifacts/arabic-bible-study-v425.apk
 
-adb install /tmp/v382_resigned.apk
+adb install --no-incremental /tmp/v382_resigned.apk
 adb shell am start -n "$PKG/.MainActivity"
 READY_382=0
 SZ=0
@@ -134,7 +134,7 @@ adb shell "chown $OWNER $PREFS_FILE && chmod 660 $PREFS_FILE && restorecon $PREF
 
 echo "Upgrading in-place v382 -> v425 while OFFLINE (expecting DB migration 382 -> 425)..."
 adb logcat -c
-adb install -r /tmp/v425_resigned.apk
+adb install --no-incremental -r /tmp/v425_resigned.apk
 VER_CODE=$(adb shell dumpsys package "$PKG" | grep "versionCode=" | head -n 1 | tr -d '\r')
 echo "Post-upgrade package: $VER_CODE"
 EXPECTED_VER_CODE="${EXPECTED_APP_VERSION_CODE:-425}"
@@ -279,8 +279,8 @@ keytool -genkeypair -v -keystore /tmp/keyB.jks -storepass passB123 -keypass pass
   -alias keyb -keyalg RSA -keysize 2048 -validity 1 \
   -dname "CN=New Play Upload Key B" >/dev/null 2>&1
 
-"$BT_DIR/apksigner" sign --ks /tmp/keyA.jks --ks-pass pass:passA123 --key-pass pass:passA123 --ks-key-alias keya --out /tmp/v425_keyA.apk artifacts/arabic-bible-study-v425.apk
-"$BT_DIR/apksigner" sign --ks /tmp/keyB.jks --ks-pass pass:passB123 --key-pass pass:passB123 --ks-key-alias keyb --out /tmp/v425_keyB.apk artifacts/arabic-bible-study-v425.apk
+"$BT_DIR/apksigner" sign --v4-signing-enabled false --ks /tmp/keyA.jks --ks-pass pass:passA123 --key-pass pass:passA123 --ks-key-alias keya --out /tmp/v425_keyA.apk artifacts/arabic-bible-study-v425.apk
+"$BT_DIR/apksigner" sign --v4-signing-enabled false --ks /tmp/keyB.jks --ks-pass pass:passB123 --key-pass pass:passB123 --ks-key-alias keyb --out /tmp/v425_keyB.apk artifacts/arabic-bible-study-v425.apk
 
 CERT_A=$("$BT_DIR/apksigner" verify --print-certs /tmp/v425_keyA.apk | awk '/certificate SHA-256/ && !done {print; done=1}')
 CERT_B=$("$BT_DIR/apksigner" verify --print-certs /tmp/v425_keyB.apk | awk '/certificate SHA-256/ && !done {print; done=1}')
@@ -292,7 +292,7 @@ if [ -z "$CERT_A" ] || [ -z "$CERT_B" ] || [ "$CERT_A" = "$CERT_B" ]; then
 fi
 
 echo "Installing Key A app and assembling DB offline..."
-adb install /tmp/v425_keyA.apk
+adb install --no-incremental /tmp/v425_keyA.apk
 adb shell am start -n "$PKG/.MainActivity"
 READY_A=0
 SZ=0
@@ -347,7 +347,7 @@ echo "$EXPORT_LOG" | grep -qF '"recent_search_queries":["المحبة","الإي
 
 # Step 2: Confirm Android blocks in-place upgrade from Key A -> Key B
 echo "Verifying Android blocks in-place upgrade across different signing keys..."
-if adb install -r /tmp/v425_keyB.apk >/tmp/cross_sign_err.txt 2>&1; then
+if adb install --no-incremental -r /tmp/v425_keyB.apk >/tmp/cross_sign_err.txt 2>&1; then
   echo "FATAL: Expected INSTALL_FAILED_UPDATE_INCOMPATIBLE across different keys!"
   exit 1
 fi
@@ -359,7 +359,7 @@ echo "Confirmed: Android blocked cross-signature in-place upgrade as expected."
 echo "Uninstalling Key A app and performing clean offline install of Key B app..."
 adb uninstall "$PKG"
 adb logcat -c
-adb install /tmp/v425_keyB.apk
+adb install --no-incremental /tmp/v425_keyB.apk
 adb shell am start -n "$PKG/.MainActivity"
 
 READY_B=0
