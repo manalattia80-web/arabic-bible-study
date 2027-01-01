@@ -134,7 +134,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run Real Emulator Offline Clean-Install & Upgrade Verification
+      - name: Run Real Emulator Offline Clean-Install & Upgrade Verification (v424 -> v425)
         uses: reactivecircus/android-emulator-runner@v2
         env:
           EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '425' }}

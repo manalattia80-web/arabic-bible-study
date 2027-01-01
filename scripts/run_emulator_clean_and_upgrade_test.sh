@@ -4,7 +4,7 @@ set -euo pipefail
 sudo apt-get update -qq && sudo apt-get install -y -qq sqlite3
 BT_DIR=$(ls -d "${ANDROID_SDK_ROOT:-$ANDROID_HOME}"/build-tools/* | sort -V | tail -n 1)
 PKG="com.arabicbible.study"
-OLD_DB_FILE="/data/data/$PKG/databases/bible_study_v382.db"
+OLD_DB_FILE="/data/data/$PKG/databases/bible_study_v424.db"
 DB_FILE="/data/data/$PKG/databases/bible_study_v425.db"
 PREFS_FILE="/data/data/$PKG/shared_prefs/FlutterSharedPreferences.xml"
 EVIDENCE_DIR="emulator_evidence"
@@ -13,6 +13,13 @@ mkdir -p "$EVIDENCE_DIR"
 capture_evidence() {
   local rc=$?
   echo "Capturing emulator evidence (exit_code=$rc) into $EVIDENCE_DIR/ ..."
+  if [ "$rc" -ne 0 ]; then
+    echo "--- DIAGNOSTIC DUMP ON FAILURE (rc=$rc) ---"
+    adb shell "ls -lh /data/data/$PKG/databases/ 2>/dev/null || true" || true
+    adb shell "cat $PREFS_FILE 2>/dev/null || true" || true
+    adb logcat -d -s flutter | tail -n 30 || true
+    echo "--- END DIAGNOSTIC DUMP ---"
+  fi
   adb logcat -d > "$EVIDENCE_DIR/logcat.txt" 2>&1 || true
   adb exec-out screencap -p > "$EVIDENCE_DIR/screen.png" 2>/dev/null || true
   adb shell uiautomator dump /sdcard/ui_final.xml >/dev/null 2>&1 || true
@@ -88,40 +95,40 @@ fi
 assert_no_offline_font_errors "TEST A (clean install)"
 echo "TEST A (Clean Install Offline): PASSED!"
 
-echo "=== TEST B: IN-PLACE UPGRADE OVER v382 WITH DB MIGRATION (382 -> 425) & PREFERENCE PRESERVATION (OFFLINE) ==="
+echo "=== TEST B: IN-PLACE UPGRADE OVER v424 WITH DB MIGRATION (424 -> 425) & PREFERENCE PRESERVATION (OFFLINE) ==="
 adb uninstall "$PKG"
 rm -f /tmp/clean_v425.db
-curl -sSL -o /tmp/v382.apk https://github.com/manalattia80-web/arabic-bible-study/releases/download/v1.0.382/arabic-bible-study-app.apk
+curl -sSL -o /tmp/v424.apk https://github.com/manalattia80-web/arabic-bible-study/releases/download/v1.0.424/arabic-bible-study-v424.apk
 
-# Re-sign both v382 and v425 with a shared ephemeral test keystore to simulate Play-signed in-place upgrade
+# Re-sign both v424 and v425 with a shared ephemeral test keystore to simulate Play-signed in-place upgrade
 keytool -genkeypair -v -keystore /tmp/upg_test.jks -storepass testpass123 -keypass testpass123 \
   -alias upgtest -keyalg RSA -keysize 2048 -validity 1 \
   -dname "CN=Emulator Upgrade Test" >/dev/null 2>&1
-"$BT_DIR/apksigner" sign --v4-signing-enabled false --ks /tmp/upg_test.jks --ks-pass pass:testpass123 --key-pass pass:testpass123 --ks-key-alias upgtest --out /tmp/v382_resigned.apk /tmp/v382.apk
+"$BT_DIR/apksigner" sign --v4-signing-enabled false --ks /tmp/upg_test.jks --ks-pass pass:testpass123 --key-pass pass:testpass123 --ks-key-alias upgtest --out /tmp/v424_resigned.apk /tmp/v424.apk
 "$BT_DIR/apksigner" sign --v4-signing-enabled false --ks /tmp/upg_test.jks --ks-pass pass:testpass123 --key-pass pass:testpass123 --ks-key-alias upgtest --out /tmp/v425_resigned.apk artifacts/arabic-bible-study-v425.apk
 
-adb install --no-incremental /tmp/v382_resigned.apk
+adb install --no-incremental /tmp/v424_resigned.apk
 adb shell am start -n "$PKG/.MainActivity"
-READY_382=0
+READY_424=0
 SZ=0
 for i in $(seq 1 60); do
   SZ=$(adb shell "stat -c %s $OLD_DB_FILE 2>/dev/null || echo 0" | tr -d '\r\n')
-  if [ "$SZ" -ge 365425448 ]; then
-    echo "v382 baseline assembled bible_study_v382.db ($SZ bytes) in $((i*2))s."
-    READY_382=1
+  if [ "$SZ" -ge 374000000 ]; then
+    echo "v424 baseline assembled bible_study_v424.db ($SZ bytes) in $((i*2))s."
+    READY_424=1
     break
   fi
   sleep 2
 done
-[ "$READY_382" -eq 1 ]
+[ "$READY_424" -eq 1 ]
 sleep 3
 adb shell am force-stop "$PKG"
 
-# Seed the ACTUAL app preference keys (is_dark_mode + recent_search_queries + db_version=382)
+# Seed the ACTUAL app preference keys (is_dark_mode + recent_search_queries + db_version=424)
 cat <<'XML' > /tmp/FlutterSharedPreferences.xml
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
-    <long name="flutter.db_version" value="382" />
+    <long name="flutter.db_version" value="424" />
     <boolean name="flutter.is_dark_mode" value="true" />
     <string name="flutter.recent_search_queries">VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIGxpc3Qu!["المحبة","الإيمان"]</string>
 </map>
@@ -132,7 +139,7 @@ adb shell "mkdir -p /data/data/$PKG/shared_prefs"
 adb push /tmp/FlutterSharedPreferences.xml "$PREFS_FILE" >/dev/null
 adb shell "chown $OWNER $PREFS_FILE && chmod 660 $PREFS_FILE && restorecon $PREFS_FILE"
 
-echo "Upgrading in-place v382 -> v425 while OFFLINE (expecting DB migration 382 -> 425)..."
+echo "Upgrading in-place v424 -> v425 while OFFLINE (expecting DB migration 424 -> 425)..."
 adb logcat -c
 adb install --no-incremental -r /tmp/v425_resigned.apk
 VER_CODE=$(adb shell dumpsys package "$PKG" | grep "versionCode=" | head -n 1 | tr -d '\r')
@@ -148,7 +155,7 @@ SZ_AFTER=0
 for i in $(seq 1 60); do
   SZ_AFTER=$(adb shell "stat -c %s $DB_FILE 2>/dev/null || echo 0" | tr -d '\r\n')
   if [ "$SZ_AFTER" -ge 365973504 ]; then
-    echo "Upgrade v382 -> v425 assembled bible_study_v425.db ($SZ_AFTER bytes) in $((i*2))s while OFFLINE!"
+    echo "Upgrade v424 -> v425 assembled bible_study_v425.db ($SZ_AFTER bytes) in $((i*2))s while OFFLINE!"
     READY_UPG=1
     break
   fi
@@ -202,7 +209,7 @@ if adb logcat -d | grep -q "FATAL EXCEPTION"; then
   exit 1
 fi
 assert_no_offline_font_errors "TEST B (upgrade)"
-echo "TEST B (Upgrade Over v382 Offline With DB Migration 382->425 & Preference Preservation): PASSED!"
+echo "TEST B (Upgrade Over v424 Offline With DB Migration 424->425 & Preference Preservation): PASSED!"
 
 echo "TEST C: CROSS-SIGNATURE REAL JSON EXPORT & IMPORT (KEY A -> UNINSTALL -> KEY B -> UI RESTORE -> COLD RESTART, OFFLINE)"
 tap_ui_label() {
