@@ -3,14 +3,14 @@ name: Build GitHub APK with Verified Direct Updates
 
 on:
   push:
-    branches: ['feat/launch-auto-updates', 'feat/engine-v2-0-m5']
+    branches: ['feat/launch-auto-updates', 'feat/engine-v2-0-m6']
     paths: ['mobile/**', '.github/workflows/github-apk-updates.yml']
   workflow_dispatch:
     inputs:
       build_number:
         description: 'New Android build number, greater than the installed version'
         required: true
-        default: '426'
+        default: '427'
         type: string
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
   build-verified-apk:
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '426' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '427' }}
       REQUIRE_RELEASE_SIGNING: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -54,14 +54,14 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Check database chunks (v426 SHA-256 6ca9cbd1...)
+      - name: Check database chunks (v427 SHA-256 9fba816b...)
         run: |
           node scripts/assemble_db.cjs
           node scripts/verify_db_chunks_exact.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "6ca9cbd1f80bb602313c0100ba94e05aa1db38acaf4ff82d407194f540782018" ]; then
-            echo "FATAL: DB SHA-256 drifted from promoted v426!"
+          if [ "$DB_SHA" != "9fba816b04e9f2452b63e3b8c28f80e050d52e391a140e668ad539fc21fa0468" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v427!"
             exit 1
           fi
       - name: Resolve and test both distribution policies
@@ -110,7 +110,7 @@ jobs:
     needs: build-verified-apk
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '426' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '427' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -134,10 +134,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run Real Emulator Offline Clean-Install & Upgrade Verification (v425 -> v426)
+      - name: Run Real Emulator Offline Clean-Install & Upgrade Verification (v426 -> v427)
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '426' }}
+          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '427' }}
         with:
           api-level: 34
           target: google_apis
@@ -159,10 +159,10 @@ jobs:
 
   publish-github-release:
     needs: [build-verified-apk, emulator-runtime-clean-and-upgrade]
-    if: github.ref == 'refs/heads/feat/engine-v2-0-m5'
+    if: github.ref == 'refs/heads/feat/engine-v2-0-m6'
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '426' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '427' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -174,7 +174,7 @@ jobs:
           name: github-direct-apk-v${{ env.BUILD_NUMBER }}
           path: release_assets
 
-      - name: Publish Verified GitHub Release v1.0.426 (Normal Release, Same Tested APK, No Rebuild)
+      - name: Publish Verified GitHub Release v1.0.427 (Normal Release, Same Tested APK, No Rebuild)
         run: |
           TAG="v1.0.${BUILD_NUMBER}"
           APK="release_assets/arabic-bible-study-v${BUILD_NUMBER}.apk"
@@ -185,11 +185,11 @@ jobs:
             gh release upload "$TAG" "$APK" "$SHA_TXT" --clobber
             gh release edit "$TAG" --draft=false --prerelease=false --latest \
               --target "$GITHUB_SHA" \
-              --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 5 — 2,581-Row Multi-Head k2k & VSO Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v426 بترحيل دفعة Engine v2.0 — Milestone 5 المجمّدة (٢٬٥٨١ سجلًا عبر فكّ سلاسل التطابق المتعدد k-to-k والسوابق المتصلة وتوسيع الانقلابات الدلالية VSO وحسم التنازع وشواهد حروف العطف والجر العربية الصرفة: ١٬٦٥٨ M5A + ٧٣٢ M5B + ٥٠ M5C + ١٤١ M5D بنسبة تحويل ١٠٠٪)، بزيادة +٢٬٥٨١ سجلًا مستوفيًا (٢٤٧٬٠٥٠ / ٤٣٤٬٣٥١ — ٥٦٫٨٨٪ إجماليًا، العبرية ٥٣٫٦٨٪، الآرامية ٣٨٫٦٧٪، اليونانية ٦٧٫٠٩٪) و+٤٥ آية مكتملة (٤٬٢١٤ آية)، مع صفر تراجع pa=0 و٢٢٧/٢٢٧ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٦٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 6ca9cbd1f80bb602313c0100ba94e05aa1db38acaf4ff82d407194f540782018."
+              --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 6 — 1,099-Row Canonical Strong's & Multi-Morph Direct Update)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v427 بترحيل دفعة Engine v2.0 — Milestone 6 المجمّدة (١٬٠٩٩ سجلًا عبر استرداد متغيرات سترونغ القانونية وحسم التطابق الصرفي المتعدد وفكّ المحجوز ببديل نظيف وسلاسل NULL_MORPH: ٢٩٩ M6A + ٢٢٣ M6B + ٥١ M6C + ٥٢٦ M6D بنسبة تحويل ١٠٠٪)، بزيادة +١٬٠٩٩ سجلًا مستوفيًا (٢٤٨٬١٤٩ / ٤٣٤٬٣٥١ — ٥٧٫١٣٪ إجماليًا، العبرية ٥٣٫٩١٪، الآرامية ٣٩٫٢٧٪، اليونانية ٦٧٫٤١٪) و+٤٤ آية مكتملة (٤٬٢٥٨ آية)، مع صفر تراجع pa=0 و٢٣٠/٢٣٠ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٧٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 9fba816b04e9f2452b63e3b8c28f80e050d52e391a140e668ad539fc21fa0468."
           else
             gh release create "$TAG" "$APK" "$SHA_TXT" \
               --target "$GITHUB_SHA" \
-              --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 5 — 2,581-Row Multi-Head k2k & VSO Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v426 بترحيل دفعة Engine v2.0 — Milestone 5 المجمّدة (٢٬٥٨١ سجلًا عبر فكّ سلاسل التطابق المتعدد k-to-k والسوابق المتصلة وتوسيع الانقلابات الدلالية VSO وحسم التنازع وشواهد حروف العطف والجر العربية الصرفة: ١٬٦٥٨ M5A + ٧٣٢ M5B + ٥٠ M5C + ١٤١ M5D بنسبة تحويل ١٠٠٪)، بزيادة +٢٬٥٨١ سجلًا مستوفيًا (٢٤٧٬٠٥٠ / ٤٣٤٬٣٥١ — ٥٦٫٨٨٪ إجماليًا، العبرية ٥٣٫٦٨٪، الآرامية ٣٨٫٦٧٪، اليونانية ٦٧٫٠٩٪) و+٤٥ آية مكتملة (٤٬٢١٤ آية)، مع صفر تراجع pa=0 و٢٢٧/٢٢٧ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٦٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 6ca9cbd1f80bb602313c0100ba94e05aa1db38acaf4ff82d407194f540782018."
+              --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 6 — 1,099-Row Canonical Strong's & Multi-Morph Direct Update)" \
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v427 بترحيل دفعة Engine v2.0 — Milestone 6 المجمّدة (١٬٠٩٩ سجلًا عبر استرداد متغيرات سترونغ القانونية وحسم التطابق الصرفي المتعدد وفكّ المحجوز ببديل نظيف وسلاسل NULL_MORPH: ٢٩٩ M6A + ٢٢٣ M6B + ٥١ M6C + ٥٢٦ M6D بنسبة تحويل ١٠٠٪)، بزيادة +١٬٠٩٩ سجلًا مستوفيًا (٢٤٨٬١٤٩ / ٤٣٤٬٣٥١ — ٥٧٫١٣٪ إجماليًا، العبرية ٥٣٫٩١٪، الآرامية ٣٩٫٢٧٪، اليونانية ٦٧٫٤١٪) و+٤٤ آية مكتملة (٤٬٢٥٨ آية)، مع صفر تراجع pa=0 و٢٣٠/٢٣٠ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٧٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 9fba816b04e9f2452b63e3b8c28f80e050d52e391a140e668ad539fc21fa0468."
           fi
