@@ -3,14 +3,14 @@ name: Build GitHub APK with Verified Direct Updates
 
 on:
   push:
-    branches: ['feat/launch-auto-updates', 'feat/engine-v2-0-m3']
+    branches: ['feat/launch-auto-updates', 'feat/engine-v2-0-m4']
     paths: ['mobile/**', '.github/workflows/github-apk-updates.yml']
   workflow_dispatch:
     inputs:
       build_number:
         description: 'New Android build number, greater than the installed version'
         required: true
-        default: '424'
+        default: '425'
         type: string
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
   build-verified-apk:
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '424' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '425' }}
       REQUIRE_RELEASE_SIGNING: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -54,14 +54,14 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
-      - name: Check database chunks (v424 SHA-256 732339f2...)
+      - name: Check database chunks (v425 SHA-256 e73b7b54...)
         run: |
           node scripts/assemble_db.cjs
           node scripts/verify_db_chunks_exact.cjs
           DB_SHA=$(sha256sum mobile/assets/bible_study.db | awk '{print $1}')
           echo "Assembled DB SHA-256: $DB_SHA"
-          if [ "$DB_SHA" != "732339f2831fe9feeafda689e8d34541bd978b7fc3c4937e7f4673c02543f67c" ]; then
-            echo "FATAL: DB SHA-256 drifted from promoted v424!"
+          if [ "$DB_SHA" != "e73b7b547dbc4c6fd980d415fbc3c64172ec14184ca9089cf36b9f8bd0d0bcb1" ]; then
+            echo "FATAL: DB SHA-256 drifted from promoted v425!"
             exit 1
           fi
       - name: Resolve and test both distribution policies
@@ -110,7 +110,7 @@ jobs:
     needs: build-verified-apk
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '424' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '425' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -137,7 +137,7 @@ jobs:
       - name: Run Real Emulator Offline Clean-Install & Upgrade Verification
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '424' }}
+          EXPECTED_APP_VERSION_CODE: ${{ inputs.build_number || '425' }}
         with:
           api-level: 34
           target: google_apis
@@ -159,10 +159,10 @@ jobs:
 
   publish-github-release:
     needs: [build-verified-apk, emulator-runtime-clean-and-upgrade]
-    if: github.ref == 'refs/heads/feat/engine-v2-0-m3'
+    if: github.ref == 'refs/heads/feat/engine-v2-0-m4'
     runs-on: ubuntu-latest
     env:
-      BUILD_NUMBER: ${{ inputs.build_number || '424' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '425' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -186,10 +186,10 @@ jobs:
             gh release edit "$TAG" --draft=false --prerelease=false --latest \
               --target "$GITHUB_SHA" \
               --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 3 — 1,686-Row TR-DP & Joint/LIS Expanded-DP Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v424 بترحيل دفعة Engine v2.0 — Milestone 3 المجمّدة (١٬٦٨٦ سجلًا عبر DP الرتيب لـScrivener TR وفكّ الإشغال المشترك بالآية ومراسي LIS والحواف الضرورية: ٢٥٢ M3A + ٥٤٠ M3B + ٨٨٣ M3C + ١١ M3D بنسبة تحويل ١٠٠٪)، بزيادة +١٬٦٨٦ سجلًا مستوفيًا (٢٣٦٬٠٦٠ / ٤٣٤٬٣٥١ — ٥٤٫٣٥٪ إجماليًا، العبرية ٥٢٫٥٨٪، الآرامية ٣٧٫٥٢٪، اليونانية ٦٠٫٣١٪ متجاوزةً ٦٠٪!) و+٢٥١ آية مكتملة (٤٬٠٩١ آية متجاوزةً ٤٬٠٠٠ آية!)، مع صفر تراجع pa=0 و٢٢١/٢٢١ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٤٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 732339f2831fe9feeafda689e8d34541bd978b7fc3c4937e7f4673c02543f67c."
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v425 بترحيل دفعة Engine v2.0 — Milestone 3 المجمّدة (١٬٦٨٦ سجلًا عبر DP الرتيب لـScrivener TR وفكّ الإشغال المشترك بالآية ومراسي LIS والحواف الضرورية: ٢٥٢ M3A + ٥٤٠ M3B + ٨٨٣ M3C + ١١ M3D بنسبة تحويل ١٠٠٪)، بزيادة +١٬٦٨٦ سجلًا مستوفيًا (٢٣٦٬٠٦٠ / ٤٣٤٬٣٥١ — ٥٤٫٣٥٪ إجماليًا، العبرية ٥٢٫٥٨٪، الآرامية ٣٧٫٥٢٪، اليونانية ٦٠٫٣١٪ متجاوزةً ٦٠٪!) و+٢٥١ آية مكتملة (٤٬٠٩١ آية متجاوزةً ٤٬٠٠٠ آية!)، مع صفر تراجع pa=0 و٢٢١/٢٢١ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٤٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: e73b7b547dbc4c6fd980d415fbc3c64172ec14184ca9089cf36b9f8bd0d0bcb1."
           else
             gh release create "$TAG" "$APK" "$SHA_TXT" \
               --target "$GITHUB_SHA" \
               --title "Arabic Bible Study ${TAG} (Engine v2.0 Milestone 3 — 1,686-Row TR-DP & Joint/LIS Expanded-DP Direct Update)" \
-              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v424 بترحيل دفعة Engine v2.0 — Milestone 3 المجمّدة (١٬٦٨٦ سجلًا عبر DP الرتيب لـScrivener TR وفكّ الإشغال المشترك بالآية ومراسي LIS والحواف الضرورية: ٢٥٢ M3A + ٥٤٠ M3B + ٨٨٣ M3C + ١١ M3D بنسبة تحويل ١٠٠٪)، بزيادة +١٬٦٨٦ سجلًا مستوفيًا (٢٣٦٬٠٦٠ / ٤٣٤٬٣٥١ — ٥٤٫٣٥٪ إجماليًا، العبرية ٥٢٫٥٨٪، الآرامية ٣٧٫٥٢٪، اليونانية ٦٠٫٣١٪ متجاوزةً ٦٠٪!) و+٢٥١ آية مكتملة (٤٬٠٩١ آية متجاوزةً ٤٬٠٠٠ آية!)، مع صفر تراجع pa=0 و٢٢١/٢٢١ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٤٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: 732339f2831fe9feeafda689e8d34541bd978b7fc3c4937e7f4673c02543f67c."
+              --notes "إصدار معتمد ومختبر عبر المحاكي: ترقية قاعدة البيانات إلى v425 بترحيل دفعة Engine v2.0 — Milestone 3 المجمّدة (١٬٦٨٦ سجلًا عبر DP الرتيب لـScrivener TR وفكّ الإشغال المشترك بالآية ومراسي LIS والحواف الضرورية: ٢٥٢ M3A + ٥٤٠ M3B + ٨٨٣ M3C + ١١ M3D بنسبة تحويل ١٠٠٪)، بزيادة +١٬٦٨٦ سجلًا مستوفيًا (٢٣٦٬٠٦٠ / ٤٣٤٬٣٥١ — ٥٤٫٣٥٪ إجماليًا، العبرية ٥٢٫٥٨٪، الآرامية ٣٧٫٥٢٪، اليونانية ٦٠٫٣١٪ متجاوزةً ٦٠٪!) و+٢٥١ آية مكتملة (٤٬٠٩١ آية متجاوزةً ٤٬٠٠٠ آية!)، مع صفر تراجع pa=0 و٢٢١/٢٢١ بوابة وB20 = 311/311 وثبات المحميات الـ٩٢ وعيّنة Holdout عمياء ١٠٠ آية (٥٬٤٩٣ تراكميًا). بصمة القاعدة المعاد تجميعها بعد فك الأجزاء الـ٧٢: e73b7b547dbc4c6fd980d415fbc3c64172ec14184ca9089cf36b9f8bd0d0bcb1."
           fi

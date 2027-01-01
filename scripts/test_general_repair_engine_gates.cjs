@@ -3092,9 +3092,15 @@ try {
   });
 
   // 7. Luke 23:43 #2 (لَهُ -> w3 while AR_SYNTACTIC #3 يَسُوعُ: has real WMS G2424@w3)
+  // Pin pre-v425 in-memory positions for arPos 1..2 so Gate 126 remains invariant after v425 promotion
   const luke23_43_rows = loadVerseRowsForV20Gate(42, 23, 43);
   for (const r of luke23_43_rows) {
-    if (r.arPos > 2) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    if (r.arPos === 1 || r.arPos === 2) {
+      r.origPos = r.arPos; r.locator = `SBLGNT:B42.C23.V43.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos, pos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true };
+    } else if (r.arPos > 2) {
+      r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
+    }
   }
   const neg126_7 = evaluateVerseUniformShiftBlocks({
     book: 42, ch: 23, vs: 43, bhsCh: 23, bhsVs: 43, lang: 'greek',
@@ -3227,7 +3233,14 @@ try {
     tokens: oshbByBook[1].get('Gen.2.5'), rows: gen2_5_rows, isProtected: false, witnessIdx: gate127Witness
   });
 
+  // Pin pre-v425 in-memory positions for Matt 2:7 arPos 2..5 so Gate 128 remains invariant after v425 promotion
   const matt2_7_rows = loadVerseRowsForV20Gate(40, 2, 7);
+  for (const r of matt2_7_rows) {
+    if (r.arPos >= 2 && r.arPos <= 5) {
+      r.origPos = r.arPos; r.locator = `SBLGNT:B40.C2.V7.w${r.arPos}`; r.wms = r.wms.map(w => ({ ...w, origPos: r.arPos, pos: r.arPos }));
+      r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true };
+    }
+  }
   const neg128_nonMonoGrk = evaluateVerseVariableShiftBlocks({
     book: 40, ch: 2, vs: 7, bhsCh: 2, bhsVs: 7, lang: 'greek',
     tokens: sblByBook[40].get('2:7'), rows: matt2_7_rows, isProtected: false, witnessIdx: gate127Witness
