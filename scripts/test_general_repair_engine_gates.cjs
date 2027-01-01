@@ -8775,6 +8775,114 @@ try {
     'Gate 207 (Engine v2.0 M2 Full Verification, TR Counter & 100-Verse Holdout): pa=0 all tracks, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, remTR=7,662, 100-verse blind holdout 0-overlap (5,393 cumulative)',
     JSON.stringify({ checks: g207Inv.checks, remTr: g207Inv.remainingTrDiagnostic.totalRemainingTrAlerted, hold: { n: g207Hold.sampledVerseCount, ov: g207Hold.overlapWithPreviousExclusions, cum: g207Hold.newCumulativeExclusionCount } })
   );
+
+  // =========================================================================
+  // GATE 208, 209 & 210: Engine v2.0 — Milestone 3 (TR Monotonic DP + Joint/LIS DP)
+  // =========================================================================
+  const v20m3 = require('./engine_v2_0_m3_solver.cjs');
+
+  // Gate 208: Positive TR Monotonic DP (Matt 1:2-style), LIS anchors, Necessary-Edge DP + Negative G3588-on-prep & TR ambiguity
+  const pos208_trDp = v20m3.solveTrBracketMonotonicDp(
+    [
+      { id: 't1', arPos: 2, arWord: 'وَلَدَ', strongsId: 'G1080', origWord: 'γεννάω', origSurface: 'γεννάω', origPos: 2, origMorph: '', morphPos: 'verb', morphVoice: null, morphSource: 'morphgnt_tr', locator: 'TR:B40.C1.V2.w2' },
+      { id: 't2', arPos: 5, arWord: 'وَلَدَ', strongsId: 'G1080', origWord: 'γεννάω', origSurface: 'γεννάω', origPos: 2, origMorph: '', morphPos: 'verb', morphVoice: null, morphSource: 'morphgnt_tr', locator: 'TR:B40.C1.V2.w2' }
+    ],
+    [
+      { index: 2, surface: 'ἐγέννησε', grammar: 'V-AAI-3S', strongsId: 'G1080', lemma: 'γεννάω' },
+      { index: 7, surface: 'ἐγέννησε', grammar: 'V-AAI-3S', strongsId: 'G1080', lemma: 'γεννάω' }
+    ],
+    { trSurfaceCount: new Map([['εγεννησε', 2]]), cleanSblNormSurfaces: new Set(), cleanSblClaimsSameLemmaSet: new Set() }
+  );
+  const pos208_lis = v20m3.computeLisAnchors([
+    { arPos: 1, srcPos: 2 }, { arPos: 2, srcPos: 9 }, { arPos: 3, srcPos: 5 }, { arPos: 4, srcPos: 8 }
+  ]);
+  const pos208_nec = v20m3.solveBracketNecessaryEdgesDp('hebrew',
+    [
+      { id: 'n1', arPos: 1, arWord: 'أَمْرَ', strongsId: 'H1697', origSurface: 'דָּבָר', origMorph: 'HNcmsc', morphPos: 'noun', morphCase: 'construct' },
+      { id: 'n2', arPos: 2, arWord: 'يَوْمٍ', strongsId: 'H3117', origSurface: 'יוֹם', origMorph: 'HNcmsa', morphPos: 'noun', morphCase: 'absolute' }
+    ],
+    [
+      { index: 1, text: 'דְּבַר', lemma: '1697', morph: 'HNcmsc' },
+      { index: 2, text: 'י֤וֹם', lemma: '3117', morph: 'HNcmsa' },
+      { index: 3, text: 'י֥וֹם', lemma: '3117', morph: 'HNcmsa' }
+    ],
+    { oshbSplitSecondHalf: new Set() }
+  );
+  const neg208_g3588Prep = v20m3.checkM3NonTrCompatibility('greek',
+    { arWord: 'إِلَيْكُمْ', strongsId: 'G3588', origSurface: 'τῆς', origMorph: 'RA ----GSF-' },
+    { index: 8, surfaceClean: 'τῆς', lemma: 'ὁ', morph: 'RA ----GSF-' },
+    {}
+  );
+  const neg208_trAmbig = v20m3.solveTrBracketMonotonicDp(
+    [
+      { id: 'ta1', arPos: 2, arWord: 'وَلَدَ', strongsId: 'G1080', origWord: 'γεννάω', origSurface: 'γεννάω', origPos: 2, origMorph: '', morphPos: 'verb', morphVoice: null, morphSource: 'morphgnt_tr', locator: 'TR:B40.C1.V2.w2' }
+    ],
+    [
+      { index: 2, surface: 'ἐγέννησε', grammar: 'V-AAI-3S', strongsId: 'G1080', lemma: 'γεννάω' },
+      { index: 7, surface: 'ἐγέννησε', grammar: 'V-AAI-3S', strongsId: 'G1080', lemma: 'γεννάω' }
+    ],
+    { trSurfaceCount: new Map([['εγεννησε', 2]]), cleanSblNormSurfaces: new Set(), cleanSblClaimsSameLemmaSet: new Set() }
+  );
+  assert(
+    pos208_trDp.status === 'SOLVED_UNIQUE' && pos208_trDp.assignment.length === 2 &&
+    pos208_lis.map(x => x.srcPos).join(',') === '2,5,8' &&
+    pos208_nec.status === 'SOLVED_NECESSARY' && pos208_nec.edges.length === 1 && pos208_nec.edges[0].row.id === 'n1' &&
+    neg208_g3588Prep === 'DEFERRED_M3_GREEK_ARTICLE_ON_AR_PREP' &&
+    neg208_trAmbig.status === 'DEFERRED_TR_DP_AMBIGUOUS',
+    'Gate 208 (Engine v2.0 M3 TR-DP, LIS, Necessary Edges & Negative Guards): TR repeated monotonic DP, LIS [2,5,8], & necessary-edge extraction ACCEPTED; 2Cor 10:1 G3588-on-prep & TR ambiguity ALL REJECTED',
+    JSON.stringify({ trDp: pos208_trDp.status, lis: pos208_lis.map(x => x.srcPos), nec: pos208_nec.edges.length, g3588: neg208_g3588Prep, trAmb: neg208_trAmbig.status })
+  );
+
+  // Gate 209: Engine v2.0 M3 Frozen Diff Integrity & SHA-256 Lock (1,686 union = 252+540+883+11)
+  const g209Files = [
+    ['engine_v2_0_m3_track1_tr_dp_frozen_diff.jsonl', 252, '7b7bf7c491af9274adff8b9a3091b8ae580d934ed6847ae253fe4f5ac2ab1700'],
+    ['engine_v2_0_m3_track2_joint_verse_dp_frozen_diff.jsonl', 540, '75076ad6df5e5c81c704055cc5f4b08a08bae02b2727efa18cb64e510c8620c6'],
+    ['engine_v2_0_m3_track3_lis_relaxed_dp_frozen_diff.jsonl', 883, '0e3d2641b72674bcc4c6b540ee585b74563cb12c2d7d5bce2f974de9f1216304'],
+    ['engine_v2_0_m3_track4_necessary_edges_dp_frozen_diff.jsonl', 11, 'dae950f41713444343308915bfd2932d8514d28cdf0dc7ae829b6415d58b2cfa'],
+    ['engine_v2_0_m3_union_frozen_diff.jsonl', 1686, '6fad209e3cd7c25d76c7ab98869c2659cd058966c8c5e754d81178968f22e65e']
+  ];
+  let g209Ok = true;
+  const g209TrackIds = new Set();
+  for (const [fn, expCount, expSha] of g209Files) {
+    const fp = path.join(__dirname, fn);
+    if (!fs.existsSync(fp) || g203Sha(fp) !== expSha) { g209Ok = false; break; }
+    const rows = fs.readFileSync(fp, 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
+    if (rows.length !== expCount) { g209Ok = false; break; }
+    for (const d of rows) {
+      if (d.before.grammar_notes !== d.after.grammar_notes) g209Ok = false;
+      if (fn !== 'engine_v2_0_m3_union_frozen_diff.jsonl') {
+        if (g209TrackIds.has(d.id)) g209Ok = false;
+        g209TrackIds.add(d.id);
+      }
+    }
+  }
+  assert(
+    g209Ok && g209TrackIds.size === 1686,
+    'Gate 209 (Engine v2.0 M3 Frozen Diff Integrity): all 5 JSONL digests match (1,686 union = 252+540+883+11), 0 overlap, 100% grammar_notes preserved',
+    `g209Ok=${g209Ok}, uniqueTrackIds=${g209TrackIds.size}`
+  );
+
+  // Gate 210: Engine v2.0 M3 Full Verification, TR & Non-TR Pareto Diagnostics, & 100-Verse Holdout
+  const g210Inv = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m3_inventory_and_summary.json'), 'utf8'));
+  const g210Hold = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m3_holdout_and_review_report.json'), 'utf8'));
+  const g210Excl = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m3_holdout_exclusion_list.json'), 'utf8'));
+  assert(
+    g210Inv.checks.paZeroAllTracksAndUnion === true &&
+    g210Inv.checks.unmodifiedNeighborsZeroAllTracks === true &&
+    g210Inv.checks.protected92IdenticalAllTracks === true &&
+    g210Inv.checks.b20Pass === true &&
+    g210Inv.checks.automatedDatabaseAuditPass === true &&
+    g210Inv.unionStats.cleanDelta === 1686 &&
+    g210Inv.remainingTrAfterM3.totalRemainingTrAlerted === 7410 &&
+    g210Inv.remainingNonTrPareto.totalRemainingNonTrAlerted === 190881 &&
+    g210Hold.sampledVerseCount === 100 &&
+    g210Hold.overlapWithPreviousExclusions === 0 &&
+    g210Hold.newCumulativeExclusionCount === 5493 &&
+    g210Hold.allGrammarNotesPreserved === true &&
+    g210Excl.totalExcluded === 5493,
+    'Gate 210 (Engine v2.0 M3 Full Verification, Pareto Diagnostics & 100-Verse Holdout): pa=0 all tracks, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, remTR=7,410, remNonTR=190,881, 100-verse blind holdout 0-overlap (5,493 cumulative)',
+    JSON.stringify({ checks: g210Inv.checks, remTr: g210Inv.remainingTrAfterM3.totalRemainingTrAlerted, remNonTr: g210Inv.remainingNonTrPareto.totalRemainingNonTrAlerted, hold: { n: g210Hold.sampledVerseCount, ov: g210Hold.overlapWithPreviousExclusions, cum: g210Hold.newCumulativeExclusionCount } })
+  );
 }
 
 console.log('\n================================================================================');
