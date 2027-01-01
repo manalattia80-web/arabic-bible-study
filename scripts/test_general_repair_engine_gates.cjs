@@ -2524,9 +2524,10 @@ try {
   });
 
   // (5c) Valid exact triple on pure Greek conjunction G2532 καὶ with Arabic content verb وَقَالَ (Mark 8:24 #2)
+  // Pin pre-v423 origPos=2 so the gate remains invariant after Engine v2.0 M2 promotion to v423.
   const mark8_24_toks = sblByBook[41].get('8:24');
   const mark8_24_rows = loadV18Rows(prodDb, 41, 8, 24).map(r =>
-    r.arPos === 2 ? { ...r, st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } } : r
+    r.arPos === 2 ? { ...r, origPos: 2, locator: 'SBLGNT:B41.C8.V24.w2', wms: r.wms.map(w => ({ ...w, origPos: 2, pos: 2 })), st: { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true } } : r
   );
   const neg5c = evaluateVerseStrictMonotonicExactTriple({
     book: 41, ch: 8, vs: 24, bhsCh: 8, bhsVs: 24, lang: 'greek',
@@ -3078,8 +3079,11 @@ try {
   });
 
   // 6. Luke 18:43 #5 (وَهُوَ -> αὐτῷ RP ----DSM-)
+  // Pin pre-v423 origPos=4,5 & alerted st so the gate remains invariant after Engine v2.0 M2 promotion to v423.
   const luke18_43_rows = loadVerseRowsForV20Gate(42, 18, 43);
   for (const r of luke18_43_rows) {
+    if (r.arPos === 4) { r.origPos = 4; r.locator = 'SBLGNT:B42.C18.V43.w4'; r.wms = r.wms.map(w => ({ ...w, origPos: 4, pos: 4 })); r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true }; }
+    if (r.arPos === 5) { r.origPos = 5; r.locator = 'SBLGNT:B42.C18.V43.w5'; r.wms = r.wms.map(w => ({ ...w, origPos: 5, pos: 5 })); r.st = { overall: false, lexical: false, lemmaSurface: false, morphology: false, sourceLocator: true }; }
     if (r.arPos < 4 || r.arPos > 6) r.st = { overall: true, lexical: true, lemmaSurface: true, morphology: true, sourceLocator: true };
   }
   const neg126_6 = evaluateVerseUniformShiftBlocks({
