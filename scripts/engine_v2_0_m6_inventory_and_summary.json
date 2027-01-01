@@ -1,0 +1,248 @@
+{
+  "engineVersion": "Engine v2.0 — Milestone 6 (Canonical Strong's Variant Surface Recovery + Multi-Same-Morph Disambiguation + Occupied-by-Clean Alt-Lex + NULL_MORPH Chain Unblock)",
+  "baseVersion": "v1.0.426+426",
+  "baseCommit": "29ff2efd2d1310d9aebd2665cc7cad793eb2f023",
+  "baseDbSha256": "6ca9cbd1f80bb602313c0100ba94e05aa1db38acaf4ff82d407194f540782018",
+  "baseStats": {
+    "totalRecords": 434351,
+    "cleanRecords": 247050,
+    "cleanPct": 56.878,
+    "completeVerses": 4214,
+    "hebrewClean": 171900,
+    "hebrewTotal": 320227,
+    "aramaicClean": 1926,
+    "aramaicTotal": 4981,
+    "greekClean": 73224,
+    "greekTotal": 109143
+  },
+  "unionStats": {
+    "totalRecords": 434351,
+    "cleanRecords": 248149,
+    "cleanDelta": 1099,
+    "cleanPct": 57.131,
+    "completeVerses": 4258,
+    "completeVersesDelta": 44,
+    "byLanguage": {
+      "hebrew": {
+        "clean": 172624,
+        "total": 320227,
+        "delta": 724,
+        "pct": 53.9068
+      },
+      "aramaic": {
+        "clean": 1956,
+        "total": 4981,
+        "delta": 30,
+        "pct": 39.2692
+      },
+      "greek": {
+        "clean": 73569,
+        "total": 109143,
+        "delta": 345,
+        "pct": 67.4061
+      }
+    },
+    "unionDbSha256": "9fba816b04e9f2452b63e3b8c28f80e050d52e391a140e668ad539fc21fa0468"
+  },
+  "remainingTrAfterM6": {
+    "totalRemainingTrAlerted": 7235,
+    "byCategory": {
+      "STRONGS_MULTI_MATCHES_IN_TR": 415,
+      "STRONGS_0_MATCHES_IN_TR": 5471,
+      "UNIQUE_STRONGS_DEFERRED_BY_GUARDS_OR_OCC": 1347,
+      "AR_SYNTACTIC": 2
+    }
+  },
+  "remainingNonTrParetoAfterM6": {
+    "totalRemainingNonTrAlerted": 178967,
+    "byLanguage": {
+      "hebrew": 147603,
+      "aramaic": 3025,
+      "greek": 28339
+    },
+    "byCategory": {
+      "EMPTY_WMS": 91,
+      "EXACT_MORPH_UNIQUE_BLOCKED_BY_ORDER_OR_OCC": 107710,
+      "EXACT_MORPH_MULTI_SAME_MORPH_IN_VERSE": 15351,
+      "STRONGS_0_MATCHES_IN_SOURCE": 35308,
+      "NULL_MORPH_UNIQUE_LEX_IN_VERSE": 9828,
+      "NULL_MORPH_MULTI_LEX_IN_VERSE": 9215,
+      "MULTI_WMS_COMPOUND": 288,
+      "PROTECTED_92_VERSE": 339,
+      "EXACT_MORPH_0_MATCHES_MORPH_DIFF": 749,
+      "AR_SYNTACTIC_ALERTED": 88
+    }
+  },
+  "byTrackAndLang": {
+    "M6A_canonical_strongs_variant_and_chain": {
+      "hebrew": 299,
+      "aramaic": 0,
+      "greek": 0,
+      "total": 299
+    },
+    "M6B_exact_surface_and_nonclean_multi_disambig": {
+      "hebrew": 154,
+      "aramaic": 3,
+      "greek": 66,
+      "total": 223
+    },
+    "M6C_occupied_by_clean_alt_lex_in_bracket": {
+      "hebrew": 46,
+      "aramaic": 0,
+      "greek": 5,
+      "total": 51
+    },
+    "M6D_null_morph_unique_and_chain_unblock": {
+      "hebrew": 225,
+      "aramaic": 27,
+      "greek": 274,
+      "total": 526
+    }
+  },
+  "checks": {
+    "paZeroAllTracksAndUnion": true,
+    "unmodifiedNeighborsZeroAllTracks": true,
+    "protected92IdenticalAllTracks": true,
+    "b20Pass": true,
+    "b20Summary": "311/311",
+    "automatedDatabaseAuditPass": true,
+    "automatedDatabaseAuditTail": "  ✓ [PASS] 1Thess 5:16 & Mark 12:30 Repeated-Clause Context Anti-Collision Non-Regression\n  ✓ [PASS] Scrivener TR Robinson Morphology Literal + All Derived Fields (Mark 12:30 pos 16,18,19)\n  ✓ [PASS] Holdout Batch 1 Greek Non-Regression (Luke 19:10, Rom 12:1, Eph 6:11, 1Pet 2:9) + Exod 20:13 Control\n  ✓ [PASS] Holdout Batch 2 Hebrew Lev 19:18, Deut 8:3, Josh 24:15 Non-Regression\n  ✓ [PASS] Holdout Batch 2 Hebrew Prov 16:9 Alignment & Control Exod 20:13 Untouched\n  ✓ [PASS] Holdout Batch 3 Aramaic Ezra 4:12 Qere/Peil & Zero strongs_lexicon Provenance\n  ✓ [PASS] Holdout Batch 3 Aramaic Ezra 6:14, Ezra 7:12 & Dan 2:44 Alignment Non-Regression\n\n========================================================================\n              ALL QUALITY GATE CHECKS PASSED (0 FAILURES)               \n========================================================================\n"
+  },
+  "tracks": {
+    "track1_canonical_strongs_variant": {
+      "trackName": "M6A_canonical_strongs_variant_and_chain",
+      "diffFile": "scripts/engine_v2_0_m6_track1_canonical_strongs_variant_frozen_diff.jsonl",
+      "diffSha256": "8f8a0bce603a918ebb5e6fc0981af6e42d8b2146e1c7bf274102f6f4004c9400",
+      "rowsModified": 299,
+      "convertedToClean": 299,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 247349,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 56.9468,
+      "afterCompleteVerses": 4239,
+      "afterDbSha256": "d48b716e36aa59f2b6ebceabfca1a5a91ac8894e0eb2ee29fe6421683b3e846e",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    },
+    "track2_multi_surface_disambig": {
+      "trackName": "M6B_exact_surface_and_nonclean_multi_disambig",
+      "diffFile": "scripts/engine_v2_0_m6_track2_multi_surface_disambig_frozen_diff.jsonl",
+      "diffSha256": "1fb8c936a15db67421da3787d75bc09b44b90b0149940378504a82f0561ea3b6",
+      "rowsModified": 223,
+      "convertedToClean": 223,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 247273,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 56.9293,
+      "afterCompleteVerses": 4227,
+      "afterDbSha256": "99692074411f9d3ecc19914273f18268cc5501625ac2cf29e253df03f199b4f2",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    },
+    "track3_occ_clean_alt_lex": {
+      "trackName": "M6C_occupied_by_clean_alt_lex_in_bracket",
+      "diffFile": "scripts/engine_v2_0_m6_track3_occ_clean_alt_lex_frozen_diff.jsonl",
+      "diffSha256": "695f1556b91dfd598f4ef0336a80329daa5e88a7564913896b2d1bd15b4f48d5",
+      "rowsModified": 51,
+      "convertedToClean": 51,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 247101,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 56.8897,
+      "afterCompleteVerses": 4218,
+      "afterDbSha256": "59f5e9987f7bf0e31f721c785e626de5be2dfc88f977eb094f23fd4d0a2f5b93",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    },
+    "track4_null_morph_chain": {
+      "trackName": "M6D_null_morph_unique_and_chain_unblock",
+      "diffFile": "scripts/engine_v2_0_m6_track4_null_morph_chain_frozen_diff.jsonl",
+      "diffSha256": "2e77619ab1287457369f97cc2a0beee09e7e9ae02b005d98b3a1a6447fd2372a",
+      "rowsModified": 526,
+      "convertedToClean": 526,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 247576,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 56.9991,
+      "afterCompleteVerses": 4216,
+      "afterDbSha256": "94f568f7e91420728f95b5f3d4320ce0001b3ee66d9e2fb1eb29f9ab71811345",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    },
+    "union_all_four": {
+      "trackName": "union_all_four",
+      "diffFile": "scripts/engine_v2_0_m6_union_frozen_diff.jsonl",
+      "diffSha256": "e774bc7389ac6ccac14ad29f1c47a58b091e9c7136f94948c504f25028ea278c",
+      "rowsModified": 1099,
+      "convertedToClean": 1099,
+      "remainingAlertedModified": 0,
+      "conversionRatePct": 100,
+      "paZeroAllFiveAxes": true,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "protectedIdentical": true,
+      "protectedFingerprints": {
+        "protectedVerseCount": 92,
+        "protectedRowCount": 1477,
+        "protectedComponentCount": 1622,
+        "wordMappingsSha256": "6094611ca006423a8cf729087f3d2eecdfea84b0e7aada8a0c91137a1667e8d4",
+        "wordMappingStrongsSha256": "d0e789d1321fac83da71be513a978ae4a7b4924127618a18fb6da4d5d20b4627"
+      },
+      "afterCleanRecords": 248149,
+      "afterTotalRecords": 434351,
+      "afterCleanPct": 57.131,
+      "afterCompleteVerses": 4258,
+      "afterDbSha256": "9fba816b04e9f2452b63e3b8c28f80e050d52e391a140e668ad539fc21fa0468",
+      "regressionsSample": [],
+      "unmodChangedSample": []
+    }
+  }
+}

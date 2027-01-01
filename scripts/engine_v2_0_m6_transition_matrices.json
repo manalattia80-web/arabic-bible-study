@@ -1,0 +1,193 @@
+{
+  "engineVersion": "Engine v2.0 — Milestone 6 (Canonical Strong's Variant Surface Recovery + Multi-Same-Morph Disambiguation + Occupied-by-Clean Alt-Lex + NULL_MORPH Chain Unblock)",
+  "baseVersion": "v1.0.426+426",
+  "baseDbSha256": "6ca9cbd1f80bb602313c0100ba94e05aa1db38acaf4ff82d407194f540782018",
+  "unionDbSha256": "9fba816b04e9f2452b63e3b8c28f80e050d52e391a140e668ad539fc21fa0468",
+  "matrices": {
+    "track1_canonical_strongs_variant": {
+      "rowsModified": 299,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 247050,
+          "pa": 0,
+          "ap": 299,
+          "aa": 187002
+        },
+        "lexical": {
+          "pp": 253297,
+          "pa": 0,
+          "ap": 299,
+          "aa": 180755
+        },
+        "lemmaSurface": {
+          "pp": 250099,
+          "pa": 0,
+          "ap": 290,
+          "aa": 183962
+        },
+        "morphology": {
+          "pp": 253800,
+          "pa": 0,
+          "ap": 283,
+          "aa": 180268
+        },
+        "sourceLocator": {
+          "pp": 397153,
+          "pa": 0,
+          "ap": 64,
+          "aa": 37134
+        }
+      }
+    },
+    "track2_multi_surface_disambig": {
+      "rowsModified": 223,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 247050,
+          "pa": 0,
+          "ap": 223,
+          "aa": 187078
+        },
+        "lexical": {
+          "pp": 253297,
+          "pa": 0,
+          "ap": 223,
+          "aa": 180831
+        },
+        "lemmaSurface": {
+          "pp": 250099,
+          "pa": 0,
+          "ap": 223,
+          "aa": 184029
+        },
+        "morphology": {
+          "pp": 253800,
+          "pa": 0,
+          "ap": 215,
+          "aa": 180336
+        },
+        "sourceLocator": {
+          "pp": 397153,
+          "pa": 0,
+          "ap": 18,
+          "aa": 37180
+        }
+      }
+    },
+    "track3_occ_clean_alt_lex": {
+      "rowsModified": 51,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 247050,
+          "pa": 0,
+          "ap": 51,
+          "aa": 187250
+        },
+        "lexical": {
+          "pp": 253297,
+          "pa": 0,
+          "ap": 13,
+          "aa": 181041
+        },
+        "lemmaSurface": {
+          "pp": 250099,
+          "pa": 0,
+          "ap": 45,
+          "aa": 184207
+        },
+        "morphology": {
+          "pp": 253800,
+          "pa": 0,
+          "ap": 51,
+          "aa": 180500
+        },
+        "sourceLocator": {
+          "pp": 397153,
+          "pa": 0,
+          "ap": 17,
+          "aa": 37181
+        }
+      }
+    },
+    "track4_null_morph_chain": {
+      "rowsModified": 526,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 247050,
+          "pa": 0,
+          "ap": 526,
+          "aa": 186775
+        },
+        "lexical": {
+          "pp": 253297,
+          "pa": 0,
+          "ap": 436,
+          "aa": 180618
+        },
+        "lemmaSurface": {
+          "pp": 250099,
+          "pa": 0,
+          "ap": 510,
+          "aa": 183742
+        },
+        "morphology": {
+          "pp": 253800,
+          "pa": 0,
+          "ap": 522,
+          "aa": 180029
+        },
+        "sourceLocator": {
+          "pp": 397153,
+          "pa": 0,
+          "ap": 162,
+          "aa": 37036
+        }
+      }
+    },
+    "union_all_four": {
+      "rowsModified": 1099,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 247050,
+          "pa": 0,
+          "ap": 1099,
+          "aa": 186202
+        },
+        "lexical": {
+          "pp": 253297,
+          "pa": 0,
+          "ap": 971,
+          "aa": 180083
+        },
+        "lemmaSurface": {
+          "pp": 250099,
+          "pa": 0,
+          "ap": 1068,
+          "aa": 183184
+        },
+        "morphology": {
+          "pp": 253800,
+          "pa": 0,
+          "ap": 1071,
+          "aa": 179480
+        },
+        "sourceLocator": {
+          "pp": 397153,
+          "pa": 0,
+          "ap": 261,
+          "aa": 36937
+        }
+      }
+    }
+  }
+}

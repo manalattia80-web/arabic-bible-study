@@ -9084,6 +9084,94 @@ try {
     'Gate 216 (Engine v2.0 M5 Full Verification, M6 Companion Diagnostics & 100-Verse Holdout): pa=0 all tracks, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, +2,581 clean (56.88%), 100-verse blind holdout 0-overlap (5,693 cumulative)',
     JSON.stringify({ checks: g216Inv.checks, cleanDelta: g216Inv.unionStats.cleanDelta, hold: { n: g216Hold.sampledVerseCount, ov: g216Hold.overlapWithPreviousExclusions, cum: g216Hold.newCumulativeExclusionCount } })
   );
+
+  // =========================================================================
+  // GATE 217, 218 & 219: Engine v2.0 — Milestone 6 (Canonical Strong's Variants + Multi Disambig + Alt-Lex + NULL Chain)
+  // =========================================================================
+  const v20m6 = require('./engine_v2_0_m6_solver.cjs');
+
+  // Gate 217: M6A Canonical Strong's Variant Positive & Negative Guards
+  const pos217_jer = v20m6.checkM6ACanonicalVariant('hebrew',
+    { arWord: 'أُورُشَلِيمَ', strongsId: 'H3390', origPos: 4, origSurface: 'בירושלם', origMorph: '' },
+    { index: 3, text: 'בִּירוּשָׁלִַ֖ם', lemma: 'b/3389', morph: 'HR/Np' },
+    { oshbSplitSecondHalf: new Set() }
+  );
+  const pos217_yhwh = v20m6.checkM6ACanonicalVariant('hebrew',
+    { arWord: 'الرَّبُّ', strongsId: 'H3068', origPos: 4, origSurface: 'יהוה', origMorph: '' },
+    { index: 4, text: 'יְהוִ֔ה', lemma: '3069', morph: 'HNp' },
+    { oshbSplitSecondHalf: new Set() }
+  );
+  const neg217_homographElAl = v20m6.checkM6ACanonicalVariant('hebrew',
+    { arWord: 'إِلَى', strongsId: 'H413', origPos: 2, origSurface: 'אל', origMorph: '' },
+    { index: 2, text: 'אַל', lemma: '408', morph: 'HTn' },
+    { oshbSplitSecondHalf: new Set() }
+  );
+  const neg217_homographH428H430 = v20m6.checkM6ACanonicalVariant('hebrew',
+    { arWord: 'هؤُلاَءِ', strongsId: 'H428', origPos: 2, origSurface: 'אלהים', origMorph: '' },
+    { index: 2, text: 'אֱלֹהִים', lemma: '430', morph: 'HNcmpa' },
+    { oshbSplitSecondHalf: new Set() }
+  );
+  const neg217_homographH1934H1931 = v20m6.checkM6ACanonicalVariant('aramaic',
+    { arWord: 'كَانَ', strongsId: 'H1934', origPos: 2, origSurface: 'הוא', origMorph: '' },
+    { index: 2, text: 'ה֣וּא', lemma: '1931', morph: 'APp3ms' },
+    { oshbSplitSecondHalf: new Set() }
+  );
+  assert(
+    pos217_jer === 'H3389' && pos217_yhwh === 'H3069' &&
+    neg217_homographElAl === null && neg217_homographH428H430 === null && neg217_homographH1934H1931 === null,
+    'Gate 217 (Engine v2.0 M6A Canonical Strong\'s Variant Guards): H3390->H3389 & H3068->H3069 ACCEPTED; distinct-meaning homographs (H413/H408, H428/H430, H1934/H1931) ALL REJECTED',
+    JSON.stringify({ pos217_jer, pos217_yhwh, neg217_homographElAl, neg217_homographH428H430, neg217_homographH1934H1931 })
+  );
+
+  // Gate 218: Engine v2.0 M6 Frozen Diff Integrity & SHA-256 Lock (1,099 union = 299+223+51+526)
+  const g218Files = [
+    ['engine_v2_0_m6_track1_canonical_strongs_variant_frozen_diff.jsonl', 299, '8f8a0bce603a918ebb5e6fc0981af6e42d8b2146e1c7bf274102f6f4004c9400'],
+    ['engine_v2_0_m6_track2_multi_surface_disambig_frozen_diff.jsonl', 223, '1fb8c936a15db67421da3787d75bc09b44b90b0149940378504a82f0561ea3b6'],
+    ['engine_v2_0_m6_track3_occ_clean_alt_lex_frozen_diff.jsonl', 51, '695f1556b91dfd598f4ef0336a80329daa5e88a7564913896b2d1bd15b4f48d5'],
+    ['engine_v2_0_m6_track4_null_morph_chain_frozen_diff.jsonl', 526, '2e77619ab1287457369f97cc2a0beee09e7e9ae02b005d98b3a1a6447fd2372a'],
+    ['engine_v2_0_m6_union_frozen_diff.jsonl', 1099, 'e774bc7389ac6ccac14ad29f1c47a58b091e9c7136f94948c504f25028ea278c']
+  ];
+  let g218Ok = true;
+  const g218TrackIds = new Set();
+  for (const [fn, expCount, expSha] of g218Files) {
+    const fp = path.join(__dirname, fn);
+    if (!fs.existsSync(fp) || g203Sha(fp) !== expSha) { g218Ok = false; break; }
+    const rows = fs.readFileSync(fp, 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
+    if (rows.length !== expCount) { g218Ok = false; break; }
+    for (const d of rows) {
+      if (d.before.grammar_notes !== d.after.grammar_notes) g218Ok = false;
+      if (fn !== 'engine_v2_0_m6_union_frozen_diff.jsonl') {
+        if (g218TrackIds.has(d.id)) g218Ok = false;
+        g218TrackIds.add(d.id);
+      }
+    }
+  }
+  assert(
+    g218Ok && g218TrackIds.size === 1099,
+    'Gate 218 (Engine v2.0 M6 Frozen Diff Integrity): all 5 JSONL digests match (1,099 union = 299+223+51+526), 0 overlap, 100% grammar_notes preserved',
+    `g218Ok=${g218Ok}, uniqueTrackIds=${g218TrackIds.size}`
+  );
+
+  // Gate 219: Engine v2.0 M6 Full Verification & 100-Verse Blind Holdout
+  const g219Inv = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m6_inventory_and_summary.json'), 'utf8'));
+  const g219Hold = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m6_holdout_and_review_report.json'), 'utf8'));
+  const g219Excl = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m6_holdout_exclusion_list.json'), 'utf8'));
+  assert(
+    g219Inv.checks.paZeroAllTracksAndUnion === true &&
+    g219Inv.checks.unmodifiedNeighborsZeroAllTracks === true &&
+    g219Inv.checks.protected92IdenticalAllTracks === true &&
+    g219Inv.checks.b20Pass === true &&
+    g219Inv.checks.automatedDatabaseAuditPass === true &&
+    g219Inv.unionStats.cleanDelta === 1099 &&
+    g219Inv.unionStats.cleanRecords === 248149 &&
+    g219Hold.sampledVerseCount === 100 &&
+    g219Hold.overlapWithPreviousExclusions === 0 &&
+    g219Hold.newCumulativeExclusionCount === 5793 &&
+    g219Hold.allGrammarNotesPreserved === true &&
+    g219Excl.totalExcluded === 5793,
+    'Gate 219 (Engine v2.0 M6 Full Verification & 100-Verse Holdout): pa=0 all tracks, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, +1,099 clean (57.13%), 100-verse blind holdout 0-overlap (5,793 cumulative)',
+    JSON.stringify({ checks: g219Inv.checks, cleanDelta: g219Inv.unionStats.cleanDelta, hold: { n: g219Hold.sampledVerseCount, ov: g219Hold.overlapWithPreviousExclusions, cum: g219Hold.newCumulativeExclusionCount } })
+  );
 }
 
 console.log('\n================================================================================');
