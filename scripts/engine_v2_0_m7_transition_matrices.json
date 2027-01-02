@@ -1,0 +1,45 @@
+{
+  "engineVersion": "Engine v2.0 — Milestone 7 (Phase 1 Full Structural Diagnostic + Iterative Joint-Gap Necessary-Edge Monotonic DP)",
+  "baseVersion": "v1.0.427+427",
+  "baseDbSha256": "9fba816b04e9f2452b63e3b8c28f80e050d52e391a140e668ad539fc21fa0468",
+  "unionDbSha256": "105035bea00adb772bdc0ece8d61959c7fe7421b5b8b78fd22b3e30e230ab9d8",
+  "matrices": {
+    "union_m7": {
+      "rowsModified": 1856,
+      "unmodifiedNeighborsChanged": 0,
+      "unmodifiedNeighborsRegressed": 0,
+      "matrix": {
+        "overall": {
+          "pp": 248149,
+          "pa": 0,
+          "ap": 1856,
+          "aa": 184346
+        },
+        "lexical": {
+          "pp": 254268,
+          "pa": 0,
+          "ap": 1696,
+          "aa": 178387
+        },
+        "lemmaSurface": {
+          "pp": 251167,
+          "pa": 0,
+          "ap": 1821,
+          "aa": 181363
+        },
+        "morphology": {
+          "pp": 254871,
+          "pa": 0,
+          "ap": 1802,
+          "aa": 177678
+        },
+        "sourceLocator": {
+          "pp": 397414,
+          "pa": 0,
+          "ap": 413,
+          "aa": 36524
+        }
+      }
+    }
+  }
+}

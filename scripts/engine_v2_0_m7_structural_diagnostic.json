@@ -1,0 +1,1604 @@
+{
+  "generatedAt": "2027-01-02T20:02:20.447Z",
+  "baseline": {
+    "version": "v1.0.427+427",
+    "commit": "37af74285b5fb792c05a08ca9df6f1f4359b8071",
+    "dbSha256": "9fba816b04e9f2452b63e3b8c28f80e050d52e391a140e668ad539fc21fa0468"
+  },
+  "block1_EXACT_MORPH_UNIQUE_BLOCKED_BY_ORDER_OR_OCC": {
+    "total": 107707,
+    "byLanguage": {
+      "hebrew": 86799,
+      "aramaic": 933,
+      "greek": 19975
+    },
+    "byFailedAxesMask": {
+      "surf+loc": 61,
+      "lex+surf+morph": 88483,
+      "lex+surf+morph+loc": 13646,
+      "loc": 513,
+      "surf+morph": 606,
+      "lex+surf": 3763,
+      "lex+morph": 9,
+      "surf": 279,
+      "lex+surf+loc": 121,
+      "morph": 105,
+      "lex": 4,
+      "surf+morph+loc": 62,
+      "morph+loc": 51,
+      "lex+morph+loc": 2,
+      "lex+loc": 2
+    },
+    "byOrigPosRelation": {
+      "ALREADY_AT_TARGET_POS": 879,
+      "SHIFTED_FROM_TARGET_POS": 106828
+    },
+    "byBracketAndOccupancy": {
+      "AT_TARGET_COLLIDES_WITH_ALERTED": 262,
+      "IN_BRACKET_OCCUPIED_BY_ALERTED": 86686,
+      "IN_BRACKET_OCCUPIED_BY_CLEAN": 9013,
+      "IN_BRACKET_FREE_GUARD_BLOCKED": 3523,
+      "AT_TARGET_COLLIDES_WITH_CLEAN": 378,
+      "OUT_OF_BRACKET_OCCUPIED_BY_ALERTED": 3562,
+      "AT_TARGET_NO_COLLISION_FAIL_surf+morph": 35,
+      "OUT_OF_BRACKET_OCCUPIED_BY_CLEAN": 3473,
+      "AT_TARGET_NO_COLLISION_FAIL_surf": 142,
+      "OUT_OF_BRACKET_FREE": 571,
+      "AT_TARGET_NO_COLLISION_FAIL_morph": 25,
+      "AT_TARGET_NO_COLLISION_FAIL_lex+surf+loc": 27,
+      "AT_TARGET_NO_COLLISION_FAIL_loc": 10
+    },
+    "byContentVsFunction": {
+      "hebrew|CONTENT": 68052,
+      "hebrew|FUNC": 18747,
+      "aramaic|CONTENT": 557,
+      "aramaic|FUNC": 376,
+      "greek|CONTENT": 12344,
+      "greek|FUNC": 7631
+    },
+    "byCleanOccupantRelation": {
+      "hebrew|SAME_STRONGS_CLEAN": 8357,
+      "hebrew|DIFF_STRONGS_CLEAN": 785,
+      "aramaic|SAME_STRONGS_CLEAN": 51,
+      "aramaic|DIFF_STRONGS_CLEAN": 4,
+      "greek|SAME_STRONGS_CLEAN": 3230,
+      "greek|DIFF_STRONGS_CLEAN": 59
+    },
+    "byAlertedOccupantCategoryTop20": [
+      {
+        "key": "IN_BR|EXACT_MORPH_UNIQUE",
+        "count": 58833
+      },
+      {
+        "key": "IN_BR|STRONGS_0_MATCHES_IN_SOURCE",
+        "count": 14098
+      },
+      {
+        "key": "IN_BR|EXACT_MORPH_MULTI_SAME_MORPH",
+        "count": 7627
+      },
+      {
+        "key": "IN_BR|NULL_MORPH_MULTI_LEX",
+        "count": 3601
+      },
+      {
+        "key": "OUT_BR|EXACT_MORPH_UNIQUE",
+        "count": 2505
+      },
+      {
+        "key": "IN_BR|NULL_MORPH_UNIQUE_LEX",
+        "count": 2369
+      },
+      {
+        "key": "OUT_BR|STRONGS_0_MATCHES_IN_SOURCE",
+        "count": 516
+      },
+      {
+        "key": "OUT_BR|EXACT_MORPH_MULTI_SAME_MORPH",
+        "count": 283
+      },
+      {
+        "key": "OUT_BR|NULL_MORPH_MULTI_LEX",
+        "count": 171
+      },
+      {
+        "key": "IN_BR|MULTI_WMS_COMPOUND",
+        "count": 83
+      },
+      {
+        "key": "IN_BR|EXACT_MORPH_0_MATCHES_MORPH_DIFF",
+        "count": 71
+      },
+      {
+        "key": "OUT_BR|NULL_MORPH_UNIQUE_LEX",
+        "count": 68
+      },
+      {
+        "key": "OUT_BR|MULTI_WMS_COMPOUND",
+        "count": 18
+      },
+      {
+        "key": "IN_BR|EMPTY_WMS",
+        "count": 4
+      },
+      {
+        "key": "OUT_BR|EXACT_MORPH_0_MATCHES_MORPH_DIFF",
+        "count": 1
+      }
+    ],
+    "byAlertedOccupantTargetStatus": {
+      "OCC_TARGET_IS_ALERTED": 53239,
+      "OCC_TARGET_IS_CLEAN": 5919,
+      "OCC_TARGET_IS_FREE": 1856,
+      "OCC_ALREADY_AT_ITS_TARGET": 324
+    },
+    "byOutOfBracketDist": {
+      "hebrew|FUNC|dist_11_plus": 16,
+      "hebrew|CONTENT|dist_6_10": 7,
+      "hebrew|FUNC|dist_6_10": 23,
+      "hebrew|FUNC|dist_3_5": 19,
+      "hebrew|FUNC|dist_1_2": 11,
+      "hebrew|CONTENT|dist_3_5": 10,
+      "hebrew|CONTENT|dist_1_2": 3,
+      "hebrew|CONTENT|dist_11_plus": 1,
+      "aramaic|CONTENT|dist_6_10": 1,
+      "aramaic|FUNC|dist_11_plus": 1,
+      "greek|FUNC|dist_11_plus": 51,
+      "greek|CONTENT|dist_3_5": 54,
+      "greek|CONTENT|dist_11_plus": 25,
+      "greek|FUNC|dist_3_5": 95,
+      "greek|CONTENT|dist_1_2": 25,
+      "greek|FUNC|dist_6_10": 102,
+      "greek|FUNC|dist_1_2": 75,
+      "greek|CONTENT|dist_6_10": 52
+    },
+    "byOutOfBracketCrossed": {
+      "hebrew|FUNC|crossed_1": 69,
+      "hebrew|CONTENT|crossed_1": 21,
+      "aramaic|CONTENT|crossed_1": 1,
+      "aramaic|FUNC|crossed_1": 1,
+      "greek|FUNC|crossed_1": 323,
+      "greek|CONTENT|crossed_1": 156
+    },
+    "byFreeGuardReasonTop25": [
+      {
+        "key": "greek|PASSED_M5_CHECK_CONTENDED_OR_CROSSING",
+        "count": 2045
+      },
+      {
+        "key": "hebrew|PASSED_M5_CHECK_CONTENDED_OR_CROSSING",
+        "count": 912
+      },
+      {
+        "key": "greek|DEFERRED_M4_GREEK_BARE_CONJ_NO_AR_WITNESS",
+        "count": 180
+      },
+      {
+        "key": "greek|DEFERRED_M4_GREEK_BARE_PREP_NO_AR_WITNESS",
+        "count": 112
+      },
+      {
+        "key": "OUT_BR|greek|DEFERRED_M4_GREEK_BARE_CONJ_NO_AR_WITNESS",
+        "count": 64
+      },
+      {
+        "key": "greek|DEFERRED_M4_BARE_AR_PREP_ON_CONTENT",
+        "count": 64
+      },
+      {
+        "key": "hebrew|DEFERRED_HEB_H853_OBJECT_MARKER",
+        "count": 50
+      },
+      {
+        "key": "hebrew|DEFERRED_M4_HEB_BARE_PREP_NO_AR_WITNESS",
+        "count": 43
+      },
+      {
+        "key": "greek|DEFERRED_M3_GREEK_ARTICLE_ON_AR_PREP",
+        "count": 30
+      },
+      {
+        "key": "hebrew|DEFERRED_OSHB_SPLIT_COMPOUND_SECOND_HALF",
+        "count": 25
+      },
+      {
+        "key": "OUT_BR|greek|DEFERRED_M4_GREEK_BARE_PREP_NO_AR_WITNESS",
+        "count": 19
+      },
+      {
+        "key": "hebrew|DEFERRED_M4_HEB_BARE_CONJ_NO_AR_WITNESS",
+        "count": 16
+      },
+      {
+        "key": "hebrew|DEFERRED_M4_BARE_AR_PREP_ON_CONTENT",
+        "count": 15
+      },
+      {
+        "key": "hebrew|DEFERRED_OSHB_KETIV_UNVOCALIZED",
+        "count": 14
+      },
+      {
+        "key": "OUT_BR|hebrew|DEFERRED_HEB_H853_OBJECT_MARKER",
+        "count": 9
+      },
+      {
+        "key": "OUT_BR|hebrew|DEFERRED_M4_HEB_BARE_PREP_NO_AR_WITNESS",
+        "count": 9
+      },
+      {
+        "key": "OUT_BR|greek|DEFERRED_M4_BARE_AR_PREP_ON_CONTENT",
+        "count": 9
+      },
+      {
+        "key": "OUT_BR|greek|DEFERRED_M3_GREEK_ARTICLE_ON_AR_PREP",
+        "count": 9
+      },
+      {
+        "key": "aramaic|PASSED_M5_CHECK_CONTENDED_OR_CROSSING",
+        "count": 7
+      },
+      {
+        "key": "greek|DEFERRED_M4_G1519_NOT_PREP",
+        "count": 4
+      },
+      {
+        "key": "OUT_BR|hebrew|DEFERRED_M4_HEB_BARE_CONJ_NO_AR_WITNESS",
+        "count": 3
+      },
+      {
+        "key": "greek|DEFERRED_M4_G1520_NOT_ADJ",
+        "count": 3
+      },
+      {
+        "key": "OUT_BR|hebrew|DEFERRED_M4_BARE_AR_PREP_ON_CONTENT",
+        "count": 2
+      },
+      {
+        "key": "greek|DEFERRED_M4_G846_ON_1P2P_AR_PREP",
+        "count": 2
+      },
+      {
+        "key": "OUT_BR|greek|DEFERRED_M4_G846_ON_1P2P_AR_PREP",
+        "count": 1
+      }
+    ],
+    "annotated30VerseSampleCount": 30,
+    "annotated30VerseSample": [
+      {
+        "bucket": "ALREADY_AT_TARGET_COLLISION",
+        "ref": "Genesis 1:1 #2",
+        "lang": "hebrew",
+        "arWord": "الْبَدْءِ",
+        "strongsId": "H7225",
+        "origSurface": "בְּרֵאשִׁית",
+        "origMorph": "HR/Ncfsa",
+        "origPos": 1,
+        "targetPos": 1,
+        "targetSurface": "בְּרֵאשִׁ֖ית",
+        "targetMorph": "HR/Ncfsa",
+        "bracket": [
+          1,
+          1
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "surf+loc",
+        "occupantsAtTarget": [
+          {
+            "arPos": 1,
+            "arWord": "فِي",
+            "strongsId": "",
+            "clean": false,
+            "category": "EMPTY_WMS"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_ALERTED_IN_BRACKET",
+        "ref": "Genesis 1:29 #11",
+        "lang": "hebrew",
+        "arWord": "وَجْهِ",
+        "strongsId": "H6440",
+        "origSurface": "פְּנֵ֣י",
+        "origMorph": "HNcbpc",
+        "origPos": 11,
+        "targetPos": 13,
+        "targetSurface": "פְּנֵ֣י",
+        "targetMorph": "HNcbpc",
+        "bracket": [
+          2,
+          27
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 13,
+            "arWord": "الأَرْضِ",
+            "strongsId": "H776",
+            "clean": false,
+            "category": "EXACT_MORPH_UNIQUE"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_ALERTED_IN_BRACKET",
+        "ref": "Genesis 2:2 #10",
+        "lang": "hebrew",
+        "arWord": "فَاسْتَرَاحَ",
+        "strongsId": "H7673",
+        "origSurface": "וַיִּשְׁבֹּת֙",
+        "origMorph": "HC/Vqw3ms",
+        "origPos": 10,
+        "targetPos": 8,
+        "targetSurface": "וַיִּשְׁבֹּת֙",
+        "targetMorph": "HC/Vqw3ms",
+        "bracket": [
+          2,
+          14
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 8,
+            "arWord": "الَّذِي",
+            "strongsId": "H834",
+            "clean": false,
+            "category": "EXACT_MORPH_MULTI_SAME_MORPH"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_ALERTED_IN_BRACKET",
+        "ref": "Genesis 2:5 #8",
+        "lang": "hebrew",
+        "arWord": "الأَرْضِ",
+        "strongsId": "H776",
+        "origSurface": "בָאָ֔רֶץ",
+        "origMorph": "HRd/Ncbsa",
+        "origPos": 8,
+        "targetPos": 6,
+        "targetSurface": "בָאָ֔רֶץ",
+        "targetMorph": "HRd/Ncbsa",
+        "bracket": [
+          2,
+          23
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 6,
+            "arWord": "بَعْدُ",
+            "strongsId": "H2962",
+            "clean": false,
+            "category": "EXACT_MORPH_MULTI_SAME_MORPH"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_ALERTED_IN_BRACKET",
+        "ref": "Genesis 2:6 #4",
+        "lang": "hebrew",
+        "arWord": "يَطْلَعُ",
+        "strongsId": "H5927",
+        "origSurface": "יַֽעֲלֶ֣ה",
+        "origMorph": "HVqi3ms",
+        "origPos": 4,
+        "targetPos": 2,
+        "targetSurface": "יַֽעֲלֶ֣ה",
+        "targetMorph": "HVqi3ms",
+        "bracket": [
+          2,
+          9
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 2,
+            "arWord": "كَانَ",
+            "strongsId": "H1961",
+            "clean": false,
+            "category": "STRONGS_0_MATCHES_IN_SOURCE"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "ALREADY_AT_TARGET_COLLISION",
+        "ref": "Genesis 2:10 #5",
+        "lang": "hebrew",
+        "arWord": "عَدْنٍ",
+        "strongsId": "H5731",
+        "origSurface": "מֵעֵ֔דֶן",
+        "origMorph": "HR/Np",
+        "origPos": 3,
+        "targetPos": 3,
+        "targetSurface": "מֵעֵ֔דֶן",
+        "targetMorph": "HR/Np",
+        "bracket": [
+          2,
+          11
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "loc",
+        "occupantsAtTarget": [
+          {
+            "arPos": 4,
+            "arWord": "مِنْ",
+            "strongsId": "H4480",
+            "clean": true,
+            "category": "CLEAN"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_ALERTED_IN_BRACKET",
+        "ref": "Genesis 2:21 #11",
+        "lang": "hebrew",
+        "arWord": "أَضْلاَعِهِ",
+        "strongsId": "H6763",
+        "origSurface": "מִצַּלְעֹתָ֔יו",
+        "origMorph": "HR/Ncbpc/Sp3ms",
+        "origPos": 11,
+        "targetPos": 10,
+        "targetSurface": "מִצַּלְעֹתָ֔יו",
+        "targetMorph": "HR/Ncbpc/Sp3ms",
+        "bracket": [
+          2,
+          13
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 10,
+            "arWord": "مِنْ",
+            "strongsId": "H4480",
+            "clean": false,
+            "category": "NULL_MORPH_UNIQUE_LEX"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_ALERTED_IN_BRACKET",
+        "ref": "Genesis 2:23 #7",
+        "lang": "hebrew",
+        "arWord": "عِظَامِي",
+        "strongsId": "H6106",
+        "origSurface": "מֵֽעֲצָמַ֔י",
+        "origMorph": "HR/Ncfpc/Sp1cs",
+        "origPos": 7,
+        "targetPos": 6,
+        "targetSurface": "מֵֽעֲצָמַ֔י",
+        "targetMorph": "HR/Ncfpc/Sp1cs",
+        "bracket": [
+          2,
+          15
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 6,
+            "arWord": "مِنْ",
+            "strongsId": "H4480",
+            "clean": false,
+            "category": "NULL_MORPH_MULTI_LEX"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_CLEAN",
+        "ref": "Genesis 3:8 #9",
+        "lang": "hebrew",
+        "arWord": "هُبُوبِ",
+        "strongsId": "H7307",
+        "origSurface": "לְרוּחַ",
+        "origMorph": "HR/Ncbsc",
+        "origPos": 9,
+        "targetPos": 8,
+        "targetSurface": "לְר֣וּחַ",
+        "targetMorph": "HR/Ncbsc",
+        "bracket": [
+          2,
+          18
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 8,
+            "arWord": "عِنْدَ",
+            "strongsId": "H7307",
+            "clean": true,
+            "category": "CLEAN"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_CLEAN",
+        "ref": "Genesis 3:10 #3",
+        "lang": "hebrew",
+        "arWord": "صَوْتَكَ",
+        "strongsId": "H8085",
+        "origSurface": "שָׁמַעְתִּי",
+        "origMorph": "HVqp1cs",
+        "origPos": 3,
+        "targetPos": 4,
+        "targetSurface": "שָׁמַ֖עְתִּי",
+        "targetMorph": "HVqp1cs",
+        "bracket": [
+          2,
+          10
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 2,
+            "arWord": "سَمِعْتُ",
+            "strongsId": "H8085",
+            "clean": true,
+            "category": "CLEAN"
+          },
+          {
+            "arPos": 4,
+            "arWord": "فِي",
+            "strongsId": "",
+            "clean": true,
+            "category": "CLEAN"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_CLEAN",
+        "ref": "Genesis 3:11 #6",
+        "lang": "hebrew",
+        "arWord": "هَلْ",
+        "strongsId": "H4480",
+        "origSurface": "מִן",
+        "origMorph": "HTi/R",
+        "origPos": 6,
+        "targetPos": 8,
+        "targetSurface": "הֲמִן",
+        "targetMorph": "HTi/R",
+        "bracket": [
+          2,
+          15
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 8,
+            "arWord": "مِنَ",
+            "strongsId": "H4480",
+            "clean": true,
+            "category": "CLEAN"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "ALREADY_AT_TARGET_COLLISION",
+        "ref": "Genesis 3:15 #3",
+        "lang": "hebrew",
+        "arWord": "بَيْنَكِ",
+        "strongsId": "H996",
+        "origSurface": "בֵּין",
+        "origMorph": "HR/Sp2ms",
+        "origPos": 3,
+        "targetPos": 3,
+        "targetSurface": "בֵּֽינְךָ֙",
+        "targetMorph": "HR/Sp2ms",
+        "bracket": [
+          1,
+          4
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_CLEAN",
+        "ref": "Genesis 3:17 #21",
+        "lang": "hebrew",
+        "arWord": "مِنْهَا",
+        "strongsId": "H4480",
+        "origSurface": "מִן",
+        "origMorph": "HR",
+        "origPos": 21,
+        "targetPos": 8,
+        "targetSurface": "מִן",
+        "targetMorph": "HR",
+        "bracket": [
+          3,
+          23
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 8,
+            "arWord": "مِنَ",
+            "strongsId": "H4480",
+            "clean": true,
+            "category": "CLEAN"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "FREE_IN_BRACKET_GUARD",
+        "ref": "Genesis 3:22 #9",
+        "lang": "hebrew",
+        "arWord": "مِنَّا",
+        "strongsId": "H4480",
+        "origSurface": "מִמֶּ֔נּוּ",
+        "origMorph": "HR/Sp1cp",
+        "origPos": 9,
+        "targetPos": 8,
+        "targetSurface": "מִמֶּ֔נּוּ",
+        "targetMorph": "HR/Sp1cp",
+        "bracket": [
+          2,
+          22
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_CLEAN",
+        "ref": "Genesis 4:14 #15",
+        "lang": "hebrew",
+        "arWord": "الأَرْضِ",
+        "strongsId": "H127",
+        "origSurface": "הָֽאֲדָמָה",
+        "origMorph": "HTd/Ncfsa",
+        "origPos": 15,
+        "targetPos": 7,
+        "targetSurface": "הָֽאֲדָמָ֔ה",
+        "targetMorph": "HTd/Ncfsa",
+        "bracket": [
+          2,
+          17
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 7,
+            "arWord": "الأَرْضِ",
+            "strongsId": "H127",
+            "clean": true,
+            "category": "CLEAN"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "OCCUPIED_BY_CLEAN",
+        "ref": "Genesis 4:17 #7",
+        "lang": "hebrew",
+        "arWord": "وَكَانَ",
+        "strongsId": "H3045",
+        "origSurface": "וַיֵּדַע",
+        "origMorph": "HC/Vqw3ms",
+        "origPos": 7,
+        "targetPos": 1,
+        "targetSurface": "וַיֵּ֤דַע",
+        "targetMorph": "HC/Vqw3ms",
+        "bracket": [
+          2,
+          17
+        ],
+        "inBracket": false,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [
+          {
+            "arPos": 1,
+            "arWord": "وَعَرَفَ",
+            "strongsId": "H3045",
+            "clean": true,
+            "category": "CLEAN"
+          }
+        ],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "FREE_IN_BRACKET_GUARD",
+        "ref": "Genesis 5:16 #13",
+        "lang": "hebrew",
+        "arWord": "وَبَنَاتٍ",
+        "strongsId": "H853",
+        "origSurface": "אֶת",
+        "origMorph": "HTo",
+        "origPos": 13,
+        "targetPos": 5,
+        "targetSurface": "אֶת",
+        "targetMorph": "HTo",
+        "bracket": [
+          2,
+          14
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "DEFERRED_HEB_H853_OBJECT_MARKER"
+      },
+      {
+        "bucket": "FREE_IN_BRACKET_GUARD",
+        "ref": "Genesis 5:19 #12",
+        "lang": "hebrew",
+        "arWord": "وَبَنَاتٍ",
+        "strongsId": "H853",
+        "origSurface": "אֶת",
+        "origMorph": "HTo",
+        "origPos": 12,
+        "targetPos": 5,
+        "targetSurface": "אֶת",
+        "targetMorph": "HTo",
+        "bracket": [
+          2,
+          12
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "DEFERRED_HEB_H853_OBJECT_MARKER"
+      },
+      {
+        "bucket": "FREE_IN_BRACKET_GUARD",
+        "ref": "Genesis 6:9 #13",
+        "lang": "hebrew",
+        "arWord": "مَعَ",
+        "strongsId": "H854",
+        "origSurface": "אֶת",
+        "origMorph": "HR",
+        "origPos": 13,
+        "targetPos": 10,
+        "targetSurface": "אֶת",
+        "targetMorph": "HR",
+        "bracket": [
+          2,
+          13
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "FREE_IN_BRACKET_GUARD",
+        "ref": "Genesis 7:23 #19",
+        "lang": "hebrew",
+        "arWord": "وَالَّذِينَ",
+        "strongsId": "H834",
+        "origSurface": "אֲשֶׁר",
+        "origMorph": "HTr",
+        "origPos": 19,
+        "targetPos": 5,
+        "targetSurface": "אֲשֶׁ֣ר",
+        "targetMorph": "HTr",
+        "bracket": [
+          2,
+          25
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "FREE_IN_BRACKET_GUARD",
+        "ref": "Genesis 9:3 #8",
+        "lang": "hebrew",
+        "arWord": "الأَخْضَرِ",
+        "strongsId": "H3418",
+        "origSurface": "כְּיֶ֣רֶק",
+        "origMorph": "HR/Ncmsa",
+        "origPos": 8,
+        "targetPos": 9,
+        "targetSurface": "כְּיֶ֣רֶק",
+        "targetMorph": "HR/Ncmsa",
+        "bracket": [
+          3,
+          14
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "ALREADY_AT_TARGET_COLLISION",
+        "ref": "Genesis 13:8 #9",
+        "lang": "hebrew",
+        "arWord": "وَبَيْنَ",
+        "strongsId": "H996",
+        "origSurface": "בֵּין",
+        "origMorph": "HR/Sp1cs",
+        "origPos": 9,
+        "targetPos": 9,
+        "targetSurface": "בֵּינִ֣י",
+        "targetMorph": "HR/Sp1cs",
+        "bracket": [
+          2,
+          18
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "ALREADY_AT_TARGET_COLLISION",
+        "ref": "Genesis 19:3 #5",
+        "lang": "hebrew",
+        "arWord": "إِلَيْهِ",
+        "strongsId": "H413",
+        "origSurface": "אֵל",
+        "origMorph": "HR/Sp3ms",
+        "origPos": 5,
+        "targetPos": 5,
+        "targetSurface": "אֵלָ֔יו",
+        "targetMorph": "HR/Sp3ms",
+        "bracket": [
+          2,
+          14
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "ALREADY_AT_TARGET_COLLISION",
+        "ref": "Genesis 22:4 #1",
+        "lang": "hebrew",
+        "arWord": "وَفِي",
+        "strongsId": "H3117",
+        "origSurface": "בַּיֹּום",
+        "origMorph": "HRd/Ncmsa",
+        "origPos": 1,
+        "targetPos": 1,
+        "targetSurface": "בַּיּ֣וֹם",
+        "targetMorph": "HRd/Ncmsa",
+        "bracket": [
+          1,
+          5
+        ],
+        "inBracket": true,
+        "crossedAnchors": 0,
+        "failedAxes": "surf",
+        "occupantsAtTarget": [],
+        "guardCheck": "DEFERRED_M4_BARE_AR_PREP_ON_CONTENT"
+      },
+      {
+        "bucket": "FREE_OUT_OF_BRACKET",
+        "ref": "Genesis 23:9 #14",
+        "lang": "hebrew",
+        "arWord": "إِيَّاهَا",
+        "strongsId": "H853",
+        "origSurface": "אֶת",
+        "origMorph": "HTo",
+        "origPos": 14,
+        "targetPos": 3,
+        "targetSurface": "אֶת",
+        "targetMorph": "HTo",
+        "bracket": [
+          5,
+          17
+        ],
+        "inBracket": false,
+        "crossedAnchors": 1,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "FREE_OUT_OF_BRACKET",
+        "ref": "Genesis 27:30 #1",
+        "lang": "hebrew",
+        "arWord": "وَحَدَثَ",
+        "strongsId": "H3318",
+        "origSurface": "יָצֹ֤א",
+        "origMorph": "HVqa",
+        "origPos": 1,
+        "targetPos": 10,
+        "targetSurface": "יָצֹ֤א",
+        "targetMorph": "HVqa",
+        "bracket": [
+          1,
+          1
+        ],
+        "inBracket": false,
+        "crossedAnchors": 1,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      },
+      {
+        "bucket": "FREE_OUT_OF_BRACKET",
+        "ref": "Genesis 41:9 #1",
+        "lang": "hebrew",
+        "arWord": "ثُمَّ",
+        "strongsId": "H853",
+        "origSurface": "אֶת",
+        "origMorph": "HTo",
+        "origPos": 1,
+        "targetPos": 7,
+        "targetSurface": "אֶת",
+        "targetMorph": "HTo",
+        "bracket": [
+          1,
+          3
+        ],
+        "inBracket": false,
+        "crossedAnchors": 1,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "DEFERRED_HEB_H853_OBJECT_MARKER"
+      },
+      {
+        "bucket": "FREE_OUT_OF_BRACKET",
+        "ref": "Genesis 41:32 #1",
+        "lang": "hebrew",
+        "arWord": "وَأَمَّا",
+        "strongsId": "H413",
+        "origSurface": "אֶל",
+        "origMorph": "HR",
+        "origPos": 1,
+        "targetPos": 4,
+        "targetSurface": "אֶל",
+        "targetMorph": "HR",
+        "bracket": [
+          1,
+          2
+        ],
+        "inBracket": false,
+        "crossedAnchors": 1,
+        "failedAxes": "lex+surf",
+        "occupantsAtTarget": [],
+        "guardCheck": "DEFERRED_M4_HEB_BARE_PREP_NO_AR_WITNESS"
+      },
+      {
+        "bucket": "FREE_OUT_OF_BRACKET",
+        "ref": "Genesis 48:12 #1",
+        "lang": "hebrew",
+        "arWord": "ثُمَّ",
+        "strongsId": "H853",
+        "origSurface": "אֹתָ֖ם",
+        "origMorph": "HTo/Sp3mp",
+        "origPos": 1,
+        "targetPos": 3,
+        "targetSurface": "אֹתָ֖ם",
+        "targetMorph": "HTo/Sp3mp",
+        "bracket": [
+          1,
+          1
+        ],
+        "inBracket": false,
+        "crossedAnchors": 1,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "DEFERRED_HEB_H853_OBJECT_MARKER"
+      },
+      {
+        "bucket": "FREE_OUT_OF_BRACKET",
+        "ref": "Exodus 19:18 #1",
+        "lang": "hebrew",
+        "arWord": "وَكَانَ",
+        "strongsId": "H5921",
+        "origSurface": "עָלָ֛יו",
+        "origMorph": "HR/Sp3ms",
+        "origPos": 1,
+        "targetPos": 8,
+        "targetSurface": "עָלָ֛יו",
+        "targetMorph": "HR/Sp3ms",
+        "bracket": [
+          1,
+          3
+        ],
+        "inBracket": false,
+        "crossedAnchors": 1,
+        "failedAxes": "lex+surf+morph",
+        "occupantsAtTarget": [],
+        "guardCheck": "PASS"
+      }
+    ]
+  },
+  "block2_STRONGS_0_MATCHES_IN_SOURCE": {
+    "total": 35271,
+    "byLanguage": {
+      "hebrew": 33134,
+      "aramaic": 1315,
+      "greek": 822
+    },
+    "bySubCause": {
+      "HEB_ARA_NO_MATCH_TRANSLATIONAL_OR_WRONG_STRONGS": 24061,
+      "HEB_ARA_ADJACENT_VERSE_VERSIFICATION": 4270,
+      "HEB_ARA_EXACT_CONSONANT_DIFF_STRONGS": 5205,
+      "HEB_ARA_PREFIX_STRIPPED_CONSONANT_MATCH": 632,
+      "HEB_ARA_EXACT_CONSONANT_OSHB_COMPOUND_PLUS": 260,
+      "HEB_ARA_PREFIX_STRIPPED_OSHB_COMPOUND_PLUS": 19,
+      "HEB_ARA_LEGACY_H900X_PREFIX_CODE": 2,
+      "GREEK_SBLGNT_MISSING_BUT_EXISTS_IN_TR": 163,
+      "GREEK_NO_MATCH_TRANSLATIONAL_OR_WRONG_STRONGS": 659
+    },
+    "top25StrongsPairsExactConsonant": [
+      {
+        "key": "hebrew:H3390->H3389",
+        "count": 275
+      },
+      {
+        "key": "hebrew:H1934->H1931",
+        "count": 253
+      },
+      {
+        "key": "hebrew:H413->H408",
+        "count": 177
+      },
+      {
+        "key": "hebrew:H1696->H1697",
+        "count": 153
+      },
+      {
+        "key": "hebrew:H854->H853",
+        "count": 134
+      },
+      {
+        "key": "hebrew:H3068->H3069",
+        "count": 119
+      },
+      {
+        "key": "hebrew:H136->H113",
+        "count": 101
+      },
+      {
+        "key": "hebrew:H561->H559",
+        "count": 88
+      },
+      {
+        "key": "hebrew:H6235->H6240",
+        "count": 77
+      },
+      {
+        "key": "hebrew:H1697->H1696",
+        "count": 70
+      },
+      {
+        "key": "hebrew:H428->H430",
+        "count": 69
+      },
+      {
+        "key": "hebrew:H3845->H1121",
+        "count": 58
+      },
+      {
+        "key": "hebrew:H562->H559",
+        "count": 55
+      },
+      {
+        "key": "hebrew:H413->H410",
+        "count": 47
+      },
+      {
+        "key": "hebrew:H408->H413",
+        "count": 45
+      },
+      {
+        "key": "hebrew:H1137->H1121",
+        "count": 35
+      },
+      {
+        "key": "hebrew:H5703->H5704",
+        "count": 31
+      },
+      {
+        "key": "hebrew:H5648->H5650",
+        "count": 28
+      },
+      {
+        "key": "hebrew:H2931->H2930",
+        "count": 27
+      },
+      {
+        "key": "hebrew:H2008->H2009",
+        "count": 26
+      },
+      {
+        "key": "hebrew:H3899->H1035",
+        "count": 24
+      },
+      {
+        "key": "hebrew:H3427->H7725",
+        "count": 24
+      },
+      {
+        "key": "hebrew:H7651->H884",
+        "count": 23
+      },
+      {
+        "key": "hebrew:H857->H859",
+        "count": 23
+      },
+      {
+        "key": "hebrew:H3809->H3808",
+        "count": 22
+      }
+    ],
+    "top25StrongsPairsPrefixStripped": [
+      {
+        "key": "hebrew:H3050->H1961",
+        "count": 71
+      },
+      {
+        "key": "hebrew:H5973->H5971",
+        "count": 51
+      },
+      {
+        "key": "hebrew:H1859->H1755",
+        "count": 26
+      },
+      {
+        "key": "hebrew:H3390->H3389",
+        "count": 24
+      },
+      {
+        "key": "hebrew:H5704->H5703",
+        "count": 21
+      },
+      {
+        "key": "hebrew:H413->H7592",
+        "count": 19
+      },
+      {
+        "key": "hebrew:H413->H410",
+        "count": 19
+      },
+      {
+        "key": "hebrew:H413->H408",
+        "count": 16
+      },
+      {
+        "key": "hebrew:H2931->H2930",
+        "count": 10
+      },
+      {
+        "key": "hebrew:H854->H853",
+        "count": 9
+      },
+      {
+        "key": "hebrew:H1696->H1697",
+        "count": 8
+      },
+      {
+        "key": "hebrew:H7097->H7098",
+        "count": 7
+      },
+      {
+        "key": "hebrew:H5704->H1157",
+        "count": 7
+      },
+      {
+        "key": "hebrew:H853->H854",
+        "count": 6
+      },
+      {
+        "key": "hebrew:H562->H559",
+        "count": 6
+      },
+      {
+        "key": "hebrew:H5703->H5704",
+        "count": 6
+      },
+      {
+        "key": "hebrew:H136->H113",
+        "count": 5
+      },
+      {
+        "key": "hebrew:H1137->H1121",
+        "count": 5
+      },
+      {
+        "key": "hebrew:H413->H8050",
+        "count": 5
+      },
+      {
+        "key": "hebrew:H561->H559",
+        "count": 5
+      },
+      {
+        "key": "hebrew:H1129->H2009",
+        "count": 5
+      },
+      {
+        "key": "hebrew:H5921->H1167",
+        "count": 5
+      },
+      {
+        "key": "hebrew:H1697->H1696",
+        "count": 5
+      },
+      {
+        "key": "hebrew:H1167->H5921",
+        "count": 4
+      },
+      {
+        "key": "hebrew:H2077->H4196",
+        "count": 4
+      }
+    ],
+    "top20OshbCompoundPlus": [
+      {
+        "key": "H1004->1035+",
+        "count": 13
+      },
+      {
+        "key": "H875->884+",
+        "count": 11
+      },
+      {
+        "key": "H6946->m/6947+",
+        "count": 10
+      },
+      {
+        "key": "H1004->1008+",
+        "count": 8
+      },
+      {
+        "key": "H1004->m/1035+",
+        "count": 7
+      },
+      {
+        "key": "H1004->b/1053+",
+        "count": 6
+      },
+      {
+        "key": "H5648->c/5665+",
+        "count": 6
+      },
+      {
+        "key": "H1004->1007+",
+        "count": 5
+      },
+      {
+        "key": "H875->m/884+",
+        "count": 4
+      },
+      {
+        "key": "H6946->l/6947+",
+        "count": 4
+      },
+      {
+        "key": "H6946->6947+",
+        "count": 4
+      },
+      {
+        "key": "H1004->1032+",
+        "count": 4
+      },
+      {
+        "key": "H3572->3573+",
+        "count": 4
+      },
+      {
+        "key": "H1167->1188+",
+        "count": 4
+      },
+      {
+        "key": "H8510->8521+",
+        "count": 4
+      },
+      {
+        "key": "H758->763+",
+        "count": 3
+      },
+      {
+        "key": "H1004->1047+",
+        "count": 3
+      },
+      {
+        "key": "H1168->1187+",
+        "count": 3
+      },
+      {
+        "key": "H1004->1027+",
+        "count": 3
+      },
+      {
+        "key": "H1004->1053+",
+        "count": 3
+      }
+    ],
+    "top25NoMatchStrongs": [
+      {
+        "key": "hebrew:H4480 (مِنْ)",
+        "count": 623
+      },
+      {
+        "key": "hebrew:H413 (إِلَى)",
+        "count": 434
+      },
+      {
+        "key": "hebrew:H5973 (مَعَ)",
+        "count": 239
+      },
+      {
+        "key": "hebrew:H4480 (مِنَ)",
+        "count": 208
+      },
+      {
+        "key": "hebrew:H1931 (هُوَ)",
+        "count": 205
+      },
+      {
+        "key": "hebrew:H899 (فِي)",
+        "count": 202
+      },
+      {
+        "key": "hebrew:H1931 (هِيَ)",
+        "count": 195
+      },
+      {
+        "key": "hebrew:H834 (الَّذِي)",
+        "count": 173
+      },
+      {
+        "key": "hebrew:H996 (بَيْنَ)",
+        "count": 145
+      },
+      {
+        "key": "hebrew:H4480 (لاَ)",
+        "count": 115
+      },
+      {
+        "key": "hebrew:H3050 (الرَّبِّ)",
+        "count": 114
+      },
+      {
+        "key": "hebrew:H5921 (عَلَى)",
+        "count": 112
+      },
+      {
+        "key": "hebrew:H834 (الَّذِينَ)",
+        "count": 105
+      },
+      {
+        "key": "hebrew:H4480 (عَلَى)",
+        "count": 92
+      },
+      {
+        "key": "hebrew:H1961 (كَانَ)",
+        "count": 80
+      },
+      {
+        "key": "hebrew:H1961 (وَكَانَ)",
+        "count": 78
+      },
+      {
+        "key": "hebrew:H4310 (مَنْ)",
+        "count": 67
+      },
+      {
+        "key": "hebrew:H834 (أَنْ)",
+        "count": 65
+      },
+      {
+        "key": "hebrew:H408 (لاَ)",
+        "count": 63
+      },
+      {
+        "key": "hebrew:H413 (لِي)",
+        "count": 60
+      },
+      {
+        "key": "hebrew:H834 (أَنَّ)",
+        "count": 58
+      },
+      {
+        "key": "hebrew:H413 (حَسَبَ)",
+        "count": 53
+      },
+      {
+        "key": "hebrew:H4480 (لأَنَّ)",
+        "count": 53
+      },
+      {
+        "key": "hebrew:H834 (الَّتِي)",
+        "count": 52
+      },
+      {
+        "key": "hebrew:H413 (نَحْوَ)",
+        "count": 50
+      }
+    ]
+  },
+  "block3_remTR": {
+    "totalRemTr": 7225,
+    "byCategory": {
+      "STRONGS_0_MATCHES_IN_TR": 5470,
+      "UNIQUE_STRONGS_DEFERRED_BY_GUARDS_OR_OCC": 1294,
+      "STRONGS_MULTI_MATCHES_IN_TR": 461
+    },
+    "zeroMatchInTrBreakdown": {
+      "MISSING_IN_BOTH_TR_AND_SBLGNT": 4564,
+      "EXISTS_IN_SBLGNT_SAME_VERSE": 119,
+      "EXISTS_IN_TR_ADJACENT_VERSE_VERSIFICATION": 465,
+      "TR_SURFACE_MATCH_DIFF_STRONGS": 322
+    },
+    "top20ZeroMatchInTrStrongs": [
+      {
+        "key": "G1510 (εἰμί)",
+        "count": 184
+      },
+      {
+        "key": "G5207 (υἱός)",
+        "count": 93
+      },
+      {
+        "key": "G3756 (οὐ)",
+        "count": 73
+      },
+      {
+        "key": "G3326 (μετά)",
+        "count": 63
+      },
+      {
+        "key": "G2036 (εἶπον)",
+        "count": 59
+      },
+      {
+        "key": "G3700 (ὀπτάνομαι)",
+        "count": 41
+      },
+      {
+        "key": "G1492 (εἴδω)",
+        "count": 40
+      },
+      {
+        "key": "G1722 (ἐν)",
+        "count": 39
+      },
+      {
+        "key": "G1096 (γίνομαι)",
+        "count": 38
+      },
+      {
+        "key": "G4160 (ποιέω)",
+        "count": 30
+      },
+      {
+        "key": "G4862 (σύν)",
+        "count": 28
+      },
+      {
+        "key": "G1752 (ἕνεκεν)",
+        "count": 23
+      },
+      {
+        "key": "G3415 (μνάομαι)",
+        "count": 22
+      },
+      {
+        "key": "G3004 (λέγω)",
+        "count": 22
+      },
+      {
+        "key": "G1537 (ἐκ)",
+        "count": 21
+      },
+      {
+        "key": "G4183 (πολύς)",
+        "count": 19
+      },
+      {
+        "key": "G4771 (σύ)",
+        "count": 19
+      },
+      {
+        "key": "G2532 (καί)",
+        "count": 18
+      },
+      {
+        "key": "G1161 (δέ)",
+        "count": 18
+      },
+      {
+        "key": "G3361 (μή)",
+        "count": 16
+      }
+    ],
+    "uniqueDeferredBreakdown": {
+      "FREE_IN_BRACKET_GUARD": 551,
+      "OCCUPIED_BY_ALERTED_IN_BRACKET": 475,
+      "FREE_OUT_OF_BRACKET": 52,
+      "OCCUPIED_BY_ALERTED_OUT_OF_BRACKET": 28,
+      "OCCUPIED_BY_CLEAN": 85,
+      "ALREADY_AT_TARGET (lex=1,surf=0,morph=0,loc=1)": 40,
+      "ALREADY_AT_TARGET (lex=1,surf=0,morph=0,loc=0)": 4,
+      "ALREADY_AT_TARGET (lex=1,surf=1,morph=0,loc=1)": 39,
+      "ALREADY_AT_TARGET (lex=0,surf=0,morph=0,loc=0)": 11,
+      "ALREADY_AT_TARGET (lex=1,surf=1,morph=0,loc=0)": 8,
+      "ALREADY_AT_TARGET (lex=0,surf=0,morph=0,loc=1)": 1
+    },
+    "uniqueDeferredFreeGuardOrDist": {
+      "IN_BR|FUNC|dist=1-2": 221,
+      "IN_BR|FUNC|dist=3-5": 166,
+      "IN_BR|FUNC|dist=6+": 164,
+      "OUT_BR|FUNC|dist=3-5": 10,
+      "OUT_BR|FUNC|dist=6+": 37,
+      "OUT_BR|FUNC|dist=1-2": 5
+    },
+    "multiMatchInTrBreakdown": {
+      "MULTI_REMAINING_AFTER_CLEAN": 425,
+      "UNIQUE_AFTER_EXCLUDING_CLEAN": 33,
+      "ALL_OCCUPIED_BY_CLEAN": 3
+    }
+  },
+  "block1_chainTerminationTelemetry": {
+    "fakeArSyntacticZeroWmsAnchorsExcluded": 25906,
+    "totalShiftedExactMorphUnique": 106828,
+    "terminationReasons": {
+      "DIRECT_NON_UNIQUE_WALL": 25248,
+      "CHAIN_HITS_NON_UNIQUE_WALL": 24305,
+      "DIRECT_CONTENDED_TARGET": 20082,
+      "CHAIN_HITS_CONTENDED_HEAD": 17147,
+      "DIRECT_CLEAN_WALL": 8555,
+      "CHAIN_HITS_CLEAN_WALL": 7368,
+      "DIRECT_FREE": 1992,
+      "CHAIN_TO_FREE_HEAD": 1511,
+      "PURE_CYCLE": 620
+    },
+    "nonUniqueWallSubBreakdown": {
+      "NULL_MORPH": 36848,
+      "MULTI_SAME_MORPH_OR_DIFF": 12425,
+      "MULTI_OR_ZERO_WMS": 151,
+      "STRONGS_0_MATCHES": 129
+    },
+    "nullMorphWallLexReachability": {
+      "NULL_WALL_0_LEX_MATCHES": 14461,
+      "NULL_WALL_MULTI_NONCLEAN_LEX": 3204,
+      "NULL_WALL_UNIQUE_NONCLEAN_LEX": 2506,
+      "NULL_WALL_ALL_OCCUPIED_BY_CLEAN": 451
+    }
+  }
+}

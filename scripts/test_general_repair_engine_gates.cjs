@@ -9172,6 +9172,87 @@ try {
     'Gate 219 (Engine v2.0 M6 Full Verification & 100-Verse Holdout): pa=0 all tracks, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, +1,099 clean (57.13%), 100-verse blind holdout 0-overlap (5,793 cumulative)',
     JSON.stringify({ checks: g219Inv.checks, cleanDelta: g219Inv.unionStats.cleanDelta, hold: { n: g219Hold.sampledVerseCount, ov: g219Hold.overlapWithPreviousExclusions, cum: g219Hold.newCumulativeExclusionCount } })
   );
+
+  // =========================================================================
+  // GATES 220-222: Engine v2.0 — Milestone 7 (Phase 1 Full Structural Diagnostic
+  // + Iterative Joint-Gap Necessary-Edge Monotonic DP)
+  // =========================================================================
+  const v20m7 = require('./engine_v2_0_m7_solver.cjs');
+
+  // Gate 220: M7 Necessary-Edge Gap DP + Negative Guards (Adjacent Dup-Strongs Idiom & Greek Article on Vocative)
+  const dp220 = v20m7.solveGapMonotonicDp([
+    { slots: [2, 5] },
+    { slots: [5] }
+  ]);
+  const dp220Forbid0 = v20m7.solveGapMonotonicDp([
+    { slots: [2, 5] },
+    { slots: [5] }
+  ], 0, 2);
+  const neg220_voc = v20m7.checkM7ExtraGuard('greek', { strongsId: 'G3588', arWord: 'يَا' }, { index: 4, morph: 'RA ----NSM-' });
+  const pos220_nonVoc = v20m7.checkM7ExtraGuard('greek', { strongsId: 'G3588', arWord: 'الَّتِي' }, { index: 8, morph: 'RA ----ASF-' });
+  const adj220 = v20m7.findAdjacentDupStrongsNullIds([
+    { id: 'r5', arPos: 5, strongsId: 'H376', origMorph: '' },
+    { id: 'r6', arPos: 6, strongsId: 'H376', origMorph: '' },
+    { id: 'r7', arPos: 7, strongsId: 'H2719', origMorph: '' }
+  ]);
+  assert(
+    dp220.maxK === 2 && dp220Forbid0.maxK === 1 &&
+    neg220_voc === 'DEFERRED_M7_GREEK_ARTICLE_ON_AR_VOCATIVE' &&
+    pos220_nonVoc === null &&
+    adj220.has('r5') && adj220.has('r6') && !adj220.has('r7'),
+    'Gate 220 (Engine v2.0 M7 Necessary-Edge DP & Negative Guards): gap DP mathematical necessity exact; G3588 on bare Arabic vocative (يَا) & adjacent dup-Strongs NULL idiom (1Sam 25:13 كُلُّ وَاحِدٍ) strictly REJECTED',
+    JSON.stringify({ maxK: dp220.maxK, forbid0: dp220Forbid0.maxK, neg220_voc, pos220_nonVoc, adjBlocked: Array.from(adj220) })
+  );
+
+  // Gate 221: Engine v2.0 M7 Frozen Diff Integrity & Banned Holdout Cases Absent (1,856 union)
+  const g221Files = [
+    ['engine_v2_0_m7_track1_joint_gap_necessary_dp_frozen_diff.jsonl', 1856, '962391c12a6cfebe45fafc9cf94bddf053e1689e8ece3846c3cbacd42aa09e68'],
+    ['engine_v2_0_m7_union_frozen_diff.jsonl', 1856, '962391c12a6cfebe45fafc9cf94bddf053e1689e8ece3846c3cbacd42aa09e68']
+  ];
+  let g221Ok = true;
+  let g221BannedFound = 0;
+  for (const [fn, expCount, expSha] of g221Files) {
+    const fp = path.join(__dirname, fn);
+    if (!fs.existsSync(fp) || g203Sha(fp) !== expSha) { g221Ok = false; break; }
+    const rows = fs.readFileSync(fp, 'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
+    if (rows.length !== expCount) { g221Ok = false; break; }
+    for (const d of rows) {
+      if (d.before.grammar_notes !== d.after.grammar_notes) g221Ok = false;
+      if ((d.bookId === 9 && d.chapter === 25 && d.verse === 13 && (d.arPos === 5 || d.arPos === 6)) ||
+          (d.bookId === 41 && d.chapter === 12 && d.verse === 32 && d.arPos === 5)) {
+        g221BannedFound++;
+      }
+    }
+  }
+  assert(
+    g221Ok && g221BannedFound === 0,
+    'Gate 221 (Engine v2.0 M7 Frozen Diff Integrity): JSONL SHA-256 digests match (1,856 union), 100% grammar_notes preserved, 0 banned contextual cases (1Sam 25:13 #5/#6, Mark 12:32 #5)',
+    `g221Ok=${g221Ok}, g221BannedFound=${g221BannedFound}`
+  );
+
+  // Gate 222: Engine v2.0 M7 Full Verification, Phase 1 Structural Diagnostic & 100-Verse Blind Holdout
+  const g222Inv = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m7_inventory_and_summary.json'), 'utf8'));
+  const g222Diag = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m7_structural_diagnostic.json'), 'utf8'));
+  const g222Hold = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m7_holdout_and_review_report.json'), 'utf8'));
+  const g222Excl = JSON.parse(fs.readFileSync(path.join(__dirname, 'engine_v2_0_m7_holdout_exclusion_list.json'), 'utf8'));
+  assert(
+    g222Inv.checks.paZeroAllTracksAndUnion === true &&
+    g222Inv.checks.unmodifiedNeighborsZeroAllTracks === true &&
+    g222Inv.checks.protected92IdenticalAllTracks === true &&
+    g222Inv.checks.b20Pass === true &&
+    g222Inv.checks.automatedDatabaseAuditPass === true &&
+    g222Inv.unionStats.cleanDelta === 1856 &&
+    g222Inv.unionStats.cleanRecords === 250005 &&
+    g222Diag.block1_EXACT_MORPH_UNIQUE_BLOCKED_BY_ORDER_OR_OCC.annotated30VerseSampleCount === 30 &&
+    g222Diag.block1_chainTerminationTelemetry.fakeArSyntacticZeroWmsAnchorsExcluded === 25906 &&
+    g222Hold.sampledVerseCount === 100 &&
+    g222Hold.overlapWithPreviousExclusions === 0 &&
+    g222Hold.newCumulativeExclusionCount === 5893 &&
+    g222Hold.allGrammarNotesPreserved === true &&
+    g222Excl.totalExcluded === 5893,
+    'Gate 222 (Engine v2.0 M7 Full Verification, Phase 1 Diagnostic & 100-Verse Holdout): pa=0, unmod=0, protected92=OK, B20=311/311, autoAudit=PASS, +1,856 clean (57.56%, >250k!), 30-verse diagnostic sample, 100-verse blind holdout 0-overlap (5,893 cumulative)',
+    JSON.stringify({ checks: g222Inv.checks, cleanDelta: g222Inv.unionStats.cleanDelta, diag30: g222Diag.block1_EXACT_MORPH_UNIQUE_BLOCKED_BY_ORDER_OR_OCC.annotated30VerseSampleCount, hold: { n: g222Hold.sampledVerseCount, ov: g222Hold.overlapWithPreviousExclusions, cum: g222Hold.newCumulativeExclusionCount } })
+  );
 }
 
 console.log('\n================================================================================');
